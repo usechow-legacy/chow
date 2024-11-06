@@ -1,0 +1,116 @@
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
+import { ApiForbiddenResponse, ApiHeader, ApiTags } from '@nestjs/swagger';
+import { MetricsRequestGuard } from 'src/metrics/guards';
+import { ProjectGuard } from 'src/projects/guards/';
+import { ApiKeyGuard } from 'src/settings/guards';
+import { ContentQueryDecorator } from 'src/utils/content-query.decorator';
+import {
+  ProjectDecorator,
+  type ProjectDecoratorType,
+} from 'src/utils/project.decorator';
+import { ContentService } from './content.service';
+
+@ApiTags('content/:entity_type')
+@ApiHeader({ name: 'x-api-key', description: 'API Key for authentication' })
+@ApiForbiddenResponse({ description: 'Forbidden' })
+@Controller('content/:entity_type')
+export class ContentController {
+  constructor(private readonly contentService: ContentService) {}
+
+  @Get('relation/:field')
+  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  findAllByRelationId(
+    @ProjectDecorator() { project }: ProjectDecoratorType,
+    @Param('field') field: string,
+    @ContentQueryDecorator() { pagination, sorts, filters },
+  ) {
+    return this.contentService.findAllByRelationId(
+      project,
+      field,
+      pagination,
+      sorts,
+      filters,
+    );
+  }
+
+  @Get(':entity')
+  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  findAll(
+    @Param('entity') entity: string,
+    @ContentQueryDecorator() { pagination, sorts, filters },
+  ) {
+    if (!entity) {
+      throw new BadRequestException({
+        message: 'Entity name must me present in params.',
+      });
+    }
+
+    return this.contentService.findAll(entity, pagination, sorts, filters);
+  }
+
+  @Get(':entity/:id')
+  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  findOne(@Param('entity') entity: string, @Param('id') id: number) {
+    if (!entity) {
+      throw new BadRequestException({
+        message: 'Entity name must me present in params.',
+      });
+    }
+
+    return this.contentService.findOne(entity, id);
+  }
+
+  @Post(':entity')
+  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  create(
+    @ProjectDecorator() { project }: ProjectDecoratorType,
+    @Param('entity') entity: string,
+    @Body() createContentDto: Record<string, unknown>,
+  ) {
+    if (!entity) {
+      throw new BadRequestException({
+        message: 'Entity name must me present in params.',
+      });
+    }
+
+    return this.contentService.create(project, entity, createContentDto);
+  }
+
+  @Patch(':entity/:id')
+  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  update(
+    @ProjectDecorator() { project }: ProjectDecoratorType,
+    @Param('entity') entity: string,
+    @Param('id') id: number,
+    @Body() updateContentDto: Record<string, unknown>,
+  ) {
+    if (!entity) {
+      throw new BadRequestException({
+        message: 'Entity name must me present in params.',
+      });
+    }
+
+    return this.contentService.update(
+      project.physical_name,
+      entity,
+      id,
+      updateContentDto,
+    );
+  }
+
+  @Delete(':entity/:id')
+  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  remove(@Param('entity') entity: string, @Param('id') id: number) {
+    return this.contentService.remove(entity, id);
+  }
+}
