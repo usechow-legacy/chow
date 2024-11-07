@@ -15,6 +15,7 @@ import CreateContentForm from "./create-content-form";
 import UpdateContentForm from "./update-content-form";
 import { Entity } from "@/lib/entities/entity.entity";
 import ContentFormInputs from "./content-form-inputs";
+import ContentFormFooter from "./content-form-footer";
 
 export default function ContentSheet({
   children,
@@ -89,6 +90,7 @@ export default function ContentSheet({
         ) : (
           <CreateContentForm entity={model}>
             <ContentFormInputs />
+            <ContentFormFooter />
           </CreateContentForm>
         )}
       </SheetContent>
