@@ -18,7 +18,7 @@ export default function ContentFormFooter() {
       <DeleteItemAlert item={context.content!} />
 
       <Button type="submit" disabled={context.isExecuting}>
-        {context.isExecuting ? <Spinner /> : <span>Update</span>}
+        {context.isExecuting ? <Spinner /> : <span>Save</span>}
       </Button>
     </SheetFooter>
   );

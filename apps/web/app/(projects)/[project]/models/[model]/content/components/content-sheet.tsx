@@ -1,3 +1,5 @@
+"use client";
+
 import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
@@ -10,7 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { Cross2Icon } from "@radix-ui/react-icons";
 import dayjs from "dayjs";
-import React from "react";
+import React, { useState } from "react";
 import CreateContentForm from "./create-content-form";
 import UpdateContentForm from "./update-content-form";
 import { Entity } from "@/lib/entities/entity.entity";
@@ -26,10 +28,11 @@ export default function ContentSheet({
   model: Entity;
   content?: Record<string, unknown>;
 }) {
+  const [open, setOpen] = useState(false);
   const isUpdate = !!content;
 
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="flex flex-col">
         <SheetHeader className="py-4 px-4 space-y-0.5 flex flex-col items-center border-b border-b-tertiary">
@@ -88,7 +91,7 @@ export default function ContentSheet({
             <div>update content form</div>
           </UpdateContentForm>
         ) : (
-          <CreateContentForm entity={model}>
+          <CreateContentForm closeSheet={() => setOpen(false)} entity={model}>
             <ContentFormInputs />
             <ContentFormFooter />
           </CreateContentForm>
