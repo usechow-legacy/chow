@@ -1,6 +1,6 @@
 "use client";
 
-import { createContent } from "@/actions/content.actions";
+import { createContentAction } from "@/actions/content.actions";
 import { Form } from "@/components/ui/form";
 import { useModelContext } from "@/contexts/model.context";
 import { getContentValidator } from "@/lib/utils";
@@ -24,7 +24,7 @@ export default function CreateContentForm({ children, entity }: Props) {
     resetFormAndAction,
     action: { isExecuting },
   } = useHookFormAction(
-    createContent.bind(null, context.project!, context.model!.physicalName),
+    createContentAction.bind(null, context.project!, context.model!.physicalName),
     valibotResolver(getContentValidator(context.model!.fields || [])),
     {
       formProps: {

@@ -24,7 +24,7 @@ export class HttpError extends Error {
 
 export const actionClient = createSafeActionClient({
   validationAdapter: valibotAdapter(),
-  handleReturnedServerError(e) {
+  handleServerError(e: unknown) {
     if (e instanceof ActionError) {
       return { message: e.message, data: e.data || undefined };
     }
@@ -38,7 +38,6 @@ export const actionClient = createSafeActionClient({
       message: v.string("Must provide a message for the action."),
     });
   },
-  handleServerErrorLog() {},
 })
   .use(async ({ next }) => {
     const reqId = v4();

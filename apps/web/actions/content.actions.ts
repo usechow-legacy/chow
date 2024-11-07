@@ -2,7 +2,9 @@
 
 import { logger } from "@/lib/logger";
 import { ActionError, authActionClient } from "@/lib/safe-action";
+import { createContent } from "@/lib/services/content.service";
 import { getSession } from "@/lib/session";
+import { EntityTypesEnum } from "@/lib/types/entity-types";
 import { Pagination } from "@/lib/types/pagination";
 import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
@@ -86,37 +88,24 @@ export async function getRelationContent(
   }
 }
 
-export const createContent = authActionClient
+export const createContentAction = authActionClient
   .metadata({ actionName: "createContent", message: "Create content" })
   .schema(v.any())
-  .bindArgsSchemas<[project: v.StringSchema<string>, model: v.StringSchema<string>]>([
+  .bindArgsSchemas<[project: v.StringSchema<string>, entity: v.StringSchema<string>]>([
     v.string("Must provide a project physical name."),
-    v.string("Must provide a model physical name."),
+    v.string("Must provide a entity physical name."),
   ])
-  .action(async ({ parsedInput, bindArgsParsedInputs: [project, model] }) => {
-    const session = await getSession();
-    const response = await fetch(getApiUrl(`/content/${model}`), {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-        "Content-Type": "application/json",
-        project,
-      },
-      body: JSON.stringify(parsedInput),
-      cache: "no-store",
+  .action(async ({ parsedInput, bindArgsParsedInputs: [project, entity], ctx: { token } }) => {
+    const content = await createContent({
+      token,
+      project,
+      entityType: EntityTypesEnum.MODELS,
+      entity,
+      data: parsedInput,
     });
-    const body = await response.json();
-
-    if (!response.ok) {
-      throw new ActionError("Failed to create content", {
-        success: false,
-        request: { body: parsedInput },
-        response: { status: response.status, body },
-      });
-    }
-
     revalidateTag("content");
-    return { success: true, response: { status: response.status, body } };
+
+    return content;
   });
 
 export const updateContent = authActionClient
