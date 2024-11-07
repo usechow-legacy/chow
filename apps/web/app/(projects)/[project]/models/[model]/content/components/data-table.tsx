@@ -8,10 +8,10 @@ import { useLocalStorage } from "@/lib/hooks/use-local-storage";
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table";
 import { useParams } from "next/navigation";
 import React, { useEffect } from "react";
-import ContentSheet from "../../components/content-sheet";
 import { getColumns } from "./columns";
 import { cn } from "@/lib/utils";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import ContentSheet from "./content-sheet";
 
 export function DataTable<TData, TValue>({ model, data }: { model: Model; data: Array<Record<string, unknown>> }) {
   const params = useParams<{ project: string; model: string }>();

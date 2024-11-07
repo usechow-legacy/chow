@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import ModelContextProvider from "@/contexts/model.context";
 import { MixerHorizontalIcon, PlusIcon } from "@radix-ui/react-icons";
 import ColumnsHiding from "./components/columns-hiding";
-import ContentSheet from "./components/content-sheet";
+import ContentSheet from "./content/components/content-sheet";
 import ModelSheet from "./components/model-sheet";
 import Pagination from "./components/pagination";
 import { getContent } from "@/actions/content.actions";
