@@ -5,7 +5,7 @@ import { createContext, useContext } from "react";
 import { UseFormReturn } from "react-hook-form";
 
 type ContentFormState = {
-  form: UseFormReturn<Record<string, unknown>> | null;
+  form: UseFormReturn<Record<string, string | number>> | null;
   entity: Entity | null;
   content: Record<string, unknown> | null;
   isExecuting?: boolean;

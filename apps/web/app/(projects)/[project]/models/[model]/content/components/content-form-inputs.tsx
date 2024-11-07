@@ -1,20 +1,24 @@
 "use client";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useModelContext } from "@/contexts/model.context";
+import { useContentFormContext } from "@/contexts/model-content.context";
+import FieldInput from "../../components/field-input";
+import { StackIcon } from "@radix-ui/react-icons";
 
-type Props = {};
+export default function ContentFormInputs() {
+  const context = useContentFormContext();
 
-export default function ContentFormInputs({}: Props) {
-  const context = useModelContext();
+  if (!context || !context.form || !context.entity) {
+    throw new Error("Context | Form | Entity cannot be null, make sure to use field form context correctly.");
+  }
 
   return (
     <ScrollArea className="flex flex-col flex-1 w-full px-4 overflow-hidden">
       <div>
-        {context.model && context.model.fields && context.model.fields.length > 0 ? (
+        {context.entity && context.entity.fields && context.entity.fields.length > 0 ? (
           <div className="grid grid-cols-2 gap-4 pb-4 w-full">
-            {context.model.fields?.map((field) => (
-              <FieldInput key={field.physicalName} form={form} current={field} row={row} />
+            {context.entity.fields?.map((field) => (
+              <FieldInput key={field.physicalName} form={context.form!} current={field} row={context.content!} />
             ))}
           </div>
         ) : (
