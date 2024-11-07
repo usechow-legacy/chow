@@ -63,14 +63,14 @@ export default function ContentSheet({
           <div className="grid grid-cols-[128px_1fr] w-full h-6">
             <p>Updated At</p>
             <h2>
-              {dayjs(!!content ? new Date(content.updated_at as string) : Date.now()).format("HH:mm, ddd DD, MMMM")}
+              {dayjs(content ? new Date(content.updated_at as string) : Date.now()).format("HH:mm, ddd DD, MMMM")}
             </h2>
           </div>
 
           <div className="grid grid-cols-[128px_1fr] w-full h-6">
             <p>Created At</p>
             <h2>
-              {dayjs(!!content ? new Date(content.created_at as string) : Date.now()).format("HH:mm, ddd DD, MMMM")}
+              {dayjs(content ? new Date(content.created_at as string) : Date.now()).format("HH:mm, ddd DD, MMMM")}
             </h2>
           </div>
         </div>
@@ -81,7 +81,15 @@ export default function ContentSheet({
           <h3 className="text-xs font-semibold">Fields</h3>
         </div>
 
-        {!!content ? <UpdateContentForm row={content} /> : <CreateContentForm />}
+        {content ? (
+          <UpdateContentForm entity={model} content={content}>
+            <div>update content form</div>
+          </UpdateContentForm>
+        ) : (
+          <CreateContentForm entity={model}>
+            <div>create content form</div>
+          </CreateContentForm>
+        )}
       </SheetContent>
     </Sheet>
   );
