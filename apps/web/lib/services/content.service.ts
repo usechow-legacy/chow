@@ -1,6 +1,40 @@
+import { EntityEntity } from "../entities/entity.entity";
 import { ActionError } from "../safe-action";
+import { getSession } from "../session";
 import EntityTypes from "../types/entity-types";
 import { getApiUrl } from "../utils";
+
+export const readContent = async ({
+  project,
+  entityType,
+  entity,
+}: {
+  project: string;
+  entityType: EntityEntity;
+  entity: string;
+}): Promise<Array<Record<string, unknown>>> => {
+  const session = await getSession();
+
+  const response = await fetch(getApiUrl(`/content/${entityType}/${entity}`), {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.accessToken}`,
+      project,
+    },
+  });
+  const body = await response.json();
+
+  if (!response.ok) {
+    throw new ActionError("An error occured while reading content, please try again later.", {
+      input: { project, entityType, entity },
+      output: body,
+      status: response.status,
+    });
+  }
+
+  return body;
+};
 
 export const createContent = async ({
   token,
