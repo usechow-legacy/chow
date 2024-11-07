@@ -1,5 +1,3 @@
-"use client";
-
 import { createContentAction } from "@/actions/content.actions";
 import { Form } from "@/components/ui/form";
 import { useModelContext } from "@/contexts/model.context";
@@ -13,9 +11,10 @@ import { Entity } from "@/lib/entities/entity.entity";
 type Props = {
   children: React.ReactNode;
   entity: Entity;
+  closeSheet: () => void;
 };
 
-export default function CreateContentForm({ children, entity }: Props) {
+export default function CreateContentForm({ children, entity, closeSheet }: Props) {
   const context = useModelContext();
 
   const {
@@ -33,14 +32,13 @@ export default function CreateContentForm({ children, entity }: Props) {
       actionProps: {
         onSuccess: () => {
           resetFormAndAction();
+          closeSheet();
           toast.success("Item added!", {
             description: `An item has been added in ${context.model!.logicalName.toLowerCase()}`,
           });
         },
         onError: (data) => {
-          toast.error("Failed to add.", {
-            description: "An error occurred, please try again later.",
-          });
+          toast.error("Failed to create content", { description: data.error.serverError?.message });
         },
       },
     },
