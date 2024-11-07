@@ -5,48 +5,11 @@ import { ActionError, authActionClient } from "@/lib/safe-action";
 import { createContent } from "@/lib/services/content.service";
 import { getSession } from "@/lib/session";
 import { EntityTypesEnum } from "@/lib/types/entity-types";
-import { Pagination } from "@/lib/types/pagination";
 import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
 import { deleteContentSchema } from "@/schemas/content.schemas";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
-
-export async function getContent(
-  project: string,
-  model: string,
-  page: number,
-  limit: number,
-): Promise<
-  ServiceResponse<{
-    items: Array<Record<string, unknown>>;
-    pagination: Pagination;
-  }>
-> {
-  try {
-    const session = await getSession();
-    const response = await fetch(getApiUrl(`/content/${model}?page=${page}&limit=${limit}`), {
-      headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-        project,
-      },
-    });
-    const body = await response.json();
-
-    if (!response.ok) {
-      logger.error(
-        { context: "content.actions, getContent", data: { status: response.status, body } },
-        "Failed to fetch content",
-      );
-      throw new Error("Failed to fetch content");
-    }
-
-    return { success: true, data: { items: body.data, pagination: body.pagination } };
-  } catch (error) {
-    logger.error({ context: "content.actions, getContent", error: getErrorData(error) }, "Error fetching content");
-    return { success: false };
-  }
-}
 
 export async function getRelationContent(
   project: string,

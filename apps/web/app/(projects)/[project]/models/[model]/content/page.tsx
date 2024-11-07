@@ -1,4 +1,5 @@
-import { getContent } from "@/actions/content.actions";
+import { readContent } from "@/lib/services/content.service";
+import { EntityTypesEnum } from "@/lib/types/entity-types";
 import ContentTable from "./components/content-table";
 
 export default async function Page({
@@ -8,12 +9,11 @@ export default async function Page({
   params: { project: string; model: string };
   searchParams: { page: string; limit: string };
 }) {
-  return null;
-  const { success, data } = await getContent(params.project, params.model, parseInt(page) || 0, parseInt(limit) || 20);
+  const items = await readContent({
+    project: params.project,
+    entityType: EntityTypesEnum.MODELS,
+    entity: params.model,
+  });
 
-  if (!success || !data) {
-    throw new Error("Failed to fetch content");
-  }
-
-  return <ContentTable content={data?.items || []} />;
+  return <ContentTable content={items || []} />;
 }
