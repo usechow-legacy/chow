@@ -86,7 +86,6 @@ export const updateContent = async ({
   id: number;
   data: Record<string, unknown>;
 }): Promise<Record<string, unknown>> => {
-  console.log(`/content/${type}/${entity}/${id}`);
   const response = await fetch(getApiUrl(`/content/${type}/${entity}/${id}`), {
     method: "PATCH",
     headers: {
