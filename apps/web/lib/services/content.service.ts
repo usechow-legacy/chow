@@ -68,5 +68,46 @@ export const createContent = async ({
     });
   }
 
-  return data;
+  return body;
+};
+
+export const updateContent = async ({
+  token,
+  project,
+  type,
+  entity,
+  id,
+  data,
+}: {
+  token: string;
+  project: string;
+  type: EntityTypes;
+  entity: string;
+  id: number;
+  data: Record<string, unknown>;
+}): Promise<Record<string, unknown>> => {
+  console.log(`/content/${type}/${entity}/${id}`);
+  const response = await fetch(getApiUrl(`/content/${type}/${entity}/${id}`), {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      project,
+    },
+    body: JSON.stringify(data),
+  });
+  const body = await response.json();
+
+  if (!response.ok) {
+    throw (
+      (new ActionError("An error occured while updating item, please try again later."),
+      {
+        input: { project, type, entity, id, data },
+        output: body,
+        status: response.status,
+      })
+    );
+  }
+
+  return body;
 };
