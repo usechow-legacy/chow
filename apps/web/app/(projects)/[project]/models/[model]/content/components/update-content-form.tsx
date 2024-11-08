@@ -23,7 +23,7 @@ export default function UpdateContentForm({ children, closeSheet, entity, conten
     handleSubmitWithAction,
     action: { isExecuting },
   } = useHookFormAction(
-    updateContentAction.bind(null, context.project!, context.model!.physicalName, entity.id),
+    updateContentAction.bind(null, context.project!, context.model!.physicalName, (content as { id: number }).id),
     valibotResolver(getContentValidator(context.model!.fields || [])),
     {
       formProps: {
