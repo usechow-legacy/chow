@@ -88,15 +88,23 @@ export default function ContentSheet({
 
         {content ? (
           <UpdateContentForm entity={model} content={content}>
-            <div>update content form</div>
+            <FormContent />
           </UpdateContentForm>
         ) : (
           <CreateContentForm closeSheet={() => setOpen(false)} entity={model}>
-            <ContentFormInputs />
-            <ContentFormFooter />
+            <FormContent />
           </CreateContentForm>
         )}
       </SheetContent>
     </Sheet>
+  );
+}
+
+function FormContent() {
+  return (
+    <>
+      <ContentFormInputs />
+      <ContentFormFooter />
+    </>
   );
 }
