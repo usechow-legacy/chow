@@ -2,7 +2,7 @@
 
 import { logger } from "@/lib/logger";
 import { ActionError, authActionClient } from "@/lib/safe-action";
-import { createContent, updateContent } from "@/lib/services/content.service";
+import { createContent, deleteContent, updateContent } from "@/lib/services/content.service";
 import { getSession } from "@/lib/session";
 import { EntityTypesEnum } from "@/lib/types/entity-types";
 import { ServiceResponse } from "@/lib/types/service-response.type";
@@ -93,34 +93,17 @@ export const updateContentAction = authActionClient
     return content;
   });
 
-export const deleteContent = authActionClient
+export const deleteContentAction = authActionClient
   .metadata({ actionName: "deleteContent", message: "Delete content" })
   .schema(deleteContentSchema)
-  .bindArgsSchemas<[v.StringSchema<string>, v.StringSchema<string>]>([
+  .bindArgsSchemas<[project: v.StringSchema<string>, entity: v.StringSchema<string>, id: v.NumberSchema<string>]>([
     v.string("Must provide a project physical name."),
-    v.string("Must provide a model physical name"),
+    v.string("Must provide a entity physical name"),
+    v.number("Must provide a content ID."),
   ])
-  .action(async ({ parsedInput, bindArgsParsedInputs: [project, model] }) => {
-    const session = await getSession();
-    const response = await fetch(getApiUrl(`/content/${model}/${parsedInput.id}`), {
-      method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-        project,
-      },
-      cache: "no-store",
-    });
-
-    const body = await response.json();
-
-    if (!response.ok) {
-      throw new ActionError("Failed to delete content", {
-        success: false,
-        request: { body: parsedInput },
-        response: { status: response.status, body },
-      });
-    }
+  .action(async ({ bindArgsParsedInputs: [project, entity, id], ctx: { token } }) => {
+    const content = await deleteContent({ token, project, type: EntityTypesEnum.MODELS, entity, id });
 
     revalidateTag("content");
-    return { success: true, response: { status: response.status, body } };
+    return content;
   });

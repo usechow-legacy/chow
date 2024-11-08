@@ -18,7 +18,6 @@ export const readContent = async ({
   const response = await fetch(getApiUrl(`/content/${entityType}/${entity}`), {
     method: "GET",
     headers: {
-      "Content-Type": "application/json",
       Authorization: `Bearer ${session.accessToken}`,
       project,
     },
@@ -106,6 +105,39 @@ export const updateContent = async ({
         status: response.status,
       })
     );
+  }
+
+  return body;
+};
+
+export const deleteContent = async ({
+  token,
+  project,
+  type,
+  entity,
+  id,
+}: {
+  token: string;
+  project: string;
+  type: EntityTypes;
+  entity: string;
+  id: number;
+}): Promise<Record<string, unknown>> => {
+  const response = await fetch(getApiUrl(`/content/${type}/${entity}/${id}`), {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      project,
+    },
+  });
+  const body = await response.json();
+
+  if (!response.ok) {
+    throw new ActionError("An error occured while deleting item, please try again later.", {
+      input: { project, type, entity, id },
+      output: body,
+      status: response.status,
+    });
   }
 
   return body;

@@ -1,6 +1,6 @@
 "use client";
 
-import { deleteContent } from "@/actions/content.actions";
+import { deleteContentAction } from "@/actions/content.actions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -29,17 +29,18 @@ export default function DeleteItemAlert({
   const params = useParams<{ project: string; model: string }>();
   const [open, setOpen] = useState(false);
 
-  const { execute, isExecuting } = useAction(deleteContent.bind(null, params.project, params.model), {
-    onSuccess: () => {
-      toast.success("Item deleted", { description: "The item has been successfully deleted." });
-      setOpen(false);
+  const { execute, isExecuting } = useAction(
+    deleteContentAction.bind(null, params.project, params.model, (item as { id: number }).id),
+    {
+      onSuccess: () => {
+        toast.success("Item deleted", { description: "The item has been successfully deleted." });
+        setOpen(false);
+      },
+      onError: (data) => {
+        toast.error("Failed to create content", { description: data.error.serverError?.message });
+      },
     },
-    onError: () => {
-      toast.error("Error occured", {
-        description: "An error occurred while deleting the item. Please try again later.",
-      });
-    },
-  });
+  );
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
