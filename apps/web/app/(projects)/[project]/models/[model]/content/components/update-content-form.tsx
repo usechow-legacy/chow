@@ -21,6 +21,7 @@ export default function UpdateContentForm({ children, closeSheet, entity, conten
   const {
     form,
     handleSubmitWithAction,
+    resetFormAndAction,
     action: { isExecuting },
   } = useHookFormAction(
     updateContentAction.bind(null, context.project!, context.model!.physicalName, (content as { id: number }).id),
@@ -32,6 +33,8 @@ export default function UpdateContentForm({ children, closeSheet, entity, conten
       },
       actionProps: {
         onSuccess: () => {
+          resetFormAndAction();
+          closeSheet();
           toast.success("Item updated!", {
             description: `An item has been update in ${context.model!.logicalName.toLowerCase()}`,
           });
