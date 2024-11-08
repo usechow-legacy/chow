@@ -38,7 +38,8 @@ export class ContentRepository {
     const items = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from(getTableName(entity.physicalName, this.request.params.entity_type))
-      .select('*');
+      .select('*')
+      .orderBy('id', 'asc');
     // TODO: pagination & sorting
     // TODO: Handle media & relations
 
