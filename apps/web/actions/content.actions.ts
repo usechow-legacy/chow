@@ -2,7 +2,7 @@
 
 import { logger } from "@/lib/logger";
 import { ActionError, authActionClient } from "@/lib/safe-action";
-import { createContent } from "@/lib/services/content.service";
+import { createContent, updateContent } from "@/lib/services/content.service";
 import { getSession } from "@/lib/session";
 import { EntityTypesEnum } from "@/lib/types/entity-types";
 import { ServiceResponse } from "@/lib/types/service-response.type";
@@ -71,39 +71,26 @@ export const createContentAction = authActionClient
     return content;
   });
 
-export const updateContent = authActionClient
+export const updateContentAction = authActionClient
   .metadata({ actionName: "updateContent", message: "Update content" })
   .schema(v.any())
-  .bindArgsSchemas<[project: v.StringSchema<string>, model: v.StringSchema<string>, id: v.NumberSchema<string>]>([
+  .bindArgsSchemas<[project: v.StringSchema<string>, entity: v.StringSchema<string>, id: v.NumberSchema<string>]>([
     v.string("Must provide a project physical name."),
-    v.string("Must provide a model physical name."),
+    v.string("Must provide a entity physical name."),
     v.number("Must provide a content ID."),
   ])
-  .action(async ({ parsedInput, bindArgsParsedInputs: [project, model, id] }) => {
-    const session = await getSession();
-
-    const response = await fetch(getApiUrl(`/content/${model}/${id}`), {
-      method: "PATCH",
-      headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-        "Content-Type": "application/json",
-        project,
-      },
-      body: JSON.stringify(parsedInput),
-      cache: "no-store",
+  .action(async ({ parsedInput, bindArgsParsedInputs: [project, entity, id], ctx: { token } }) => {
+    const content = await updateContent({
+      token,
+      project,
+      type: EntityTypesEnum.MODELS,
+      entity,
+      id,
+      data: parsedInput,
     });
-    const body = await response.json();
-
-    if (!response.ok) {
-      throw new ActionError("Failed to update content", {
-        success: false,
-        request: { body: parsedInput },
-        response: { status: response.status, body },
-      });
-    }
-
     revalidateTag("content");
-    return { success: true, response: { status: response.status, body } };
+
+    return content;
   });
 
 export const deleteContent = authActionClient
