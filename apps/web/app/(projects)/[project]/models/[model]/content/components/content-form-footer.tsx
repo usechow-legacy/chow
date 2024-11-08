@@ -1,6 +1,6 @@
 "use client";
 
-import { SheetFooter } from "@/components/ui/sheet";
+import { SheetClose, SheetFooter } from "@/components/ui/sheet";
 import DeleteItemAlert from "./delete-item-alert";
 import { Button } from "@/components/ui/button";
 import Spinner from "@/components/ui/spinner";
@@ -15,7 +15,13 @@ export default function ContentFormFooter() {
 
   return (
     <SheetFooter className="px-4 py-4 border-t border-t-tertiary h-min">
-      <DeleteItemAlert item={context.content!} />
+      {context.content ? (
+        <DeleteItemAlert item={context.content!} />
+      ) : (
+        <SheetClose asChild>
+          <Button variant="ghost">Cancel</Button>
+        </SheetClose>
+      )}
 
       <Button type="submit" disabled={context.isExecuting}>
         {context.isExecuting ? <Spinner /> : <span>Save</span>}
