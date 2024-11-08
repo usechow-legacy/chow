@@ -7,15 +7,24 @@ import { useFieldFormContext } from "@/contexts/field-form.context";
 import { getValueSlug } from "@/lib/utils";
 import AdvancedFields from "./advanced-fields";
 import { FieldType } from "@/lib/enums/field-type.enum";
+import { useEffect } from "react";
 
 type Props = { fieldType: FieldType };
 
 export default function FieldFormInputs({ fieldType }: Props) {
-  const { form } = useFieldFormContext();
+  const { form, isUpdate } = useFieldFormContext();
 
   if (!form) {
     throw new Error("Form cannot be null, make sure to use field form context correctly.");
   }
+
+  const name = form.watch("logicalName");
+
+  useEffect(() => {
+    if (!isUpdate) {
+      form.setValue("physicalName", getValueSlug(name));
+    }
+  }, [name]);
 
   return (
     <div className="p-4 space-y-4">
