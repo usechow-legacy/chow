@@ -2,7 +2,7 @@
 
 import { deleteMedia, updateMedia } from "@/actions/media.actions";
 import { Button } from "@/components/ui/button";
-import { DialogClose, DialogFooter } from "@/components/ui/dialog";
+import { DialogFooter } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import Spinner from "@/components/ui/spinner";
@@ -11,7 +11,6 @@ import { Media } from "@/lib/entities/media.entity";
 import { updateMediaSchema } from "@/schemas/media.schemas";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { CheckIcon, TrashIcon } from "@radix-ui/react-icons";
 import { useAction } from "next-safe-action/hooks";
 import Image from "next/image";
 import { useParams } from "next/navigation";
