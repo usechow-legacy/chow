@@ -1,3 +1,5 @@
+"use server";
+
 import { Entity, EntityEntity, EntityRaw } from "../entities/entity.entity";
 import { logger } from "../logger";
 import { ActionError } from "../safe-action";
