@@ -2,8 +2,9 @@
 
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { useContentFormContext } from "@/contexts/model-content.context";
 import { Field } from "@/lib/entities/field.entity";
-import { getUUIDSlug, getValueSlug } from "@/lib/utils";
+import { getUUIDSlug } from "@/lib/utils";
 import { useEffect } from "react";
 import { UseFormReturn } from "react-hook-form";
 
@@ -13,11 +14,18 @@ type Props = {
 };
 
 export default function UUIDField({ form, currentField }: Props) {
-  const sourceValue = form.watch(currentField.sourceField);
+  const context = useContentFormContext();
+
+  if (!context || !context.entity) {
+    throw new Error("Context |  Entity cannot be null, make sure to use field form context correctly.");
+  }
+  const sourceValue = form.watch(
+    context.entity.fields.find((field) => field.id === currentField.sourceField)?.physicalName || "",
+  );
 
   useEffect(() => {
     if (form && currentField) {
-      form.setValue(currentField.physicalName, getUUIDSlug(sourceValue as string));
+      form.setValue(currentField.physicalName, getUUIDSlug((sourceValue as string) || ""));
     }
   }, [form, currentField, sourceValue]);
 
