@@ -35,6 +35,7 @@ export default function UpdateFieldForm({ children, closeDialog, entityType, fie
           description: field.description,
           required: field.required,
           multipleValues: field.multipleValues,
+          sourceField: field.sourceField,
         },
       },
       actionProps: {

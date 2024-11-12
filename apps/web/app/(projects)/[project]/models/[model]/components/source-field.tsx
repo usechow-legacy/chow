@@ -1,14 +1,15 @@
 "use client";
 
-import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
-import Spinner from "@/components/ui/spinner";
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
-import { UseFormReturn, Field } from "react-hook-form";
-import { useEffect, useState } from "react";
-import { getModelByPhysicalName } from "@/actions/models.actions";
-import { FieldType } from "@/lib/enums/field-type.enum";
-import { Field as FieldMetadata } from "@/lib/entities/field.entity";
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import Spinner from "@/components/ui/spinner";
+import { Field } from "@/lib/entities/field.entity";
+import { FieldType } from "@/lib/enums/field-type.enum";
+import { getEntityByName } from "@/lib/services/entities.service";
+import { EntityTypesEnum } from "@/lib/types/entity-types";
+import { useEffect, useState } from "react";
+import { UseFormReturn } from "react-hook-form";
 
 type Props = {
   params: { project: string; model: string };
@@ -17,15 +18,22 @@ type Props = {
 };
 
 export default function SourceField({ params, form, isUpdate }: Props) {
-  const [fields, setFields] = useState<Array<FieldMetadata>>([]);
+  const [fields, setFields] = useState<Array<Field>>([]);
 
   useEffect(() => {
     if (params.project && params.model) {
-      getModelByPhysicalName(params.project, params.model).then(({ success, data }) => {
-        if (success && data) {
-          setFields(data.fields?.filter((field) => field.type === FieldType.TEXT) || []);
-        }
-      });
+      try {
+        getEntityByName({ type: EntityTypesEnum.MODELS, project: params.project, entityName: params.model }).then(
+          (entity) => {
+            const filteredFields = entity.fields.filter((field) => field.type === FieldType.TEXT);
+            setFields(filteredFields);
+          },
+        );
+      } catch (error) {
+        form.setError("sourceField", {
+          message: "An error occured while loading fields, try again later.",
+        });
+      }
     }
   }, [params]);
 
@@ -54,7 +62,7 @@ export default function SourceField({ params, form, isUpdate }: Props) {
             <Select
               disabled={isUpdate || fields.length === 0}
               onValueChange={field.onChange}
-              defaultValue={(field.value as string) || ""}
+              defaultValue={(fields.find((item) => item.id === field.value)?.logicalName as string) || ""}
             >
               <FormControl>
                 <SelectTrigger className="flex flex-row items-center">
@@ -64,7 +72,7 @@ export default function SourceField({ params, form, isUpdate }: Props) {
               </FormControl>
               <SelectContent>
                 {fields.map((field) => (
-                  <SelectItem key={field.id} value={field.physicalName}>
+                  <SelectItem key={field.id} value={field.id.toString()}>
                     {field.logicalName}
                   </SelectItem>
                 ))}

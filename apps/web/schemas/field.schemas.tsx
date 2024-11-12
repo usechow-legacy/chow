@@ -22,7 +22,7 @@ const DescriptionSchema = v.optional(
     v.trim(),
     v.nonEmpty("Description cannot be empty."),
     v.minLength(1, "Description must be at least 1 character long."),
-    v.maxLength(25, "Description must be at most 25 characters long."),
+    v.maxLength(50, "Description must be at most 50 characters long."),
   ),
 );
 
@@ -42,7 +42,7 @@ export const createFieldSchema = v.object({
   placeholder: PlaceholderSchema,
   required: v.boolean(),
   multipleValues: v.boolean("Is multiple must be a boolean."),
-  sourceField: v.optional(v.number()),
+  sourceField: v.optional(v.unknown(), v.transform(Number)),
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;
 

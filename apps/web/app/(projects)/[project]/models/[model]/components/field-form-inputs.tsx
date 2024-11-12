@@ -74,7 +74,7 @@ export default function FieldFormInputs({ fieldType }: Props) {
         )}
       />
       <FormMessage>{form.formState.errors.root?.message}</FormMessage>
-      <AdvancedFields form={form} field={fieldType} />
+      <AdvancedFields form={form} field={fieldType} isUpdate={isUpdate} />
     </div>
   );
 }
