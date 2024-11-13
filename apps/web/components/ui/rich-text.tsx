@@ -1,19 +1,9 @@
-"use client";
-
-import { useEditor, EditorContent } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
-import Underline from "@tiptap/extension-underline";
 import TextAlign from "@tiptap/extension-text-align";
+import Underline from "@tiptap/extension-underline";
+import { EditorContent, useEditor } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
 import ToolBar from "./toolbar";
-
-type Levels = 1 | 2 | 3;
-
-const classes: Record<Levels, string> = {
-  1: "text-4xl",
-  2: "text-3xl",
-  3: "text-2xl",
-};
 
 export default function RichText({
   content,
@@ -56,7 +46,7 @@ export default function RichText({
   });
 
   return (
-    <div className="border border-gray-200 rounded-md focus-within:border-gray-900 transition-colors">
+    <div className="border border-tertiary rounded-md transition-colors">
       <ToolBar editor={editor} />
       <EditorContent editor={editor} />
     </div>
