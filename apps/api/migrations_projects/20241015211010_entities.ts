@@ -1,9 +1,7 @@
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
-exports.default = (schemaName) => ({
-  async up(knex) {
+import { Knex } from 'knex';
+
+export default (schemaName: string) => ({
+  async up(knex: Knex): Promise<void> {
     return knex.schema
       .withSchema(schemaName)
       .createTable('entities', (table) => {
@@ -62,8 +60,7 @@ exports.default = (schemaName) => ({
         table.timestamps(false, true);
       });
   },
-
-  async down(knex) {
+  async down(knex: Knex): Promise<void> {
     return knex.schema
       .withSchema(schemaName)
       .dropTable('entities')
@@ -76,5 +73,5 @@ exports.default = (schemaName) => ({
         table.dropColumn('source');
         table.dropColumn('target');
       });
-  },
+  }
 });

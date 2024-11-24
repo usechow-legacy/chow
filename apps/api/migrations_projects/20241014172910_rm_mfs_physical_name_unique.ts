@@ -1,11 +1,9 @@
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
+import { Knex } from 'knex';
+
 const tableName = 'model_fields';
 
-exports.default = (schemaName) => ({
-    async up(knex) {
+export default (schemaName: string) => ({
+  async up(knex: Knex): Promise<void> {
       return knex.schema
       .withSchema(schemaName)
       .raw(`
@@ -14,7 +12,7 @@ exports.default = (schemaName) => ({
         CASCADE
       `); 
     },
-    async down(knex) {
+    async down(knex: Knex): Promise<void> {
       return knex.schema
       .withSchema(schemaName)
       .alterTable(tableName, (table) => {

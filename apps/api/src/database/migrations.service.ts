@@ -3,7 +3,9 @@ import { promises } from 'fs';
 import { Knex } from 'knex';
 
 interface Migrations {
-  [key: string]: (schemaName: string) => Knex.Migration;
+  [key: string]: {
+    default: (schemaName: string) => Knex.Migration
+  };
 }
 
 export class SchemaMigrationSource {
@@ -27,7 +29,7 @@ export class SchemaMigrationSource {
   }
 
   getMigration(migration: string) {
-    return Promise.resolve(this.migrations[migration](this.schemaName));
+    return Promise.resolve(this.migrations[migration].default(this.schemaName));
   }
 }
 
@@ -42,7 +44,9 @@ export const executeMigrationsOnSchema = async (
     let fileNames: string[];
 
     try {
+      console.log("YAK!");
       fileNames = await promises.readdir(directory);
+      console.log(fileNames);
       fileNames = fileNames.filter((filename) => filename.endsWith('.js'));
     } catch {
       return `Could not read directory "${directory}"`;
