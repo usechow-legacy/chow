@@ -465,7 +465,7 @@ export class ProjectsService {
       .where({ id: project.logo_id })
       .returning('*');
 
-    await this.mediaService.CDNremoveFile(logo.path);
+    if (logo) await this.mediaService.CDNremoveFile(logo.path);
   }
 
   async invite(project: Project, inviteDto: InviteDto, admin: Admin) {
