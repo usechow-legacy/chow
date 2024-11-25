@@ -13,7 +13,7 @@ export default async function Page() {
   }
 
   if (projects.data.length > 0) {
-    redirect(`/${projects.data[0].physicalName}/models`);
+    redirect(`/${projects.data[0]!.physicalName}/models`);
   } else {
     redirect("/new-project");
   }
