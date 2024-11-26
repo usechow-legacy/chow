@@ -47,6 +47,7 @@ export class ContentController {
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
   findAll(
     @Param('entity') entity: string,
+    @ProjectDecorator() { project }: ProjectDecoratorType,
     @ContentQueryDecorator() { pagination, sorts, filters },
   ) {
     if (!entity) {
@@ -55,7 +56,7 @@ export class ContentController {
       });
     }
 
-    return this.contentService.findAll(entity, pagination, sorts, filters);
+    return this.contentService.findAll(project, entity, pagination, sorts, filters);
   }
 
   @Get(':entity/:id')

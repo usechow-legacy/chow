@@ -44,7 +44,6 @@ export const executeMigrationsOnSchema = async (
     let fileNames: string[];
 
     try {
-      console.log("YAK!");
       fileNames = await promises.readdir(directory);
       console.log(fileNames);
       fileNames = fileNames.filter((filename) => filename.endsWith('.js'));

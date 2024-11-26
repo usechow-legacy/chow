@@ -11,17 +11,19 @@ import { DatabaseService } from 'src/database/database.service';
 import { MediaService } from 'src/media/media.service';
 import { ModelsService } from 'src/models/models.service';
 import { Project } from 'src/projects/entities';
-import { addRelationItems, getRelationMetadata } from './lib/utils';
+import { addRelationItems, buildQuery, getRelationMetadata } from './lib/utils';
 import { EntitiesService } from 'src/entities/entities.service';
 import { ContentRepository } from './content.repository';
+import { GetObjectCommand } from '@aws-sdk/client-s3';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class ContentService {
   constructor(
+    private readonly configService: ConfigService,
     private databaseService: DatabaseService,
     private readonly repository: ContentRepository,
     private readonly entities: EntitiesService,
-    private modelsService: ModelsService,
     private mediaService: MediaService,
     @InjectPinoLogger(ContentService.name)
     private readonly logger: PinoLogger,
@@ -48,40 +50,41 @@ export class ContentService {
         'fieldPhysicalName provided not found in relations',
       ]);
 
-    return this.findAll(model.physical_name, pagination, sorts, filters);
+    return this.findAll(project, model.physical_name, pagination, sorts, filters);
   }
 
   async findAll(
+    project: Project,
     entityName: string,
     pagination: Pagination,
     sorts: Sorts,
     filters: Filters,
   ) {
     const entity = await this.entities.findOne(entityName);
-    return this.repository.readAll(entity);
-
-    // const content = await buildQuery({
-    //   knex: this.databaseService.connection,
-    //   project: project.physical_name,
-    //   model: entity.physicalName,
-    //   fields: entity.fields,
-    //   params: { pagination, sorts, filters },
-    // });
-    //
-    // let hasMore = false;
-    // if (content.length > pagination.limit) {
-    //   content.pop();
-    //   hasMore = true;
-    // }
-    //
-    // for (const field of model.fields) {
+    
+    let content = await buildQuery({
+      knex: this.databaseService.connection,
+      project: project.physical_name,
+      model: entity.physicalName,
+      fields: entity.fields,
+      params: { pagination, sorts, filters },
+    });
+    
+    let hasMore = false;
+    if (content.length > pagination.limit) {
+      content.pop();
+      hasMore = true;
+    }
+    
+    // TODO: Relation checks
+    // for (const field of entity.fields) {
     //   if (field.type === FieldTypeEnum.RELATION) {
     //     for (const contentRow of content) {
     //       const [relation] = await this.databaseService.connection
     //         .withSchema(project.physical_name)
     //         .from('relations')
-    //         .where({ field: field.physical_name });
-    //
+    //         .where({ field: field.physicalName });
+    
     //       const relatedContent = await this.databaseService.connection
     //         .withSchema(project.physical_name)
     //         .from(relation.relation_table)
@@ -96,69 +99,71 @@ export class ContentService {
     //     }
     //   }
     // }
-    //
-    // content = content.map(async (row) => {
-    //   let newRow = { ...row };
-    //   await Promise.all(
-    //     model.fields.map(async (field) => {
-    //       if (field.type === FieldTypeEnum.MEDIA) {
-    //         if (row[field.physical_name] === null) {
-    //           newRow = { ...newRow, [field.physical_name]: [] };
-    //         } else {
-    //           const medias = await this.databaseService.connection
-    //             .withSchema(project.physical_name)
-    //             .from('media')
-    //             .select('*')
-    //             .whereIn('media.id', row[field.physical_name]);
-    //
-    //           newRow = {
-    //             ...newRow,
-    //             [field.physical_name]: await Promise.all(
-    //               medias.map(async (media) => {
-    //                 const url = await this.mediaService.getPresignedUrl(
-    //                   new GetObjectCommand({
-    //                     Bucket: this.configService.get<string>('spaces.bucket'),
-    //                     Key: `projects/${project.physical_name}/media/${media.resource_name}`,
-    //                   }),
-    //                 );
-    //
-    //                 return { ...media, url };
-    //               }),
-    //             ),
-    //           };
-    //         }
-    //       }
-    //     }),
-    //   );
-    //
-    //   return newRow;
-    // });
-    //
-    // const [totalItems] = await this.databaseService.connection
-    //   .withSchema(project.physical_name)
-    //   .from(`m_${model.physical_name}`)
-    //   .count('id');
-    //
-    // try {
-    //   return {
-    //     data: await Promise.all(content),
-    //     pagination: {
-    //       ...pagination,
-    //       has_more: hasMore,
-    //       total: totalItems.count,
-    //       prev:
-    //         pagination.page > 0
-    //           ? `${this.configService.get('host')}/v1/content?page=${pagination.page - 1}&limit=${pagination.limit}`
-    //           : null,
-    //       next: hasMore
-    //         ? `${this.configService.get('host')}/v1/content?page=${pagination.page + 1}&limit=${pagination.limit}`
-    //         : null,
-    //     },
-    //   };
-    // } catch (error) {
-    //   this.logger.error(error);
-    //   throw new InternalServerErrorException();
-    // }
+    
+    content = content.map(async (row) => {
+      let newRow = { ...row };
+      await Promise.all(
+        entity.fields.map(async (field) => {
+          if (field.type === FieldTypeEnum.MEDIA) {
+            if (row[field.physicalName] === null) {
+              newRow = { ...newRow, [field.physicalName]: [] };
+            } else {
+              const medias = await this.databaseService.connection
+                .withSchema(project.physical_name)
+                .from('media')
+                .select('*')
+                .whereIn('media.id', row[field.physicalName]);
+    
+              newRow = {
+                ...newRow,
+                [field.physicalName]: await Promise.all(
+                  medias.map(async (media) => {
+                    const url = await this.mediaService.getPresignedUrl(
+                      new GetObjectCommand({
+                        Bucket: this.configService.get<string>('spaces.bucket'),
+                        Key: `projects/${project.physical_name}/media/${media.resource_name}`,
+                      }),
+                    );
+    
+                    return { ...media, url };
+                  }),
+                ),
+              };
+            }
+          }
+        }),
+      );
+    
+      return newRow;
+    });
+    
+    const [totalItems] = await this.databaseService.connection
+      .withSchema(project.physical_name)
+      .from(`m_${entity.physicalName}`)
+      .count('id');
+    
+    try {
+      return {
+        data: await Promise.all(content),
+        pagination: {
+          ...pagination,
+          has_more: hasMore,
+          total: totalItems.count,
+          prev:
+            pagination.page > 0
+              ? `${this.configService.get('host')}/v1/content?page=${pagination.page - 1}&limit=${pagination.limit}`
+              : null,
+          next: hasMore
+            ? `${this.configService.get('host')}/v1/content?page=${pagination.page + 1}&limit=${pagination.limit}`
+            : null,
+        },
+      };
+    } catch (error) {
+      this.logger.error(error);
+      throw new InternalServerErrorException();
+    }
+
+    return this.repository.readAll(entity);
   }
 
   /**
