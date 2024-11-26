@@ -62,13 +62,7 @@ export class ContentService {
   ) {
     const entity = await this.entities.findOne(entityName);
     
-    let content = await buildQuery({
-      knex: this.databaseService.connection,
-      project: project.physical_name,
-      model: entity.physicalName,
-      fields: entity.fields,
-      params: { pagination, sorts, filters },
-    });
+    let content = await this.repository.readAll(entity, pagination, sorts, filters);
     
     let hasMore = false;
     if (content.length > pagination.limit) {
@@ -162,8 +156,6 @@ export class ContentService {
       this.logger.error(error);
       throw new InternalServerErrorException();
     }
-
-    return this.repository.readAll(entity);
   }
 
   /**
