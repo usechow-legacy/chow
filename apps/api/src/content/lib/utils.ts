@@ -7,6 +7,7 @@ import { difference } from 'lodash';
 import { ContentQueryParams, FilterInput } from '../types/content.types';
 import RelationEnum from 'src/lib/types/relation.enum';
 import { Field } from 'src/fields/entities/field.entity';
+import { FieldTypeEnum } from 'src/constants/fieldTypes';
 
 export const filtersMapping = {
   eq: (input: FilterInput) => input.query.where(input.field, input.value),
@@ -65,6 +66,9 @@ export const buildQuery = ({
   }
   if (sorts.length > 0) {
     sorts.forEach((sort) => {
+      if (fields.find((field) => field.physicalName == sort.field).type == FieldTypeEnum.MEDIA) {
+        throw new UnprocessableEntityException(['Sorting fields cannot be media']);
+      }
       query = query.orderBy(sort.field, sort.order.toLowerCase());
     });
   } else {
