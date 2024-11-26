@@ -30,15 +30,13 @@ export const ContentQueryDecorator = createParamDecorator(
       const page = Number.parseInt(params.page as string);
       const limit = Number.parseInt(params.limit as string);
 
-      if (params.offset || params.limit) {
-        if (isNaN(page) || isNaN(limit) || page < 0 || limit < 1) {
-          throw new UnprocessableEntityException(
-            'Invalid pagination parameters',
-          );
-        }
-        if (limit > 50) {
-          throw new UnprocessableEntityException('Limit must be less than 50');
-        }
+      if ((!isNaN(page) && page < 0) || (!isNaN(limit) && limit < 1)) {
+        throw new UnprocessableEntityException(
+          'Invalid pagination parameters',
+        );
+      }
+      if (limit > 50) {
+        throw new UnprocessableEntityException('Limit must be less than 50');
       }
 
       return {
