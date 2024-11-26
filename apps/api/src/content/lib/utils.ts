@@ -7,6 +7,7 @@ import { difference } from 'lodash';
 import { ModelFieldJsonType } from 'src/models/entities';
 import { ContentQueryParams, FilterInput } from '../types/content.types';
 import RelationEnum from 'src/lib/types/relation.enum';
+import { unknown } from 'valibot';
 
 export const filtersMapping = {
   eq: (input: FilterInput) => input.query.where(input.field, input.value),
@@ -58,10 +59,11 @@ export const buildQuery = ({
   );
 
   if (differenceFields.length > 0) {
-    throw new UnprocessableEntityException(
-      differenceFields,
-      'Sorting field not found in model fields',
-    );
+    throw new UnprocessableEntityException({
+      message: 'Sorting field not found in model fields',
+      input: { got: sorts, unknown: differenceFields },
+      response: differenceFields
+    });
   }
   if (sorts.length > 0) {
     sorts.forEach((sort) => {
@@ -74,9 +76,13 @@ export const buildQuery = ({
   filters.forEach((filter) => {
     const action = filtersMapping[filter.filter];
     if (!action) {
-      throw new UnprocessableEntityException([
-        `filter '${filter.filter}' not supported`,
-      ]);
+      throw new UnprocessableEntityException({
+        message: 'Unknown filter',
+        input: { filter },
+        response: [
+          `filter '${filter.filter}' not supported`,
+        ]
+    });
     }
 
     action({ query, field: filter.field, value: filter.value });

@@ -9,45 +9,51 @@ import { Filters, Pagination, Sorts } from 'src/content/types/content.types';
 
 export const ContentQueryDecorator = createParamDecorator(
   (data: string | null, ctx: ExecutionContext) => {
-    try {
-      const req = ctx.switchToHttp().getRequest();
-      const params = qs.parse(req.query);
+    const req = ctx.switchToHttp().getRequest();
+    const params = qs.parse(req.query);
 
-      const { sorts, filters } = Object.keys(params).reduce(
-        (acc, key) => {
-          if (key !== 'page' && key !== 'limit') {
-            const { sorting, filters } = buildSortsAndFilters(key, params[key]);
+    const { sorts, filters } = Object.keys(params).reduce(
+      (acc, key) => {
+        if (key !== 'page' && key !== 'limit') {
+          const { sorting, filters } = buildSortsAndFilters(key, params[key]);
 
-            acc['sorts'] = [...acc['sorts'], ...sorting];
-            acc['filters'] = [...acc['filters'], ...filters];
-          }
+          acc['sorts'] = [...acc['sorts'], ...sorting];
+          acc['filters'] = [...acc['filters'], ...filters];
+        }
 
-          return acc;
-        },
-        { sorts: [], filters: [] },
-      );
+        return acc;
+      },
+      { sorts: [], filters: [] },
+    );
 
-      const page = Number.parseInt(params.page as string);
-      const limit = Number.parseInt(params.limit as string);
+    const page = Number.parseInt(params.page as string);
+    const limit = Number.parseInt(params.limit as string);
 
-      if ((!isNaN(page) && page < 0) || (!isNaN(limit) && limit < 1)) {
-        throw new UnprocessableEntityException(
-          'Invalid pagination parameters',
-        );
-      }
-      if (limit > 50) {
-        throw new UnprocessableEntityException('Limit must be less than 50');
-      }
-
-      return {
-        pagination: { page: page || 0, limit: limit || 20 } as Pagination,
-        sorts: sorts as Sorts,
-        filters: filters as Filters,
-      };
-    } catch (error) {
-      console.log(error);
-      throw new InternalServerErrorException('Error parsing query parameters');
+    if ((!isNaN(page) && page < 0) || (!isNaN(limit) && limit < 1)) {
+      throw new UnprocessableEntityException({
+        message: 'Invalid pagination parameters',
+        input: { params },
+        response: [
+          (!isNaN(page) && page < 0 && 'page must be >= 0') ||
+          (!isNaN(limit) && limit < 1 && 'limit must be >= 1'),
+        ],
+      });
     }
+    if (limit > 50) {
+      throw new UnprocessableEntityException({
+        message: 'Limit must be less than or equal to 50',
+        input: { limit },
+        response: [
+          "limit must be <= 50"
+        ]
+      });
+    }
+
+    return {
+      pagination: { page: page || 0, limit: limit || 20 } as Pagination,
+      sorts: sorts as Sorts,
+      filters: filters as Filters,
+    };
   },
 );
 
@@ -62,7 +68,17 @@ const buildSortsAndFilters = (
           params[filterKey]?.toLowerCase() !== 'asc' &&
           params[filterKey]?.toLowerCase() !== 'desc'
         ) {
-          throw new UnprocessableEntityException('Invalid sorting order');
+          throw new UnprocessableEntityException({
+            message: 'Invalid sorting order',
+            input: {
+              params: {
+                [filterKey]: params[filterKey]
+              }
+            },
+            response: [
+              "sorting order can be only 'asc' or 'desc'"
+            ]
+          });
         }
 
         acc.sorting = [
