@@ -4,9 +4,9 @@ import {
 } from '@nestjs/common';
 import { Knex } from 'knex';
 import { difference } from 'lodash';
-import { ModelFieldJsonType } from 'src/models/entities';
 import { ContentQueryParams, FilterInput } from '../types/content.types';
 import RelationEnum from 'src/lib/types/relation.enum';
+import { Field } from 'src/fields/entities/field.entity';
 
 export const filtersMapping = {
   eq: (input: FilterInput) => input.query.where(input.field, input.value),
@@ -35,7 +35,7 @@ export type BuildQueryInput = {
   knex: Knex;
   project: string;
   model: string;
-  fields: Array<ModelFieldJsonType>;
+  fields: Array<Field>;
   params: ContentQueryParams;
 };
 export const buildQuery = ({
@@ -50,7 +50,7 @@ export const buildQuery = ({
   const differenceFields = difference(
     sorts.map((sort) => sort.field),
     [
-      ...fields.map((field) => field.physical_name),
+      ...fields.map((field) => field.physicalName),
       'id',
       'created_at',
       'updated_at',
