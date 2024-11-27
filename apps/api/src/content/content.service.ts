@@ -9,9 +9,7 @@ import { validateAndFormatContent } from 'src/content/lib/validation';
 import { Filters, Pagination, Sorts } from 'src/content/types/content.types';
 import { DatabaseService } from 'src/database/database.service';
 import { MediaService } from 'src/media/media.service';
-import { ModelsService } from 'src/models/models.service';
 import { Project } from 'src/projects/entities';
-import { addRelationItems, buildQuery, getRelationMetadata } from './lib/utils';
 import { EntitiesService } from 'src/entities/entities.service';
 import { ContentRepository } from './content.repository';
 import { GetObjectCommand } from '@aws-sdk/client-s3';
@@ -50,7 +48,13 @@ export class ContentService {
         'fieldPhysicalName provided not found in relations',
       ]);
 
-    return this.findAll(project, model.physical_name, pagination, sorts, filters);
+    return this.findAll(
+      project,
+      model.physical_name,
+      pagination,
+      sorts,
+      filters,
+    );
   }
 
   async findAll(
@@ -61,16 +65,21 @@ export class ContentService {
     filters: Filters,
   ) {
     const entity = await this.entities.findOne(entityName);
-    
-    let content = await this.repository.readAll(entity, pagination, sorts, filters);
-    
+
+    let content = await this.repository.readAll(
+      entity,
+      pagination,
+      sorts,
+      filters,
+    );
+
     let hasMore = false;
     if (content.length > pagination.limit) {
       content.pop();
       hasMore = true;
     }
-    
-    // TODO: Relation checks
+
+    // TODO: Relation checks (move to the following loop)
     // for (const field of entity.fields) {
     //   if (field.type === FieldTypeEnum.RELATION) {
     //     for (const contentRow of content) {
@@ -78,7 +87,7 @@ export class ContentService {
     //         .withSchema(project.physical_name)
     //         .from('relations')
     //         .where({ field: field.physicalName });
-    
+
     //       const relatedContent = await this.databaseService.connection
     //         .withSchema(project.physical_name)
     //         .from(relation.relation_table)
@@ -93,49 +102,39 @@ export class ContentService {
     //     }
     //   }
     // }
-    
+
+    // Populate MEDIA & RELATIONS
     content = content.map(async (row) => {
       let newRow = { ...row };
       await Promise.all(
         entity.fields.map(async (field) => {
-          if (field.type === FieldTypeEnum.MEDIA) {
-            if (row[field.physicalName] === null) {
-              newRow = { ...newRow, [field.physicalName]: [] };
-            } else {
-              const medias = await this.databaseService.connection
-                .withSchema(project.physical_name)
-                .from('media')
-                .select('*')
-                .whereIn('media.id', row[field.physicalName]);
-    
+          if (row[field.physicalName] === null) {
+            newRow = { ...newRow, [field.physicalName]: [] };
+          } else {
+            if (field.type === FieldTypeEnum.MEDIA) {
+              let medias = [];
+              for (const mediaId of row[field.physicalName]) {
+                medias.push(await this.mediaService.findOne(this.databaseService.connection, project, mediaId));
+              }
               newRow = {
                 ...newRow,
-                [field.physicalName]: await Promise.all(
-                  medias.map(async (media) => {
-                    const url = await this.mediaService.getPresignedUrl(
-                      new GetObjectCommand({
-                        Bucket: this.configService.get<string>('spaces.bucket'),
-                        Key: `projects/${project.physical_name}/media/${media.resource_name}`,
-                      }),
-                    );
-    
-                    return { ...media, url };
-                  }),
-                ),
-              };
+                [field.physicalName]: medias
+              }
+            } else if (field.type === FieldTypeEnum.RELATION) {
+              // TODO: To Be Implemented
             }
           }
         }),
       );
-    
+
       return newRow;
     });
-    
+
     const [totalItems] = await this.databaseService.connection
       .withSchema(project.physical_name)
       .from(`m_${entity.physicalName}`)
       .count('id');
-    
+
     try {
       return {
         data: await Promise.all(content),
