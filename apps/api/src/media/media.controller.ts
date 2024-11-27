@@ -15,10 +15,7 @@ import {
 } from '@nestjs/common';
 import { ApiSecurity, ApiTags } from '@nestjs/swagger';
 import { ConnectionGuard } from 'src/database/connection.guard';
-import {
-  MetricsStorageGuard,
-  MetricsStorageInternalGuard,
-} from 'src/metrics/guards';
+import { MetricsStorageInternalGuard } from 'src/metrics/guards';
 import { ApiKeyGuard } from 'src/settings/guards';
 import {
   ConnectionDecorator,
@@ -74,14 +71,14 @@ export class MediaController {
 
   @Post()
   @UseInterceptors(FileInterceptor('file'))
-  @UseGuards(ApiKeyGuard, ConnectionGuard, ProjectGuard, MetricsStorageGuard)
-  create(
+  @UseGuards(ApiKeyGuard, ConnectionGuard, ProjectGuard)
+  async create(
     @ConnectionDecorator() { connection }: ConnectionDecoratorType,
     @ProjectDecorator() { project }: ProjectDecoratorType,
-    @Body() mediaDto: CreateMediaDto,
+    @Body() body: CreateMediaDto,
     @UploadedFile() file: File,
   ) {
-    return this.mediaService.create(connection, project, mediaDto, file);
+    return this.mediaService.create(connection, project, body, file);
   }
 
   @Patch(':id')
