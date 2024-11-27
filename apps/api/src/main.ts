@@ -1,5 +1,4 @@
 import { otelSDK } from './tracing';
-import multipart from '@fastify/multipart';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import {
@@ -40,7 +39,6 @@ async function bootstrap() {
 
   app.use(helmet());
   app.useLogger(app.get(Logger));
-  app.register(multipart);
   app.enableVersioning({
     defaultVersion: '1',
     type: VersioningType.URI,
