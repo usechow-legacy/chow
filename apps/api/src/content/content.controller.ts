@@ -19,10 +19,13 @@ import {
   type ProjectDecoratorType,
 } from 'src/utils/project.decorator';
 import { ContentService } from './content.service';
+import { EntityTypeGuard } from 'src/entities/guards/entity-type.guard';
+import { ExcludeEntityType } from 'src/utils/entity.decorator';
 
 @ApiTags('content/:entity_type')
 @ApiHeader({ name: 'x-api-key', description: 'API Key for authentication' })
 @ApiForbiddenResponse({ description: 'Forbidden' })
+@UseGuards(EntityTypeGuard)
 @Controller('content/:entity_type')
 export class ContentController {
   constructor(private readonly contentService: ContentService) {}
@@ -45,6 +48,7 @@ export class ContentController {
 
   @Get(':entity')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @ExcludeEntityType('pages')
   findAll(
     @Param('entity') entity: string,
     @ProjectDecorator() { project }: ProjectDecoratorType,
@@ -73,6 +77,7 @@ export class ContentController {
 
   @Post(':entity')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @ExcludeEntityType('pages')
   create(
     @ProjectDecorator() { project }: ProjectDecoratorType,
     @Param('entity') entity: string,
