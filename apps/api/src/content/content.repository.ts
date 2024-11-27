@@ -12,6 +12,7 @@ import { DatabaseService } from 'src/database/database.service';
 import { Entity, getTableName } from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
 import { Filters, Pagination, Sorts } from './types/content.types';
+import { FieldTypeEnum } from 'src/constants/fieldTypes';
 
 @Injectable({ scope: Scope.REQUEST })
 export class ContentRepository {
@@ -44,7 +45,7 @@ export class ContentRepository {
   }
 
   async readAll(entity: Entity, pagination: Pagination, sorts: Sorts, filters: Filters) {
-    // TODO: Handle media & relations
+    // TODO: Handle relations
     let query = this.database.connection
       .withSchema(this.request.project.physical_name)
       .from(getTableName(entity.physicalName, this.request.params.entity_type))
@@ -69,6 +70,16 @@ export class ContentRepository {
     }
     if (sorts.length > 0) {
       sorts.forEach((sort) => {
+        const field = entity.fields.find((field) => field.physicalName == sort.field);
+        if (field.type == FieldTypeEnum.MEDIA) {
+          throw new UnprocessableEntityException({
+            message: 'Sorting fields cannot be media',
+            response: [
+              `'${sort.field}' is a media field`
+            ],
+            input: { sort, field }
+          });
+        }
         query = query.orderBy(sort.field, sort.order.toLowerCase());
       });
     } else {

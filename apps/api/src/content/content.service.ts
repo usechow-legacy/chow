@@ -12,7 +12,6 @@ import { MediaService } from 'src/media/media.service';
 import { Project } from 'src/projects/entities';
 import { EntitiesService } from 'src/entities/entities.service';
 import { ContentRepository } from './content.repository';
-import { GetObjectCommand } from '@aws-sdk/client-s3';
 import { ConfigService } from '@nestjs/config';
 
 @Injectable()
