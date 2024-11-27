@@ -63,7 +63,7 @@ export class FieldsRepository {
     const field = await this.saveColumnMetadata(transaction, entity, input);
 
     if (input.type === FieldTypeEnum.RELATION) {
-      const relationTableName = `r_${entity.physicalName}_${field.physicalName}`;
+      const relationTableName = `r_${entity.physicalName}_${field.physicalName.toLowerCase()}`;
       const targetEntity = await this.entities.readEntityById(input.target);
       const displayField = await this.readFieldById(input.display_field);
 

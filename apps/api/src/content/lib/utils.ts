@@ -59,10 +59,11 @@ export const buildQuery = ({
   );
 
   if (differenceFields.length > 0) {
-    throw new UnprocessableEntityException(
-      differenceFields,
-      'Sorting field not found in model fields',
-    );
+    throw new UnprocessableEntityException({
+      message: 'Sorting field not found in model fields',
+      input: { got: sorts, unknown: differenceFields },
+      response: differenceFields
+    });
   }
   if (sorts.length > 0) {
     sorts.forEach((sort) => {
@@ -78,9 +79,13 @@ export const buildQuery = ({
   filters.forEach((filter) => {
     const action = filtersMapping[filter.filter];
     if (!action) {
-      throw new UnprocessableEntityException([
-        `filter '${filter.filter}' not supported`,
-      ]);
+      throw new UnprocessableEntityException({
+        message: 'Unknown filter',
+        input: { filter },
+        response: [
+          `filter '${filter.filter}' not supported`,
+        ]
+    });
     }
 
     action({ query, field: filter.field, value: filter.value });

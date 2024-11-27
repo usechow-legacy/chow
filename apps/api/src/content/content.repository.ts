@@ -1,8 +1,17 @@
-import { Inject, Injectable, NotFoundException, Scope } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  NotFoundException,
+  Scope,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
+import { difference } from 'lodash';
 import { type RequestWithProjectAndEntityType } from 'src/common/types';
 import { DatabaseService } from 'src/database/database.service';
 import { Entity, getTableName } from 'src/entities/entities/entity.entity';
+import { filtersMapping } from './lib/utils';
+import { Filters, Pagination, Sorts } from './types/content.types';
 
 @Injectable({ scope: Scope.REQUEST })
 export class ContentRepository {
@@ -34,16 +43,56 @@ export class ContentRepository {
     return item;
   }
 
-  async readAll(entity: Entity) {
-    const items = await this.database.connection
+  async readAll(entity: Entity, pagination: Pagination, sorts: Sorts, filters: Filters) {
+    // TODO: Handle media & relations
+    let query = this.database.connection
       .withSchema(this.request.project.physical_name)
       .from(getTableName(entity.physicalName, this.request.params.entity_type))
-      .select('*')
-      .orderBy('id', 'asc');
-    // TODO: pagination & sorting
-    // TODO: Handle media & relations
+      .select('*');
 
-    return items;
+    const differenceFields = difference(
+      sorts.map((sort) => sort.field),
+      [
+        ...entity.fields.map((field) => field.physicalName),
+        'id',
+        'created_at',
+        'updated_at',
+      ],
+    );
+
+    if (differenceFields.length > 0) {
+      throw new UnprocessableEntityException({
+        message: 'Sorting field not found in model fields',
+        input: { got: sorts, unknown: differenceFields },
+        response: differenceFields,
+      });
+    }
+    if (sorts.length > 0) {
+      sorts.forEach((sort) => {
+        query = query.orderBy(sort.field, sort.order.toLowerCase());
+      });
+    } else {
+      query = query.orderBy('id', 'asc');
+    }
+
+    filters.forEach((filter) => {
+      const action = filtersMapping[filter.filter];
+      if (!action) {
+        throw new UnprocessableEntityException({
+          message: 'Unknown filter',
+          input: { filter },
+          response: [`filter '${filter.filter}' not supported`],
+        });
+      }
+
+      action({ query, field: filter.field, value: filter.value });
+    });
+
+    query
+      .offset(pagination.page * pagination.limit)
+      .limit(pagination.limit + 1);
+
+    return query;
   }
 
   async createContent(entity: string, input: Record<string, unknown>) {
