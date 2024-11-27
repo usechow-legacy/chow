@@ -21,8 +21,7 @@ export default function CreateFieldForm({ children, entityType, fieldType, close
 
   const {
     form,
-    handleSubmitWithAction,
-    action: { isExecuting },
+    action: { isExecuting, execute },
   } = useHookFormAction(
     createFieldAction.bind(null, params.project, entityType, params.model, fieldType),
     valibotResolver(createFieldSchema),
@@ -57,7 +56,14 @@ export default function CreateFieldForm({ children, entityType, fieldType, close
       }}
     >
       <Form {...form}>
-        <form onSubmit={handleSubmitWithAction}>{children}</form>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            execute(form.getValues());
+          }}
+        >
+          {children}
+        </form>
       </Form>
     </FieldFormContextProvider>
   );
