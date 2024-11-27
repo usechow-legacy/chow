@@ -11,7 +11,6 @@ import { type RequestWithProjectAndEntityType } from 'src/common/types';
 import { DatabaseService } from 'src/database/database.service';
 import { Entity, getTableName } from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
-import { Knex } from 'knex';
 import { Filters, Pagination, Sorts } from './types/content.types';
 
 @Injectable({ scope: Scope.REQUEST })
