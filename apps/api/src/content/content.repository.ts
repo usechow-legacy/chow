@@ -62,7 +62,7 @@ export class ContentRepository {
           (field) => field.physicalName == sort.field,
         );
         if (!field) {
-          throw new UnprocessableEntityException({
+          throw new NotFoundException({
             message: 'Sorting field not found in entity fields',
             input: { fields: entity.fields, got: sort },
             response: [`field '${sort.field}' not found`],
@@ -84,7 +84,7 @@ export class ContentRepository {
     filters.forEach((filter) => {
       const field = entity.fields.find((field) => field.physicalName == filter.field);
       if (!field) {
-        throw new UnprocessableEntityException({
+        throw new NotFoundException({
           message: 'Filtering field not found in entity fields',
           input: { fields: entity.fields, got: filter },
           response: [`field '${filter.field}' not found`],
