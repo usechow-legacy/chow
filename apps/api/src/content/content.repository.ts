@@ -44,40 +44,35 @@ export class ContentRepository {
     return item;
   }
 
-  async readAll(entity: Entity, pagination: Pagination, sorts: Sorts, filters: Filters) {
+  async readAll(
+    entity: Entity,
+    pagination: Pagination,
+    sorts: Sorts,
+    filters: Filters,
+  ) {
     // TODO: Handle relations
     let query = this.database.connection
       .withSchema(this.request.project.physical_name)
       .from(getTableName(entity.physicalName, this.request.params.entity_type))
       .select('*');
 
-    const differenceFields = difference(
-      sorts.map((sort) => sort.field),
-      [
-        ...entity.fields.map((field) => field.physicalName),
-        'id',
-        'created_at',
-        'updated_at',
-      ],
-    );
-
-    if (differenceFields.length > 0) {
-      throw new UnprocessableEntityException({
-        message: 'Sorting field not found in model fields',
-        input: { got: sorts, unknown: differenceFields },
-        response: differenceFields,
-      });
-    }
     if (sorts.length > 0) {
       sorts.forEach((sort) => {
-        const field = entity.fields.find((field) => field.physicalName == sort.field);
+        const field = entity.fields.find(
+          (field) => field.physicalName == sort.field,
+        );
+        if (!field) {
+          throw new UnprocessableEntityException({
+            message: 'Sorting field not found in entity fields',
+            input: { fields: entity.fields, got: sort },
+            response: [`field '${sort.field}' not found`],
+          });
+        }
         if (field.type == FieldTypeEnum.MEDIA) {
           throw new UnprocessableEntityException({
             message: 'Sorting fields cannot be media',
-            response: [
-              `'${sort.field}' is a media field`
-            ],
-            input: { sort, field }
+            response: [`'${sort.field}' is a media field`],
+            input: { sort, field },
           });
         }
         query = query.orderBy(sort.field, sort.order.toLowerCase());
@@ -87,6 +82,22 @@ export class ContentRepository {
     }
 
     filters.forEach((filter) => {
+      const field = entity.fields.find((field) => field.physicalName == filter.field);
+      if (!field) {
+        throw new UnprocessableEntityException({
+          message: 'Filtering field not found in entity fields',
+          input: { fields: entity.fields, got: filter },
+          response: [`field '${filter.field}' not found`],
+        });
+      }
+      if (field?.type == FieldTypeEnum.MEDIA) {
+        throw new UnprocessableEntityException({
+          message: 'Cannot apply filters on media fields',
+          response: [`'${filter.field}' is a media field`],
+          input: { filter, field },
+        });
+      }
+
       const action = filtersMapping[filter.filter];
       if (!action) {
         throw new UnprocessableEntityException({
