@@ -14,7 +14,9 @@ import { UpdateFieldDto } from './dto/update-field.dto';
 import { AtGuard } from 'src/auth/guards';
 import { ProjectGuard } from 'src/projects/guards';
 import { FieldEntity, FieldRaw } from './entities/field.entity';
+import { EntityTypeGuard } from 'src/entities/guards/entity-type.guard';
 
+@UseGuards(EntityTypeGuard)
 @Controller(':project/entities/:entity_type/:entity/fields')
 export class FieldsController {
   constructor(private readonly fieldsService: FieldsService) {}
