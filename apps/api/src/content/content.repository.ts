@@ -6,13 +6,12 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
-import { difference } from 'lodash';
 import { type RequestWithProjectAndEntityType } from 'src/common/types';
+import { FieldTypeEnum } from 'src/constants/fieldTypes';
 import { DatabaseService } from 'src/database/database.service';
 import { Entity, getTableName } from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
 import { Filters, Pagination, Sorts } from './types/content.types';
-import { FieldTypeEnum } from 'src/constants/fieldTypes';
 
 @Injectable({ scope: Scope.REQUEST })
 export class ContentRepository {

@@ -1,13 +1,9 @@
 import {
   NotFoundException,
-  UnprocessableEntityException,
 } from '@nestjs/common';
 import { Knex } from 'knex';
-import { difference } from 'lodash';
-import { ContentQueryParams, FilterInput } from '../types/content.types';
+import { FilterInput } from '../types/content.types';
 import RelationEnum from 'src/lib/types/relation.enum';
-import { Field } from 'src/fields/entities/field.entity';
-import { FieldTypeEnum } from 'src/constants/fieldTypes';
 
 export const filtersMapping = {
   eq: (input: FilterInput) => input.query.where(input.field, input.value),
