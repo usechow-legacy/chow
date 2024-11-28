@@ -32,6 +32,7 @@ export class ContentController {
 
   @Get('relation/:field')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @ExcludeEntityType('pages')
   findAllByRelationId(
     @ProjectDecorator() { project }: ProjectDecoratorType,
     @Param('field') field: string,
@@ -116,6 +117,7 @@ export class ContentController {
 
   @Delete(':entity/:id')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @ExcludeEntityType('pages')
   remove(@Param('entity') entity: string, @Param('id') id: number) {
     return this.contentService.remove(entity, id);
   }
