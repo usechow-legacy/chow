@@ -2,11 +2,12 @@ import {
   Injectable,
   InternalServerErrorException,
   NotFoundException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { FieldTypeEnum } from 'src/constants/fieldTypes';
 import { validateAndFormatContent } from 'src/content/lib/validation';
-import { Filters, Pagination, Sorts } from 'src/content/types/content.types';
+import { Filters, Pagination, Populates, Sorts } from 'src/content/types/content.types';
 import { DatabaseService } from 'src/database/database.service';
 import { MediaService } from 'src/media/media.service';
 import { Project } from 'src/projects/entities';
@@ -31,6 +32,7 @@ export class ContentService {
     fieldPhysicalName: string,
     pagination: Pagination,
     sorts: Sorts,
+    populates: Populates,
     filters: Filters,
   ) {
     const [model] = await this.databaseService.connection
@@ -52,6 +54,7 @@ export class ContentService {
       model.physical_name,
       pagination,
       sorts,
+      populates,
       filters,
     );
   }
@@ -61,6 +64,7 @@ export class ContentService {
     entityName: string,
     pagination: Pagination,
     sorts: Sorts,
+    populates: Populates,
     filters: Filters,
   ) {
     const entity = await this.entities.findOne(entityName);
@@ -71,6 +75,27 @@ export class ContentService {
       sorts,
       filters,
     );
+
+    // Checks that every 'populate' filter is applied to a relation
+    populates.forEach((po) => {
+      const field = entity.fields.find(
+        (field) => field.physicalName == po.field,
+      );
+      if (!field) {
+        throw new NotFoundException({
+          message: 'Field not found in entity fields',
+          input: { fields: entity.fields, got: po },
+          response: [`field '${po.field}' not found`],
+        });
+      }
+      if (field.type != FieldTypeEnum.RELATION) {
+        throw new UnprocessableEntityException({
+          message: 'Cannot apply populate on non-relation fields',
+          response: [`'${po.field}' is not a relation field`],
+          input: { filter: { ...po }, field },
+        });
+      }
+    });
 
     let hasMore = false;
     if (content.length > pagination.limit) {
@@ -120,7 +145,9 @@ export class ContentService {
                 [field.physicalName]: medias
               }
             } else if (field.type === FieldTypeEnum.RELATION) {
-              // TODO: To Be Implemented
+              if (populates[field.physicalName]) {
+                // TODO: Populate relation
+              }
             }
           }
         }),

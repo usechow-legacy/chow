@@ -10,6 +10,11 @@ export type Sorts = Array<{
   order: 'ASC' | 'DESC';
 }>;
 
+export type Populates = Array<{
+  field: string;
+  value: boolean;
+}>;
+
 export type Filters = Array<{
   field: string;
   filter: string;

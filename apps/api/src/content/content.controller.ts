@@ -36,13 +36,14 @@ export class ContentController {
   findAllByRelationId(
     @ProjectDecorator() { project }: ProjectDecoratorType,
     @Param('field') field: string,
-    @ContentQueryDecorator() { pagination, sorts, filters },
+    @ContentQueryDecorator() { pagination, sorts, populates, filters },
   ) {
     return this.contentService.findAllByRelationId(
       project,
       field,
       pagination,
       sorts,
+      populates,
       filters,
     );
   }
@@ -53,7 +54,7 @@ export class ContentController {
   findAll(
     @Param('entity') entity: string,
     @ProjectDecorator() { project }: ProjectDecoratorType,
-    @ContentQueryDecorator() { pagination, sorts, filters },
+    @ContentQueryDecorator() { pagination, sorts, populates, filters },
   ) {
     if (!entity) {
       throw new BadRequestException({
@@ -61,7 +62,7 @@ export class ContentController {
       });
     }
 
-    return this.contentService.findAll(project, entity, pagination, sorts, filters);
+    return this.contentService.findAll(project, entity, pagination, sorts, populates, filters);
   }
 
   @Get(':entity/:id')

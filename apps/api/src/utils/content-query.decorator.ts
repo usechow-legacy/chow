@@ -5,25 +5,26 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import * as qs from 'qs';
-import { Filters, Pagination, Sorts } from 'src/content/types/content.types';
+import { Filters, Pagination, Populates, Sorts } from 'src/content/types/content.types';
 
 export const ContentQueryDecorator = createParamDecorator(
   (data: string | null, ctx: ExecutionContext) => {
     const req = ctx.switchToHttp().getRequest();
     const params = qs.parse(req.query);
 
-    const { sorts, filters } = Object.keys(params).reduce(
+    const { sorts, populates, filters } = Object.keys(params).reduce(
       (acc, key) => {
         if (key !== 'page' && key !== 'limit') {
-          const { sorting, filters } = buildSortsAndFilters(key, params[key]);
+          const { sorting, populates, filters } = buildOtherParameters(key, params[key]);
 
           acc['sorts'] = [...acc['sorts'], ...sorting];
+          acc['populates'] = [...acc['populates'], ...populates];
           acc['filters'] = [...acc['filters'], ...filters];
         }
 
         return acc;
       },
-      { sorts: [], filters: [] },
+      { sorts: [], populates: [], filters: [] },
     );
 
     const page = Number.parseInt(params.page as string);
@@ -52,16 +53,17 @@ export const ContentQueryDecorator = createParamDecorator(
     return {
       pagination: { page: page || 0, limit: limit || 20 } as Pagination,
       sorts: sorts as Sorts,
+      populates: populates as Populates,
       filters: filters as Filters,
     };
   },
 );
 
-const buildSortsAndFilters = (
+const buildOtherParameters = (
   key: string,
   params: string | qs.ParsedQs | string[] | qs.ParsedQs[],
 ) => {
-  const { sorting, filters } = Object.keys(params).reduce(
+  const { sorting, populates, filters } = Object.keys(params).reduce(
     (acc, filterKey) => {
       if (filterKey === 'sort') {
         if (
@@ -76,7 +78,7 @@ const buildSortsAndFilters = (
               }
             },
             response: [
-              "sorting order can be only 'asc' or 'desc'"
+              "sorting order can only be 'asc' or 'desc'"
             ]
           });
         }
@@ -84,6 +86,28 @@ const buildSortsAndFilters = (
         acc.sorting = [
           ...acc.sorting,
           { field: key, order: params[filterKey] },
+        ];
+      } else if (filterKey === 'po') {
+        if (
+          params[filterKey]?.toLowerCase() !== 'true' &&
+          params[filterKey]?.toLowerCase() !== 'false'
+        ) {
+          throw new UnprocessableEntityException({
+            message: 'Invalid populate value',
+            input: {
+              params: {
+                [filterKey]: params[filterKey]
+              }
+            },
+            response: [
+              "populate filter can only be 'true' or 'false'"
+            ]
+          });
+        }
+
+        acc.populates = [
+          ...acc.populates,
+          { field: key, value: params[filterKey] === "true" ? true : false },
         ];
       } else {
         acc.filters = [
@@ -94,8 +118,8 @@ const buildSortsAndFilters = (
 
       return acc;
     },
-    { sorting: [], filters: [] },
+    { sorting: [], populates: [], filters: [] },
   );
 
-  return { sorting, filters };
+  return { sorting, populates, filters };
 };
