@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Inject,
   Injectable,
   NotFoundException,
@@ -7,7 +8,7 @@ import {
 } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 import { type RequestWithProjectAndEntityType } from 'src/common/types';
-import { FieldTypeEnum } from 'src/constants/fieldTypes';
+import { FieldTypeEnum, getFieldTypeById } from 'src/constants/fieldTypes';
 import { DatabaseService } from 'src/database/database.service';
 import { Entity, getTableName } from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
@@ -81,7 +82,9 @@ export class ContentRepository {
     }
 
     filters.forEach((filter) => {
-      const field = entity.fields.find((field) => field.physicalName == filter.field);
+      const field = entity.fields.find(
+        (field) => field.physicalName == filter.field,
+      );
       if (!field) {
         throw new NotFoundException({
           message: 'Filtering field not found in entity fields',
@@ -89,7 +92,7 @@ export class ContentRepository {
           response: [`field '${filter.field}' not found`],
         });
       }
-      if (field?.type == FieldTypeEnum.MEDIA) {
+      if (field.type == FieldTypeEnum.MEDIA) {
         throw new UnprocessableEntityException({
           message: 'Cannot apply filters on media fields',
           response: [`'${filter.field}' is a media field`],
@@ -97,8 +100,9 @@ export class ContentRepository {
         });
       }
 
-      const action = filtersMapping[filter.filter];
-      if (!action) {
+
+      const filterAction = filtersMapping[filter.filter];
+      if (!filterAction) {
         throw new UnprocessableEntityException({
           message: 'Unknown filter',
           input: { filter },
@@ -106,7 +110,39 @@ export class ContentRepository {
         });
       }
 
-      action({ query, field: filter.field, value: filter.value });
+      if (filterAction.allowed.length > 0 && !filterAction.allowed.includes(field.type)) {
+        throw new UnprocessableEntityException({
+          message: 'Incorrect usage of filter',
+          response: [
+            [
+              `the filter '${filter.filter}' can only be used on the following field types: ${filterAction.allowed.map((t) => `'${getFieldTypeById(t).logicalName}'`).join(', ')}`,
+            ],
+          ],
+          input: { filter, field, allowed: filterAction.allowed },
+        });
+      }
+
+      let valid = true;
+      switch (getFieldTypeById(field.type).jsVarType) {
+        case 'number':
+          filter.value = +filter.value;
+          if (isNaN(filter.value)) valid = false;
+          break;
+        case 'boolean':
+          filter.value = (filter.value === "true") ? true : (filter.value === "false") ? false : filter.value;
+          if (typeof filter.value !== 'boolean') valid = false;
+          break;
+        default: break;
+      }
+
+      if (!valid) {
+        throw new UnprocessableEntityException({
+          message: 'Incorrect usage of filter',
+          response: [`the filter '${filter.filter}' only accept '${getFieldTypeById(field.type).jsVarType}' value`],
+          input: { filter, field, type: getFieldTypeById(field.type) }
+        });
+      }
+      filterAction.action({ query, field: filter.field, value: filter.value });
     });
 
     query
