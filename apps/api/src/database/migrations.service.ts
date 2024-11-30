@@ -45,7 +45,6 @@ export const executeMigrationsOnSchema = async (
 
     try {
       fileNames = await promises.readdir(directory);
-      console.log(fileNames);
       fileNames = fileNames.filter((filename) => filename.endsWith('.js'));
     } catch {
       return `Could not read directory "${directory}"`;
