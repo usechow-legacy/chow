@@ -12,7 +12,7 @@ import { FieldTypeEnum, getFieldTypeById } from 'src/constants/fieldTypes';
 import { DatabaseService } from 'src/database/database.service';
 import { Entity, getTableName } from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
-import { Filters, Pagination, Sorts } from './types/content.types';
+import { Filters, Pagination, Populates, Sorts } from './types/content.types';
 
 @Injectable({ scope: Scope.REQUEST })
 export class ContentRepository {
@@ -100,8 +100,8 @@ export class ContentRepository {
         });
       }
 
-
       const filterAction = filtersMapping[filter.filter];
+
       if (!filterAction) {
         throw new UnprocessableEntityException({
           message: 'Unknown filter',
@@ -110,7 +110,10 @@ export class ContentRepository {
         });
       }
 
-      if (filterAction.allowed.length > 0 && !filterAction.allowed.includes(field.type)) {
+      if (
+        filterAction.allowed.length > 0 &&
+        !filterAction.allowed.includes(field.type)
+      ) {
         throw new UnprocessableEntityException({
           message: 'Incorrect usage of filter',
           response: [
@@ -129,20 +132,32 @@ export class ContentRepository {
           if (isNaN(filter.value)) valid = false;
           break;
         case 'boolean':
-          filter.value = (filter.value === "true") ? true : (filter.value === "false") ? false : filter.value;
+          filter.value =
+            filter.value === 'true'
+              ? true
+              : filter.value === 'false'
+                ? false
+                : filter.value;
           if (typeof filter.value !== 'boolean') valid = false;
           break;
-        default: break;
+        default:
+          break;
       }
 
       if (!valid) {
         throw new UnprocessableEntityException({
           message: 'Incorrect usage of filter',
-          response: [`the filter '${filter.filter}' only accept '${getFieldTypeById(field.type).jsVarType}' value`],
-          input: { filter, field, type: getFieldTypeById(field.type) }
+          response: [
+            `the filter '${filter.filter}' only accept '${getFieldTypeById(field.type).jsVarType}' value`,
+          ],
+          input: { filter, field, type: getFieldTypeById(field.type) },
         });
       }
-      filterAction.action({ query, field: filter.field, value: filter.value });
+      filterAction.action({
+        query,
+        field: filter.field,
+        value: filter.value,
+      });
     });
 
     query
