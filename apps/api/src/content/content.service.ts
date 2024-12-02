@@ -7,13 +7,19 @@ import {
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { FieldTypeEnum } from 'src/constants/fieldTypes';
 import { validateAndFormatContent } from 'src/content/lib/validation';
-import { Filters, Pagination, Populates, Sorts } from 'src/content/types/content.types';
+import {
+  Filters,
+  Pagination,
+  Populates,
+  Sorts,
+} from 'src/content/types/content.types';
 import { DatabaseService } from 'src/database/database.service';
 import { MediaService } from 'src/media/media.service';
 import { Project } from 'src/projects/entities';
 import { EntitiesService } from 'src/entities/entities.service';
 import { ContentRepository } from './content.repository';
 import { ConfigService } from '@nestjs/config';
+import { parseInt } from 'lodash';
 
 @Injectable()
 export class ContentService {
@@ -136,14 +142,20 @@ export class ContentService {
             newRow = { ...newRow, [field.physicalName]: [] };
           } else {
             if (field.type === FieldTypeEnum.MEDIA) {
-              let medias = [];
+              const medias = [];
               for (const mediaId of row[field.physicalName]) {
-                medias.push(await this.mediaService.findOne(this.databaseService.connection, project, mediaId));
+                medias.push(
+                  await this.mediaService.findOne(
+                    this.databaseService.connection,
+                    project,
+                    mediaId,
+                  ),
+                );
               }
               newRow = {
                 ...newRow,
-                [field.physicalName]: medias
-              }
+                [field.physicalName]: medias,
+              };
             } else if (field.type === FieldTypeEnum.RELATION) {
               if (populates[field.physicalName]) {
                 // TODO: Populate relation
@@ -167,7 +179,7 @@ export class ContentService {
         pagination: {
           ...pagination,
           has_more: hasMore,
-          total: totalItems.count,
+          total: parseInt(totalItems.count),
           prev:
             pagination.page > 0
               ? `${this.configService.get('host')}/v1/content?page=${pagination.page - 1}&limit=${pagination.limit}`

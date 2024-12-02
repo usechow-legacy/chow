@@ -8,20 +8,35 @@ export const readContent = async ({
   project,
   entityType,
   entity,
+  pagination = { page: 0, limit: 20 },
 }: {
   project: string;
   entityType: EntityEntity;
   entity: string;
-}): Promise<Array<Record<string, unknown>>> => {
+  pagination?: { page: string | number; limit: string | number };
+}): Promise<{
+  data: Array<Record<string, unknown>>;
+  pagination: {
+    page: number;
+    limit: number;
+    has_more: boolean;
+    total: number;
+    prev: string | null;
+    next: string | null;
+  };
+}> => {
   const session = await getSession();
 
-  const response = await fetch(getApiUrl(`/content/${entityType}/${entity}`), {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${session.accessToken}`,
-      project,
+  const response = await fetch(
+    getApiUrl(`/content/${entityType}/${entity}?page=${pagination.page}&limit=${pagination.limit}`),
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${session.accessToken}`,
+        project,
+      },
     },
-  });
+  );
   const body = await response.json();
 
   if (!response.ok) {

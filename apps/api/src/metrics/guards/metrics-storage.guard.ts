@@ -8,16 +8,18 @@ export class MetricsStorageGuard extends MetricsStorageBaseGuard {
     const request: FastifyRequest & { user: APIKey } = context
       .switchToHttp()
       .getRequest();
-    const isMultipart = request.isMultipart();
+    // const isMultipart = request.isMultipart();
+    //
+    // if (!isMultipart) {
+    //   throw new BadRequestException('multipart/form-data expected.');
+    // }
+    // const file = await request.file();
+    //
+    // if (!file) throw new BadRequestException('file expected');
+    //
+    // const fileLen = (await file.toBuffer()).byteLength;
+    // return fileLen;
 
-    if (!isMultipart) {
-      throw new BadRequestException('multipart/form-data expected.');
-    }
-    const file = await request.file();
-
-    if (!file) throw new BadRequestException('file expected');
-
-    const fileLen = (await file.toBuffer()).byteLength;
-    return fileLen;
+    return 0;
   }
 }
