@@ -53,7 +53,7 @@ export default function Pagination({ total }: { total: number }) {
         <div className="py-1 pl-3">
           <p className="text-xs text-dark-gray">
             <span className="font-medium text-gray">
-              {currentPage * currentLimit + 1}-{currentPage * currentLimit + currentLimit}
+              {getItemsStartNumber(currentPage, currentLimit)}-{getItemsEndNumber(currentPage, currentLimit, total)}
             </span>{" "}
             of {total}
           </p>
@@ -82,3 +82,13 @@ export default function Pagination({ total }: { total: number }) {
     </div>
   );
 }
+
+const getItemsStartNumber = (currentPage: number, currentLimit: number): number => {
+  return currentPage * currentLimit + 1;
+};
+
+const getItemsEndNumber = (page: number, limit: number, total: number): number => {
+  const endindItemNumber = page * limit + limit;
+
+  return endindItemNumber < total ? endindItemNumber : total;
+};
