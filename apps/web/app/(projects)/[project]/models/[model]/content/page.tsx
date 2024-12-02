@@ -9,11 +9,12 @@ export default async function Page({
   params: { project: string; model: string };
   searchParams: { page: string; limit: string };
 }) {
-  const items = await readContent({
+  const content = await readContent({
     project: params.project,
     entityType: EntityTypesEnum.MODELS,
     entity: params.model,
+    pagination: { page, limit },
   });
 
-  return <ContentTable content={items || []} />;
+  return <ContentTable content={content.data || []} />;
 }
