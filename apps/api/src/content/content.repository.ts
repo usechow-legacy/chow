@@ -1,7 +1,7 @@
 import {
-  BadRequestException,
   Inject,
   Injectable,
+  InternalServerErrorException,
   NotFoundException,
   Scope,
   UnprocessableEntityException,
@@ -10,14 +10,9 @@ import { REQUEST } from '@nestjs/core';
 import { type RequestWithProjectAndEntityType } from 'src/common/types';
 import { FieldTypeEnum, getFieldTypeById } from 'src/constants/fieldTypes';
 import { DatabaseService } from 'src/database/database.service';
-import {
-  Entity,
-  EntityEntity,
-  getTableName,
-} from 'src/entities/entities/entity.entity';
+import { Entity, getTableName } from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
 import { Filters, Pagination, Populates, Sorts } from './types/content.types';
-import { Field, FieldEntity } from 'src/fields/entities/field.entity';
 import { Knex } from 'knex';
 
 @Injectable({ scope: Scope.REQUEST })
@@ -193,30 +188,26 @@ export class ContentRepository {
     );
 
     await Promise.all(
-      relationFields.map(
-        async (field) =>
-          await this.handleCreateRelationContent(
-            transaction,
-            field,
-            input.relations[field.physicalName] as Array<number>,
-            entity.physicalName,
-            item.id,
-          ),
-      ),
+      relationFields.map(async (field) => {
+        const relation = await this.getRelationMetadata(field.id);
+        await this.handleCreateRelationContent(
+          transaction,
+          relation,
+          input.relations[field.physicalName] as Array<number>,
+          entity.physicalName,
+          item.id,
+        );
+      }),
     );
 
     await transaction.commit();
     return item;
   }
 
-  async handleCreateRelationContent(
-    transaction: Knex,
-    field: Field,
-    value: Array<number>,
-    entity: string,
-    id: number,
-  ) {
-    const relation = await transaction
+  async getRelationMetadata(
+    field: number,
+  ): Promise<{ id: number; table: string; target: string }> {
+    const metadata = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from('relations')
       .select(
@@ -224,14 +215,36 @@ export class ContentRepository {
         'relations.relation_table as table',
         'entities.physical_name as target',
       )
-      .where({ field: field.id })
+      .where({ field })
       .join('entities', 'relations.target ', 'entities.id')
       .first();
 
+    if (!metadata) {
+      throw new InternalServerErrorException({
+        message: 'Error reading relation metadata',
+        input: {
+          field,
+          project: this.request.project,
+          entityType: this.request.params.entity_type,
+        },
+      });
+    }
+
+    return { id: metadata.id, table: metadata.table, target: metadata.target };
+  }
+
+  async handleCreateRelationContent(
+    transaction: Knex,
+    relation: { id: number; table: string; target: string },
+    value: Array<number>,
+    entity: string,
+    id: number,
+  ) {
     await transaction
       .withSchema(this.request.project.physical_name)
       .into(relation.table)
-      .insert(value.map((item) => ({ [entity]: id, [relation.target]: item })));
+      .insert(value.map((item) => ({ [entity]: id, [relation.target]: item })))
+      .returning('*');
   }
 
   async updateContent(
