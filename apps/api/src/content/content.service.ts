@@ -31,7 +31,7 @@ export class ContentService {
     private mediaService: MediaService,
     @InjectPinoLogger(ContentService.name)
     private readonly logger: PinoLogger,
-  ) {}
+  ) { }
 
   async findAllByRelationId(
     project: Project,
@@ -271,14 +271,14 @@ export class ContentService {
   ) {
     const entity = await this.entities.findOne(entityName);
 
-    const { fields } = await validateAndFormatContent(
+    const { fields, relations } = await validateAndFormatContent(
       project.physical_name,
       entity,
       createContentDto,
       this.databaseService.connection,
     );
 
-    return this.repository.createContent(entity.physicalName, fields);
+    return this.repository.createContent(entity, { fields, relations });
   }
 
   async update(
