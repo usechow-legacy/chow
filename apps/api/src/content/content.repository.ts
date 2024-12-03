@@ -10,9 +10,15 @@ import { REQUEST } from '@nestjs/core';
 import { type RequestWithProjectAndEntityType } from 'src/common/types';
 import { FieldTypeEnum, getFieldTypeById } from 'src/constants/fieldTypes';
 import { DatabaseService } from 'src/database/database.service';
-import { Entity, getTableName } from 'src/entities/entities/entity.entity';
+import {
+  Entity,
+  EntityEntity,
+  getTableName,
+} from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
 import { Filters, Pagination, Populates, Sorts } from './types/content.types';
+import { Field, FieldEntity } from 'src/fields/entities/field.entity';
+import { Knex } from 'knex';
 
 @Injectable({ scope: Scope.REQUEST })
 export class ContentRepository {
@@ -167,22 +173,65 @@ export class ContentRepository {
     return query;
   }
 
-  async createContent(entity: string, input: Record<string, unknown>) {
+  async createContent(
+    entity: Entity,
+    input: {
+      fields: Record<string, unknown>;
+      relations: Record<string, Array<number>>;
+    },
+  ) {
     const transaction = await this.database.connection.transaction();
 
     const [item] = await transaction
       .withSchema(this.request.project.physical_name)
-      .into(getTableName(entity, this.request.params.entity_type))
-      .insert(input)
+      .into(getTableName(entity.physicalName, this.request.params.entity_type))
+      .insert(input.fields)
       .returning('*');
 
-    // TODO: Handle relations
-    // 1. leggere tutti i campi di tipo relation
-    // 2. fare una query per leggere i metadati di una relazione
-    // 3. inserire il valore nella tabella della relazione
+    const relationFields = entity.fields.filter(
+      (field) => field.type === FieldTypeEnum.RELATION,
+    );
+
+    await Promise.all(
+      relationFields.map(
+        async (field) =>
+          await this.handleCreateRelationContent(
+            transaction,
+            field,
+            input.relations[field.physicalName] as Array<number>,
+            entity.physicalName,
+            item.id,
+          ),
+      ),
+    );
 
     await transaction.commit();
     return item;
+  }
+
+  async handleCreateRelationContent(
+    transaction: Knex,
+    field: Field,
+    value: Array<number>,
+    entity: string,
+    id: number,
+  ) {
+    const relation = await transaction
+      .withSchema(this.request.project.physical_name)
+      .from('relations')
+      .select(
+        'relations.id as id',
+        'relations.relation_table as table',
+        'entities.physical_name as target',
+      )
+      .where({ field: field.id })
+      .join('entities', 'relations.target ', 'entities.id')
+      .first();
+
+    await transaction
+      .withSchema(this.request.project.physical_name)
+      .into(relation.table)
+      .insert(value.map((item) => ({ [entity]: id, [relation.target]: item })));
   }
 
   async updateContent(
