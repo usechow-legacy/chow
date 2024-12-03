@@ -50,8 +50,8 @@ export class EntitiesService {
 
   async update(name: string, input: UpdateEntityDto): Promise<Entity> {
     const data = Object.fromEntries(
-      Object.entries(input).filter(([_, value]) => value !== null),
-    ); // eslint-disable-line @typescript-eslint/no-unused-vars
+      Object.entries(input).filter(([_, value]) => value !== null), // eslint-disable-line @typescript-eslint/no-unused-vars
+    );
     if (Object.keys(data).length === 0) {
       throw new BadRequestException({ message: 'Empty update data', input });
     }
