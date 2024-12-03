@@ -164,110 +164,24 @@ export const fieldSchemas = {
       v.minLength(1, `${config.name} must contain at least one value.`),
     );
   },
-  [FieldTypeEnum.RELATION]: (
-    config: FieldSchemaInput,
-    project: string,
-    connection: Knex,
-  ) => {
-    if (config.relation.relationType === RelationEnum.ONE_TO_ONE) {
-      const schema = v.pipeAsync(
-        v.array(
-          v.number(`${config.name} must be a valid numeric array.`),
-          `${config.name} must be a valid numeric array.`,
-        ),
-        v.excludes(0, 'Selected ID cannot contain 0.'),
-        v.maxLength(1, `${config.name} must contain a single value.`),
-        v.checkAsync(async (value) => {
-          if (!value[0]) {
-            return true;
-          }
-          const found = await connection
-            .withSchema(project)
-            .from(`m_${config.relation.destinationModel}`)
-            .where({ id: value[0] })
-            .first();
-          return !!found;
-        }, `${config.name} selected ID not found in ${config.relation.destinationModel}.`),
-      );
-      if (!config.required) {
-        return v.optionalAsync(schema, []);
-      }
-
-      return v.pipeAsync(
-        schema,
-        v.minLength(1, `${config.name} must contain at least one value.`),
-      );
-    }
-
-    if (config.relation.relationType === RelationEnum.ONE_TO_MANY) {
-      const schema = v.pipeAsync(
-        v.array(
-          v.number(`${config.name} must be a valid numeric array.`),
-          `${config.name} must be a valid numeric array.`,
-        ),
-        v.excludes(0, 'Selected ID cannot contain 0.'),
-        v.maxLength(1, `${config.name} must contain a single value.`),
-        v.checkAsync(async (value) => {
-          if (!value[0]) {
-            return true;
-          }
-          const found = await connection
-            .withSchema(project)
-            .from(`m_${config.relation.destinationModel}`)
-            .where({ id: value[0] })
-            .first();
-          return !!found;
-        }, `${config.name} selected ID not found in ${config.relation.destinationModel}.`),
-      );
-      if (!config.required) {
-        return v.optionalAsync(schema, []);
-      }
-
-      return v.pipeAsync(
-        schema,
-        v.minLength(1, `${config.name} must contain at least one value.`),
-      );
-    }
-
-    if (config.relation.relationType === RelationEnum.MANY_TO_MANY) {
-      const schema = v.pipeAsync(
-        v.array(
-          v.number(`${config.name} must be a valid numeric array.`),
-          `${config.name} must be a valid numeric array.`,
-        ),
-        v.excludes(0, 'Selected ID cannot contain 0.'),
-        v.checkAsync(async (value) => {
-          if (!value || !Array.isArray(value) || value.length === 0) {
-            return true;
-          }
-          const found = await connection
-            .withSchema(project)
-            .from(`m_${config.relation.destinationModel}`)
-            .whereIn('id', value);
-
-          return found.length === value.length;
-        }, `${config.name} selected ID not found in ${config.relation.destinationModel}.`),
-      );
-      if (!config.required) {
-        return v.optionalAsync(schema, []);
-      }
-
-      return v.pipeAsync(
-        schema,
-        v.minLength(1, `${config.name} must contain at least one value.`),
-      );
-    }
-
-    const schema = v.array(
-      v.number(`${config.name} must be a valid numeric array.`),
-      `${config.name} must be a valid numeric array.`,
+  [FieldTypeEnum.RELATION]: (config: FieldSchemaInput) => {
+    const schema = v.pipeAsync(
+      v.array(
+        v.number(`${config.name} must be a valid numeric array.`),
+        `${config.name} must be a valid numeric array.`,
+      ),
+      v.excludes(0, 'Selected ID cannot contain 0.'),
     );
     if (!config.required) {
-      return v.optional(schema, []);
+      return v.optionalAsync(schema, []);
     }
 
-    return schema;
+    return v.pipeAsync(
+      schema,
+      v.minLength(1, `${config.name} must contain at least one value.`),
+    );
   },
+
   [FieldTypeEnum.BOOLEAN]: (config: FieldSchemaInput) => {
     const schema = v.boolean(`${config.name} must be a valid boolean value.`);
     if (!config.required) {
@@ -345,11 +259,11 @@ export const validateAndFormatContent = async (
 ) => {
   const validator = isUpdate
     ? getUpdateContentValidator({
-        connection,
-        project,
-        fields: entity.fields || [],
-        content,
-      })
+      connection,
+      project,
+      fields: entity.fields || [],
+      content,
+    })
     : getContentValidator(project, entity.fields, connection);
   const parsed = await v.safeParseAsync(validator, content);
 
