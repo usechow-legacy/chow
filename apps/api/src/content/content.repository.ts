@@ -20,7 +20,7 @@ export class ContentRepository {
     @Inject(REQUEST)
     private request: RequestWithProjectAndEntityType,
     private readonly database: DatabaseService,
-  ) {}
+  ) { }
 
   async readOne(entity: Entity, id: number) {
     const [item] = await this.database.connection
@@ -177,6 +177,9 @@ export class ContentRepository {
       .returning('*');
 
     // TODO: Handle relations
+    // 1. leggere tutti i campi di tipo relation
+    // 2. fare una query per leggere i metadati di una relazione
+    // 3. inserire il valore nella tabella della relazione
 
     await transaction.commit();
     return item;
@@ -193,19 +196,19 @@ export class ContentRepository {
 
     const [item] = hasFields
       ? await transaction
-          .withSchema(this.request.project.physical_name)
-          .table(
-            getTableName(entity.physicalName, this.request.params.entity_type),
-          )
-          .update(fields)
-          .where({ id })
-          .returning('*')
+        .withSchema(this.request.project.physical_name)
+        .table(
+          getTableName(entity.physicalName, this.request.params.entity_type),
+        )
+        .update(fields)
+        .where({ id })
+        .returning('*')
       : await transaction
-          .withSchema(this.request.project.physical_name)
-          .table(
-            getTableName(entity.physicalName, this.request.params.entity_type),
-          )
-          .where({ id });
+        .withSchema(this.request.project.physical_name)
+        .table(
+          getTableName(entity.physicalName, this.request.params.entity_type),
+        )
+        .where({ id });
 
     if (!item) {
       throw new NotFoundException({
