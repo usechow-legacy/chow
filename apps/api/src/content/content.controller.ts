@@ -62,19 +62,30 @@ export class ContentController {
       });
     }
 
-    return this.contentService.findAll(project, entity, pagination, sorts, populates, filters);
+    return this.contentService.findAll(
+      project,
+      entity,
+      pagination,
+      sorts,
+      populates,
+      filters,
+    );
   }
 
   @Get(':entity/:id')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
-  findOne(@Param('entity') entity: string, @Param('id') id: number) {
+  findOne(
+    @ProjectDecorator() { project }: ProjectDecoratorType,
+    @Param('entity') entity: string,
+    @Param('id') id: number,
+  ) {
     if (!entity) {
       throw new BadRequestException({
         message: 'Entity name must me present in params.',
       });
     }
 
-    return this.contentService.findOne(entity, id);
+    return this.contentService.findOne(project.physical_name, entity, id);
   }
 
   @Post(':entity')

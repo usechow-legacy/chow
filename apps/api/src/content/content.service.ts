@@ -196,82 +196,32 @@ export class ContentService {
     }
   }
 
-  /**
-   * Retrieves a single piece of content for a given model and content id.
-   *
-   * @param project - The project for which the content is being retrieved.
-   * @param modelPhysicalName - The physical name of the model for which the content is being retrieved.
-   * @param contentId - The id of the content to be retrieved.
-   *
-   * @returns The requested content, including any related content.
-   *
-   * @throws BadRequestException - If the model name is not provided or if the content id is not provided.
-   * @throws NotFoundException - If the model is not found or if the content is not found.
-   */
-  async findOne(entityName: string, id: number) {
-    // 3. read relation fields
-    // 4. populate relations
+  async findOne(projectName: string, entityName: string, id: number) {
     const entity = await this.entities.findOne(entityName);
     const complexFields = this._getComplexFields(entity.fields);
 
     const item = await this.repository.readOne(entity, id);
 
-    await Promise.all(
-      complexFields.media.map(async (field) => {
-        const media = await this.mediaService.readMediaByIds(
-          'acme_project',
-          item[field.physicalName],
-        );
+    const mediaPromises = complexFields.media.map(async (field) => {
+      item[field.physicalName] = await this.mediaService.readMediaByIds(
+        projectName,
+        item[field.physicalName],
+      );
+    });
 
-        item[field.physicalName] = media;
-      }),
-    );
+    const relationPromises = complexFields.relation.map(async (field) => {
+      const relation = await this.repository.getRelationMetadata(field.id);
+      item[field.physicalName] = await this.repository.readRelationDataByIds(
+        entity.physicalName,
+        relation.target,
+        relation.table,
+        item.id,
+      );
+    });
 
-    // for (const field of complexFields.media) {
-    //   const media = await this.mediaService.readMediaByIds(
-    //     'acme_project',
-    //     item[field.physicalName],
-    //   );
-    //
-    //   item[field.physicalName] = media;
-    // }
+    await Promise.all([...mediaPromises, ...relationPromises]);
 
     return item;
-
-    // for (const field of model.fields) {
-    //   if (field.type === FieldTypeEnum.MEDIA) {
-    //     // If field is null, skip
-    //     if (requestedContent[field.physical_name] === null) {
-    //       requestedContent[field.physical_name] = [];
-    //       continue;
-    //     }
-    //
-    //     // Loop through the array of media ids and get the media
-    //     requestedContent[field.physical_name] = await Promise.all(
-    //       requestedContent[field.physical_name].map(async (id: number) => {
-    //         return this.mediaService.findOne(this.databaseService.connection, project, id);
-    //       }),
-    //     );
-    //   }
-    //
-    //   if (field.type === FieldTypeEnum.RELATION) {
-    //     // Get the related content
-    //     const relatedContent = await this.databaseService.connection
-    //       .withSchema(project.physical_name)
-    //       .from(field.relation.relation_table)
-    //       .select(`m_${field.relation.destination_model}.*`)
-    //       .join(
-    //         `m_${field.relation.destination_model}`,
-    //         `m_${field.relation.destination_model}.id`,
-    //         `${field.relation.relation_table}.${field.relation.destination_model}`,
-    //       )
-    //       .where({ [model.physical_name]: requestedContent.id });
-    //
-    //     requestedContent[field.physical_name] = relatedContent;
-    //   }
-    // }
-    //
-    //    return requestedContent;
   }
 
   async create(
