@@ -21,7 +21,7 @@ export class ContentRepository {
     @Inject(REQUEST)
     private request: RequestWithProjectAndEntityType,
     private readonly database: DatabaseService,
-  ) { }
+  ) {}
 
   async readOne(entity: Entity, id: number) {
     const [item] = await this.database.connection
@@ -168,40 +168,31 @@ export class ContentRepository {
     return query;
   }
 
-  async createContent(
-    entity: Entity,
-    input: {
-      fields: Record<string, unknown>;
-      relations: Record<string, Array<number>>;
-    },
+  async saveContentPrimitiveData(
+    entity: string,
+    data: Record<string, unknown>,
   ) {
     const transaction = await this.database.connection.transaction();
 
     const [item] = await transaction
       .withSchema(this.request.project.physical_name)
-      .into(getTableName(entity.physicalName, this.request.params.entity_type))
-      .insert(input.fields)
+      .into(getTableName(entity, this.request.params.entity_type))
+      .insert(data)
       .returning('*');
 
-    const relationFields = entity.fields.filter(
-      (field) => field.type === FieldTypeEnum.RELATION,
-    );
+    if (!item) {
+      throw new InternalServerErrorException({
+        message: 'Failed to save content primitive data',
+        input: {
+          entity,
+          data,
+          project: this.request.project,
+          entityType: this.request.params.entity_type,
+        },
+      });
+    }
 
-    await Promise.all(
-      relationFields.map(async (field) => {
-        const relation = await this.getRelationMetadata(field.id);
-        await this.handleCreateRelationContent(
-          transaction,
-          relation,
-          input.relations[field.physicalName] as Array<number>,
-          entity.physicalName,
-          item.id,
-        );
-      }),
-    );
-
-    await transaction.commit();
-    return item;
+    return [transaction, item];
   }
 
   async getRelationMetadata(
@@ -258,19 +249,19 @@ export class ContentRepository {
 
     const [item] = hasFields
       ? await transaction
-        .withSchema(this.request.project.physical_name)
-        .table(
-          getTableName(entity.physicalName, this.request.params.entity_type),
-        )
-        .update(fields)
-        .where({ id })
-        .returning('*')
+          .withSchema(this.request.project.physical_name)
+          .table(
+            getTableName(entity.physicalName, this.request.params.entity_type),
+          )
+          .update(fields)
+          .where({ id })
+          .returning('*')
       : await transaction
-        .withSchema(this.request.project.physical_name)
-        .table(
-          getTableName(entity.physicalName, this.request.params.entity_type),
-        )
-        .where({ id });
+          .withSchema(this.request.project.physical_name)
+          .table(
+            getTableName(entity.physicalName, this.request.params.entity_type),
+          )
+          .where({ id });
 
     if (!item) {
       throw new NotFoundException({

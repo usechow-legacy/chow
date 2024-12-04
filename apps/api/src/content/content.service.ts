@@ -31,7 +31,7 @@ export class ContentService {
     private mediaService: MediaService,
     @InjectPinoLogger(ContentService.name)
     private readonly logger: PinoLogger,
-  ) { }
+  ) {}
 
   async findAllByRelationId(
     project: Project,
@@ -278,7 +278,37 @@ export class ContentService {
       this.databaseService.connection,
     );
 
-    return this.repository.createContent(entity, { fields, relations });
+    const [transaction, savedItem] =
+      await this.repository.saveContentPrimitiveData(
+        entity.physicalName,
+        fields,
+      );
+
+    await Promise.all(
+      Object.entries(relations).map(async ([fieldPhysicalName, value]) => {
+        const field = entity.fields.find(
+          (field) => field.physicalName === fieldPhysicalName,
+        );
+        if (!field) {
+          throw new InternalServerErrorException({
+            message: 'An error occured while reading field metadata',
+          });
+        }
+
+        const relation = await this.repository.getRelationMetadata(field.id);
+        await this.repository.handleCreateRelationContent(
+          transaction,
+          relation,
+          value as Array<number>,
+          entity.physicalName,
+          savedItem.id,
+        );
+      }),
+    );
+
+    await transaction.commit();
+
+    return savedItem;
   }
 
   async update(
