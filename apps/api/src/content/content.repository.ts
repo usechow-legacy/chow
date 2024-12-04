@@ -14,7 +14,6 @@ import { Entity, getTableName } from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
 import { Filters, Pagination, Populates, Sorts } from './types/content.types';
 import { Knex } from 'knex';
-import { table } from 'console';
 
 @Injectable({ scope: Scope.REQUEST })
 export class ContentRepository {

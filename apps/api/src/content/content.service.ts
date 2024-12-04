@@ -20,6 +20,7 @@ import { EntitiesService } from 'src/entities/entities.service';
 import { ContentRepository } from './content.repository';
 import { ConfigService } from '@nestjs/config';
 import { parseInt } from 'lodash';
+import { Field } from 'src/fields/entities/field.entity';
 
 @Injectable()
 export class ContentService {
@@ -208,26 +209,35 @@ export class ContentService {
    * @throws NotFoundException - If the model is not found or if the content is not found.
    */
   async findOne(entityName: string, id: number) {
+    // 3. read relation fields
+    // 4. populate relations
     const entity = await this.entities.findOne(entityName);
+    const complexFields = this._getComplexFields(entity.fields);
 
-    return this.repository.readOne(entity, id);
+    const item = await this.repository.readOne(entity, id);
 
-    //     // Get the model and throw an error if it's not found
-    // if (!modelPhysicalName) throw new BadRequestException(['model id must be present in the header']);
-    // const model = await this.modelsService.findOne(project, modelPhysicalName);
+    await Promise.all(
+      complexFields.media.map(async (field) => {
+        const media = await this.mediaService.readMediaByIds(
+          'acme_project',
+          item[field.physicalName],
+        );
+
+        item[field.physicalName] = media;
+      }),
+    );
+
+    // for (const field of complexFields.media) {
+    //   const media = await this.mediaService.readMediaByIds(
+    //     'acme_project',
+    //     item[field.physicalName],
+    //   );
     //
-    //     // Get the content and throw an error if it's not found
-    // const [requestedContent] = await this.databaseService.connection
-    //   .withSchema(project.physical_name)
-    //   .from(`m_${model.physical_name}`)
-    //   .where({
-    //     id: contentId,
-    //   });
-    // if (!requestedContent) {
-    //       throw new NotFoundException(['content not found']);
+    //   item[field.physicalName] = media;
     // }
-    //
-    //
+
+    return item;
+
     // for (const field of model.fields) {
     //   if (field.type === FieldTypeEnum.MEDIA) {
     //     // If field is null, skip
@@ -448,5 +458,28 @@ export class ContentService {
     // // });
     //
     // return deletedContent;
+  }
+
+  private _getComplexFields(fields: Array<Field>): {
+    media: Array<Field>;
+    relation: Array<Field>;
+  } {
+    return fields.reduce(
+      (acc, current) => {
+        if (current.type === FieldTypeEnum.MEDIA) {
+          return { ...acc, media: [...acc['media'], current] };
+        }
+
+        if (current.type === FieldTypeEnum.RELATION) {
+          return { ...acc, relation: [...acc['relation'], current] };
+        }
+
+        return acc;
+      },
+      {
+        media: [],
+        relation: [],
+      },
+    );
   }
 }
