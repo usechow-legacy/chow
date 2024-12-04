@@ -14,6 +14,7 @@ import { Entity, getTableName } from 'src/entities/entities/entity.entity';
 import { filtersMapping } from './lib/utils';
 import { Filters, Pagination, Populates, Sorts } from './types/content.types';
 import { Knex } from 'knex';
+import { table } from 'console';
 
 @Injectable({ scope: Scope.REQUEST })
 export class ContentRepository {
@@ -222,6 +223,24 @@ export class ContentRepository {
     }
 
     return { id: metadata.id, table: metadata.table, target: metadata.target };
+  }
+
+  async checkIfRelationItemsExists(
+    targetEntityName: string,
+    value: Array<number>,
+  ) {
+    const items = await this.database.connection
+      .withSchema(this.request.project.physical_name)
+      .from(getTableName(targetEntityName, this.request.params.entity_type))
+      .select('id')
+      .whereIn('id', value);
+
+    if (items.length !== value.length) {
+      throw new UnprocessableEntityException({
+        message: `The specified IDs were not found in the ${targetEntityName}`,
+        response: value,
+      });
+    }
   }
 
   async handleCreateRelationContent(
