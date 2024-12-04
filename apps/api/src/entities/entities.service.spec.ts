@@ -5,7 +5,7 @@ import { DatabaseService } from 'src/database/database.service';
 import { ConfigService } from '@nestjs/config';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 
-describe.only('EntitiesService', () => {
+describe('EntitiesService', () => {
   let service: EntitiesService;
   let repository: EntitiesRepository;
   let module: TestingModule;
