@@ -144,7 +144,6 @@ export class ContentService {
         );
       });
     });
-
     await Promise.all(complexFieldsPromises);
 
     const [totalItems] = await this.databaseService.connection
