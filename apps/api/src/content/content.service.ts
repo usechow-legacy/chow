@@ -76,7 +76,7 @@ export class ContentService {
   ) {
     const entity = await this.entities.findOne(entityName);
 
-    let content = await this.repository.readAll(
+    const content = await this.repository.readAll(
       entity,
       pagination,
       sorts,
@@ -110,64 +110,42 @@ export class ContentService {
       hasMore = true;
     }
 
-    // TODO: Relation checks (move to the following loop)
-    // for (const field of entity.fields) {
-    //   if (field.type === FieldTypeEnum.RELATION) {
-    //     for (const contentRow of content) {
-    //       const [relation] = await this.databaseService.connection
-    //         .withSchema(project.physical_name)
-    //         .from('relations')
-    //         .where({ field: field.physicalName });
+    const complexFields = this._getComplexFields(entity.fields);
 
-    //       const relatedContent = await this.databaseService.connection
-    //         .withSchema(project.physical_name)
-    //         .from(relation.relation_table)
-    //         .join(
-    //           `m_${relation.destination_model}`,
-    //           `m_${relation.destination_model}.id`,
-    //           `${relation.relation_table}.${relation.destination_model}`,
-    //         )
-    //         .where({ [`${relation.relation_table}.${modelPhysicalName}`]: contentRow.id })
-    //         .select(`m_${relation.destination_model}.*`);
-    //       contentRow[field.physical_name] = { display_field: relation.display_field, values: relatedContent };
-    //     }
-    //   }
-    // }
-
-    // Populate MEDIA & RELATIONS
-    content = content.map(async (row) => {
-      let newRow = { ...row };
-      await Promise.all(
-        entity.fields.map(async (field) => {
-          if (row[field.physicalName] === null) {
-            newRow = { ...newRow, [field.physicalName]: [] };
-          } else {
-            if (field.type === FieldTypeEnum.MEDIA) {
-              const medias = [];
-              for (const mediaId of row[field.physicalName]) {
-                medias.push(
-                  await this.mediaService.findOne(
-                    this.databaseService.connection,
-                    project,
-                    mediaId,
-                  ),
-                );
-              }
-              newRow = {
-                ...newRow,
-                [field.physicalName]: medias,
-              };
-            } else if (field.type === FieldTypeEnum.RELATION) {
-              if (populates[field.physicalName]) {
-                // TODO: Populate relation
-              }
-            }
-          }
-        }),
-      );
-
-      return newRow;
+    const complexFieldsPromises = [];
+    content.map((item) => {
+      complexFields.media.map(async (field) => {
+        complexFieldsPromises.push(
+          this.mediaService
+            .readMediaByIds(project.physical_name, item[field.physicalName])
+            .then((media) => {
+              item[field.physicalName] = media;
+            }),
+        );
+      });
     });
+
+    content.map((item) => {
+      complexFields.relation.map(async (field) => {
+        complexFieldsPromises.push(
+          this.repository
+            .getRelationMetadata(field.id)
+            .then((relation) => {
+              return this.repository.readRelationDataByIds(
+                entity.physicalName,
+                relation.target,
+                relation.table,
+                item.id,
+              );
+            })
+            .then((value) => {
+              item[field.physicalName] = value;
+            }),
+        );
+      });
+    });
+
+    await Promise.all(complexFieldsPromises);
 
     const [totalItems] = await this.databaseService.connection
       .withSchema(project.physical_name)

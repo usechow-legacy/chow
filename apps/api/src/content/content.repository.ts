@@ -51,7 +51,6 @@ export class ContentRepository {
     sorts: Sorts,
     filters: Filters,
   ) {
-    // TODO: Handle relations
     let query = this.database.connection
       .withSchema(this.request.project.physical_name)
       .from(getTableName(entity.physicalName, this.request.params.entity_type))
