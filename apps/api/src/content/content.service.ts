@@ -296,6 +296,11 @@ export class ContentService {
         }
 
         const relation = await this.repository.getRelationMetadata(field.id);
+        await this.repository.checkIfRelationItemsExists(
+          relation.target,
+          value as Array<number>,
+        );
+
         await this.repository.handleCreateRelationContent(
           transaction,
           relation,
@@ -308,7 +313,7 @@ export class ContentService {
 
     await transaction.commit();
 
-    return savedItem;
+    return { ...savedItem, ...relations };
   }
 
   async update(
