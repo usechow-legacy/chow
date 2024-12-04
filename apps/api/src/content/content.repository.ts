@@ -224,6 +224,24 @@ export class ContentRepository {
     return { id: metadata.id, table: metadata.table, target: metadata.target };
   }
 
+  async readRelationDataByIds(
+    entity: string,
+    target: string,
+    table: string,
+    id: number,
+  ) {
+    return this.database.connection
+      .withSchema(this.request.project.physical_name)
+      .from(getTableName(target, this.request.params.entity_type))
+      .select(`${getTableName(target, this.request.params.entity_type)}.*`)
+      .join(
+        table,
+        `${getTableName(target, this.request.params.entity_type)}.id`,
+        `${table}.${target}`,
+      )
+      .where({ [`${table}.${entity}`]: id });
+  }
+
   async checkIfRelationItemsExists(
     targetEntityName: string,
     value: Array<number>,
