@@ -457,6 +457,9 @@ export class ProjectsService {
       .del()
       .where({ id })
       .returning('*');
+    
+    // remove the project's schema (cascade set to true = delete all remaining project's tables)
+    await this.databaseService.connection.schema.dropSchema(project.physical_name, true);
 
     // removes logo
     const [logo] = await this.databaseService
