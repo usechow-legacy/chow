@@ -5,7 +5,6 @@ import { FieldTypeEnum } from 'src/constants/fieldTypes';
 import { Entity } from 'src/entities/entities/entity.entity';
 import { Field } from 'src/fields/entities/field.entity';
 import { Relation } from 'src/lib/entities/field.entity';
-import RelationEnum from 'src/lib/types/relation.enum';
 import * as v from 'valibot';
 
 type FieldSchemaInput = {
@@ -17,26 +16,26 @@ type FieldSchemaInput = {
 
 export const fieldSchemas = {
   [FieldTypeEnum.TEXT]: (config: FieldSchemaInput) => {
-    const schema = v.pipe(
+    const schema = v.pipeAsync(
       v.string(`${config.name} must be a valid string.`),
       v.nonEmpty(`${config.name} cannot be empty.`),
       v.trim(),
     );
     if (!config.required) {
-      return v.optional(schema, null);
+      return v.nullableAsync(schema);
     }
 
     return schema;
   },
   [FieldTypeEnum.UUID]: (config: FieldSchemaInput) => {
-    const schema = v.pipe(
+    const schema = v.pipeAsync(
       v.string(`${config.name} must be a valid string.`),
       v.trim(),
       v.nonEmpty(`${config.name} cannot be empty.`),
       v.regex(/^(?!-)((?:[a-z0-9]+-?)+)(?<!-)$/),
     );
     if (!config.required) {
-      return v.union([v.literal(''), schema]);
+      return v.unionAsync([v.literal(''), schema]);
     }
 
     return schema;
@@ -44,19 +43,19 @@ export const fieldSchemas = {
   [FieldTypeEnum.FORMATTED_TEXT]: (config: FieldSchemaInput) => {
     const schema = v.any();
     if (!config.required) {
-      return v.optional(schema, null);
+      return v.nullableAsync(schema);
     }
 
     return schema;
   },
   [FieldTypeEnum.EMAIL]: (config: FieldSchemaInput) => {
-    const schema = v.pipe(
+    const schema = v.pipeAsync(
       v.string(`${config.name} must be a valid email address.`),
       v.email(`${config.name} must be a valid email address.`),
       v.trim(),
     );
     if (!config.required) {
-      return v.optional(schema, null);
+      return v.nullableAsync(schema);
     }
 
     return schema;
@@ -64,7 +63,7 @@ export const fieldSchemas = {
   [FieldTypeEnum.NUMBER]: (config: FieldSchemaInput) => {
     const schema = v.number(`${config.name} must be a valid number.`);
     if (!config.required) {
-      return v.optional(schema, null);
+      return v.nullableAsync(schema);
     }
 
     return schema;
@@ -72,32 +71,32 @@ export const fieldSchemas = {
   [FieldTypeEnum.DECIMAL_NUMBER]: (config: FieldSchemaInput) => {
     const schema = v.number(`${config.name} must be a valid number.`);
     if (!config.required) {
-      return v.optional(schema, null);
+      return v.nullableAsync(schema);
     }
 
     return schema;
   },
   [FieldTypeEnum.DATE]: (config: FieldSchemaInput) => {
-    const schema = v.pipe(
+    const schema = v.pipeAsync(
       v.string(`${config.name} must be a valid date.`),
       v.transform((input) => new Date(input)),
       v.date(`${config.name} must be a valid date.`),
     );
 
     if (!config.required) {
-      return v.optional(schema, null);
+      return v.nullableAsync(schema);
     }
 
     return schema;
   },
   [FieldTypeEnum.HIDDEN_TEXT]: (config: FieldSchemaInput) => {
-    const schema = v.pipe(
+    const schema = v.pipeAsync(
       v.string(`${config.name} must be a valid string.`),
       v.nonEmpty(`${config.name} cannot be empty.`),
       v.trim(),
     );
     if (!config.required) {
-      return v.optional(schema, null);
+      return v.nullableAsync(schema);
     }
 
     return schema;
@@ -156,7 +155,7 @@ export const fieldSchemas = {
     );
 
     if (!config.required) {
-      return v.optionalAsync(schema, []);
+      return v.nullableAsync(schema, []);
     }
 
     return v.pipeAsync(
@@ -173,7 +172,7 @@ export const fieldSchemas = {
       v.excludes(0, 'Selected ID cannot contain 0.'),
     );
     if (!config.required) {
-      return v.optionalAsync(schema, []);
+      return v.nullableAsync(schema, []);
     }
 
     return v.pipeAsync(
@@ -185,7 +184,7 @@ export const fieldSchemas = {
   [FieldTypeEnum.BOOLEAN]: (config: FieldSchemaInput) => {
     const schema = v.boolean(`${config.name} must be a valid boolean value.`);
     if (!config.required) {
-      return v.optional(schema, null);
+      return v.nullableAsync(schema);
     }
 
     return schema;
