@@ -5,6 +5,7 @@ import { isEqual } from 'lodash';
 import constants from 'src/constants';
 import { Project } from 'src/projects/entities/project.entity';
 import { executeMigrationsOnSchema } from './migrations.service';
+import path from 'path';
 
 @Injectable()
 export class DatabaseService implements OnModuleInit, OnModuleDestroy {
@@ -33,31 +34,55 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
     // TODO: gestire il risultato di executeMigrationsOnSchema in caso di false (errore durante la migrazione)
     projects.forEach(async (project) => {
-      await executeMigrationsOnSchema(this._connection, project.physical_name);
+      try {
+        const directory = path.join(
+          __dirname,
+          '..',
+          '..',
+          'migrations_projects',
+        );
+
+        await this.connection
+          .withUserParams({ schema: project.physical_name })
+          .schema.createSchemaIfNotExists(project.physical_name);
+
+        await this.connection
+          .withUserParams({ schema: project.physical_name })
+          .migrate.latest({
+            schemaName: project.physical_name,
+            directory,
+            loadExtensions: ['.js'],
+          })
+          .catch((error) => console.log({ error }));
+      } catch (error) {
+        console.log(error);
+      }
     });
   }
 
-  /**
-   * Ends the connection with main database.
-   */
   onModuleDestroy() {
     this._connection.destroy();
   }
 
-  /**
-   * Creates a project database.
-   *
-   * @param databaseName Database name
-   */
-  async createProjectSchema(schemaName: string) {
-    return executeMigrationsOnSchema(this._connection, schemaName);
+  async createProjectSchema(schema: string) {
+    try {
+      const directory = path.join(__dirname, '..', '..', 'migrations_projects');
+      await this.connection
+        .withUserParams({ schema })
+        .schema.createSchemaIfNotExists(schema);
+
+      await this.connection.withUserParams({ schema }).migrate.latest({
+        schemaName: schema,
+        directory,
+        loadExtensions: ['.js'],
+      });
+      return true;
+    } catch (error) {
+      console.log(error);
+      return false;
+    }
   }
 
-  /**
-   * Drops a project database.
-   *
-   * @param databaseName Database name
-   */
   async removeProjectDatabase(id: number) {
     const [project] = await this.connection<Project>(
       constants.database.tables.main.projects,
@@ -75,11 +100,6 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     return true;
   }
 
-  /**
-   * Returns the main database configuration.
-   *
-   * @returns Database configuration for main database.
-   */
   _getMainConfig = (): any => {
     const connectionConfig = {};
 
