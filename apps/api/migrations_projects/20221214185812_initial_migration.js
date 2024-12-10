@@ -1,7 +1,8 @@
-import { Knex } from 'knex';
+exports.default = {
+  async up(knex) {
+    const schemaName = knex.userParams.schema;
+    console.log({ schema: knex.userParams });
 
-export default (schemaName: string) => ({
-  async up(knex: Knex): Promise<void> {
     return knex.schema
       .withSchema(schemaName)
       .createTable('media', (table) => {
@@ -26,7 +27,11 @@ export default (schemaName: string) => ({
         table.string('physical_name', 255).unique().notNullable();
         table.string('description', 255).notNullable();
         table.integer('section_id').unsigned().nullable();
-        table.foreign('section_id').references('id').inTable(`${schemaName}.sections`).onDelete('CASCADE');
+        table
+          .foreign('section_id')
+          .references('id')
+          .inTable(`${schemaName}.sections`)
+          .onDelete('CASCADE');
         table.timestamps(false, true);
       })
       .createTable('model_fields', (table) => {
@@ -36,7 +41,11 @@ export default (schemaName: string) => ({
         table.string('description', 255).notNullable();
         table.integer('type').unsigned().notNullable();
         table.integer('model_id').unsigned().notNullable();
-        table.foreign('model_id').references('id').inTable(`${schemaName}.models`).onDelete('CASCADE');
+        table
+          .foreign('model_id')
+          .references('id')
+          .inTable(`${schemaName}.models`)
+          .onDelete('CASCADE');
         table.string('placeholder', 255);
         table.boolean('required').notNullable().defaultTo(false);
         table.boolean('multiple_values').notNullable().defaultTo(false);
@@ -49,7 +58,11 @@ export default (schemaName: string) => ({
         table.string('physical_name', 255).notNullable().unique();
         table.string('description', 255).notNullable();
         table.integer('section_id').unsigned().notNullable();
-        table.foreign('section_id').references('id').inTable(`${schemaName}.sections`).onDelete('CASCADE');
+        table
+          .foreign('section_id')
+          .references('id')
+          .inTable(`${schemaName}.sections`)
+          .onDelete('CASCADE');
         table.timestamps(false, true);
       })
       .createTable('page_fields', (table) => {
@@ -59,7 +72,11 @@ export default (schemaName: string) => ({
         table.string('description', 255).notNullable();
         table.integer('type').unsigned().notNullable();
         table.integer('page_id').unsigned().notNullable();
-        table.foreign('page_id').references('id').inTable(`${schemaName}.pages`).onDelete('CASCADE');
+        table
+          .foreign('page_id')
+          .references('id')
+          .inTable(`${schemaName}.pages`)
+          .onDelete('CASCADE');
         table.boolean('required').notNullable().defaultTo(false);
         table.timestamps(false, true);
         table.unique(['page_id', 'physical_name']);
@@ -68,7 +85,9 @@ export default (schemaName: string) => ({
         table.string('placeholder', 255);
       });
   },
-  async down(knex: Knex): Promise<void> {
+  async down(knex) {
+    const schemaName = knex.userParams.schema;
+
     return knex.schema
       .withSchema(schemaName)
       .dropTable('media')
@@ -77,4 +96,4 @@ export default (schemaName: string) => ({
       .dropTable('model_fields')
       .dropTable('relations');
   },
-});
+};
