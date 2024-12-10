@@ -14,7 +14,9 @@ import { CreateEntityDto } from './dto/create-entity.dto';
 import { UpdateEntityDto } from './dto/update-entity.dto';
 import { EntitiesService } from './entities.service';
 import { EntityEntity, EntityRaw } from './entities/entity.entity';
+import { EntityTypeGuard } from './guards/entity-type.guard';
 
+@UseGuards(EntityTypeGuard)
 @Controller(':project/entities/:entity_type')
 export class EntitiesController {
   constructor(private readonly entitiesService: EntitiesService) {}

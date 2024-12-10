@@ -19,35 +19,42 @@ import {
   type ProjectDecoratorType,
 } from 'src/utils/project.decorator';
 import { ContentService } from './content.service';
+import { EntityTypeGuard } from 'src/entities/guards/entity-type.guard';
+import { ExcludeEntityType } from 'src/utils/entity.decorator';
 
 @ApiTags('content/:entity_type')
 @ApiHeader({ name: 'x-api-key', description: 'API Key for authentication' })
 @ApiForbiddenResponse({ description: 'Forbidden' })
+@UseGuards(EntityTypeGuard)
 @Controller('content/:entity_type')
 export class ContentController {
   constructor(private readonly contentService: ContentService) {}
 
   @Get('relation/:field')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @ExcludeEntityType('pages')
   findAllByRelationId(
     @ProjectDecorator() { project }: ProjectDecoratorType,
     @Param('field') field: string,
-    @ContentQueryDecorator() { pagination, sorts, filters },
+    @ContentQueryDecorator() { pagination, sorts, populates, filters },
   ) {
     return this.contentService.findAllByRelationId(
       project,
       field,
       pagination,
       sorts,
+      populates,
       filters,
     );
   }
 
   @Get(':entity')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @ExcludeEntityType('pages')
   findAll(
     @Param('entity') entity: string,
-    @ContentQueryDecorator() { pagination, sorts, filters },
+    @ProjectDecorator() { project }: ProjectDecoratorType,
+    @ContentQueryDecorator() { pagination, sorts, populates, filters },
   ) {
     if (!entity) {
       throw new BadRequestException({
@@ -55,23 +62,35 @@ export class ContentController {
       });
     }
 
-    return this.contentService.findAll(entity, pagination, sorts, filters);
+    return this.contentService.findAll(
+      project,
+      entity,
+      pagination,
+      sorts,
+      populates,
+      filters,
+    );
   }
 
   @Get(':entity/:id')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
-  findOne(@Param('entity') entity: string, @Param('id') id: number) {
+  findOne(
+    @ProjectDecorator() { project }: ProjectDecoratorType,
+    @Param('entity') entity: string,
+    @Param('id') id: number,
+  ) {
     if (!entity) {
       throw new BadRequestException({
         message: 'Entity name must me present in params.',
       });
     }
 
-    return this.contentService.findOne(entity, id);
+    return this.contentService.findOne(project.physical_name, entity, id);
   }
 
   @Post(':entity')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @ExcludeEntityType('pages')
   create(
     @ProjectDecorator() { project }: ProjectDecoratorType,
     @Param('entity') entity: string,
@@ -110,6 +129,7 @@ export class ContentController {
 
   @Delete(':entity/:id')
   @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @ExcludeEntityType('pages')
   remove(@Param('entity') entity: string, @Param('id') id: number) {
     return this.contentService.remove(entity, id);
   }

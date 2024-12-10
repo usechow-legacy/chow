@@ -1,90 +1,103 @@
-import {
-  NotFoundException,
-  UnprocessableEntityException,
-} from '@nestjs/common';
+import { NotFoundException } from '@nestjs/common';
 import { Knex } from 'knex';
-import { difference } from 'lodash';
-import { ModelFieldJsonType } from 'src/models/entities';
-import { ContentQueryParams, FilterInput } from '../types/content.types';
+import { FilterInput } from '../types/content.types';
 import RelationEnum from 'src/lib/types/relation.enum';
+import { FieldTypeEnum } from 'src/constants/fieldTypes';
 
-export const filtersMapping = {
-  eq: (input: FilterInput) => input.query.where(input.field, input.value),
-  neq: (input: FilterInput) => input.query.whereNot(input.field, input.value),
-  co: (input: FilterInput) =>
-    input.query.whereILike(input.field, `%${input.value}%`),
-  nco: (input: FilterInput) =>
-    input.query.whereNot(input.field, 'like', `%${input.value}%`),
-  sw: (input: FilterInput) =>
-    input.query.where(input.field, 'like', `${input.value}%`),
-  ew: (input: FilterInput) =>
-    input.query.where(input.field, 'like', `%${input.value}`),
-  ex: (input: FilterInput) =>
-    input.value === 'true'
-      ? input.query.whereNotNull(input.field)
-      : input.query.whereNull(input.field),
-  gt: (input: FilterInput) => input.query.where(input.field, '>', input.value),
-  gte: (input: FilterInput) =>
-    input.query.where(input.field, '>=', input.value),
-  lt: (input: FilterInput) => input.query.where(input.field, '<', input.value),
-  lte: (input: FilterInput) =>
-    input.query.where(input.field, '<=', input.value),
-};
-
-export type BuildQueryInput = {
-  knex: Knex;
-  project: string;
-  model: string;
-  fields: Array<ModelFieldJsonType>;
-  params: ContentQueryParams;
-};
-export const buildQuery = ({
-  knex,
-  project,
-  model,
-  fields,
-  params: { pagination, sorts, filters },
-}: BuildQueryInput) => {
-  let query = knex.withSchema(project).from(`m_${model}`).select('*');
-
-  const differenceFields = difference(
-    sorts.map((sort) => sort.field),
-    [
-      ...fields.map((field) => field.physical_name),
-      'id',
-      'created_at',
-      'updated_at',
+export const filtersMapping: {
+  [key: string]: {
+    action: (input: FilterInput | any) => Knex.QueryBuilder;
+    allowed: FieldTypeEnum[];
+  };
+} = {
+  eq: {
+    action: (input: FilterInput) => input.query.where(input.field, input.value),
+    allowed: [],
+  },
+  neq: {
+    action: (input: FilterInput) =>
+      input.query.whereNot(input.field, input.value),
+    allowed: [],
+  },
+  co: {
+    action: (input: FilterInput) =>
+      input.query.whereILike(input.field, `%${input.value}%`),
+    allowed: [
+      FieldTypeEnum.TEXT,
+      FieldTypeEnum.FORMATTED_TEXT,
+      FieldTypeEnum.EMAIL,
     ],
-  );
-
-  if (differenceFields.length > 0) {
-    throw new UnprocessableEntityException(
-      differenceFields,
-      'Sorting field not found in model fields',
-    );
-  }
-  if (sorts.length > 0) {
-    sorts.forEach((sort) => {
-      query = query.orderBy(sort.field, sort.order.toLowerCase());
-    });
-  } else {
-    query = query.orderBy('id', 'asc');
-  }
-
-  filters.forEach((filter) => {
-    const action = filtersMapping[filter.filter];
-    if (!action) {
-      throw new UnprocessableEntityException([
-        `filter '${filter.filter}' not supported`,
-      ]);
-    }
-
-    action({ query, field: filter.field, value: filter.value });
-  });
-
-  query.offset(pagination.page * pagination.limit).limit(pagination.limit + 1);
-
-  return query;
+  },
+  nco: {
+    action: (input: FilterInput) =>
+      input.query.whereNot(input.field, 'like', `%${input.value}%`),
+    allowed: [
+      FieldTypeEnum.TEXT,
+      FieldTypeEnum.FORMATTED_TEXT,
+      FieldTypeEnum.EMAIL,
+    ],
+  },
+  sw: {
+    action: (input: FilterInput) =>
+      input.query.where(input.field, 'like', `${input.value}%`),
+    allowed: [
+      FieldTypeEnum.TEXT,
+      FieldTypeEnum.FORMATTED_TEXT,
+      FieldTypeEnum.EMAIL,
+    ],
+  },
+  ew: {
+    action: (input: FilterInput) =>
+      input.query.where(input.field, 'like', `%${input.value}`),
+    allowed: [
+      FieldTypeEnum.TEXT,
+      FieldTypeEnum.FORMATTED_TEXT,
+      FieldTypeEnum.EMAIL,
+    ],
+  },
+  ex: {
+    action: (input: FilterInput) =>
+      input.value === 'true'
+        ? input.query.whereNotNull(input.field)
+        : input.query.whereNull(input.field),
+    allowed: [],
+  },
+  gt: {
+    action: (input: FilterInput) =>
+      input.query.where(input.field, '>', input.value),
+    allowed: [
+      FieldTypeEnum.NUMBER,
+      FieldTypeEnum.DECIMAL_NUMBER,
+      FieldTypeEnum.DATE,
+    ],
+  },
+  gte: {
+    action: (input: FilterInput) =>
+      input.query.where(input.field, '>=', input.value),
+    allowed: [
+      FieldTypeEnum.NUMBER,
+      FieldTypeEnum.DECIMAL_NUMBER,
+      FieldTypeEnum.DATE,
+    ],
+  },
+  lt: {
+    action: (input: FilterInput) =>
+      input.query.where(input.field, '<', input.value),
+    allowed: [
+      FieldTypeEnum.NUMBER,
+      FieldTypeEnum.DECIMAL_NUMBER,
+      FieldTypeEnum.DATE,
+    ],
+  },
+  lte: {
+    action: (input: FilterInput) =>
+      input.query.where(input.field, '<=', input.value),
+    allowed: [
+      FieldTypeEnum.NUMBER,
+      FieldTypeEnum.DECIMAL_NUMBER,
+      FieldTypeEnum.DATE,
+    ],
+  },
 };
 
 export const getRelatedContentQuery = async (

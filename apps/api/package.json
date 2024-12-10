@@ -16,7 +16,7 @@
     "test:watch:cov": "infisical run --  jest --verbose --watch --coverage --runInBand --detectOpenHandles",
     "test:cov": "jest --coverage --runInBand --detectOpenHandles",
     "test:seed": "infisical run -- knex seed:run --env test",
-    "test:dev": "jest src/content/content.service.spec.ts --coverage --collectCoverageFrom=\"src/content/content.service.ts\" --runInBand --detectOpenHandles",
+    "test:dev": "jest src/entities/entities.service.spec.ts --coverage --collectCoverageFrom=\"src/entities/entities.service.spec.ts\" --runInBand --detectOpenHandles",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "migrate:up": "infisical run -- knex migrate:up",

@@ -27,6 +27,7 @@ import { MetricsService } from 'src/metrics/metrics.service';
 import { Project } from 'src/projects/entities';
 import { v4 } from 'uuid';
 import { CreateMediaDto, CreateMediaInternalDto, UpdateMediaDto } from './dto';
+import { DatabaseService } from 'src/database/database.service';
 
 @Injectable()
 export class MediaService {
@@ -34,6 +35,7 @@ export class MediaService {
   private s3: S3Client;
 
   constructor(
+    private database: DatabaseService,
     private configService: ConfigService,
     private metricsService: MetricsService,
   ) {
@@ -45,6 +47,36 @@ export class MediaService {
         secretAccessKey: this.configService.get<string>('spaces.key.secret'),
       },
     });
+  }
+
+  async readMediaByIds(
+    project: string,
+    ids: Array<number>,
+  ): Promise<Array<unknown>> {
+    const items = await this.database.connection
+      .withSchema(project)
+      .from('media')
+      .select(
+        'id',
+        'name',
+        'description',
+        'resource_name',
+        'size',
+        'created_at',
+        'updated_at',
+      )
+      .whereIn('id', ids);
+
+    for (const media of items) {
+      media['url'] = await this.getPresignedUrl(
+        new GetObjectCommand({
+          Bucket: this.configService.get<string>('spaces.bucket'),
+          Key: `projects/${project}/media/${media.resource_name}`,
+        }),
+      );
+    }
+
+    return items;
   }
 
   async findAll(connection: Knex, project: Project) {

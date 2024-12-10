@@ -1,5 +1,4 @@
 import { getMedia } from "@/actions/media.actions";
-import { getModelByPhysicalName } from "@/actions/models.actions";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -9,8 +8,9 @@ import ColumnsHiding from "./components/columns-hiding";
 import ContentSheet from "./content/components/content-sheet";
 import ModelSheet from "./components/model-sheet";
 import Pagination from "./components/pagination";
-import { getContent } from "@/actions/content.actions";
 import { getEntityByName } from "@/lib/services/entities.service";
+import { readContent } from "@/lib/services/content.service";
+import { EntityTypesEnum } from "@/lib/types/entity-types";
 
 export default async function Layout({
   children,
@@ -27,7 +27,11 @@ export default async function Layout({
   }
 
   // const content = await getContent(params.project, params.model, 0, 1);
-  const content = { data: { pagination: { total: 20 } } };
+  const content = await readContent({
+    project: params.project,
+    entityType: EntityTypesEnum.MODELS,
+    entity: params.model,
+  });
 
   return (
     <ModelContextProvider value={{ project: params.project, model: entity, models: [], media: media.data || [] }}>
@@ -76,7 +80,7 @@ export default async function Layout({
 
         <div className="overflow-y-auto no-scrollbar border-y border-y-tertiary">{children}</div>
 
-        <Pagination total={content.data.pagination.total} />
+        <Pagination total={content.pagination.total} />
       </div>
     </ModelContextProvider>
   );

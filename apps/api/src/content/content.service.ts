@@ -2,26 +2,33 @@ import {
   Injectable,
   InternalServerErrorException,
   NotFoundException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { FieldTypeEnum } from 'src/constants/fieldTypes';
 import { validateAndFormatContent } from 'src/content/lib/validation';
-import { Filters, Pagination, Sorts } from 'src/content/types/content.types';
+import {
+  Filters,
+  Pagination,
+  Populates,
+  Sorts,
+} from 'src/content/types/content.types';
 import { DatabaseService } from 'src/database/database.service';
 import { MediaService } from 'src/media/media.service';
-import { ModelsService } from 'src/models/models.service';
 import { Project } from 'src/projects/entities';
-import { addRelationItems, getRelationMetadata } from './lib/utils';
 import { EntitiesService } from 'src/entities/entities.service';
 import { ContentRepository } from './content.repository';
+import { ConfigService } from '@nestjs/config';
+import { parseInt } from 'lodash';
+import { Field } from 'src/fields/entities/field.entity';
 
 @Injectable()
 export class ContentService {
   constructor(
+    private readonly configService: ConfigService,
     private databaseService: DatabaseService,
     private readonly repository: ContentRepository,
     private readonly entities: EntitiesService,
-    private modelsService: ModelsService,
     private mediaService: MediaService,
     @InjectPinoLogger(ContentService.name)
     private readonly logger: PinoLogger,
@@ -32,6 +39,7 @@ export class ContentService {
     fieldPhysicalName: string,
     pagination: Pagination,
     sorts: Sorts,
+    populates: Populates,
     filters: Filters,
   ) {
     const [model] = await this.databaseService.connection
@@ -48,186 +56,149 @@ export class ContentService {
         'fieldPhysicalName provided not found in relations',
       ]);
 
-    return this.findAll(model.physical_name, pagination, sorts, filters);
+    return this.findAll(
+      project,
+      model.physical_name,
+      pagination,
+      sorts,
+      populates,
+      filters,
+    );
   }
 
   async findAll(
+    project: Project,
     entityName: string,
     pagination: Pagination,
     sorts: Sorts,
+    populates: Populates,
     filters: Filters,
   ) {
     const entity = await this.entities.findOne(entityName);
-    return this.repository.readAll(entity);
 
-    // const content = await buildQuery({
-    //   knex: this.databaseService.connection,
-    //   project: project.physical_name,
-    //   model: entity.physicalName,
-    //   fields: entity.fields,
-    //   params: { pagination, sorts, filters },
-    // });
-    //
-    // let hasMore = false;
-    // if (content.length > pagination.limit) {
-    //   content.pop();
-    //   hasMore = true;
-    // }
-    //
-    // for (const field of model.fields) {
-    //   if (field.type === FieldTypeEnum.RELATION) {
-    //     for (const contentRow of content) {
-    //       const [relation] = await this.databaseService.connection
-    //         .withSchema(project.physical_name)
-    //         .from('relations')
-    //         .where({ field: field.physical_name });
-    //
-    //       const relatedContent = await this.databaseService.connection
-    //         .withSchema(project.physical_name)
-    //         .from(relation.relation_table)
-    //         .join(
-    //           `m_${relation.destination_model}`,
-    //           `m_${relation.destination_model}.id`,
-    //           `${relation.relation_table}.${relation.destination_model}`,
-    //         )
-    //         .where({ [`${relation.relation_table}.${modelPhysicalName}`]: contentRow.id })
-    //         .select(`m_${relation.destination_model}.*`);
-    //       contentRow[field.physical_name] = { display_field: relation.display_field, values: relatedContent };
-    //     }
-    //   }
-    // }
-    //
-    // content = content.map(async (row) => {
-    //   let newRow = { ...row };
-    //   await Promise.all(
-    //     model.fields.map(async (field) => {
-    //       if (field.type === FieldTypeEnum.MEDIA) {
-    //         if (row[field.physical_name] === null) {
-    //           newRow = { ...newRow, [field.physical_name]: [] };
-    //         } else {
-    //           const medias = await this.databaseService.connection
-    //             .withSchema(project.physical_name)
-    //             .from('media')
-    //             .select('*')
-    //             .whereIn('media.id', row[field.physical_name]);
-    //
-    //           newRow = {
-    //             ...newRow,
-    //             [field.physical_name]: await Promise.all(
-    //               medias.map(async (media) => {
-    //                 const url = await this.mediaService.getPresignedUrl(
-    //                   new GetObjectCommand({
-    //                     Bucket: this.configService.get<string>('spaces.bucket'),
-    //                     Key: `projects/${project.physical_name}/media/${media.resource_name}`,
-    //                   }),
-    //                 );
-    //
-    //                 return { ...media, url };
-    //               }),
-    //             ),
-    //           };
-    //         }
-    //       }
-    //     }),
-    //   );
-    //
-    //   return newRow;
-    // });
-    //
-    // const [totalItems] = await this.databaseService.connection
-    //   .withSchema(project.physical_name)
-    //   .from(`m_${model.physical_name}`)
-    //   .count('id');
-    //
-    // try {
-    //   return {
-    //     data: await Promise.all(content),
-    //     pagination: {
-    //       ...pagination,
-    //       has_more: hasMore,
-    //       total: totalItems.count,
-    //       prev:
-    //         pagination.page > 0
-    //           ? `${this.configService.get('host')}/v1/content?page=${pagination.page - 1}&limit=${pagination.limit}`
-    //           : null,
-    //       next: hasMore
-    //         ? `${this.configService.get('host')}/v1/content?page=${pagination.page + 1}&limit=${pagination.limit}`
-    //         : null,
-    //     },
-    //   };
-    // } catch (error) {
-    //   this.logger.error(error);
-    //   throw new InternalServerErrorException();
-    // }
+    const content = await this.repository.readAll(
+      entity,
+      pagination,
+      sorts,
+      filters,
+    );
+
+    // Checks that every 'populate' filter is applied to a relation
+    populates.forEach((po) => {
+      const field = entity.fields.find(
+        (field) => field.physicalName == po.field,
+      );
+      if (!field) {
+        throw new NotFoundException({
+          message: 'Field not found in entity fields',
+          input: { fields: entity.fields, got: po },
+          response: [`field '${po.field}' not found`],
+        });
+      }
+      if (field.type != FieldTypeEnum.RELATION) {
+        throw new UnprocessableEntityException({
+          message: 'Cannot apply populate on non-relation fields',
+          response: [`'${po.field}' is not a relation field`],
+          input: { filter: { ...po }, field },
+        });
+      }
+    });
+
+    let hasMore = false;
+    if (content.length > pagination.limit) {
+      content.pop();
+      hasMore = true;
+    }
+
+    const complexFields = this._getComplexFields(entity.fields);
+
+    const complexFieldsPromises = [];
+    content.map((item) => {
+      complexFields.media.map(async (field) => {
+        complexFieldsPromises.push(
+          this.mediaService
+            .readMediaByIds(project.physical_name, item[field.physicalName])
+            .then((media) => {
+              item[field.physicalName] = media;
+            }),
+        );
+      });
+    });
+
+    content.map((item) => {
+      complexFields.relation.map(async (field) => {
+        complexFieldsPromises.push(
+          this.repository
+            .getRelationMetadata(field.id)
+            .then((relation) => {
+              return this.repository.readRelationDataByIds(
+                entity.physicalName,
+                relation.target,
+                relation.table,
+                item.id,
+              );
+            })
+            .then((value) => {
+              item[field.physicalName] = value;
+            }),
+        );
+      });
+    });
+    await Promise.all(complexFieldsPromises);
+
+    const [totalItems] = await this.databaseService.connection
+      .withSchema(project.physical_name)
+      .from(`m_${entity.physicalName}`)
+      .count('id');
+
+    try {
+      return {
+        data: await Promise.all(content),
+        pagination: {
+          ...pagination,
+          has_more: hasMore,
+          total: parseInt(totalItems.count),
+          prev:
+            pagination.page > 0
+              ? `${this.configService.get('host')}/v1/content?page=${pagination.page - 1}&limit=${pagination.limit}`
+              : null,
+          next: hasMore
+            ? `${this.configService.get('host')}/v1/content?page=${pagination.page + 1}&limit=${pagination.limit}`
+            : null,
+        },
+      };
+    } catch (error) {
+      this.logger.error(error);
+      throw new InternalServerErrorException();
+    }
   }
 
-  /**
-   * Retrieves a single piece of content for a given model and content id.
-   *
-   * @param project - The project for which the content is being retrieved.
-   * @param modelPhysicalName - The physical name of the model for which the content is being retrieved.
-   * @param contentId - The id of the content to be retrieved.
-   *
-   * @returns The requested content, including any related content.
-   *
-   * @throws BadRequestException - If the model name is not provided or if the content id is not provided.
-   * @throws NotFoundException - If the model is not found or if the content is not found.
-   */
-  async findOne(entityName: string, id: number) {
+  async findOne(projectName: string, entityName: string, id: number) {
     const entity = await this.entities.findOne(entityName);
+    const complexFields = this._getComplexFields(entity.fields);
 
-    return this.repository.readOne(entity, id);
+    const item = await this.repository.readOne(entity, id);
 
-    //     // Get the model and throw an error if it's not found
-    // if (!modelPhysicalName) throw new BadRequestException(['model id must be present in the header']);
-    // const model = await this.modelsService.findOne(project, modelPhysicalName);
-    //
-    //     // Get the content and throw an error if it's not found
-    // const [requestedContent] = await this.databaseService.connection
-    //   .withSchema(project.physical_name)
-    //   .from(`m_${model.physical_name}`)
-    //   .where({
-    //     id: contentId,
-    //   });
-    // if (!requestedContent) {
-    //       throw new NotFoundException(['content not found']);
-    // }
-    //
-    //
-    // for (const field of model.fields) {
-    //   if (field.type === FieldTypeEnum.MEDIA) {
-    //     // If field is null, skip
-    //     if (requestedContent[field.physical_name] === null) {
-    //       requestedContent[field.physical_name] = [];
-    //       continue;
-    //     }
-    //
-    //     // Loop through the array of media ids and get the media
-    //     requestedContent[field.physical_name] = await Promise.all(
-    //       requestedContent[field.physical_name].map(async (id: number) => {
-    //         return this.mediaService.findOne(this.databaseService.connection, project, id);
-    //       }),
-    //     );
-    //   }
-    //
-    //   if (field.type === FieldTypeEnum.RELATION) {
-    //     // Get the related content
-    //     const relatedContent = await this.databaseService.connection
-    //       .withSchema(project.physical_name)
-    //       .from(field.relation.relation_table)
-    //       .select(`m_${field.relation.destination_model}.*`)
-    //       .join(
-    //         `m_${field.relation.destination_model}`,
-    //         `m_${field.relation.destination_model}.id`,
-    //         `${field.relation.relation_table}.${field.relation.destination_model}`,
-    //       )
-    //       .where({ [model.physical_name]: requestedContent.id });
-    //
-    //     requestedContent[field.physical_name] = relatedContent;
-    //   }
-    // }
-    //
-    //    return requestedContent;
+    const mediaPromises = complexFields.media.map(async (field) => {
+      item[field.physicalName] = await this.mediaService.readMediaByIds(
+        projectName,
+        item[field.physicalName],
+      );
+    });
+
+    const relationPromises = complexFields.relation.map(async (field) => {
+      const relation = await this.repository.getRelationMetadata(field.id);
+      item[field.physicalName] = await this.repository.readRelationDataByIds(
+        entity.physicalName,
+        relation.target,
+        relation.table,
+        item.id,
+      );
+    });
+
+    await Promise.all([...mediaPromises, ...relationPromises]);
+
+    return item;
   }
 
   async create(
@@ -237,14 +208,49 @@ export class ContentService {
   ) {
     const entity = await this.entities.findOne(entityName);
 
-    const { fields } = await validateAndFormatContent(
+    const { fields, relations } = await validateAndFormatContent(
       project.physical_name,
       entity,
       createContentDto,
       this.databaseService.connection,
     );
 
-    return this.repository.createContent(entity.physicalName, fields);
+    const [transaction, savedItem] =
+      await this.repository.saveContentPrimitiveData(
+        entity.physicalName,
+        fields,
+      );
+
+    await Promise.all(
+      Object.entries(relations).map(async ([fieldPhysicalName, value]) => {
+        const field = entity.fields.find(
+          (field) => field.physicalName === fieldPhysicalName,
+        );
+        if (!field) {
+          throw new InternalServerErrorException({
+            message: 'An error occured while reading field metadata',
+          });
+        }
+
+        const relation = await this.repository.getRelationMetadata(field.id);
+        await this.repository.checkIfRelationItemsExists(
+          relation.target,
+          value as Array<number>,
+        );
+
+        await this.repository.handleCreateRelationContent(
+          transaction,
+          relation,
+          value as Array<number>,
+          entity.physicalName,
+          savedItem.id,
+        );
+      }),
+    );
+
+    await transaction.commit();
+
+    return { ...savedItem, ...relations };
   }
 
   async update(
@@ -379,5 +385,28 @@ export class ContentService {
     // // });
     //
     // return deletedContent;
+  }
+
+  private _getComplexFields(fields: Array<Field>): {
+    media: Array<Field>;
+    relation: Array<Field>;
+  } {
+    return fields.reduce(
+      (acc, current) => {
+        if (current.type === FieldTypeEnum.MEDIA) {
+          return { ...acc, media: [...acc['media'], current] };
+        }
+
+        if (current.type === FieldTypeEnum.RELATION) {
+          return { ...acc, relation: [...acc['relation'], current] };
+        }
+
+        return acc;
+      },
+      {
+        media: [],
+        relation: [],
+      },
+    );
   }
 }
