@@ -1,8 +1,6 @@
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
-exports.up = async (knex) => {
+import { Knex } from 'knex';
+
+export async function up(knex: Knex): Promise<void> {
   const schemaName = knex.userParams.schema;
 
   return knex.schema
@@ -82,9 +80,9 @@ exports.up = async (knex) => {
 
       table.timestamps(false, true);
     });
-};
+}
 
-exports.down = async (knex) => {
+export async function down(knex: Knex): Promise<void> {
   const schemaName = knex.userParams.schema;
 
   return knex.schema
@@ -99,4 +97,4 @@ exports.down = async (knex) => {
       table.dropColumn('source');
       table.dropColumn('target');
     });
-};
+}
