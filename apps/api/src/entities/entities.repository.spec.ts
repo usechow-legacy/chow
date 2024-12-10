@@ -4,6 +4,7 @@ import { EntitiesRepository } from './entities.repository';
 import { DatabaseService } from 'src/database/database.service';
 import { ConfigService } from '@nestjs/config';
 import { Knex, knex } from 'knex';
+import { REQUEST } from '@nestjs/core';
 
 describe('EntitiesRepository', () => {
   let container: StartedTestContainer;
@@ -34,6 +35,14 @@ describe('EntitiesRepository', () => {
     });
 
     await database.migrate.latest();
+    await database.schema.createSchemaIfNotExists('test_schema');
+    // await executeMigrationsOnSchema(database, 'test_schema');
+    // console.log(
+    //   await database
+    //     .from('information_schema.tables')
+    //     .select('table_name')
+    //     .where({ table_schema: 'test_schema' }),
+    // );
   });
 
   afterAll(async () => {
@@ -43,13 +52,39 @@ describe('EntitiesRepository', () => {
 
   beforeEach(async () => {
     const module = await Test.createTestingModule({
-      providers: [EntitiesRepository, DatabaseService, ConfigService],
-    }).compile();
+      providers: [
+        EntitiesRepository,
+        {
+          provide: REQUEST,
+          useValue: {
+            project: { physical_name: 'test' },
+            params: { entity_type: 'models' },
+          },
+        },
+        DatabaseService,
+        ConfigService,
+      ],
+    })
+      .overrideProvider(DatabaseService)
+      .useValue({
+        get connection() {
+          console.log('connection called');
+          return database;
+        },
+      })
+      .compile();
 
     repository = await module.resolve<EntitiesRepository>(EntitiesRepository);
   });
 
   it('should be defined', async () => {
     expect(repository).toBeDefined();
+  });
+
+  describe('readEntityByPhysicalName', () => {
+    it('should return an entity', async () => {
+      const entity = await repository.readEntityByPhysicalName('test_entity');
+      console.log(entity);
+    });
   });
 });
