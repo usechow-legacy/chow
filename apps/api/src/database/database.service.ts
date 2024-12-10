@@ -1,17 +1,21 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  OnModuleDestroy,
+  OnModuleInit,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import knex, { Knex } from 'knex';
 import { isEqual } from 'lodash';
 import constants from 'src/constants';
 import { Project } from 'src/projects/entities/project.entity';
-import { executeMigrationsOnSchema } from './migrations.service';
 import path from 'path';
 
 @Injectable()
 export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   private _connection: Knex;
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(private readonly configService: ConfigService) { }
 
   get connection(): Knex {
     return this._connection;
@@ -32,31 +36,8 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       constants.database.tables.main.projects,
     ).select('*');
 
-    // TODO: gestire il risultato di executeMigrationsOnSchema in caso di false (errore durante la migrazione)
     projects.forEach(async (project) => {
-      try {
-        const directory = path.join(
-          __dirname,
-          '..',
-          '..',
-          'migrations_projects',
-        );
-
-        await this.connection
-          .withUserParams({ schema: project.physical_name })
-          .schema.createSchemaIfNotExists(project.physical_name);
-
-        await this.connection
-          .withUserParams({ schema: project.physical_name })
-          .migrate.latest({
-            schemaName: project.physical_name,
-            directory,
-            loadExtensions: ['.js'],
-          })
-          .catch((error) => console.log({ error }));
-      } catch (error) {
-        console.log(error);
-      }
+      await this.createProjectSchema(project.physical_name);
     });
   }
 
@@ -76,10 +57,17 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         directory,
         loadExtensions: ['.js'],
       });
+
       return true;
     } catch (error) {
-      console.log(error);
-      return false;
+      throw new InternalServerErrorException({
+        message: 'Error while creating schema',
+        input: { schema },
+        error: {
+          message: error.message,
+          stack: error.stack,
+        },
+      });
     }
   }
 
