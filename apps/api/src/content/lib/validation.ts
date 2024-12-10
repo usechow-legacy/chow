@@ -22,7 +22,7 @@ export const fieldSchemas = {
       v.trim(),
     );
     if (!config.required) {
-      return v.nullableAsync(schema);
+      return v.nullishAsync(schema);
     }
 
     return schema;
@@ -43,7 +43,7 @@ export const fieldSchemas = {
   [FieldTypeEnum.FORMATTED_TEXT]: (config: FieldSchemaInput) => {
     const schema = v.any();
     if (!config.required) {
-      return v.nullableAsync(schema);
+      return v.nullishAsync(schema);
     }
 
     return schema;
@@ -55,7 +55,7 @@ export const fieldSchemas = {
       v.trim(),
     );
     if (!config.required) {
-      return v.nullableAsync(schema);
+      return v.nullishAsync(schema);
     }
 
     return schema;
@@ -63,7 +63,7 @@ export const fieldSchemas = {
   [FieldTypeEnum.NUMBER]: (config: FieldSchemaInput) => {
     const schema = v.number(`${config.name} must be a valid number.`);
     if (!config.required) {
-      return v.nullableAsync(schema);
+      return v.nullishAsync(schema);
     }
 
     return schema;
@@ -71,7 +71,7 @@ export const fieldSchemas = {
   [FieldTypeEnum.DECIMAL_NUMBER]: (config: FieldSchemaInput) => {
     const schema = v.number(`${config.name} must be a valid number.`);
     if (!config.required) {
-      return v.nullableAsync(schema);
+      return v.nullishAsync(schema);
     }
 
     return schema;
@@ -84,7 +84,7 @@ export const fieldSchemas = {
     );
 
     if (!config.required) {
-      return v.nullableAsync(schema);
+      return v.nullishAsync(schema);
     }
 
     return schema;
@@ -96,7 +96,7 @@ export const fieldSchemas = {
       v.trim(),
     );
     if (!config.required) {
-      return v.nullableAsync(schema);
+      return v.nullishAsync(schema);
     }
 
     return schema;
@@ -155,7 +155,7 @@ export const fieldSchemas = {
     );
 
     if (!config.required) {
-      return v.nullableAsync(schema, []);
+      return v.nullishAsync(schema, []);
     }
 
     return v.pipeAsync(
@@ -172,7 +172,7 @@ export const fieldSchemas = {
       v.excludes(0, 'Selected ID cannot contain 0.'),
     );
     if (!config.required) {
-      return v.nullableAsync(schema, []);
+      return v.nullishAsync(schema, []);
     }
 
     return v.pipeAsync(
@@ -184,7 +184,7 @@ export const fieldSchemas = {
   [FieldTypeEnum.BOOLEAN]: (config: FieldSchemaInput) => {
     const schema = v.boolean(`${config.name} must be a valid boolean value.`);
     if (!config.required) {
-      return v.nullableAsync(schema);
+      return v.nullishAsync(schema);
     }
 
     return schema;
