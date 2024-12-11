@@ -3,6 +3,8 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { DatabaseService } from './database.service';
 import { GenericContainer, StartedTestContainer } from 'testcontainers';
 import knex, { Knex } from 'knex';
+import { Connection } from './connection';
+import path from 'path';
 
 describe('DatabaseService', () => {
   let container: StartedTestContainer;
@@ -31,6 +33,9 @@ describe('DatabaseService', () => {
         extension: 'ts',
       },
     });
+
+    await database.migrate.latest();
+    await database.seed.run();
   });
 
   afterAll(async () => {
@@ -40,8 +45,15 @@ describe('DatabaseService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [DatabaseService, ConfigService],
-    }).compile();
+      providers: [Connection, DatabaseService, ConfigService],
+    })
+      .overrideProvider(Connection)
+      .useValue({
+        get connection() {
+          return database;
+        },
+      })
+      .compile();
 
     service = module.get<DatabaseService>(DatabaseService);
   });
@@ -50,10 +62,12 @@ describe('DatabaseService', () => {
     expect(service).toBeDefined();
   });
 
-  // describe('createProjectSchema', () => {
-  //   it('should check if path.join is called correctly', async () => {
-  //     path.join = jest.fn();
-  //     await service.createProjectSchema('test');
-  //   });
-  // });
+  describe('createProjectSchema', () => {
+    it('should check if path.join is called correctly', async () => {
+      const pathJoinSpy = jest.spyOn(path, 'join');
+      await service.createProjectSchema('test');
+      expect(pathJoinSpy).toBeCalled();
+      expect(pathJoinSpy).toHaveBeenCalledWith('');
+    });
+  });
 });

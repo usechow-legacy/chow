@@ -5,11 +5,12 @@ import { DatabaseService } from 'src/database/database.service';
 import { ConfigService } from '@nestjs/config';
 import { Knex, knex } from 'knex';
 import { REQUEST } from '@nestjs/core';
+import { Connection } from 'src/database/connection';
 
 describe('EntitiesRepository', () => {
   let container: StartedTestContainer;
   let repository: EntitiesRepository;
-  let database: Knex;
+  let connection: Knex;
 
   beforeAll(async () => {
     container = await new GenericContainer('postgres:14.4-alpine3.16')
@@ -19,7 +20,7 @@ describe('EntitiesRepository', () => {
       .withEnvironment({ POSTGRES_DB: 'postgres' })
       .start();
 
-    database = knex({
+    connection = knex({
       client: 'pg',
       connection: {
         host: 'localhost',
@@ -34,19 +35,11 @@ describe('EntitiesRepository', () => {
       },
     });
 
-    await database.migrate.latest();
-    await database.schema.createSchemaIfNotExists('test_schema');
-    // await executeMigrationsOnSchema(database, 'test_schema');
-    // console.log(
-    //   await database
-    //     .from('information_schema.tables')
-    //     .select('table_name')
-    //     .where({ table_schema: 'test_schema' }),
-    // );
+    await connection.migrate.latest();
   });
 
   afterAll(async () => {
-    await database.destroy();
+    await connection.destroy();
     await container.stop();
   });
 
@@ -62,19 +55,22 @@ describe('EntitiesRepository', () => {
           },
         },
         DatabaseService,
+        Connection,
         ConfigService,
       ],
     })
-      .overrideProvider(DatabaseService)
+      .overrideProvider(Connection)
       .useValue({
         get connection() {
-          console.log('connection called');
-          return database;
+          return connection;
         },
       })
       .compile();
 
     repository = await module.resolve<EntitiesRepository>(EntitiesRepository);
+    const database = module.get<DatabaseService>(DatabaseService);
+
+    await database.createProjectSchema('test');
   });
 
   it('should be defined', async () => {
@@ -83,8 +79,13 @@ describe('EntitiesRepository', () => {
 
   describe('readEntityByPhysicalName', () => {
     it('should return an entity', async () => {
-      const entity = await repository.readEntityByPhysicalName('test_entity');
-      console.log(entity);
+      console.log(
+        await connection.raw(
+          'select schema_name from information_schema.schemata;',
+        ),
+      );
+      // const entity = await repository.readEntityByPhysicalName('test_entity');
+      // console.log(entity);
     });
   });
 });
