@@ -1,16 +1,21 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  OnModuleDestroy,
+  OnModuleInit,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import knex, { Knex } from 'knex';
 import { isEqual } from 'lodash';
 import constants from 'src/constants';
 import { Project } from 'src/projects/entities/project.entity';
-import { executeMigrationsOnSchema } from './migrations.service';
+import path from 'path';
 
 @Injectable()
 export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   private _connection: Knex;
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(private readonly configService: ConfigService) { }
 
   get connection(): Knex {
     return this._connection;
@@ -31,33 +36,41 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       constants.database.tables.main.projects,
     ).select('*');
 
-    // TODO: gestire il risultato di executeMigrationsOnSchema in caso di false (errore durante la migrazione)
     projects.forEach(async (project) => {
-      await executeMigrationsOnSchema(this._connection, project.physical_name);
+      await this.createProjectSchema(project.physical_name);
     });
   }
 
-  /**
-   * Ends the connection with main database.
-   */
   onModuleDestroy() {
     this._connection.destroy();
   }
 
-  /**
-   * Creates a project database.
-   *
-   * @param databaseName Database name
-   */
-  async createProjectSchema(schemaName: string) {
-    return executeMigrationsOnSchema(this._connection, schemaName);
+  async createProjectSchema(schema: string) {
+    try {
+      const directory = path.join(__dirname, '..', '..', 'migrations_projects');
+      await this.connection
+        .withUserParams({ schema })
+        .schema.createSchemaIfNotExists(schema);
+
+      await this.connection.withUserParams({ schema }).migrate.latest({
+        schemaName: schema,
+        directory,
+        loadExtensions: ['.js'],
+      });
+
+      return true;
+    } catch (error) {
+      throw new InternalServerErrorException({
+        message: 'Error while creating schema',
+        input: { schema },
+        error: {
+          message: error.message,
+          stack: error.stack,
+        },
+      });
+    }
   }
 
-  /**
-   * Drops a project database.
-   *
-   * @param databaseName Database name
-   */
   async removeProjectDatabase(id: number) {
     const [project] = await this.connection<Project>(
       constants.database.tables.main.projects,
@@ -75,11 +88,6 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     return true;
   }
 
-  /**
-   * Returns the main database configuration.
-   *
-   * @returns Database configuration for main database.
-   */
   _getMainConfig = (): any => {
     const connectionConfig = {};
 
