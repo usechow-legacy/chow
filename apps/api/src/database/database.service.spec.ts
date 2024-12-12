@@ -80,7 +80,7 @@ describe('DatabaseService', () => {
       await service.createProjectSchema(testSchema);
       expect(pathJoinSpy).toBeCalled();
       expect(pathJoinSpy).toHaveBeenCalledWith(
-        '/Users/Mandeep/dev/usechow/chow/apps/api/src/database',
+        __dirname,
         '..',
         '..',
         'migrations_projects',
