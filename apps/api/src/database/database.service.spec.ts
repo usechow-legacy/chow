@@ -1,47 +1,13 @@
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 import { DatabaseService } from './database.service';
-import { GenericContainer, StartedTestContainer } from 'testcontainers';
-import knex, { Knex } from 'knex';
 import { Connection } from './connection';
 import path from 'path';
+import { connection } from 'test/global';
 
 describe('DatabaseService', () => {
-  let container: StartedTestContainer;
+  const testSchema = 'test';
   let service: DatabaseService;
-  let database: Knex;
-
-  beforeAll(async () => {
-    container = await new GenericContainer('postgres:14.4-alpine3.16')
-      .withExposedPorts(5432)
-      .withEnvironment({ POSTGRES_USER: 'test' })
-      .withEnvironment({ POSTGRES_PASSWORD: 'test' })
-      .withEnvironment({ POSTGRES_DB: 'postgres' })
-      .start();
-
-    database = knex({
-      client: 'pg',
-      connection: {
-        host: 'localhost',
-        port: container.getMappedPort(5432),
-        user: 'test',
-        password: 'test',
-        database: 'postgres',
-      },
-      pool: { min: 0, max: 7 },
-      migrations: {
-        extension: 'ts',
-      },
-    });
-
-    await database.migrate.latest();
-    await database.seed.run();
-  });
-
-  afterAll(async () => {
-    await database.destroy();
-    await container.stop();
-  });
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -50,7 +16,7 @@ describe('DatabaseService', () => {
       .overrideProvider(Connection)
       .useValue({
         get connection() {
-          return database;
+          return connection;
         },
       })
       .compile();
@@ -63,11 +29,62 @@ describe('DatabaseService', () => {
   });
 
   describe('createProjectSchema', () => {
+    it('should create schema correctly', async () => {
+      expect(
+        await connection
+          .from('information_schema.schemata')
+          .select('schema_name as schema')
+          .where('schema_name', testSchema)
+          .first(),
+      ).toBeUndefined();
+
+      await service.createProjectSchema(testSchema);
+
+      expect(
+        await connection
+          .from('information_schema.schemata')
+          .select('schema_name as schema')
+          .where('schema_name', testSchema)
+          .first(),
+      ).toEqual({ schema: testSchema });
+    });
+
+    it('should check if all tables are created successfully', async () => {
+      await service.createProjectSchema(testSchema);
+      const tables = await connection
+        .from('information_schema.tables')
+        .select('table_name as table')
+        .where('table_schema', testSchema);
+
+      expect(tables).toHaveLength(11);
+      expect(tables.map((item) => item.table).sort()).toEqual(
+        [
+          'knex_migrations',
+          'knex_migrations_lock',
+          'media',
+          'models',
+          'model_fields',
+          'pages',
+          'page_fields',
+          'entities',
+          'fields',
+          'sections',
+          'relations',
+        ].sort(),
+      );
+    });
+
     it('should check if path.join is called correctly', async () => {
       const pathJoinSpy = jest.spyOn(path, 'join');
-      await service.createProjectSchema('test');
+
+      await service.createProjectSchema(testSchema);
       expect(pathJoinSpy).toBeCalled();
-      expect(pathJoinSpy).toHaveBeenCalledWith('');
+      expect(pathJoinSpy).toHaveBeenCalledWith(
+        '/Users/Mandeep/dev/usechow/chow/apps/api/src/database',
+        '..',
+        '..',
+        'migrations_projects',
+      );
     });
   });
 });

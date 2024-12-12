@@ -30,7 +30,6 @@ export class DatabaseService implements OnApplicationBootstrap {
   async createProjectSchema(schema: string) {
     try {
       const directory = path.join(__dirname, '..', '..', 'migrations_projects');
-      console.log({ directory });
       await this.connection
         .withUserParams({ schema })
         .schema.createSchemaIfNotExists(schema);
