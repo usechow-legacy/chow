@@ -79,11 +79,6 @@ describe('EntitiesRepository', () => {
 
   describe('readEntityByPhysicalName', () => {
     it('should return an entity', async () => {
-      console.log(
-        await connection.raw(
-          'select schema_name from information_schema.schemata;',
-        ),
-      );
       // const entity = await repository.readEntityByPhysicalName('test_entity');
       // console.log(entity);
     });
