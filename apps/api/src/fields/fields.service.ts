@@ -29,6 +29,10 @@ export class FieldsService {
       });
     }
 
+    input = Object.fromEntries(
+      Object.entries(input).filter(([key, value]) => (value !== undefined && (key != "source_field" || typeof value !== "object")))
+    ) as CreateFieldDto;
+
     return this.repository.createField(entity, input);
   }
 
