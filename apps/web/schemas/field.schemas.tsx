@@ -42,6 +42,7 @@ export const createFieldSchema = v.object({
   placeholder: PlaceholderSchema,
   required: v.boolean(),
   multipleValues: v.boolean("Is multiple must be a boolean."),
+  isDecimal: v.optional(v.boolean()),
   sourceField: v.optional(v.unknown(), v.transform(Number)),
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;
