@@ -244,7 +244,7 @@ export class FieldsRepository {
       }
 
       case FieldTypeEnum.DECIMAL_NUMBER: {
-        return table.decimal(meta.physical_name, 128, 64);
+        return table.decimal(meta.physical_name, 128, 64).defaultTo(0);
       }
 
       case FieldTypeEnum.BOOLEAN: {
