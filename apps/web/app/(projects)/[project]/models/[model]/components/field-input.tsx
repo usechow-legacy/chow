@@ -118,7 +118,7 @@ export default function FieldInput({
                 {current.logicalName} {current.required && <span className="text-dark-gray">*</span>}
               </FormLabel>
               <FormControl>
-                <Input placeholder={current.placeholder || current.logicalName} {...field} type="number" />
+                <Input placeholder={current.placeholder || current.logicalName} {...field} value={current.type == FieldType.DECIMAL_NUMBER ? Number.parseFloat(field.value as string) : field.value} type="number" />
               </FormControl>
               <FormMessage />
             </FormItem>
