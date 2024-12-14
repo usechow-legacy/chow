@@ -75,7 +75,7 @@ export const fieldSchemas = {
       v.string(`${config.name} must be a valid number.`),
       v.check((value) => !isNaN(parseInt(value)), `${config.name} must be a valid number.`),
       v.nonEmpty(`${config.name} cannot be empty.`),
-      v.transform((value) => parseInt(value)),
+      v.transform((value) => parseFloat(value)),
     );
     if (!config.required) {
       return v.union([v.literal(0), schema]);

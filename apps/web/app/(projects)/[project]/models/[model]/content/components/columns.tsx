@@ -70,7 +70,7 @@ const getCellValue = (row: Row<unknown>, field: Field) => {
     }
 
     case FieldType.DECIMAL_NUMBER: {
-      return <p>{Number.parseFloat(value as string).toFixed(2)}</p>;
+      return <p>{Number.parseFloat(value as string)}</p>;
     }
 
     case FieldType.DATE: {
