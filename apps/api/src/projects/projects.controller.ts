@@ -127,4 +127,14 @@ export class ProjectsController {
   getAdmins(@Param('projectPhysicalName') projectPhysicalName: string) {
     return this.projectsService.findAdmins(projectPhysicalName);
   }
+
+  @Delete(':projectPhysicalName/admins/:id')
+  @UseGuards(AtGuard, ProjectsAuthorizationGuard)
+  @CheckAbilities({ action: Action.ReadOne, subject: Project })
+  removeAdmin(
+    @Param('projectPhysicalName') projectPhysicalName: string,
+    @Param('id') adminId: number,
+  ) {
+    return this.projectsService.removeAdmin(projectPhysicalName, adminId);
+  }
 }

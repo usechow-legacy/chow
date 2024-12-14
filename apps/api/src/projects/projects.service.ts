@@ -6,6 +6,7 @@ import {
   Injectable,
   InternalServerErrorException,
   NotFoundException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectPinoLogger, type PinoLogger } from 'nestjs-pino';
@@ -457,9 +458,12 @@ export class ProjectsService {
       .del()
       .where({ id })
       .returning('*');
-    
+
     // remove the project's schema (cascade set to true = delete all remaining project's tables)
-    await this.databaseService.connection.schema.dropSchema(project.physical_name, true);
+    await this.databaseService.connection.schema.dropSchema(
+      project.physical_name,
+      true,
+    );
 
     // removes logo
     const [logo] = await this.databaseService
@@ -602,5 +606,32 @@ export class ProjectsService {
       .where('project_admins.project_id', project.id);
 
     return admins;
+  }
+
+  async removeAdmin(projectPhysicalName: string, adminId: number) {
+    const admins = await this.findAdmins(projectPhysicalName);
+
+    if (admins.length == 1)
+      throw new UnprocessableEntityException([
+        'project has 1 admin only. Delete project instead',
+      ]);
+
+    const admin2remove = admins.find((admin) => admin.id == adminId);
+
+    if (!admin2remove)
+      throw new NotFoundException([
+        'admin with provided id not found in project admins',
+      ]);
+
+    const [project] = await this.databaseService
+      .connection<Project>(constants.database.tables.main.projects)
+      .where({ physical_name: projectPhysicalName });
+
+    await this.databaseService
+      .connection(constants.database.tables.main.project_admins)
+      .del()
+      .where({ project_id: project.id, admin_id: admin2remove.id });
+
+    return admin2remove;
   }
 }
