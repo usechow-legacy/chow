@@ -1,48 +1,30 @@
 import {
   Injectable,
   InternalServerErrorException,
-  OnModuleDestroy,
-  OnModuleInit,
+  OnApplicationBootstrap,
 } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import knex, { Knex } from 'knex';
-import { isEqual } from 'lodash';
+import { Knex } from 'knex';
 import constants from 'src/constants';
 import { Project } from 'src/projects/entities/project.entity';
 import path from 'path';
+import { Connection } from './connection';
 
 @Injectable()
-export class DatabaseService implements OnModuleInit, OnModuleDestroy {
-  private _connection: Knex;
-
-  constructor(private readonly configService: ConfigService) { }
+export class DatabaseService implements OnApplicationBootstrap {
+  constructor(private readonly database: Connection) { }
 
   get connection(): Knex {
-    return this._connection;
+    return this.database.connection;
   }
 
-  /**
-   * Start the connection with main and apply all migrations.
-   */
-  async onModuleInit() {
-    this._connection = knex({
-      client: 'pg',
-      connection: this._getMainConfig(),
-
-      pool: { min: 0, max: 7 },
-    });
-
-    const projects: Project[] = await this._connection(
-      constants.database.tables.main.projects,
-    ).select('*');
+  async onApplicationBootstrap() {
+    const projects: Project[] = await this.database
+      .connection(constants.database.tables.main.projects)
+      .select('*');
 
     projects.forEach(async (project) => {
       await this.createProjectSchema(project.physical_name);
     });
-  }
-
-  onModuleDestroy() {
-    this._connection.destroy();
   }
 
   async createProjectSchema(schema: string) {
@@ -55,13 +37,13 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       await this.connection.withUserParams({ schema }).migrate.latest({
         schemaName: schema,
         directory,
-        loadExtensions: ['.js'],
+        loadExtensions: ['.js', '.ts'],
       });
 
       return true;
     } catch (error) {
       throw new InternalServerErrorException({
-        message: 'Error while creating schema',
+        message: 'error while creating schema',
         input: { schema },
         error: {
           message: error.message,
@@ -79,7 +61,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     if (!project) return false;
 
     try {
-      await this._connection.raw(
+      await this.database.connection.raw(
         `DROP SCHEMA IF EXISTS ${project.physical_name}`,
       );
     } catch (err) {
@@ -87,30 +69,4 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     }
     return true;
   }
-
-  _getMainConfig = (): any => {
-    const connectionConfig = {};
-
-    console.log(
-      `Try to connect to database: ${this.configService.get<string>('database.host')}`,
-    );
-
-    connectionConfig['host'] = this.configService.get<string>('database.host');
-    connectionConfig['user'] = this.configService.get<string>('database.user');
-    connectionConfig['password'] =
-      this.configService.get<string>('database.password');
-    connectionConfig['database'] =
-      this.configService.get<string>('database.name');
-
-    if (
-      isEqual(this.configService.get<string>('env'), 'production') ||
-      isEqual(this.configService.get<string>('env'), 'staging')
-    ) {
-      connectionConfig['ssl'] = {
-        ca: this.configService.get<string>('database.certificate'),
-      };
-    }
-
-    return connectionConfig;
-  };
 }

@@ -11,6 +11,7 @@ import { getLoggerToken } from 'nestjs-pino';
 import { MetricsService } from 'src/metrics/metrics.service';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { AbilityFactory } from 'src/ability/ability.factory';
+import { Connection } from 'src/database/connection';
 
 describe('ProjectsController', () => {
   let controller: ProjectsController;
@@ -21,6 +22,7 @@ describe('ProjectsController', () => {
       providers: [
         AbilityFactory,
         ProjectsService,
+        Connection,
         DatabaseService,
         ConfigService,
         PaymentsService,

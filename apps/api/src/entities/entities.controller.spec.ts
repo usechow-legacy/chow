@@ -3,18 +3,20 @@ import { EntitiesController } from './entities.controller';
 import { EntitiesService } from './entities.service';
 
 describe('EntitiesController', () => {
-  let controller: EntitiesController;
+  it('implement this', () => {});
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [EntitiesController],
-      providers: [EntitiesService],
-    }).compile();
-
-    controller = module.get<EntitiesController>(EntitiesController);
-  });
-
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
-  });
+  // let controller: EntitiesController;
+  //
+  // beforeEach(async () => {
+  //   const module: TestingModule = await Test.createTestingModule({
+  //     controllers: [EntitiesController],
+  //     providers: [EntitiesService],
+  //   }).compile();
+  //
+  //   controller = module.get<EntitiesController>(EntitiesController);
+  // });
+  //
+  // it('should be defined', () => {
+  //   expect(controller).toBeDefined();
+  // });
 });

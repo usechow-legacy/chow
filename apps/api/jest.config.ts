@@ -23,8 +23,6 @@ const config: Config = {
     '/configuration.ts',
   ],
   coverageDirectory: './coverage',
-  testEnvironment: 'node',
-  globalSetup: './test/setup.ts',
   setupFilesAfterEnv: ['./test/global.ts'],
 };
 

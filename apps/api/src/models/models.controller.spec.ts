@@ -5,6 +5,7 @@ import { DatabaseService } from '../database/database.service';
 import { ModelType } from './entities';
 import { ModelsController } from './models.controller';
 import { ModelsService } from './models.service';
+import { Connection } from 'src/database/connection';
 
 describe('ModelController', () => {
   let controller: ModelsController;
@@ -49,6 +50,7 @@ describe('ModelController', () => {
       controllers: [ModelsController],
       providers: [
         ModelsService,
+        Connection,
         DatabaseService,
         ConfigService,
         AbilityFactory,
