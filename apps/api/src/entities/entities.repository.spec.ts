@@ -1,47 +1,13 @@
 import { Test } from '@nestjs/testing';
-import { GenericContainer, StartedTestContainer } from 'testcontainers';
 import { EntitiesRepository } from './entities.repository';
 import { DatabaseService } from 'src/database/database.service';
 import { ConfigService } from '@nestjs/config';
-import { Knex, knex } from 'knex';
 import { REQUEST } from '@nestjs/core';
 import { Connection } from 'src/database/connection';
+import { connection } from 'test/global';
 
 describe('EntitiesRepository', () => {
-  let container: StartedTestContainer;
   let repository: EntitiesRepository;
-  let connection: Knex;
-
-  beforeAll(async () => {
-    container = await new GenericContainer('postgres:14.4-alpine3.16')
-      .withExposedPorts(5432)
-      .withEnvironment({ POSTGRES_USER: 'test' })
-      .withEnvironment({ POSTGRES_PASSWORD: 'test' })
-      .withEnvironment({ POSTGRES_DB: 'postgres' })
-      .start();
-
-    connection = knex({
-      client: 'pg',
-      connection: {
-        host: 'localhost',
-        port: container.getMappedPort(5432),
-        user: 'test',
-        password: 'test',
-        database: 'postgres',
-      },
-      pool: { min: 0, max: 7 },
-      migrations: {
-        extension: 'ts',
-      },
-    });
-
-    await connection.migrate.latest();
-  });
-
-  afterAll(async () => {
-    await connection.destroy();
-    await container.stop();
-  });
 
   beforeEach(async () => {
     const module = await Test.createTestingModule({
@@ -78,9 +44,9 @@ describe('EntitiesRepository', () => {
   });
 
   describe('readEntityByPhysicalName', () => {
-    it('should return an entity', async () => {
-      // const entity = await repository.readEntityByPhysicalName('test_entity');
-      // console.log(entity);
+    it('should return null', async () => {
+      const entity = await repository.readEntityByPhysicalName('test_entity');
+      expect(entity).toBeNull();
     });
   });
 });

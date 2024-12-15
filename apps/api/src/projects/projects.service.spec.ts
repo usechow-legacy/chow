@@ -9,7 +9,6 @@ import { ConfigService } from '@nestjs/config';
 import { getLoggerToken } from 'nestjs-pino';
 import { MetricsService } from 'src/metrics/metrics.service';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { getConnection } from 'test/connection';
 
 describe('ProjectsService', () => {
   it('implement this', () => {});

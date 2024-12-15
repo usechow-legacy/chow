@@ -9,7 +9,6 @@ import { getLoggerToken } from 'nestjs-pino';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { ModelsModule } from 'src/models/models.module';
 import { ModelsService } from 'src/models/models.service';
-import { getConnection } from 'test/connection';
 
 describe('ContentController', () => {
   it('implement this', () => {});
