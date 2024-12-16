@@ -5,6 +5,7 @@ import { MetricsService } from 'src/metrics/metrics.service';
 import { DatabaseService } from 'src/database/database.service';
 import { getLoggerToken } from 'nestjs-pino';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { Connection } from 'src/database/connection';
 
 describe('MediaService', () => {
   let service: MediaService;
@@ -13,6 +14,7 @@ describe('MediaService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         MediaService,
+        Connection,
         DatabaseService,
         ConfigService,
         MetricsService,

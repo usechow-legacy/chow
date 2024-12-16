@@ -3,6 +3,7 @@ import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
 import { DatabaseService } from 'src/database/database.service';
 import { ConfigService } from '@nestjs/config';
+import { Connection } from 'src/database/connection';
 
 describe('UsersController', () => {
   let controller: UsersController;
@@ -10,7 +11,7 @@ describe('UsersController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [UsersController],
-      providers: [UsersService, DatabaseService, ConfigService],
+      providers: [UsersService, Connection, DatabaseService, ConfigService],
     }).compile();
 
     controller = module.get<UsersController>(UsersController);
