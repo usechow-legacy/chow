@@ -200,9 +200,6 @@ importers:
         specifier: ^0.41.0
         version: 0.41.0(typescript@5.5.4)
     devDependencies:
-      "@jest/environment":
-        specifier: ^29.7.0
-        version: 29.7.0
       "@nestjs/cli":
         specifier: ^10.0.3
         version: 10.4.7
@@ -275,9 +272,6 @@ importers:
       jest:
         specifier: ^29.5.0
         version: 29.7.0(@types/node@20.17.6)(ts-node@10.9.2)
-      jest-environment-node:
-        specifier: ^29.7.0
-        version: 29.7.0
       prettier:
         specifier: ^3.3.3
         version: 3.3.3
