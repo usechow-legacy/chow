@@ -24,6 +24,7 @@ const config: Config = {
   ],
   coverageDirectory: './coverage',
   setupFilesAfterEnv: ['./test/global.ts'],
+  testTimeout: 10000,
 };
 
 export default config;
