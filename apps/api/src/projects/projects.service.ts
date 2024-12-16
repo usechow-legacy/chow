@@ -624,9 +624,14 @@ export class ProjectsService {
     const admin2remove = admins.find((admin) => admin.id == adminId);
 
     if (!admin2remove)
-      throw new NotFoundException([
-        'admin with provided id not found in project admins',
-      ]);
+      throw new NotFoundException({
+        message: “Admin not found",
+        input: {
+          id: adminId,
+          project: projectPhysicalName
+          admins
+        }
+      })
 
     const [project] = await this.databaseService
       .connection<Project>(constants.database.tables.main.projects)
