@@ -612,9 +612,14 @@ export class ProjectsService {
     const admins = await this.findAdmins(projectPhysicalName);
 
     if (admins.length == 1)
-      throw new UnprocessableEntityException([
-        'project has 1 admin only. Delete project instead',
-      ]);
+      throw new UnprocessableEntityException({
+        message: “Project has 1 admin only. Delete project instead",
+        input: {
+          project: projectPhysicalName,
+          admin: admindId,
+          admins
+        }
+      })
 
     const admin2remove = admins.find((admin) => admin.id == adminId);
 
