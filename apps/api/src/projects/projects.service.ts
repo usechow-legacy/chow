@@ -613,25 +613,25 @@ export class ProjectsService {
 
     if (admins.length == 1)
       throw new UnprocessableEntityException({
-        message: “Project has 1 admin only. Delete project instead",
+        message: 'Project has 1 admin only. Delete project instead',
         input: {
           project: projectPhysicalName,
-          admin: admindId,
-          admins
-        }
-      })
+          admin: adminId,
+          admins,
+        },
+      });
 
     const admin2remove = admins.find((admin) => admin.id == adminId);
 
     if (!admin2remove)
       throw new NotFoundException({
-        message: “Admin not found",
+        message: 'Admin not found',
         input: {
           id: adminId,
-          project: projectPhysicalName
-          admins
-        }
-      })
+          project: projectPhysicalName,
+          admins,
+        },
+      });
 
     const [project] = await this.databaseService
       .connection<Project>(constants.database.tables.main.projects)
