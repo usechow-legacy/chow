@@ -6,7 +6,8 @@
     "dev": "infisical run --env=dev -- next dev --turbo",
     "build": "next build",
     "start": "infisical run --env=dev -- node .next/standalone/server.js",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "echo nextjs tests"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
