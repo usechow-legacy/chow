@@ -23,6 +23,8 @@ const config: Config = {
     '/configuration.ts',
   ],
   coverageDirectory: './coverage',
+  globalSetup: './test/setup.ts',
+  globalTeardown: './test/teardown.ts',
   setupFilesAfterEnv: ['./test/global.ts'],
   testTimeout: 10000,
 };
