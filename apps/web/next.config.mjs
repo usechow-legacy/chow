@@ -13,10 +13,7 @@ const nextConfig = {
   eslint: {
     dirs: ["actions", "app", "components", "lib"],
   },
-  experimental: {
-    serverComponentsExternalPackages: ["pino", "pino-pretty"],
-    instrumentationHook: true,
-  },
+  serverExternalPackages: ["pino", "pino-pretty"],
 };
 
 export default nextConfig;
