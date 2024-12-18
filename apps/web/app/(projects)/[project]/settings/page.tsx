@@ -7,7 +7,8 @@ import ProjectName from "./components/project-name";
 import AddApiKey from "./components/api-key/add-api-key";
 import { PlusIcon } from "@radix-ui/react-icons";
 
-export default async function Page({ params }: { params: { project: string } }) {
+export default async function Page(props: { params: Promise<{ project: string }> }) {
+  const params = await props.params;
   const project = await getProject(params.project);
   const apiKeys = await getApiKeys(params.project);
 

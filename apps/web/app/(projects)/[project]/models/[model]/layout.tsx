@@ -12,13 +12,16 @@ import { getEntityByName } from "@/lib/services/entities.service";
 import { readContent } from "@/lib/services/content.service";
 import { EntityTypesEnum } from "@/lib/types/entity-types";
 
-export default async function Layout({
-  children,
-  params,
-}: Readonly<{
-  children: React.ReactNode;
-  params: { project: string; model: string };
-}>) {
+export default async function Layout(
+  props: Readonly<{
+    children: React.ReactNode;
+    params: { project: string; model: string };
+  }>,
+) {
+  const params = await props.params;
+
+  const { children } = props;
+
   const entity = await getEntityByName({ type: "models", project: params.project, entityName: params.model });
   const media = await getMedia(params.project);
 

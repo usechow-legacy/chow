@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 
 export async function middleware(request: NextRequest) {
   try {
-    const tokens = cookies().get("session");
+    const tokens = (await cookies()).get("session");
     let session = JSON.parse(tokens?.value || "");
 
     if (!session.access_token || isExpired(session.access_token)) {

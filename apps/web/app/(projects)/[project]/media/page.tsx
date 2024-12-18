@@ -5,7 +5,8 @@ import { CaretSortIcon, ImageIcon, MixerHorizontalIcon, PlusIcon } from "@radix-
 import MediaCard from "./components/media-card";
 import MediaDialog from "./components/media-dialog";
 
-export default async function Page({ params }: { params: { project: string } }) {
+export default async function Page(props: { params: Promise<{ project: string }> }) {
+  const params = await props.params;
   const media = await getMedia(params.project);
   return (
     <div className="flex flex-col w-full h-full">
