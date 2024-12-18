@@ -1,4 +1,4 @@
-import FieldEntity, { Field, FieldRaw } from "./field.entity";
+import { FieldEntity, Field, FieldRaw } from "./field.entity";
 
 export type ModelRaw = {
   id: number;
