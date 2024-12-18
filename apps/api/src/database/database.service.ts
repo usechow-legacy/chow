@@ -11,7 +11,7 @@ import { Connection } from './connection';
 
 @Injectable()
 export class DatabaseService implements OnApplicationBootstrap {
-  constructor(private readonly database: Connection) { }
+  constructor(private readonly database: Connection) {}
 
   get connection(): Knex {
     return this.database.connection;
@@ -37,7 +37,7 @@ export class DatabaseService implements OnApplicationBootstrap {
       await this.connection.withUserParams({ schema }).migrate.latest({
         schemaName: schema,
         directory,
-        loadExtensions: ['.js', '.ts'],
+        loadExtensions: process.env.NODE_ENV === 'test' ? ['.ts'] : ['.js'],
       });
 
       return true;
