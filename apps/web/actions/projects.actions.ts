@@ -203,3 +203,39 @@ export const updateProject: (project: string, logicalName: string) => Promise<Mu
     };
   }
 };
+
+export const removeAdmin: (project: string, adminId: number) => Promise<MutationResponse<"root">> = async (
+  project,
+  adminId,
+) => {
+  try {
+    const session = await getSession();
+
+    const response = await fetch(getApiUrl(`/projects/${project}/admins/${adminId}`), {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.accessToken}`,
+      },
+      body: null,
+    });
+
+    const body = await response.json();
+
+    if (!response.ok) {
+      logger.error(
+        { context: "projects.actions, removeAdmin", data: { user: session.user.id, status: response.status, body } },
+        "Failed to remove admin",
+      );
+      throw new Error("Failed to remove admin");
+    }
+
+    return { success: true };
+  } catch (error) {
+    logger.error({ context: "projects.actions, updateProject", error: getErrorData(error) }, "Failed to remo project");
+    return {
+      success: false,
+      errors: [{ field: "root", message: "An error has occurred, try again later." }],
+    };
+  }
+};
