@@ -94,7 +94,7 @@ export const signup = actionClient
 
 export async function logout(): Promise<void> {
   logger.info({ context: "auth.actions, logout" }, "Logging out");
-  cookies().delete("session");
+  (await cookies()).delete("session");
   redirect("/auth/login");
 }
 

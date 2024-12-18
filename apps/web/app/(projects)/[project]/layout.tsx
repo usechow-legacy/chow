@@ -3,7 +3,11 @@ import Links from "./components/links";
 import { getCurrentAdmin } from "@/actions/admins.actions";
 import StatusBar from "@/components/layout/status-bar";
 
-export default async function Layout({ params, children }: { params: { project: string }; children: React.ReactNode }) {
+export default async function Layout(props: { params: Promise<{ project: string }>; children: React.ReactNode }) {
+  const params = await props.params;
+
+  const { children } = props;
+
   const admin = await getCurrentAdmin();
   if (!admin.success || !admin.data) {
     <div className="w-full h-full flex flex-row items-center justify-center">

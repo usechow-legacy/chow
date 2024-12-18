@@ -2,13 +2,15 @@ import { readContent } from "@/lib/services/content.service";
 import { EntityTypesEnum } from "@/lib/types/entity-types";
 import ContentTable from "./components/content-table";
 
-export default async function Page({
-  params,
-  searchParams: { page = "0", limit = "20" },
-}: {
-  params: { project: string; model: string };
-  searchParams: { page: string; limit: string };
+export default async function Page(props: {
+  params: Promise<{ project: string; model: string }>;
+  searchParams: Promise<{ page: string; limit: string }>;
 }) {
+  const searchParams = await props.searchParams;
+
+  const { page = "0", limit = "20" } = searchParams;
+
+  const params = await props.params;
   const content = await readContent({
     project: params.project,
     entityType: EntityTypesEnum.MODELS,

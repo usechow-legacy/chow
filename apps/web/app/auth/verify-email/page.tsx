@@ -1,11 +1,11 @@
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import VerifyEmailForm from "./components/verify-email-form";
 
-export default function VerifyEmail({
-  searchParams: { email, code },
-}: {
-  searchParams: { email: string; code: string };
-}) {
+export default async function VerifyEmail(props: { searchParams: Promise<{ email: string; code: string }> }) {
+  const searchParams = await props.searchParams;
+
+  const { email, code } = searchParams;
+
   return (
     <div className="flex flex-row items-center justify-center w-full h-screen gap-x-2">
       <Card className="w-full max-w-md p-2">
