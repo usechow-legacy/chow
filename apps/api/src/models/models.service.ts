@@ -113,7 +113,7 @@ export class ModelsService {
       }
 
       if (sectionExists.section_for !== 'model') {
-        // eslint-disable-next-line quotes
+         
         throw new BadRequestException(["This section wasn't mean for model!"]);
       }
     }

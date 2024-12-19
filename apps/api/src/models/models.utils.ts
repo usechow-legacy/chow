@@ -37,7 +37,7 @@ export const createModelTable = async (
         table.timestamps(false, true);
       });
   } catch (error) {
-    // eslint-disable-next-line quotes
+     
     throw new Error("Error creating model's table");
   }
 };
