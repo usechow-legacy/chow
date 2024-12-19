@@ -1,4 +1,4 @@
-/* eslint-disable no-case-declarations */
+ 
 import { UnprocessableEntityException } from '@nestjs/common';
 import { Knex } from 'knex';
 import { FieldTypeEnum } from 'src/constants/fieldTypes';
