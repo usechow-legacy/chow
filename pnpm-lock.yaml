@@ -384,7 +384,7 @@ importers:
         specifier: ^1.1.2
         version: 1.1.4(@types/react-dom@19.0.2)(@types/react@19.0.2)(react-dom@19.0.0)(react@19.0.0)
       "@repo/ui":
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/ui
       "@tanstack/react-table":
         specifier: ^8.20.5
