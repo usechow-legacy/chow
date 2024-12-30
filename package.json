@@ -10,10 +10,11 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "apps/**/*.{js,ts,jsx,tsx}": [
-      "eslint --fix"
+    "**/*.{js,ts,jsx,tsx}": [
+      "eslint --fix",
+      "prettier --write"
     ],
-    "*": [
+    "*.{json,md}": [
       "prettier --write"
     ]
   },
