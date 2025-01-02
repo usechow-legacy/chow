@@ -1,6 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 
-import { join, dirname } from "path";
+import { resolve, join, dirname } from "path";
 
 /**
  * This function is used to resolve the absolute path of a package.
@@ -20,6 +20,19 @@ const config: StorybookConfig = {
   framework: {
     name: getAbsolutePath("@storybook/react-vite"),
     options: {},
+  },
+  viteFinal: async (config) => {
+    if (config.resolve) {
+      config.resolve.alias = {
+        ...config.resolve?.alias,
+        "@/lib/utils": resolve(
+          __dirname,
+          "../../../packages/ui/src/lib/utils.ts",
+        ),
+      };
+    }
+
+    return config;
   },
 };
 export default config;
