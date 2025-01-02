@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Test } from "@repo/ui";
+import { Test } from "./test";
 
 const meta = {
   title: "Test/Test",
