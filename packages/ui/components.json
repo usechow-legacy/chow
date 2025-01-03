@@ -6,13 +6,15 @@
   "tailwind": {
     "config": "tailwind.config.ts",
     "css": "src/main.css",
-    "baseColor": "zinc",
-    "cssVariables": true,
+    "baseColor": "neutral",
+    "cssVariables": false,
     "prefix": "ui-"
   },
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
     "hooks": "@/hooks"
   },
   "iconLibrary": "lucide"
