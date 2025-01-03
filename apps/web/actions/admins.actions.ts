@@ -18,7 +18,7 @@ export async function getCurrentAdmin(): Promise<ServiceResponse<Admin>> {
     if (!response.ok) {
       logger.error(
         { context: "admins.actions, getCurrentAdmin", data: { status: response.status, body } },
-        "Failed to fetch current admin"
+        "Failed to fetch current admin",
       );
       throw new Error("Failed to fetch current admin");
     }
@@ -27,7 +27,7 @@ export async function getCurrentAdmin(): Promise<ServiceResponse<Admin>> {
   } catch (error) {
     logger.error(
       { context: "admin.actions, getCurrentAdmin", error: getErrorData(error) },
-      "Error fetching current admin"
+      "Error fetching current admin",
     );
     return { success: false };
   }

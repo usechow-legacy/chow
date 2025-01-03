@@ -1,11 +1,15 @@
 import {
   createParamDecorator,
   ExecutionContext,
-  InternalServerErrorException,
   UnprocessableEntityException,
 } from '@nestjs/common';
 import * as qs from 'qs';
-import { Filters, Pagination, Populates, Sorts } from 'src/content/types/content.types';
+import {
+  Filters,
+  Pagination,
+  Populates,
+  Sorts,
+} from 'src/content/types/content.types';
 
 export const ContentQueryDecorator = createParamDecorator(
   (data: string | null, ctx: ExecutionContext) => {
@@ -15,7 +19,10 @@ export const ContentQueryDecorator = createParamDecorator(
     const { sorts, populates, filters } = Object.keys(params).reduce(
       (acc, key) => {
         if (key !== 'page' && key !== 'limit') {
-          const { sorting, populates, filters } = buildOtherParameters(key, params[key]);
+          const { sorting, populates, filters } = buildOtherParameters(
+            key,
+            params[key],
+          );
 
           acc['sorts'] = [...acc['sorts'], ...sorting];
           acc['populates'] = [...acc['populates'], ...populates];
@@ -36,7 +43,7 @@ export const ContentQueryDecorator = createParamDecorator(
         input: { params },
         response: [
           (!isNaN(page) && page < 0 && 'page must be >= 0') ||
-          (!isNaN(limit) && limit < 1 && 'limit must be >= 1'),
+            (!isNaN(limit) && limit < 1 && 'limit must be >= 1'),
         ],
       });
     }
@@ -44,9 +51,7 @@ export const ContentQueryDecorator = createParamDecorator(
       throw new UnprocessableEntityException({
         message: 'Limit must be less than or equal to 50',
         input: { limit },
-        response: [
-          "limit must be <= 50"
-        ]
+        response: ['limit must be <= 50'],
       });
     }
 
@@ -74,12 +79,10 @@ const buildOtherParameters = (
             message: 'Invalid sorting order',
             input: {
               params: {
-                [filterKey]: params[filterKey]
-              }
+                [filterKey]: params[filterKey],
+              },
             },
-            response: [
-              "sorting order can only be 'asc' or 'desc'"
-            ]
+            response: ["sorting order can only be 'asc' or 'desc'"],
           });
         }
 
@@ -96,18 +99,16 @@ const buildOtherParameters = (
             message: 'Invalid populate value',
             input: {
               params: {
-                [filterKey]: params[filterKey]
-              }
+                [filterKey]: params[filterKey],
+              },
             },
-            response: [
-              "populate filter can only be 'true' or 'false'"
-            ]
+            response: ["populate filter can only be 'true' or 'false'"],
           });
         }
 
         acc.populates = [
           ...acc.populates,
-          { field: key, value: params[filterKey] === "true" ? true : false },
+          { field: key, value: params[filterKey] === 'true' ? true : false },
         ];
       } else {
         acc.filters = [

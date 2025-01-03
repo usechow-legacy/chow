@@ -3,14 +3,14 @@ import * as v from "valibot";
 const EmailSchema = v.pipe(
   v.string("Email must be a valid email address."),
   v.trim(),
-  v.email("Email must be a valid email address")
+  v.email("Email must be a valid email address"),
 );
 
 const PasswordSchema = v.pipe(
   v.string("Password must be a valid string."),
   v.trim(),
   v.minLength(6, "Password must be at least 8 characters long."),
-  v.maxLength(50, "Password must be at most 50 characters long.")
+  v.maxLength(50, "Password must be at most 50 characters long."),
   // v.regex(
   //   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/,
   //   "Password must contain at least 6 characters, including at least one uppercase letter, one lowercase letter, one number, and one special character."
@@ -27,11 +27,11 @@ export const signupSchema = v.object({
   email: EmailSchema,
   firstname: v.pipe(
     v.string("First name must be a valid string."),
-    v.minLength(2, "First name must be at least 2 characters long.")
+    v.minLength(2, "First name must be at least 2 characters long."),
   ),
   lastname: v.pipe(
     v.string("Last name must be a valid string."),
-    v.minLength(2, "Last name must be at least 2 characters long.")
+    v.minLength(2, "Last name must be at least 2 characters long."),
   ),
   password: PasswordSchema,
 });
@@ -58,8 +58,8 @@ export const resetPasswordSchema = v.pipe(
     v.partialCheck(
       [["password"], ["passwordConfirmation"]],
       (input) => input.password === input.passwordConfirmation,
-      "Password and confirmation must match."
+      "Password and confirmation must match.",
     ),
-    ["passwordConfirmation"]
-  )
+    ["passwordConfirmation"],
+  ),
 );

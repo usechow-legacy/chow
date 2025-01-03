@@ -90,7 +90,11 @@ export async function up(knex: Knex): Promise<void> {
       table.string('api_key', 255).notNullable().unique();
       table.string('type', 6).notNullable();
       table.integer('project_id').unsigned().notNullable();
-      table.foreign('project_id').references('id').inTable('projects').onDelete('CASCADE');
+      table
+        .foreign('project_id')
+        .references('id')
+        .inTable('projects')
+        .onDelete('CASCADE');
       table.timestamps(false, true);
     })
     .createTable('invites', (table) => {

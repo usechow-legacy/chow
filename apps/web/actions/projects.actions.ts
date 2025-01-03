@@ -33,7 +33,7 @@ export const getProject: (project: string) => Promise<ServiceResponse<Project>> 
   } catch (error) {
     logger.error(
       { context: "projects.actions, getProject", data: { project }, error: getErrorData(error) },
-      "Failed to fetch project"
+      "Failed to fetch project",
     );
     return { success: false, message: Errors.SERVER_ERROR };
   }
@@ -88,7 +88,7 @@ export const getPlans: () => Promise<ServiceResponse<Array<Plan>>> = async () =>
 };
 
 export const addProject: (data: FormData) => Promise<MutationResponse<"root" | "identifier" | "name">> = async (
-  data: FormData
+  data: FormData,
 ) => {
   const physicalName = data.get("identifier") as string;
   const logicalName = data.get("name") as string;
@@ -129,7 +129,7 @@ export const addProject: (data: FormData) => Promise<MutationResponse<"root" | "
     if (!response.ok) {
       logger.error(
         { context: "projects.actions, addProject", data: { user: session.user.id, status: response.status, body } },
-        "Failed to add project"
+        "Failed to add project",
       );
       throw new Error("Failed to create project");
     }
@@ -147,7 +147,7 @@ export const addProject: (data: FormData) => Promise<MutationResponse<"root" | "
             context: "projects.actions, addProject",
             data: { user: session.user.id, status: upload.status },
           },
-          "Failed to upload project logo"
+          "Failed to upload project logo",
         );
 
         throw new Error("Failed to upload logo");
@@ -168,7 +168,7 @@ export const addProject: (data: FormData) => Promise<MutationResponse<"root" | "
 
 export const updateProject: (project: string, logicalName: string) => Promise<MutationResponse<"root">> = async (
   project,
-  logicalName
+  logicalName,
 ) => {
   try {
     const session = await getSession();
@@ -186,7 +186,7 @@ export const updateProject: (project: string, logicalName: string) => Promise<Mu
     if (!response.ok) {
       logger.error(
         { context: "projects.actions, updateProject", data: { user: session.user.id, status: response.status, body } },
-        "Failed to update project"
+        "Failed to update project",
       );
       throw new Error("Failed to update project");
     }
@@ -195,7 +195,7 @@ export const updateProject: (project: string, logicalName: string) => Promise<Mu
   } catch (error) {
     logger.error(
       { context: "projects.actions, updateProject", error: getErrorData(error) },
-      "Failed to update project"
+      "Failed to update project",
     );
     return {
       success: false,

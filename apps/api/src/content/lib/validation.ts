@@ -1,4 +1,3 @@
- 
 import { UnprocessableEntityException } from '@nestjs/common';
 import { Knex } from 'knex';
 import { FieldTypeEnum } from 'src/constants/fieldTypes';
@@ -258,11 +257,11 @@ export const validateAndFormatContent = async (
 ) => {
   const validator = isUpdate
     ? getUpdateContentValidator({
-      connection,
-      project,
-      fields: entity.fields || [],
-      content,
-    })
+        connection,
+        project,
+        fields: entity.fields || [],
+        content,
+      })
     : getContentValidator(project, entity.fields, connection);
   const parsed = await v.safeParseAsync(validator, content);
 

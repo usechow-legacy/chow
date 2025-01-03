@@ -13,6 +13,7 @@
       "outputs": [
         ".next/**",
         "!.next/cache/**",
+        "dist/**",
         "storybook-static/**"
       ]
     },

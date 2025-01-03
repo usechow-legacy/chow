@@ -23,7 +23,7 @@ const RadioGroupItem = React.forwardRef<
       ref={ref}
       className={cn(
         "aspect-square cursor-pointer h-4 w-4 rounded-full border border-gray-200 text-gray-900 focus:outline-none focus:border-gray-900 hover:bg-gray-50 hover:border-gray-900 transition-colors disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:border-zinc-50 dark:text-zinc-50 dark:focus-visible:ring-zinc-300",
-        className
+        className,
       )}
       {...props}
     >
