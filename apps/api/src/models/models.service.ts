@@ -113,7 +113,6 @@ export class ModelsService {
       }
 
       if (sectionExists.section_for !== 'model') {
-         
         throw new BadRequestException(["This section wasn't mean for model!"]);
       }
     }
@@ -474,6 +473,7 @@ export class ModelsService {
       try {
         validateContentDtoField(modelFieldRecord, createFieldDto.default_value);
       } catch (error) {
+        this.logger.error(error);
         throw new BadRequestException(
           `'default_value' provided is not valid for field-type '${fieldType.logicalName}'`,
         );

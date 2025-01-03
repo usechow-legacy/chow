@@ -110,7 +110,7 @@ export class EntitiesRepository {
 
   async removeEntityByName(name: string): Promise<Entity> {
     const transaction = await this.database.connection.transaction();
-    
+
     const [entity] = await transaction
       .withSchema(this.request.project.physical_name)
       .table('entities')
@@ -120,14 +120,13 @@ export class EntitiesRepository {
         entity_type: this.request.params.entity_type,
       })
       .returning('*');
-    
+
     const table_name = getTableName(name, entity.entity_type);
     await transaction.schema
       .withSchema(this.request.project.physical_name)
       .dropTable(table_name);
 
     await transaction.commit();
-
 
     return entity ? EntityEntity.fromRaw(entity) : null;
   }

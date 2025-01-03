@@ -14,7 +14,7 @@ export default function Spinner({ variant = "default" }: { variant?: "default" |
       defaultVariants: {
         variant: "default",
       },
-    }
+    },
   );
 
   return (
