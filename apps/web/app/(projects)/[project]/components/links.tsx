@@ -9,9 +9,21 @@ import { InvitesDialog } from "./invites-dialog";
 import { Project } from "@/lib/entities/project.entity";
 import { Admin } from "@/lib/entities/admin.entity";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useState } from "react";
 
-export default function Links({ project }: { project: Project }) {
+type Props = {
+  project: Project;
+  admin: Admin;
+};
+
+export default function Links({ project, admin: adminLogged }: Props) {
   const pathname = usePathname();
+
+  const [adminsList, setAdminsList] = useState(project.admins);
+
+  const removeAdminUI = (adminId: number) => {
+    setAdminsList((prevAdmin) => prevAdmin.filter((admin) => admin.id !== adminId));
+  };
 
   return (
     <div className="flex flex-col justify-between h-full px-4 py-4 border-r border-r-tertiary">
@@ -85,7 +97,7 @@ export default function Links({ project }: { project: Project }) {
 
         <div className="flex flex-col gap-y-4">
           <div className="flex flex-col -space-y-3">
-            {project.admins.map((admin, index) => (
+            {adminsList.map((admin, index) => (
               <div key={admin.id}>
                 <Avatar className={`z-[${index}]`}>
                   <AvatarImage src="" />
@@ -94,7 +106,12 @@ export default function Links({ project }: { project: Project }) {
               </div>
             ))}
 
-            <InvitesDialog admins={project.admins as Array<Admin>} projectPhysicalName={project.physicalName}>
+            <InvitesDialog
+              admins={adminsList as Array<Admin>}
+              projectPhysicalName={project.physicalName}
+              removeAdminUI={removeAdminUI}
+              adminLogged={adminLogged}
+            >
               <Button size="icon" className="z-[999]">
                 <PlusIcon />
               </Button>

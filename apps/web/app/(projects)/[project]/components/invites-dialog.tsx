@@ -21,15 +21,15 @@ import { PaperPlaneIcon } from "@radix-ui/react-icons";
 import { toast } from "sonner";
 import AdminActionsDropdown from "./admin-actions-dropdown";
 
-export function InvitesDialog({
-  children,
-  admins,
-  projectPhysicalName,
-}: {
+type Props = {
   children: React.ReactNode;
   admins: Array<Admin>;
   projectPhysicalName: string;
-}) {
+  removeAdminUI: (adminId: number) => void;
+  adminLogged: Admin;
+};
+
+export function InvitesDialog({ children, admins, projectPhysicalName, removeAdminUI, adminLogged }: Props) {
   const {
     form,
     handleSubmitWithAction,
@@ -114,7 +114,11 @@ export function InvitesDialog({
                 <div className="flex flex-row items-center space-x-2">
                   <Badge>Admin</Badge>
 
-                  <AdminActionsDropdown admin={admin} />
+                  <AdminActionsDropdown
+                    admin={admin}
+                    removeAdminUI={removeAdminUI}
+                    isLoggedAdmin={adminLogged.id === admin.id}
+                  />
                 </div>
               </div>
             ))}
