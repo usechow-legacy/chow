@@ -13,11 +13,10 @@
   },
   "lint-staged": {
     "**/*.{js,ts,jsx,tsx}": [
-      "eslint --fix",
-      "prettier --write"
+      "pnpm run lint --"
     ],
-    "*.{json,md}": [
-      "prettier --write"
+    "**/*.{js,ts,jsx,tsx,json,md}": [
+      "prettier"
     ]
   },
   "devDependencies": {
