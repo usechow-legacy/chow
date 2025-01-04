@@ -3,7 +3,7 @@ import animate from "tailwindcss-animate";
 
 const config: Config = {
   prefix: "ui-",
-  darkMode: ["class"],
+  darkMode: "selector",
   content: ["src/**/*.{ts,tsx}"],
   theme: {
     extend: {

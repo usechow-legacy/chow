@@ -77,7 +77,6 @@ export const Link: Story = {
   },
 };
 
-// Dimensioni
 export const Small: Story = {
   args: {
     children: "Small",
@@ -92,7 +91,6 @@ export const Large: Story = {
   },
 };
 
-// Stati
 export const Disabled: Story = {
   args: {
     children: "Disabled",
