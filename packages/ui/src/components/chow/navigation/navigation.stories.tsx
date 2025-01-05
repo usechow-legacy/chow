@@ -7,7 +7,7 @@ const meta: Meta = {
   component: Navigation,
   decorators: [
     (Story) => (
-      <div className="ui-dark">
+      <div className="dark">
         <SidebarProvider>
           <Story />
         </SidebarProvider>
