@@ -1,11 +1,11 @@
-import { Calendar, Home, Inbox, Search, Settings } from "lucide-react";
+import { Image, Layers, PanelsTopLeft, Settings } from "lucide-react";
 
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -13,46 +13,38 @@ import {
 
 const items = [
   {
-    title: "Home",
-    url: "#",
-    icon: Home,
+    title: "Models",
+    url: "/models",
+    icon: Layers,
   },
   {
-    title: "Inbox",
-    url: "#",
-    icon: Inbox,
+    title: "Pages",
+    url: "/pages",
+    icon: PanelsTopLeft,
   },
   {
-    title: "Calendar",
-    url: "#",
-    icon: Calendar,
-  },
-  {
-    title: "Search",
-    url: "#",
-    icon: Search,
-  },
-  {
-    title: "Settings",
-    url: "#",
-    icon: Settings,
+    title: "Media",
+    url: "/media",
+    icon: Image,
   },
 ];
 
-export function Navigation() {
+type Props = {
+  currentUrl: string;
+};
+
+export function Navigation({ currentUrl }: Props) {
   return (
-    <Sidebar>
+    <Sidebar className="ui-w-min">
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
+                  <SidebarMenuButton asChild isActive={item.url === currentUrl}>
                     <a href={item.url}>
                       <item.icon />
-                      <span>{item.title}</span>
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -61,6 +53,14 @@ export function Navigation() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
+      <SidebarFooter>
+        <SidebarMenuButton asChild>
+          <a href={"#"}>
+            <Settings />
+          </a>
+        </SidebarMenuButton>
+      </SidebarFooter>
     </Sidebar>
   );
 }
