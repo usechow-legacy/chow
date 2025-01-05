@@ -5,8 +5,8 @@ import { Slot } from "@radix-ui/react-slot"
 import { VariantProps, cva } from "class-variance-authority"
 import { PanelLeft } from "lucide-react"
 
-import { useIsMobile } from "@/components/hooks/use-mobile"
-import { cn } from "@/components/lib/utils"
+import { useIsMobile } from "@/hooks/use-mobile"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
@@ -322,7 +322,7 @@ const SidebarInset = React.forwardRef<
     <main
       ref={ref}
       className={cn(
-        "ui-relative ui-flex ui-min-h-svh ui-flex-1 ui-flex-col ui-bg-background",
+        "ui-relative ui-flex ui-min-h-svh ui-flex-1 ui-flex-col ui-bg-white dark:ui-bg-neutral-950",
         "peer-data-[variant=inset]:ui-min-h-[calc(100svh-theme(spacing.4))] md:peer-data-[variant=inset]:ui-m-2 md:peer-data-[state=collapsed]:peer-data-[variant=inset]:ui-ml-2 md:peer-data-[variant=inset]:ui-ml-0 md:peer-data-[variant=inset]:ui-rounded-xl md:peer-data-[variant=inset]:ui-shadow",
         className
       )}
@@ -341,7 +341,7 @@ const SidebarInput = React.forwardRef<
       ref={ref}
       data-sidebar="input"
       className={cn(
-        "ui-h-8 ui-w-full ui-bg-background ui-shadow-none focus-visible:ui-ring-2 focus-visible:ui-ring-sidebar-ring",
+        "ui-h-8 ui-w-full ui-bg-white ui-shadow-none focus-visible:ui-ring-2 focus-visible:ui-ring-sidebar-ring dark:ui-bg-neutral-950",
         className
       )}
       {...props}
@@ -518,7 +518,7 @@ const sidebarMenuButtonVariants = cva(
       variant: {
         default: "hover:ui-bg-sidebar-accent hover:ui-text-sidebar-accent-foreground",
         outline:
-          "ui-bg-background ui-shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:ui-bg-sidebar-accent hover:ui-text-sidebar-accent-foreground hover:ui-shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
+          "ui-bg-white ui-shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:ui-bg-sidebar-accent hover:ui-text-sidebar-accent-foreground hover:ui-shadow-[0_0_0_1px_hsl(var(--sidebar-accent))] dark:ui-bg-neutral-950",
       },
       size: {
         default: "ui-h-8 ui-text-sm",
