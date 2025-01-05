@@ -25,6 +25,8 @@ const config: StorybookConfig = {
     if (config.resolve) {
       config.resolve.alias = {
         ...config.resolve?.alias,
+
+        "@": resolve(__dirname, "../../../packages/ui/src"),
         "@/lib/utils": resolve(
           __dirname,
           "../../../packages/ui/src/lib/utils.ts",
