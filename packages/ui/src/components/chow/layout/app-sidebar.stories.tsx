@@ -7,7 +7,7 @@ const meta: Meta = {
   component: AppSidebar,
   decorators: [
     (Story) => (
-      <SidebarProvider className="">
+      <SidebarProvider>
         <Story />
       </SidebarProvider>
     ),
