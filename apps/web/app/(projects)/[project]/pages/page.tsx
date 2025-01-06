@@ -1,5 +1,4 @@
 import { getSections } from "@/actions/sections.actions";
-import { StackIcon } from "@radix-ui/react-icons";
 
 export default async function Page(props: { params: Promise<{ project: string }> }) {
   const params = await props.params;
