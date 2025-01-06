@@ -28,12 +28,12 @@ export default async function Layout(props: { params: Promise<{ project: string 
 
   return (
     <div className="flex flex-col w-full h-screen no-scrollbar">
-      <StatusBar project={params.project} admin={admin.data!} projects={projects.data} />
-
-      <div className="flex flex-row overflow-hidden w-full h-full">
-        <Links project={project!} />
-        {children}
-      </div>
+      {/* <StatusBar project={params.project} admin={admin.data!} projects={projects.data} /> */}
+      {/**/}
+      {/* <div className="flex flex-row overflow-hidden w-full h-full"> */}
+      {/* <Links project={project!} /> */}
+      {children}
+      {/* </div> */}
     </div>
   );
 }
