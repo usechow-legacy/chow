@@ -8,9 +8,7 @@ import {
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuAction,
@@ -19,7 +17,6 @@ import {
   SidebarMenuSub,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import SelectWithSearch from "@/components/origin/select/select-with-search";
 
 const data = [
   { id: 0, label: "No section", items: ["Items", "Products", "Users"] },
