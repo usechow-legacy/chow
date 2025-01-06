@@ -15,7 +15,6 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
-  SidebarRail,
 } from "@/components/ui/sidebar";
 
 const data = [
@@ -27,7 +26,7 @@ export function EntitiesSidebar({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar {...props}>
+    <Sidebar collapsible="none" className="hidden flex-1 md:flex" {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -58,7 +57,6 @@ export function EntitiesSidebar({
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarContent>
-      <SidebarRail />
     </Sidebar>
   );
 }
