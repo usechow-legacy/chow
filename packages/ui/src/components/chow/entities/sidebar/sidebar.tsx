@@ -26,7 +26,7 @@ export function EntitiesSidebar({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="none" className="hidden flex-1 md:flex" {...props}>
+    <Sidebar collapsible="none" className="ui-flex-1 md:ui-flex" {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
