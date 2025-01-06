@@ -5,6 +5,7 @@ import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 import "@repo/ui/dist/index.css";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
@@ -20,14 +21,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={twMerge(
           poppins.className,
           "no-scrollbar h-screen bg-primary text-white selection:bg-tertiary/80 selection:text-white",
         )}
       >
-        <div className="hidden w-full h-screen lg:block">{children}</div>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <div className="hidden w-full h-screen lg:block">{children}</div>
+        </ThemeProvider>
         <div className="flex flex-col items-center justify-center w-full h-full space-y-4 lg:hidden">
           <Image src="/logo.jpg" alt="Project Cover" width={32} height={32} className="cursor-pointer" />
 
