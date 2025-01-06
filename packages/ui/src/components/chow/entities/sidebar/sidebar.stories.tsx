@@ -7,11 +7,9 @@ const meta: Meta = {
   component: EntitiesSidebar,
   decorators: [
     (Story) => (
-      <div className="dark">
-        <SidebarProvider>
-          <Story />
-        </SidebarProvider>
-      </div>
+      <SidebarProvider>
+        <Story />
+      </SidebarProvider>
     ),
   ],
   tags: ["autodocs"],

@@ -14,10 +14,10 @@ const preview: Preview = {
   decorators: [
     withThemeByClassName({
       themes: {
-        Light: "ui-light",
-        Dark: "ui-dark",
+        Light: "light",
+        Dark: "dark",
       },
-      defaultTheme: "Dark",
+      defaultTheme: "Light",
     }),
   ],
 };
