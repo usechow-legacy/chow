@@ -5,20 +5,20 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "ui-inline-flex ui-items-center ui-justify-center ui-gap-2 ui-whitespace-nowrap ui-rounded-md ui-text-sm ui-font-medium ui-transition-colors focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-neutral-950 disabled:ui-pointer-events-none disabled:ui-opacity-50 [&_svg]:ui-pointer-events-none [&_svg]:ui-size-4 [&_svg]:ui-shrink-0 dark:focus-visible:ui-ring-neutral-300",
+  "ui-inline-flex ui-items-center ui-justify-center ui-gap-2 ui-whitespace-nowrap ui-rounded-md ui-text-sm ui-font-medium ui-transition-colors focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-pointer-events-none disabled:ui-opacity-50 [&_svg]:ui-pointer-events-none [&_svg]:ui-size-4 [&_svg]:ui-shrink-0",
   {
     variants: {
       variant: {
         default:
-          "ui-bg-neutral-900 ui-text-neutral-50 ui-shadow hover:ui-bg-neutral-900/90 dark:ui-bg-neutral-50 dark:ui-text-neutral-900 dark:hover:ui-bg-neutral-50/90",
+          "ui-bg-primary ui-text-primary-foreground ui-shadow hover:ui-bg-primary/90",
         destructive:
-          "ui-bg-red-500 ui-text-neutral-50 ui-shadow-sm hover:ui-bg-red-500/90 dark:ui-bg-red-900 dark:ui-text-neutral-50 dark:hover:ui-bg-red-900/90",
+          "ui-bg-destructive ui-text-destructive-foreground ui-shadow-sm hover:ui-bg-destructive/90",
         outline:
-          "ui-border ui-border-neutral-200 ui-bg-white ui-shadow-sm hover:ui-bg-neutral-100 hover:ui-text-neutral-900 dark:ui-border-neutral-800 dark:ui-bg-neutral-950 dark:hover:ui-bg-neutral-800 dark:hover:ui-text-neutral-50",
+          "ui-border ui-border-input ui-bg-background ui-shadow-sm hover:ui-bg-accent hover:ui-text-accent-foreground",
         secondary:
-          "ui-bg-neutral-100 ui-text-neutral-900 ui-shadow-sm hover:ui-bg-neutral-100/80 dark:ui-bg-neutral-800 dark:ui-text-neutral-50 dark:hover:ui-bg-neutral-800/80",
-        ghost: "hover:ui-bg-neutral-100 hover:ui-text-neutral-900 dark:hover:ui-bg-neutral-800 dark:hover:ui-text-neutral-50",
-        link: "ui-text-neutral-900 ui-underline-offset-4 hover:ui-underline dark:ui-text-neutral-50",
+          "ui-bg-secondary ui-text-secondary-foreground ui-shadow-sm hover:ui-bg-secondary/80",
+        ghost: "hover:ui-bg-accent hover:ui-text-accent-foreground",
+        link: "ui-text-primary ui-underline-offset-4 hover:ui-underline",
       },
       size: {
         default: "ui-h-9 ui-px-4 ui-py-2",
