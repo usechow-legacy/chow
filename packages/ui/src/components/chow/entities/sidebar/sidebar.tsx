@@ -1,4 +1,4 @@
-import { ChevronRight, Layers, Plus } from "lucide-react";
+import { Archive, ChevronRight, Layers, Plus } from "lucide-react";
 
 import {
   Collapsible,
@@ -79,13 +79,15 @@ function Entities({ section }: { section: Section }) {
           <SidebarMenuSub>
             {section.entities && section.entities.length > 0 ? (
               section.entities.map((entity) => (
-                <SidebarMenuButton key={entity.id} size="sm">
+                <SidebarMenuButton key={entity.physicalName} size="sm">
                   <Layers />
                   <p>{entity.logicalName}</p>
                 </SidebarMenuButton>
               ))
             ) : (
-              <p>No items found</p>
+              <SidebarMenuButton key={section.physicalName} size="sm" disabled>
+                <p>Empty Section</p>
+              </SidebarMenuButton>
             )}
           </SidebarMenuSub>
         </CollapsibleContent>
