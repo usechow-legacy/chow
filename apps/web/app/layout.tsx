@@ -22,12 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={twMerge(
-          poppins.className,
-          "no-scrollbar h-screen bg-primary text-white selection:bg-tertiary/80 selection:text-white",
-        )}
-      >
+      <body className={twMerge(poppins.className, "no-scrollbar h-screen")}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <div className="hidden w-full h-screen lg:block">{children}</div>
         </ThemeProvider>
