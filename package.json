@@ -3,8 +3,9 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
-    "dev": "turbo run dev --filter=@repo/ui --filter=@repo/ui --filter=web --filter=api",
-    "dev:api": "turbo run dev --filter=api",
+    "dev": "turbo run dev --filter=@repo/ui --filter=@repo/shared --filter=web --filter=api",
+    "dev:api": "turbo run dev --filter=@repo/shared --filter=api",
+    "dev:storybook": "turbo run dev --filter=@repo/ui --filter=@repo/shared --filter=storybook",
     "dev:all": "turbo run dev",
     "test": "turbo run test",
     "lint": "turbo run lint",
