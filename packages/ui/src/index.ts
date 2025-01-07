@@ -4,3 +4,4 @@ export * from "@/components/ui/button";
 export * from "@/components/ui/sidebar";
 export * from "@/components/chow/layout/app-sidebar";
 export * from "@/components/chow/entities/sidebar/sidebar";
+export * from "@/components/chow/layout/header";

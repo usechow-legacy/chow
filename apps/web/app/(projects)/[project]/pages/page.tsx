@@ -1,7 +1,3 @@
-import { getSections } from "@/actions/sections.actions";
-
-export default async function Page(props: { params: Promise<{ project: string }> }) {
-  const params = await props.params;
-
-  return <main>Hello world!</main>;
+export default async function Page() {
+  return <main className="flex h-full m-full items-center justify-center">Hello world!</main>;
 }
