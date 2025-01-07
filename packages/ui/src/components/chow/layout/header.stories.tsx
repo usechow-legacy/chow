@@ -4,7 +4,7 @@ import { Archive } from "lucide-react";
 import { Header } from "./header";
 
 const meta: Meta = {
-  title: "Components/Chow/Header",
+  title: "Components/Chow/Layout/Header",
   component: Header,
   decorators: [(Story) => <Story />],
   tags: ["autodocs"],
