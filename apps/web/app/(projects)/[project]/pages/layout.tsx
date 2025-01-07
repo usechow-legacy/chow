@@ -1,4 +1,3 @@
-import { getSections } from "@/actions/sections.actions";
 import { getEntities } from "@/lib/services/entities.service";
 import { AppSidebar, SidebarInset, SidebarProvider } from "@repo/ui";
 
@@ -9,10 +8,7 @@ export default async function Layout(props: { children: React.ReactNode; params:
 
   return (
     <SidebarProvider>
-      <AppSidebar
-        currentUrl="/models"
-        entities={[{ id: 0, label: "No section", items: entities.map((entity) => entity.logicalName) }]}
-      />
+      <AppSidebar currentUrl="/models" sections={[{ id: 0, label: "No section", entities }]} />
 
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
