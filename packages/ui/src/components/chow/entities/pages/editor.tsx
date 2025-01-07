@@ -21,10 +21,12 @@ export function PagesEditor({
   return (
     <Sidebar
       side="right"
-      style={{
-        "--sidebar-width": "24rem",
-        "--sidebar-width-mobile": "24rem",
-      }}
+      style={
+        {
+          // "--sidebar-width": "24rem",
+          // "--sidebar-width-mobile": "24rem",
+        }
+      }
       collapsible="none"
       className="ui-border-l"
       {...props}

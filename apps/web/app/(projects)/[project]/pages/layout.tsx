@@ -1,7 +1,18 @@
 import { getSections } from "@/actions/sections.actions";
 import { getEntities } from "@/lib/services/entities.service";
 import { Entity, EntityTypesEnum, Section } from "@repo/shared";
-import { AppSidebar, Button, Header, PagesEditor, SidebarInset, SidebarProvider } from "@repo/ui";
+import {
+  AppSidebar,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  Separator,
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@repo/ui";
 
 export default async function Layout(props: { children: React.ReactNode; params: Promise<{ project: string }> }) {
   const params = await props.params;
@@ -11,16 +22,47 @@ export default async function Layout(props: { children: React.ReactNode; params:
   const entities = await getEntities({ type: EntityTypesEnum.PAGES, project: params.project });
 
   return (
-    <SidebarProvider>
+    <SidebarProvider
+      style={
+        {
+          "--sidebar-width": "20rem",
+          "--sidebar-width-mobile": "20rem",
+        } as React.CSSProperties
+      }
+    >
       <AppSidebar currentUrl="/models" sections={linkEntitiesToSections(sections, entities)} />
 
       <SidebarInset>
-        <Header title="Articles" helper="#articles"></Header>
+        <header className="flex shrink-0 items-center gap-2 py-2 border-b transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
+          <div className="flex items-center gap-2 px-4">
+            <SidebarTrigger className="-ml-1" />
+            <Separator orientation="vertical" className="mr-2 h-4" />
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem className="hidden md:block">
+                  <BreadcrumbPage className="text-muted-foreground">Pages</BreadcrumbPage>
+                </BreadcrumbItem>
+
+                <BreadcrumbSeparator className="hidden md:block" />
+
+                <BreadcrumbItem className="hidden md:block">
+                  <BreadcrumbPage className="text-muted-foreground">Blog</BreadcrumbPage>
+                </BreadcrumbItem>
+
+                <BreadcrumbSeparator className="hidden md:block" />
+
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Articles</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        </header>
 
         {children}
       </SidebarInset>
 
-      <PagesEditor />
+      {/* <PagesEditor /> */}
     </SidebarProvider>
   );
 }
