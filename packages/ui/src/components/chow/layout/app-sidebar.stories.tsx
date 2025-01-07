@@ -3,7 +3,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./app-sidebar";
 
 const meta: Meta = {
-  title: "Components/Chow/Sidebar",
+  title: "Components/Chow/Layout/Sidebar",
   component: AppSidebar,
   decorators: [
     (Story) => (
