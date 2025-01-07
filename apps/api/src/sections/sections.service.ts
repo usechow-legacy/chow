@@ -26,7 +26,7 @@ export class SectionsService {
         .from(constants.database.tables.tenant.sections)
         .modify((queryBuilder) => {
           if (type) {
-            queryBuilder.where({ section_for: type });
+            queryBuilder.where({ entity_type: type });
           }
         })
         .orderBy('id');
