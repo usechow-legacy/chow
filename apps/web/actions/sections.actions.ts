@@ -1,49 +1,41 @@
 "use server";
 
-import SectionEntity, { Section, SectionRaw } from "@/lib/entities/section.entity";
-import { Errors } from "@/lib/enums/errors.enum";
 import { logger } from "@/lib/logger";
 import { ActionError, authActionClient } from "@/lib/safe-action";
 import { getSession } from "@/lib/session";
 import { MutationResponse } from "@/lib/types/mutation-response.type";
-import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
 import { createSectionSchema } from "@/schemas/sections.schema";
+import { EntityTypes, Section, SectionEntity, SectionRaw } from "@repo/shared";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 
-export const getSections: (project: string) => Promise<ServiceResponse<Array<Section>>> = async (project) => {
-  try {
-    const session = await getSession();
+export const getSections: ({
+  type,
+  project,
+}: {
+  type: EntityTypes;
+  project: string;
+}) => Promise<Array<Section>> = async ({ type, project }) => {
+  const session = await getSession();
+  console.log({ type, project });
 
-    const response = await fetch(getApiUrl(`/${project}/sections`), {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-      },
-      cache: "no-store",
-      next: { tags: ["sections", "models"] },
-    });
+  const response = await fetch(getApiUrl(`/${project}/sections`), {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${session.accessToken}`,
+    },
+    cache: "no-store",
+    next: { tags: ["sections", "models"] },
+  });
 
-    const body = await response.json();
-    if (!response.ok) {
-      logger.error(
-        { context: "content.actions, getSections", data: { status: response.status, body } },
-        "Failed to fetch sections",
-      );
-      throw new Error(body.message);
-    }
-
-    const data = (body as Array<SectionRaw>).map((section) => SectionEntity.fromJson(section));
-
-    return {
-      success: true,
-      data,
-    };
-  } catch (error) {
-    logger.error({ context: "content.actions, getSections", error: getErrorData(error) }, "Error fetching sections");
-    return { success: false, message: Errors.SERVER_ERROR };
+  const body = await response.json();
+  if (!response.ok) {
+    logger.error({ message: "Error during sections fetch.", body });
+    throw new Error("Error during sections fetch.");
   }
+
+  return body.map((section: SectionRaw) => SectionEntity.fromRaw(section));
 };
 
 export const createSection = authActionClient
