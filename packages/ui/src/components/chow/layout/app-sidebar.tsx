@@ -6,12 +6,14 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "../../ui/sidebar";
 import { EntitiesSidebar } from "../entities/sidebar/sidebar";
 import { cn } from "@/lib/utils";
+import Logo from "../core/logo";
 
 const items = [
   {
@@ -51,38 +53,7 @@ export function AppSidebar({
       className="ui-overflow-hidden [&>[data-sidebar=sidebar]]:ui-flex-row ui-w-min"
       {...props}
     >
-      <Sidebar
-        collapsible="none"
-        className="!ui-w-[calc(var(--sidebar-width-icon)_+_1px)] ui-border-r"
-      >
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {items.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={item.url === currentUrl}
-                    >
-                      <a href={item.url}>
-                        <item.icon />
-                      </a>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenuButton asChild>
-            <a href={"#"}>
-              <Settings />
-            </a>
-          </SidebarMenuButton>
-        </SidebarFooter>
-      </Sidebar>
+      <NavigationSidebar currentUrl={currentUrl} />
 
       <EntitiesSidebar />
     </Sidebar>
@@ -95,6 +66,27 @@ export function NavigationSidebar({ currentUrl }: { currentUrl: string }) {
       collapsible="none"
       className="!ui-w-[calc(var(--sidebar-width-icon)_+_1px)] ui-border-r"
     >
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size="lg"
+              asChild
+              className="md:ui-h-8 md:ui-p-0"
+            >
+              <a href="#">
+                <div className="ui-flex ui-aspect-square ui-size-8 ui-items-center ui-justify-center ui-rounded-lg ui-bg-sidebar-primary ui-text-sidebar-primary-foreground">
+                  <Logo />
+                </div>
+                <div className="ui-grid ui-flex-1 ui-text-left ui-text-sm ui-leading-tight">
+                  <span className="ui-truncate ui-font-semibold">Chow</span>
+                </div>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
