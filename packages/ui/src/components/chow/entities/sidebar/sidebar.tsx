@@ -17,14 +17,14 @@ import {
   SidebarMenuSub,
 } from "@/components/ui/sidebar";
 
-const data = [
-  { id: 0, label: "No section", items: ["Items", "Products", "Users"] },
-  { id: 1, label: "Blog", items: ["Authors", "Articles", "Categories"] },
-];
+type Props = {
+  entities: Array<{ id: number; label: string; items: Array<string> }>;
+};
 
 export function EntitiesSidebar({
+  entities,
   ...props
-}: React.ComponentProps<typeof Sidebar>) {
+}: Props & React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="none" className="ui-flex-1 md:ui-flex" {...props}>
       <SidebarHeader>
@@ -51,7 +51,7 @@ export function EntitiesSidebar({
       <SidebarContent>
         <SidebarGroupContent>
           <SidebarMenu>
-            {data.map((section) => (
+            {entities.map((section) => (
               <Entities key={section.id} section={section} />
             ))}
           </SidebarMenu>

@@ -35,12 +35,12 @@ const items = [
 
 type Props = {
   currentUrl: string;
-  entities?: boolean;
+  entities?: Array<{ id: number; label: string; items: Array<string> }>;
 };
 
 export function AppSidebar({
   currentUrl,
-  entities = false,
+  entities = undefined,
   ...props
 }: Props & React.ComponentProps<typeof Sidebar>) {
   if (!entities) {
@@ -55,7 +55,7 @@ export function AppSidebar({
     >
       <NavigationSidebar currentUrl={currentUrl} />
 
-      <EntitiesSidebar />
+      <EntitiesSidebar entities={entities} />
     </Sidebar>
   );
 }

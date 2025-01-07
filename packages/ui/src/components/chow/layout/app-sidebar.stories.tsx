@@ -21,13 +21,24 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     currentUrl: "/models",
-    entities: false,
+    entities: undefined,
   },
 };
 
 export const Entities: Story = {
   args: {
     currentUrl: "/models",
-    entities: true,
+    entities: [
+      {
+        id: 0,
+        label: "No section",
+        items: ["Users", "Messages"],
+      },
+      {
+        id: 1,
+        label: "Blog",
+        items: ["Authors", "Articles", "Categories"],
+      },
+    ],
   },
 };
