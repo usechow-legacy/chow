@@ -8,6 +8,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
+  EntitiesHeader,
   Separator,
   SidebarInset,
   SidebarProvider,
@@ -33,31 +34,7 @@ export default async function Layout(props: { children: React.ReactNode; params:
       <AppSidebar currentUrl="/models" sections={linkEntitiesToSections(sections, entities)} />
 
       <SidebarInset>
-        <header className="flex shrink-0 items-center gap-2 py-2 border-b transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
-          <div className="flex items-center gap-2 px-4">
-            <SidebarTrigger className="-ml-1" />
-            <Separator orientation="vertical" className="mr-2 h-4" />
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem className="hidden md:block">
-                  <BreadcrumbPage className="text-muted-foreground">Pages</BreadcrumbPage>
-                </BreadcrumbItem>
-
-                <BreadcrumbSeparator className="hidden md:block" />
-
-                <BreadcrumbItem className="hidden md:block">
-                  <BreadcrumbPage className="text-muted-foreground">Blog</BreadcrumbPage>
-                </BreadcrumbItem>
-
-                <BreadcrumbSeparator className="hidden md:block" />
-
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Articles</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-        </header>
+        <EntitiesHeader />
 
         {children}
       </SidebarInset>
