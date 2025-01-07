@@ -1,14 +1,16 @@
+import { FieldType } from "../enums/field-types.enum";
+
 export type Field = {
   id: number;
   logicalName: string;
   physicalName: string;
-  description: string | null;
-  type: string;
+  type: FieldType;
   entity: number;
+  description: string | null;
   placeholder: string | null;
-  sourceField: number | null;
   required: boolean;
   multipleValues: boolean;
+  sourceField: number | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -17,13 +19,13 @@ export type FieldRaw = {
   id: number;
   logical_name: string;
   physical_name: string;
-  description: string | null;
-  type: string;
+  type: number;
   entity: number;
+  description: string | null;
   placeholder: string | null;
-  source_field: number | null;
   required: boolean;
   multiple_values: boolean;
+  source_field: number | null;
   created_at: string;
   updated_at: string;
 };
@@ -34,13 +36,13 @@ export class FieldEntity {
       id: field.id,
       logicalName: field.logical_name,
       physicalName: field.physical_name,
-      description: field.description,
       type: field.type,
       entity: field.entity,
+      description: field.description,
       placeholder: field.placeholder,
-      sourceField: field.source_field,
       required: field.required,
       multipleValues: field.multiple_values,
+      sourceField: field.source_field,
       createdAt: field.created_at,
       updatedAt: field.updated_at,
     };
@@ -51,13 +53,13 @@ export class FieldEntity {
       id: field.id,
       logical_name: field.logicalName,
       physical_name: field.physicalName,
-      description: field.description,
       type: field.type,
       entity: field.entity,
+      description: field.description,
       placeholder: field.placeholder,
-      source_field: field.sourceField,
       required: field.required,
       multiple_values: field.multipleValues,
+      source_field: field.sourceField,
       created_at: field.createdAt,
       updated_at: field.updatedAt,
     };
