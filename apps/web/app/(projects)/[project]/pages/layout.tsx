@@ -1,7 +1,8 @@
 import { getSections } from "@/actions/sections.actions";
 import { getEntities } from "@/lib/services/entities.service";
 import { Entity, EntityTypesEnum, Section } from "@repo/shared";
-import { AppSidebar, SidebarInset, SidebarProvider } from "@repo/ui";
+import { AppSidebar, Button, Header, SidebarInset, SidebarProvider } from "@repo/ui";
+import { Check } from "lucide-react";
 
 export default async function Layout(props: { children: React.ReactNode; params: Promise<{ project: string }> }) {
   const params = await props.params;
@@ -13,7 +14,13 @@ export default async function Layout(props: { children: React.ReactNode; params:
   return (
     <SidebarProvider>
       <AppSidebar currentUrl="/models" sections={linkEntitiesToSections(sections, entities)} />
-      <SidebarInset>{children}</SidebarInset>
+      <SidebarInset>
+        <Header title="Articles" helper="#articles">
+          <Button size="sm">Save</Button>
+        </Header>
+
+        {children}
+      </SidebarInset>
     </SidebarProvider>
   );
 }
