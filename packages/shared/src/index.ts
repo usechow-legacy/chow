@@ -1,1 +1,2 @@
-export * from "./entities/test.entity";
+export * from "./entities";
+export * from "./enums";
