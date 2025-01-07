@@ -445,6 +445,9 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.1.2
         version: 1.1.6(@types/react-dom@19.0.2)(@types/react@19.0.2)(react-dom@19.0.0)(react@19.0.0)
+      '@repo/shared':
+        specifier: workspace:^
+        version: link:../../packages/shared
       '@repo/ui':
         specifier: workspace:^
         version: link:../../packages/ui
@@ -620,6 +623,18 @@ importers:
       typescript-eslint:
         specifier: ^8.15.0
         version: 8.19.0(eslint@9.17.0)(typescript@5.7.2)
+
+  packages/shared:
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      typescript:
+        specifier: ^5.7.2
+        version: 5.7.2
 
   packages/typescript-config: {}
 
