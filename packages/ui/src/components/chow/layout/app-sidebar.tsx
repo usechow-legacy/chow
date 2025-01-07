@@ -50,7 +50,7 @@ export function AppSidebar({
   return (
     <Sidebar
       collapsible="icon"
-      className="ui-overflow-hidden [&>[data-sidebar=sidebar]]:ui-flex-row ui-w-min"
+      className="ui-overflow-hidden [&>[data-sidebar=sidebar]]:ui-flex-row"
       {...props}
     >
       <NavigationSidebar currentUrl={currentUrl} />
