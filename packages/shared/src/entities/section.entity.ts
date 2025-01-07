@@ -1,9 +1,11 @@
 import { EntityTypes } from "../enums";
+import { Entity, EntityEntity, EntityRaw } from "./entity.entity";
 
 export type SectionRaw = {
   id: number;
   logical_name: string;
   physical_name: string;
+  entities: Array<EntityRaw> | null;
   entity_type: EntityTypes;
   created_at: string;
   updated_at: string;
@@ -13,31 +15,38 @@ export type Section = {
   id: number;
   logicalName: string;
   physicalName: string;
+  entities: Array<Entity> | null;
   entityType: EntityTypes;
   createdAt: Date;
   updatedAt: Date;
 };
 
 export class SectionEntity {
-  static fromRaw(entity: SectionRaw): Section {
+  static fromRaw(section: SectionRaw): Section {
     return {
-      id: entity.id,
-      logicalName: entity.logical_name,
-      physicalName: entity.physical_name,
-      entityType: entity.entity_type,
-      createdAt: new Date(entity.created_at),
-      updatedAt: new Date(entity.updated_at),
+      id: section.id,
+      logicalName: section.logical_name,
+      physicalName: section.physical_name,
+      entities: section.entities
+        ? section.entities.map((entity) => EntityEntity.fromRaw(entity))
+        : null,
+      entityType: section.entity_type,
+      createdAt: new Date(section.created_at),
+      updatedAt: new Date(section.updated_at),
     };
   }
 
-  static toRaw(entity: Section): SectionRaw {
+  static toRaw(section: Section): SectionRaw {
     return {
-      id: entity.id,
-      logical_name: entity.logicalName,
-      physical_name: entity.physicalName,
-      entity_type: entity.entityType,
-      created_at: entity.createdAt.toISOString(),
-      updated_at: entity.updatedAt.toISOString(),
+      id: section.id,
+      logical_name: section.logicalName,
+      physical_name: section.physicalName,
+      entities: section.entities
+        ? section.entities.map((entity) => EntityEntity.toRaw(entity))
+        : null,
+      entity_type: section.entityType,
+      created_at: section.createdAt.toISOString(),
+      updated_at: section.updatedAt.toISOString(),
     };
   }
 }

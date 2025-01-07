@@ -12,9 +12,8 @@ import {
   SidebarMenuItem,
 } from "../../ui/sidebar";
 import { EntitiesSidebar } from "../entities/sidebar/sidebar";
-import { cn } from "@/lib/utils";
 import Logo from "../core/logo";
-import { Entity } from "@repo/shared";
+import { Section } from "@repo/shared";
 
 const items = [
   {
@@ -36,7 +35,7 @@ const items = [
 
 type Props = {
   currentUrl: string;
-  sections?: Array<{ id: number; label: string; entities: Array<Entity> }>;
+  sections?: Array<Section>;
 };
 
 export function AppSidebar({

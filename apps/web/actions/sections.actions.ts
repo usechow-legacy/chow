@@ -18,14 +18,13 @@ export const getSections: ({
   project: string;
 }) => Promise<Array<Section>> = async ({ type, project }) => {
   const session = await getSession();
-  console.log({ type, project });
 
-  const response = await fetch(getApiUrl(`/${project}/sections`), {
+  const response = await fetch(getApiUrl(`/${project}/sections?type=${type}`), {
     method: "GET",
     headers: {
       Authorization: `Bearer ${session.accessToken}`,
     },
-    cache: "no-store",
+    cache: "no-cache",
     next: { tags: ["sections", "models"] },
   });
 

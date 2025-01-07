@@ -16,10 +16,10 @@ import {
   SidebarMenuItem,
   SidebarMenuSub,
 } from "@/components/ui/sidebar";
-import { Entity } from "@repo/shared";
+import { Section } from "@repo/shared";
 
 type Props = {
-  sections: Array<{ id: number; label: string; entities: Array<Entity> }>;
+  sections: Array<Section>;
 };
 
 export function EntitiesSidebar({
@@ -62,31 +62,31 @@ export function EntitiesSidebar({
   );
 }
 
-function Entities({
-  section,
-}: {
-  section: { id: number; label: string; entities: Array<Entity> };
-}) {
+function Entities({ section }: { section: Section }) {
   return (
     <SidebarMenuItem>
       <Collapsible
         className="group/collapsible [&[data-state=open]>button>svg:first-child]:ui-rotate-90"
-        defaultOpen={section.id === 0}
+        defaultOpen={true}
       >
         <CollapsibleTrigger asChild>
           <SidebarMenuButton>
             <ChevronRight className="ui-transition-transform" />
-            {section.label}
+            {section.logicalName}
           </SidebarMenuButton>
         </CollapsibleTrigger>
         <CollapsibleContent>
           <SidebarMenuSub>
-            {section.entities.map((entity) => (
-              <SidebarMenuButton key={entity.id} size="sm">
-                <Layers />
-                <p>{entity.logicalName}</p>
-              </SidebarMenuButton>
-            ))}
+            {section.entities && section.entities.length > 0 ? (
+              section.entities.map((entity) => (
+                <SidebarMenuButton key={entity.id} size="sm">
+                  <Layers />
+                  <p>{entity.logicalName}</p>
+                </SidebarMenuButton>
+              ))
+            ) : (
+              <p>No items found</p>
+            )}
           </SidebarMenuSub>
         </CollapsibleContent>
       </Collapsible>
