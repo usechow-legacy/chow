@@ -14,6 +14,7 @@ import {
 import { EntitiesSidebar } from "../entities/sidebar/sidebar";
 import { cn } from "@/lib/utils";
 import Logo from "../core/logo";
+import { Entity } from "@repo/shared";
 
 const items = [
   {
@@ -35,15 +36,15 @@ const items = [
 
 type Props = {
   currentUrl: string;
-  entities?: Array<{ id: number; label: string; items: Array<string> }>;
+  sections?: Array<{ id: number; label: string; entities: Array<Entity> }>;
 };
 
 export function AppSidebar({
   currentUrl,
-  entities = undefined,
+  sections = undefined,
   ...props
 }: Props & React.ComponentProps<typeof Sidebar>) {
-  if (!entities) {
+  if (sections === undefined) {
     return <NavigationSidebar currentUrl={currentUrl} />;
   }
 
@@ -54,8 +55,7 @@ export function AppSidebar({
       {...props}
     >
       <NavigationSidebar currentUrl={currentUrl} />
-
-      <EntitiesSidebar entities={entities} />
+      <EntitiesSidebar sections={sections} />
     </Sidebar>
   );
 }
@@ -74,7 +74,7 @@ export function NavigationSidebar({ currentUrl }: { currentUrl: string }) {
               asChild
               className="md:ui-h-8 md:ui-p-0"
             >
-              <a href="#">
+              <a href="/">
                 <div className="ui-flex ui-aspect-square ui-size-8 ui-items-center ui-justify-center ui-rounded-lg ui-bg-sidebar-primary ui-text-sidebar-primary-foreground">
                   <Logo />
                 </div>

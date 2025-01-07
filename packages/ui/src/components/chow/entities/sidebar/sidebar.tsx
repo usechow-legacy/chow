@@ -16,13 +16,14 @@ import {
   SidebarMenuItem,
   SidebarMenuSub,
 } from "@/components/ui/sidebar";
+import { Entity } from "@repo/shared";
 
 type Props = {
-  entities: Array<{ id: number; label: string; items: Array<string> }>;
+  sections: Array<{ id: number; label: string; entities: Array<Entity> }>;
 };
 
 export function EntitiesSidebar({
-  entities,
+  sections,
   ...props
 }: Props & React.ComponentProps<typeof Sidebar>) {
   return (
@@ -51,7 +52,7 @@ export function EntitiesSidebar({
       <SidebarContent>
         <SidebarGroupContent>
           <SidebarMenu>
-            {entities.map((section) => (
+            {sections.map((section) => (
               <Entities key={section.id} section={section} />
             ))}
           </SidebarMenu>
@@ -64,7 +65,7 @@ export function EntitiesSidebar({
 function Entities({
   section,
 }: {
-  section: { id: number; label: string; items: Array<string> };
+  section: { id: number; label: string; entities: Array<Entity> };
 }) {
   return (
     <SidebarMenuItem>
@@ -80,10 +81,10 @@ function Entities({
         </CollapsibleTrigger>
         <CollapsibleContent>
           <SidebarMenuSub>
-            {section.items.map((entity) => (
-              <SidebarMenuButton key={entity} size="sm">
+            {section.entities.map((entity) => (
+              <SidebarMenuButton key={entity.id} size="sm">
                 <Layers />
-                <p>{entity}</p>
+                <p>{entity.logicalName}</p>
               </SidebarMenuButton>
             ))}
           </SidebarMenuSub>
