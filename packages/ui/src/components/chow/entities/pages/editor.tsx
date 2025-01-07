@@ -32,44 +32,57 @@ export function PagesEditor({
       <SidebarHeader className="ui-space-y-4">
         <div>
           <p className="ui-font-medium">Articles</p>
-          <span className="ui-text-foreground-muted ui-text-sm">
+          <span className="ui-text-sm">
             Update your page’s metadata and fields.
           </span>
-        </div>
-
-        <div className="ui-space-y-2">
-          <InfoInput
-            logicalName="Name"
-            physicalName="name"
-            placeholder="Articles"
-          />
-
-          <InfoInput
-            logicalName="Identifier"
-            physicalName="identifier"
-            placeholder="#articles"
-          />
-
-          <InfoInput
-            logicalName="Section"
-            physicalName="section"
-            placeholder="Select a section"
-          />
-
-          <InfoInput
-            logicalName="Description"
-            physicalName="description"
-            placeholder="Page description"
-          >
-            <Textarea
-              placeholder="Page description"
-              className="ui-col-span-3 ui-resize-none"
-            />
-          </InfoInput>
         </div>
       </SidebarHeader>
 
       <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Metadata</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu className="ui-px-2">
+              <SidebarMenuItem>
+                <InfoInput
+                  logicalName="Name"
+                  physicalName="name"
+                  placeholder="Articles"
+                />
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <InfoInput
+                  logicalName="Identifier"
+                  physicalName="identifier"
+                  placeholder="#articles"
+                />
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <InfoInput
+                  logicalName="Section"
+                  physicalName="section"
+                  placeholder="Select a section"
+                />
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <InfoInput
+                  logicalName="Description"
+                  physicalName="description"
+                  placeholder="Page description"
+                >
+                  <Textarea
+                    placeholder="Page description"
+                    className="ui-col-span-3 ui-resize-none"
+                  />
+                </InfoInput>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
         <SidebarGroup>
           <SidebarGroupLabel>Fields</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -110,7 +123,10 @@ export function InfoInput({
 }: InfoInputProps) {
   return (
     <div className="ui-grid ui-grid-cols-4 ui-gap-x-2">
-      <Label htmlFor={physicalName} className="ui-mt-2">
+      <Label
+        htmlFor={physicalName}
+        className="ui-mt-3 ui-text-muted-foreground"
+      >
         {logicalName}
       </Label>
 
