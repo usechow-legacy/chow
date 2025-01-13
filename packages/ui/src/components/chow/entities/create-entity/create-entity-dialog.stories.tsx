@@ -32,7 +32,9 @@ const meta: Meta = {
         console.log(values);
       }
 
-      return <Story args={{ form, onSubmit }} />;
+      return (
+        <Story args={{ children: <p>Create Entity</p>, form, onSubmit }} />
+      );
     },
   ],
   tags: ["autodocs"],
