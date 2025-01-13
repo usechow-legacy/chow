@@ -3,7 +3,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { PagesEditor } from "./editor";
 
 const meta: Meta = {
-  title: "Components/Chow/Entities/Pages/Editor",
+  title: "Components/Chow/Entities/Editor",
   component: PagesEditor,
   decorators: [
     (Story) => (
