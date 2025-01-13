@@ -55,7 +55,7 @@ describe("EntitiesRepository", () => {
   });
 
   describe("createEntity", () => {
-    it("should create entity (model) successfully", async () => {
+    it("should create model successfully", async () => {
       const input: CreateEntityDto = {
         logical_name: "Create model",
         physical_name: "create_model",
@@ -74,18 +74,21 @@ describe("EntitiesRepository", () => {
           getTableName(input.physical_name, EntityTypesEnum.MODELS),
       );
 
-      expect(model).toBeDefined();
-      expect(model.logicalName).toBe(input.logical_name);
-      expect(model.physicalName).toBe(input.physical_name);
-      expect(model.description).toBe(input.description);
-      expect(model.section).toBe(input.section);
-      expect(model.entityType).toBe(EntityTypesEnum.MODELS);
+      expect(model).toEqual(
+        expect.objectContaining({
+          logicalName: input.logical_name,
+          physicalName: input.physical_name,
+          description: input.description,
+          section: input.section,
+          entityType: EntityTypesEnum.MODELS,
+        }),
+      );
       expect(isModelTableCreated).toBeTruthy();
     });
   });
 
   describe("createEntity", () => {
-    it("should create entity (page) successfully", async () => {
+    it("should create page successfully", async () => {
       jest
         .spyOn(utils, "getEntityTypeFromRequest")
         .mockReturnValue(EntityTypesEnum.PAGES);
@@ -109,12 +112,15 @@ describe("EntitiesRepository", () => {
           getTableName(input.physical_name, EntityTypesEnum.PAGES),
       );
 
-      expect(page).toBeDefined();
-      expect(page.logicalName).toBe(input.logical_name);
-      expect(page.physicalName).toBe(input.physical_name);
-      expect(page.description).toBe(input.description);
-      expect(page.section).toBe(input.section);
-      expect(page.entityType).toBe(EntityTypesEnum.PAGES);
+      expect(page).toEqual(
+        expect.objectContaining({
+          logicalName: input.logical_name,
+          physicalName: input.physical_name,
+          description: input.description,
+          section: input.section,
+          entityType: EntityTypesEnum.PAGES,
+        }),
+      );
       expect(isPageTableCreated).toBeTruthy();
     });
   });
