@@ -23,6 +23,7 @@ import { UseFormReturn } from "react-hook-form";
 import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
+  children: React.ReactNode;
   form: UseFormReturn<
     {
       logicalName: string;
@@ -37,10 +38,10 @@ type Props = {
   onSubmit: (values: unknown) => void;
 };
 
-export function CreateEntityDialog({ form, onSubmit }: Props) {
+export function CreateEntityDialog({ children, form, onSubmit }: Props) {
   return (
     <Dialog>
-      <DialogTrigger>Open</DialogTrigger>
+      <DialogTrigger>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Create entity</DialogTitle>
