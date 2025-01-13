@@ -1,6 +1,12 @@
 "use client";
 
-import { Image, Layers, PanelsTopLeft, Settings } from "lucide-react";
+import {
+  Image,
+  Layers,
+  LucideIcon,
+  PanelsTopLeft,
+  Settings,
+} from "lucide-react";
 
 import {
   Sidebar,
@@ -17,38 +23,18 @@ import { EntitiesSidebar } from "../entities/sidebar/sidebar";
 import Logo from "../core/logo";
 import { Section } from "@repo/shared";
 
-const items = [
-  {
-    title: "Models",
-    url: "/models",
-    icon: Layers,
-  },
-  {
-    title: "Pages",
-    url: "/pages",
-    icon: PanelsTopLeft,
-  },
-  {
-    title: "Media",
-    url: "/media",
-    icon: Image,
-  },
-];
-
 type Props = {
-  project: string;
-  currentUrl: string;
+  children: React.ReactNode;
   sections?: Array<Section>;
 };
 
 export function AppSidebar({
-  project,
-  currentUrl,
+  children,
   sections = undefined,
   ...props
 }: Props & React.ComponentProps<typeof Sidebar>) {
   if (sections === undefined) {
-    return <NavigationSidebar project={project} currentUrl={currentUrl} />;
+    return <NavigationSidebar>{children}</NavigationSidebar>;
   }
 
   return (
@@ -57,19 +43,17 @@ export function AppSidebar({
       className="ui-overflow-hidden [&>[data-sidebar=sidebar]]:ui-flex-row"
       {...props}
     >
-      <NavigationSidebar project={project} currentUrl={currentUrl} />
+      <NavigationSidebar>{children}</NavigationSidebar>
       <EntitiesSidebar sections={sections} />
     </Sidebar>
   );
 }
 
-export function NavigationSidebar({
-  project,
-  currentUrl,
-}: {
-  project: string;
-  currentUrl: string;
-}) {
+export type NavigationSidebarProps = {
+  children: React.ReactNode;
+};
+
+export function NavigationSidebar({ children }: NavigationSidebarProps) {
   return (
     <Sidebar
       collapsible="none"
@@ -98,19 +82,7 @@ export function NavigationSidebar({
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={item.url === currentUrl}>
-                    <a href={`/${project}${item.url}`}>
-                      <item.icon />
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
+          <SidebarGroupContent>{children}</SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 
@@ -122,5 +94,31 @@ export function NavigationSidebar({
         </SidebarMenuButton>
       </SidebarFooter>
     </Sidebar>
+  );
+}
+
+export type NavigationSidebarItemProps = {
+  id: number;
+  name: string;
+  url: string;
+  icon: LucideIcon;
+  isActive?: boolean;
+};
+
+export function NavigationSidebarItem({
+  id,
+  name,
+  url,
+  icon: Icon,
+  isActive = false,
+}: NavigationSidebarItemProps) {
+  return (
+    <SidebarMenuItem key={id}>
+      <SidebarMenuButton asChild isActive={isActive} tooltip={name}>
+        <a href={url}>
+          <Icon />
+        </a>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
   );
 }
