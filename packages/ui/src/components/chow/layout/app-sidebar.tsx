@@ -1,3 +1,5 @@
+"use client";
+
 import { Image, Layers, PanelsTopLeft, Settings } from "lucide-react";
 
 import {
@@ -34,17 +36,19 @@ const items = [
 ];
 
 type Props = {
+  project: string;
   currentUrl: string;
   sections?: Array<Section>;
 };
 
 export function AppSidebar({
+  project,
   currentUrl,
   sections = undefined,
   ...props
 }: Props & React.ComponentProps<typeof Sidebar>) {
   if (sections === undefined) {
-    return <NavigationSidebar currentUrl={currentUrl} />;
+    return <NavigationSidebar project={project} currentUrl={currentUrl} />;
   }
 
   return (
@@ -53,13 +57,19 @@ export function AppSidebar({
       className="ui-overflow-hidden [&>[data-sidebar=sidebar]]:ui-flex-row"
       {...props}
     >
-      <NavigationSidebar currentUrl={currentUrl} />
+      <NavigationSidebar project={project} currentUrl={currentUrl} />
       <EntitiesSidebar sections={sections} />
     </Sidebar>
   );
 }
 
-export function NavigationSidebar({ currentUrl }: { currentUrl: string }) {
+export function NavigationSidebar({
+  project,
+  currentUrl,
+}: {
+  project: string;
+  currentUrl: string;
+}) {
   return (
     <Sidebar
       collapsible="none"
@@ -93,7 +103,7 @@ export function NavigationSidebar({ currentUrl }: { currentUrl: string }) {
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={item.url === currentUrl}>
-                    <a href={item.url}>
+                    <a href={`/${project}${item.url}`}>
                       <item.icon />
                     </a>
                   </SidebarMenuButton>
