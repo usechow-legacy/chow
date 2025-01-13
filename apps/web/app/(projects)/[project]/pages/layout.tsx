@@ -1,4 +1,5 @@
 import { getSections } from "@/actions/sections.actions";
+import NavigationSidebarContent from "@/components/layout/navigation-sidebar-content";
 import { getEntities } from "@/lib/services/entities.service";
 import { Entity, EntityTypesEnum, Section } from "@repo/shared";
 import { AppSidebar, EntitiesHeader, SidebarInset, SidebarProvider } from "@repo/ui";
@@ -19,7 +20,9 @@ export default async function Layout(props: { children: React.ReactNode; params:
         } as React.CSSProperties
       }
     >
-      <AppSidebar project={params.project} currentUrl="/models" sections={linkEntitiesToSections(sections, entities)} />
+      <AppSidebar sections={linkEntitiesToSections(sections, entities)}>
+        <NavigationSidebarContent />
+      </AppSidebar>
 
       <SidebarInset>
         <EntitiesHeader />
