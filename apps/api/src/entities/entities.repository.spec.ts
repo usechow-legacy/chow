@@ -85,9 +85,7 @@ describe("EntitiesRepository", () => {
       );
       expect(isModelTableCreated).toBeTruthy();
     });
-  });
 
-  describe("createEntity", () => {
     it("should create page successfully", async () => {
       jest
         .spyOn(utils, "getEntityTypeFromRequest")
