@@ -1,19 +1,7 @@
 import { getSections } from "@/actions/sections.actions";
 import { getEntities } from "@/lib/services/entities.service";
 import { Entity, EntityTypesEnum, Section } from "@repo/shared";
-import {
-  AppSidebar,
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  EntitiesHeader,
-  Separator,
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@repo/ui";
+import { AppSidebar, EntitiesHeader, SidebarInset, SidebarProvider } from "@repo/ui";
 
 export default async function Layout(props: { children: React.ReactNode; params: Promise<{ project: string }> }) {
   const params = await props.params;
@@ -31,15 +19,13 @@ export default async function Layout(props: { children: React.ReactNode; params:
         } as React.CSSProperties
       }
     >
-      <AppSidebar currentUrl="/models" sections={linkEntitiesToSections(sections, entities)} />
+      <AppSidebar project={params.project} currentUrl="/models" sections={linkEntitiesToSections(sections, entities)} />
 
       <SidebarInset>
         <EntitiesHeader />
 
         {children}
       </SidebarInset>
-
-      {/* <PagesEditor /> */}
     </SidebarProvider>
   );
 }
