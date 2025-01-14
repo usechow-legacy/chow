@@ -1,31 +1,35 @@
 "use client";
 
-import { useForm } from "react-hook-form";
 import { valibotResolver } from "@hookform/resolvers/valibot";
-import { CreateEntityInput, createEntitySchema } from "@repo/shared";
+import { createEntitySchema } from "@repo/shared";
 import { CreateEntityDialog } from "@repo/ui";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
+import { createEntityAction } from "@/actions/entities.actions";
+import { EntityTypesEnum } from "@/lib/types/entity-types";
 
 type Props = {
   children: React.ReactNode;
 };
 
 export default function CreateEntityDialogForm({ children }: Props) {
-  const form = useForm<CreateEntityInput>({
-    resolver: valibotResolver(createEntitySchema),
-    defaultValues: {
-      logicalName: "",
-      physicalName: "",
-      description: undefined,
-      section: undefined,
+  const { form, handleSubmitWithAction } = useHookFormAction(
+    createEntityAction.bind(null, "acme_project", EntityTypesEnum.PAGES),
+    valibotResolver(createEntitySchema),
+    {
+      formProps: {
+        mode: "onSubmit",
+        defaultValues: {
+          logicalName: "",
+          physicalName: "",
+          description: undefined,
+          section: "",
+        },
+      },
     },
-  });
-
-  function onSubmit(values: CreateEntityInput) {
-    console.log(values);
-  }
+  );
 
   return (
-    <CreateEntityDialog form={form} onSubmit={onSubmit}>
+    <CreateEntityDialog form={form} onSubmit={handleSubmitWithAction}>
       {children}
     </CreateEntityDialog>
   );

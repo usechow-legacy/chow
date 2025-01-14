@@ -27,7 +27,9 @@ import { CreateEntityInput } from "@repo/shared";
 type Props = {
   children: React.ReactNode;
   form: UseFormReturn<CreateEntityInput, any, undefined>;
-  onSubmit: (values: CreateEntityInput) => void;
+  onSubmit: (
+    e?: React.BaseSyntheticEvent<object, any, any> | undefined,
+  ) => Promise<void>;
 };
 
 export function CreateEntityDialog({ children, form, onSubmit }: Props) {
@@ -43,10 +45,7 @@ export function CreateEntityDialog({ children, form, onSubmit }: Props) {
         </DialogHeader>
 
         <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="ui-flex ui-flex-col ui-gap-4"
-          >
+          <form onSubmit={onSubmit} className="ui-flex ui-flex-col ui-gap-4">
             <div className="ui-flex ui-flex-col ui-gap-4 ui-px-6 ui-pb-2">
               <div className="ui-inline-flex ui-gap-4">
                 <FormField
