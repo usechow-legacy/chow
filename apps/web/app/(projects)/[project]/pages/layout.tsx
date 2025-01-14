@@ -1,8 +1,40 @@
 import { getSections } from "@/actions/sections.actions";
-import NavigationSidebarContent from "@/components/layout/navigation-sidebar-content";
 import { getEntities } from "@/lib/services/entities.service";
 import { Entity, EntityTypesEnum, Section } from "@repo/shared";
-import { AppSidebar, EntitiesHeader, SidebarInset, SidebarProvider } from "@repo/ui";
+import {
+  EntitiesHeader,
+  Logo,
+  NavigationSidebar,
+  NavigationSidebarContent,
+  NavigationSidebarFooter,
+  NavigationSidebarHeader,
+  NavigationSidebarItem,
+  SidebarInset,
+  SidebarProvider,
+} from "@repo/ui";
+import { Image, Layers, PanelsTopLeft, Settings } from "lucide-react";
+import Link from "next/link";
+
+const items = [
+  {
+    id: 0,
+    name: "Models",
+    url: "/models",
+    icon: <Layers />,
+  },
+  {
+    id: 1,
+    name: "Pages",
+    url: "/pages",
+    icon: <PanelsTopLeft />,
+  },
+  {
+    id: 2,
+    name: "Media",
+    url: "/media",
+    icon: <Image />,
+  },
+];
 
 export default async function Layout(props: { children: React.ReactNode; params: Promise<{ project: string }> }) {
   const params = await props.params;
@@ -20,9 +52,31 @@ export default async function Layout(props: { children: React.ReactNode; params:
         } as React.CSSProperties
       }
     >
-      <AppSidebar sections={linkEntitiesToSections(sections, entities)}>
-        <NavigationSidebarContent />
-      </AppSidebar>
+      <NavigationSidebar>
+        <NavigationSidebarHeader>
+          <Link href="/" className="ui-p-0 ui-border-none">
+            <div className="ui-flex ui-aspect-square ui-size-8 ui-items-center ui-justify-center ui-rounded-lg ui-bg-sidebar-primary ui-text-sidebar-primary-foreground">
+              <Logo />
+            </div>
+          </Link>
+        </NavigationSidebarHeader>
+
+        <NavigationSidebarContent>
+          {items.map((item) => (
+            <NavigationSidebarItem key={item.id} name={item.name} isActive={item.url === "/models"}>
+              <Link href={item.url}>{item.icon}</Link>
+            </NavigationSidebarItem>
+          ))}
+        </NavigationSidebarContent>
+
+        <NavigationSidebarFooter>
+          <NavigationSidebarItem name="Settings" isActive={false}>
+            <Link href="/settings">
+              <Settings />
+            </Link>
+          </NavigationSidebarItem>
+        </NavigationSidebarFooter>
+      </NavigationSidebar>
 
       <SidebarInset>
         <EntitiesHeader />
