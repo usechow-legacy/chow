@@ -7,8 +7,8 @@ import {
   NavigationSidebarHeader,
   NavigationSidebarItem,
 } from "./navigation-sidebar";
-import Logo from "../core/logo";
 import { Layers, PanelsTopLeft, Settings, Image } from "lucide-react";
+import { Logo } from "../core";
 
 const meta: Meta = {
   title: "Components/Chow/Layout/Sidebar",
