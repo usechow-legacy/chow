@@ -14,14 +14,12 @@ const meta: Meta = {
         defaultValues: {
           logicalName: "",
           physicalName: "",
-          description: "",
-          section: 0,
+          description: undefined,
+          section: undefined,
         },
       });
 
-      function onSubmit(values: unknown) {
-        // Do something with the form values.
-        // ✅ This will be type-safe and validated.
+      function onSubmit(values: CreateEntityInput) {
         console.log(values);
       }
 

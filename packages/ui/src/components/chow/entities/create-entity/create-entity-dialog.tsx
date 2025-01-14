@@ -2,6 +2,7 @@
 
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -26,16 +27,15 @@ import { CreateEntityInput } from "@repo/shared";
 type Props = {
   children: React.ReactNode;
   form: UseFormReturn<CreateEntityInput, any, undefined>;
-
-  onSubmit: (values: unknown) => void;
+  onSubmit: (values: CreateEntityInput) => void;
 };
 
 export function CreateEntityDialog({ children, form, onSubmit }: Props) {
   return (
     <Dialog>
       <DialogTrigger>{children}</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
+      <DialogContent className="!ui-p-0">
+        <DialogHeader className="ui-px-6 ui-pt-4">
           <DialogTitle>Create entity</DialogTitle>
           <DialogDescription>
             Create a new entity and start adding new data.
@@ -47,23 +47,73 @@ export function CreateEntityDialog({ children, form, onSubmit }: Props) {
             onSubmit={form.handleSubmit(onSubmit)}
             className="ui-flex ui-flex-col ui-gap-4"
           >
-            <div className="ui-inline-flex ui-gap-4">
+            <div className="ui-flex ui-flex-col ui-gap-4 ui-px-6 ui-pb-2">
+              <div className="ui-inline-flex ui-gap-4">
+                <FormField
+                  control={form.control}
+                  name="logicalName"
+                  render={({ field }) => (
+                    <FormItem className="ui-w-full">
+                      <FormLabel htmlFor={field.name}>Name</FormLabel>
+
+                      <FormControl>
+                        <Input placeholder="Article" {...field} />
+                      </FormControl>
+                      <p
+                        className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
+                        role="region"
+                        aria-live="polite"
+                      >
+                        Display name of this entity.
+                      </p>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="physicalName"
+                  render={({ field }) => (
+                    <FormItem className="ui-w-full">
+                      <FormLabel>Identifier</FormLabel>
+                      <FormControl>
+                        <Input placeholder="articles" {...field} />
+                      </FormControl>
+                      <p
+                        className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
+                        role="region"
+                        aria-live="polite"
+                      >
+                        Must be unique and cannot be changed.
+                      </p>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
               <FormField
                 control={form.control}
-                name="logicalName"
+                name="description"
                 render={({ field }) => (
-                  <FormItem className="ui-w-full">
-                    <FormLabel>Name</FormLabel>
+                  <FormItem>
+                    <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+                      <FormLabel htmlFor={field.name} className="ui-leading-6">
+                        Description
+                      </FormLabel>
+
+                      <span className="ui-text-sm ui-text-muted-foreground">
+                        Optional
+                      </span>
+                    </div>
                     <FormControl>
-                      <Input placeholder="Article" {...field} />
+                      <Textarea
+                        placeholder="Description"
+                        className="ui-resize-none"
+                        {...field}
+                      />
                     </FormControl>
-                    <p
-                      className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
-                      role="region"
-                      aria-live="polite"
-                    >
-                      Display name of this entity.
-                    </p>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -71,66 +121,35 @@ export function CreateEntityDialog({ children, form, onSubmit }: Props) {
 
               <FormField
                 control={form.control}
-                name="physicalName"
+                name="section"
                 render={({ field }) => (
-                  <FormItem className="ui-w-full">
-                    <FormLabel>Identifier</FormLabel>
+                  <FormItem>
+                    <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+                      <FormLabel htmlFor={field.name} className="ui-leading-6">
+                        Section
+                      </FormLabel>
+
+                      <span className="ui-text-sm ui-text-muted-foreground">
+                        Optional
+                      </span>
+                    </div>
                     <FormControl>
-                      <Input placeholder="articles" {...field} />
+                      <Input placeholder="Section" {...field} />
                     </FormControl>
-                    <p
-                      className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
-                      role="region"
-                      aria-live="polite"
-                    >
-                      Must be unique and cannot be changed.
-                    </p>
                     <FormMessage />
                   </FormItem>
                 )}
               />
             </div>
 
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Description</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Description"
-                      className="ui-resize-none"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            <DialogFooter className="ui-border-t ui-border-border ui-py-4 ui-px-6 ui-inline-flex ui-items-center ui-gap-2">
+              <DialogClose asChild>
+                <Button variant="ghost" type="reset">
+                  Cancel
+                </Button>
+              </DialogClose>
 
-            <FormField
-              control={form.control}
-              name="section"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Section</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Section" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <DialogFooter className="inline-flex items-center gap-2">
-              <Button size="sm" variant="ghost" type="reset">
-                Cancel
-              </Button>
-
-              <Button size="sm" type="submit">
-                Save
-              </Button>
+              <Button type="submit">Save</Button>
             </DialogFooter>
           </form>
         </Form>
