@@ -1,9 +1,8 @@
-import { getSections } from "@/actions/sections.actions";
-import AppSidebar from "@/components/layout/app-sidebar";
-import { getEntities } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@repo/shared";
-import { EntitiesHeader, SidebarInset, SidebarProvider } from "@repo/ui";
+import { getSections } from "@/actions/sections.actions";
+import { getEntities } from "@/lib/services/entities.service";
 import { linkEntitiesToSections } from "@/lib/utils";
+import MainLayout from "@/components/layout/main-layout";
 
 export default async function Layout(props: { params: Promise<{ project: string }>; children: React.ReactNode }) {
   const params = await props.params;
@@ -13,21 +12,8 @@ export default async function Layout(props: { params: Promise<{ project: string 
   const entities = await getEntities({ type: EntityTypesEnum.PAGES, project: params.project });
 
   return (
-    <SidebarProvider
-      style={
-        {
-          "--sidebar-width": "20rem",
-          "--sidebar-width-mobile": "20rem",
-        } as React.CSSProperties
-      }
-    >
-      <AppSidebar sections={linkEntitiesToSections(sections, entities)} />
-
-      <SidebarInset>
-        <EntitiesHeader />
-
-        {children}
-      </SidebarInset>
-    </SidebarProvider>
+    <MainLayout sections={linkEntitiesToSections(sections, entities)} entityType={EntityTypesEnum.PAGES}>
+      {children}
+    </MainLayout>
   );
 }
