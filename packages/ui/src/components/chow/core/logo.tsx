@@ -1,4 +1,4 @@
-export default function Logo() {
+export function Logo() {
   return (
     <svg
       className="ui-size-5 ui-fill-white"
