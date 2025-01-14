@@ -8,15 +8,19 @@ import {
 import {
   Sidebar,
   SidebarContent,
+  SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { Section } from "@repo/shared";
+import { Entity, Section } from "@repo/shared";
 
 type Props = {
   sections: Array<Section>;
@@ -24,74 +28,110 @@ type Props = {
 
 export function EntitiesSidebar({
   sections,
+  children,
   ...props
 }: Props & React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="none" className="ui-flex-1 md:ui-flex" {...props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="hover:ui-bg-transparent active:ui-bg-transparent"
-            >
-              <div>
-                <div className="ui-leading-tight">
-                  <span className="ui-truncate ui-font-semibold">Models</span>
-                </div>
-
-                <SidebarMenuAction>
-                  <Plus /> <span className="ui-sr-only">Add Project</span>
-                </SidebarMenuAction>
-              </div>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-
-      <SidebarContent>
-        <SidebarGroupContent>
-          <SidebarMenu>
-            {sections.map((section) => (
-              <Entities key={section.id} section={section} />
-            ))}
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarContent>
+      {children}
     </Sidebar>
   );
 }
 
-function Entities({ section }: { section: Section }) {
+export type EntitiesSidebarHeaderProps = {
+  title: string;
+  children: React.ReactNode;
+};
+
+export function EntitiesSidebarHeader({
+  title,
+  children,
+}: EntitiesSidebarHeaderProps) {
   return (
-    <SidebarMenuItem>
+    <SidebarHeader>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            asChild
+            className="hover:ui-bg-transparent active:ui-bg-transparent"
+          >
+            <div>
+              <div className="ui-leading-tight">
+                <span className="ui-truncate ui-font-semibold">{title}</span>
+              </div>
+
+              <SidebarMenuAction asChild>{children}</SidebarMenuAction>
+            </div>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarHeader>
+  );
+}
+
+export type EntitiesSidebarContentProps = {
+  sections: Array<Section>;
+  children: React.ReactNode;
+};
+
+export function EntitiesSidebarContent({
+  children,
+}: EntitiesSidebarContentProps) {
+  return <SidebarContent>{children}</SidebarContent>;
+}
+
+export type EntitiesSidebarSectionProps = {
+  title: string;
+  children: React.ReactNode;
+};
+
+export function EntitiesSidebarSection({
+  title,
+  children,
+}: EntitiesSidebarSectionProps) {
+  return (
+    <SidebarMenu>
       <Collapsible
-        className="group/collapsible [&[data-state=open]>button>svg:first-child]:ui-rotate-90"
+        className="group/collapsible [&[data-state=open]>li>button>svg:first-child]:ui-rotate-90"
         defaultOpen={true}
       >
-        <CollapsibleTrigger asChild>
-          <SidebarMenuButton>
-            <ChevronRight className="ui-transition-transform" />
-            {section.logicalName}
+        <SidebarMenuItem>
+          <SidebarMenuButton asChild>
+            <CollapsibleTrigger>
+              <ChevronRight className="ui-transition-transform" />
+              {title}
+            </CollapsibleTrigger>
           </SidebarMenuButton>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <SidebarMenuSub>
-            {section.entities && section.entities.length > 0 ? (
-              section.entities.map((entity) => (
-                <SidebarMenuButton key={entity.physicalName} size="sm">
-                  <Layers />
-                  <p>{entity.logicalName}</p>
-                </SidebarMenuButton>
-              ))
-            ) : (
-              <SidebarMenuButton key={section.physicalName} size="sm" disabled>
-                <p>Empty Section</p>
-              </SidebarMenuButton>
-            )}
-          </SidebarMenuSub>
-        </CollapsibleContent>
+
+          <CollapsibleContent>
+            <SidebarMenuSub>
+              <SidebarMenuSubItem>{children}</SidebarMenuSubItem>
+            </SidebarMenuSub>
+          </CollapsibleContent>
+        </SidebarMenuItem>
       </Collapsible>
-    </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
+
+export type EntitiesSidebarEntityProps = {
+  children: React.ReactNode;
+};
+
+export function EntitiesSidebarEntity({
+  children,
+}: EntitiesSidebarEntityProps) {
+  return (
+    <SidebarMenuSubButton size="sm" asChild>
+      {children}
+    </SidebarMenuSubButton>
+  );
+}
+
+export function EntitiesSidebarSectionEmpty() {
+  return (
+    <SidebarMenuButton size="sm" disabled>
+      <p>Empty Section</p>
+    </SidebarMenuButton>
   );
 }
