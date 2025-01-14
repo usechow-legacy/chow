@@ -107,7 +107,18 @@ export class FieldsRepository {
   async removeField(entity: Entity, name: string): Promise<Field> {
     const transaction = await this.database.connection.transaction();
     const field = await this.removeFieldMetadata(transaction, entity.id, name);
-    await this.removeColumnFromTable(transaction, entity, name);
+    
+    // Relation fields don't have a column in the
+    // table but we need to remove the relation table
+    if (field.type === FieldTypeEnum.RELATION) {
+      const relationTableName = `r_${entity.physicalName}_${field.physicalName.toLowerCase()}`;
+      await transaction.schema
+        .withSchema(this.request.project.physical_name)
+        .dropTable(relationTableName);
+    } else {
+      await this.removeColumnFromTable(transaction, entity, name);
+    }
+    
     await transaction.commit();
 
     return field;
@@ -279,7 +290,7 @@ export class FieldsRepository {
       throw new NotFoundException({ message: 'Field not found' });
     }
 
-    return field;
+    return FieldEntity.fromRaw(field);
   }
 
   private async removeColumnFromTable(
