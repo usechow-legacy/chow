@@ -4,6 +4,7 @@ import slugify from "slugify";
 import { twMerge } from "tailwind-merge";
 import * as v from "valibot";
 import { Field } from "./entities/field.entity";
+import { Entity, Section } from "@repo/shared";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -56,7 +57,7 @@ export function getErrorData(error: unknown): Record<string, unknown> {
 }
 
 const getFieldFormatter = (field: Field) => {
-  let formatter = fieldSchemas[field.type]({ name: field.logicalName, required: field.required });
+  const formatter = fieldSchemas[field.type]({ name: field.logicalName, required: field.required });
   return formatter;
 };
 
@@ -71,3 +72,21 @@ export const getContentValidator = (fields: Array<Field>) => {
 
   return schema;
 };
+
+export function linkEntitiesToSections(sections: Array<Section>, entities: Array<Entity>) {
+  const sectionsWithEntities: Array<Section> = sections.map((section) => ({
+    ...section,
+    entities: [],
+  }));
+  const sectionsMap = new Map(sectionsWithEntities.map((section) => [section.id, section]));
+
+  entities.forEach((entity) => {
+    const section = entity.section && sectionsMap.has(entity.section) ? sectionsMap.get(entity.section) : null;
+
+    if (section && section.entities) {
+      section.entities.push(entity);
+    }
+  });
+
+  return sectionsWithEntities;
+}
