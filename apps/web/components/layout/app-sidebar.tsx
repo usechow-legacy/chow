@@ -19,6 +19,7 @@ import {
 } from "@repo/ui";
 import { useParams, usePathname } from "next/navigation";
 import { Section } from "@repo/shared";
+import CreateEntityDialogForm from "../entities/create-entity-dialog-form";
 
 const items = [
   {
@@ -61,7 +62,9 @@ export default function AppSidebar({ sections = undefined }: Props) {
       <EntitiesSidebar>
         <EntitiesSidebarHeader title="Entities">
           <div>
-            <Plus /> <span className="sr-only">Add Project</span>
+            <CreateEntityDialogForm>
+              <Plus size={16} /> <span className="sr-only">Add Project</span>
+            </CreateEntityDialogForm>
           </div>
         </EntitiesSidebarHeader>
 
