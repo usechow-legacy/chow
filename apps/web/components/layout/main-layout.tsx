@@ -9,8 +9,6 @@ type Props = {
 };
 
 export default function MainLayout({ children, sections = undefined, entityType = undefined }: Props) {
-  console.log(sections, entityType);
-
   return (
     <SidebarProvider
       style={
@@ -23,7 +21,7 @@ export default function MainLayout({ children, sections = undefined, entityType 
       <AppSidebar sections={sections} />
 
       <SidebarInset>
-        {entityType === EntityTypesEnum.MODELS || (entityType === EntityTypesEnum.PAGES && <EntitiesHeader />)}
+        {(entityType === EntityTypesEnum.MODELS || entityType === EntityTypesEnum.PAGES) && <EntitiesHeader />}
 
         {children}
       </SidebarInset>
