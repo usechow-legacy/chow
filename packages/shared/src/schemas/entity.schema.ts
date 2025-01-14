@@ -25,6 +25,8 @@ const EntityDescriptionSchema = v.pipe(
 );
 
 const EntitySectionSchema = v.pipe(
+  v.string("Section must be a valid section id."),
+  v.transform((input) => parseInt(input)),
   v.number("Section must be a valid section id."),
   v.minValue(1, "Section id must be equal or greater than 1."),
 );
