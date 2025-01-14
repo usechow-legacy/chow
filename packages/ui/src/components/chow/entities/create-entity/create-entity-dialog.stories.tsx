@@ -1,28 +1,32 @@
 import { Meta, StoryObj } from "@storybook/react";
-import { z } from "zod";
 import { CreateEntityDialog } from "./create-entity-dialog";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-
-const formSchema = z.object({
-  logicalName: z.string().min(2).max(50),
-  physicalName: z.string().min(2).max(50),
-  description: z.string().min(2).max(50),
-  section: z.string().min(2).max(50),
-});
+import { valibotResolver } from "@hookform/resolvers/valibot";
+import * as shared from "@repo/shared";
+import * as v from "valibot";
 
 const meta: Meta = {
   title: "Components/Chow/Entities/CreateEntity",
   component: CreateEntityDialog,
   decorators: [
     (Story) => {
-      const form = useForm<z.infer<typeof formSchema>>({
-        resolver: zodResolver(formSchema),
+      const form = useForm<shared.CreateEntityInput>({
+        resolver: valibotResolver(
+          v.object({
+            logicalName: v.pipe(
+              v.string("Name must be a valid string."),
+              v.trim(),
+              v.nonEmpty("Name cannot be empty."),
+              v.minLength(2, "Name must be at least 2 characters long."),
+              v.maxLength(50, "Name must be at most 50 characters long."),
+            ),
+          }),
+        ),
         defaultValues: {
           logicalName: "",
           physicalName: "",
           description: "",
-          section: "",
+          section: 0,
         },
       });
 

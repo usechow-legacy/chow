@@ -21,19 +21,11 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
 import { Textarea } from "@/components/ui/textarea";
+import { CreateEntityInput } from "@repo/shared";
 
 type Props = {
   children: React.ReactNode;
-  form: UseFormReturn<
-    {
-      logicalName: string;
-      physicalName: string;
-      description: string;
-      section: string;
-    },
-    any,
-    undefined
-  >;
+  form: UseFormReturn<CreateEntityInput, any, undefined>;
 
   onSubmit: (values: unknown) => void;
 };
