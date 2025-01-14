@@ -2,38 +2,53 @@ import { getProjects } from "@/actions/projects.actions";
 import Links from "./components/links";
 import { getCurrentAdmin } from "@/actions/admins.actions";
 import StatusBar from "@/components/layout/status-bar";
+import { getSections } from "@/actions/sections.actions";
+import AppSidebar from "@/components/layout/app-sidebar";
+import { getEntities } from "@/lib/services/entities.service";
+import { Entity, EntityTypesEnum, Section } from "@repo/shared";
+import { EntitiesHeader, SidebarInset, SidebarProvider } from "@repo/ui";
 
 export default async function Layout(props: { params: Promise<{ project: string }>; children: React.ReactNode }) {
   const params = await props.params;
-
   const { children } = props;
 
-  const admin = await getCurrentAdmin();
-  if (!admin.success || !admin.data) {
-    <div className="w-full h-full flex flex-row items-center justify-center">
-      Error occured loading page, try again later.
-    </div>;
-  }
-
-  const projects = await getProjects();
-  if (!projects.success || !projects.data) {
-    return (
-      <div className="w-full h-full flex flex-row items-center justify-center">
-        Error occured loading projects, try again later.
-      </div>
-    );
-  }
-
-  const project = projects.data.find((project) => project.physicalName === params.project);
+  const sections = await getSections({ type: EntityTypesEnum.PAGES, project: params.project });
+  const entities = await getEntities({ type: EntityTypesEnum.PAGES, project: params.project });
 
   return (
-    <div className="flex flex-col w-full h-screen no-scrollbar">
-      {/* <StatusBar project={params.project} admin={admin.data!} projects={projects.data} /> */}
-      {/**/}
-      {/* <div className="flex flex-row overflow-hidden w-full h-full"> */}
-      {/* <Links project={project!} /> */}
-      {children}
-      {/* </div> */}
-    </div>
+    <SidebarProvider
+      style={
+        {
+          "--sidebar-width": "20rem",
+          "--sidebar-width-mobile": "20rem",
+        } as React.CSSProperties
+      }
+    >
+      <AppSidebar sections={linkEntitiesToSections(sections, entities)} />
+
+      <SidebarInset>
+        <EntitiesHeader />
+
+        {children}
+      </SidebarInset>
+    </SidebarProvider>
   );
+}
+
+function linkEntitiesToSections(sections: Array<Section>, entities: Array<Entity>) {
+  const sectionsWithEntities: Array<Section> = sections.map((section) => ({
+    ...section,
+    entities: [],
+  }));
+  const sectionsMap = new Map(sectionsWithEntities.map((section) => [section.id, section]));
+
+  entities.forEach((entity) => {
+    const section = entity.section && sectionsMap.has(entity.section) ? sectionsMap.get(entity.section) : null;
+
+    if (section && section.entities) {
+      section.entities.push(entity);
+    }
+  });
+
+  return sectionsWithEntities;
 }
