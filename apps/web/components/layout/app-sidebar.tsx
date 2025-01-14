@@ -18,7 +18,7 @@ import {
   Sidebar,
 } from "@repo/ui";
 import { useParams, usePathname } from "next/navigation";
-import { Section, SectionRaw } from "@repo/shared";
+import { Section } from "@repo/shared";
 
 const items = [
   {
