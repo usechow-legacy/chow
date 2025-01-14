@@ -2,14 +2,11 @@
 
 import * as v from "valibot";
 import { authActionClient } from "@/lib/safe-action";
-import {
-  createEntitySchema,
-  updateEntityDescriptionSchema,
-  updateEntityLogicalNameSchema,
-} from "@/schemas/entity.schema";
+import { updateEntityDescriptionSchema, updateEntityLogicalNameSchema } from "@/schemas/entity.schema";
 import { createEntity, updateEntity } from "@/lib/services/entities.service";
 import EntityTypes from "@/lib/types/entity-types";
 import { revalidateTag } from "next/cache";
+import { createEntitySchema } from "@repo/shared";
 
 export const createEntityAction = authActionClient
   .metadata({ actionName: "createEntity", message: "Create entity" })
@@ -19,7 +16,18 @@ export const createEntityAction = authActionClient
     v.string("Must provide a valid entity type."),
   ])
   .action(async ({ parsedInput, bindArgsParsedInputs: [project, type], ctx: { token } }) => {
-    const entity = await createEntity({ token, project, type: type as EntityTypes, entity: parsedInput });
+    console.log(parsedInput, project, type, token);
+    const entity = await createEntity({
+      token,
+      project,
+      type: type as EntityTypes,
+      entity: {
+        logicalName: parsedInput.logicalName,
+        physicalName: parsedInput.physicalName,
+        description: parsedInput.description || null,
+        section: parsedInput ? parseInt(parsedInput.section!) : null,
+      },
+    });
     revalidateTag("entities");
 
     return entity;
