@@ -17,7 +17,6 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { Section } from "@repo/shared";
 
 type Props = {
   children: React.ReactNode;
