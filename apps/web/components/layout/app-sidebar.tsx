@@ -1,0 +1,119 @@
+"use client";
+
+import Link from "next/link";
+import { Image, Layers, PanelsTopLeft, Plus, Settings } from "lucide-react";
+import {
+  EntitiesSidebar,
+  EntitiesSidebarContent,
+  EntitiesSidebarEntity,
+  EntitiesSidebarHeader,
+  EntitiesSidebarSection,
+  EntitiesSidebarSectionEmpty,
+  Logo,
+  NavigationSidebar,
+  NavigationSidebarContent,
+  NavigationSidebarFooter,
+  NavigationSidebarHeader,
+  NavigationSidebarItem,
+  Sidebar,
+} from "@repo/ui";
+import { useParams, usePathname } from "next/navigation";
+import { Section, SectionRaw } from "@repo/shared";
+
+const items = [
+  {
+    id: 0,
+    name: "Models",
+    url: "/models",
+    icon: <Layers />,
+  },
+  {
+    id: 1,
+    name: "Pages",
+    url: "/pages",
+    icon: <PanelsTopLeft />,
+  },
+  {
+    id: 2,
+    name: "Media",
+    url: "/media",
+    icon: <Image />,
+  },
+];
+
+type Props = {
+  sections?: Array<Section>;
+};
+
+export default function AppSidebar({ sections = undefined }: Props) {
+  const params = useParams<{ project: string }>();
+  const pathname = usePathname();
+  const currentPath = pathname.split("/").at(2) || "models";
+
+  if (sections === undefined) {
+    return <NavigationSidebarComponent project={params.project} current={currentPath} />;
+  }
+
+  return (
+    <Sidebar collapsible="icon" className="ui-overflow-hidden [&>[data-sidebar=sidebar]]:ui-flex-row">
+      <NavigationSidebarComponent project={params.project} current={currentPath} />
+
+      <EntitiesSidebar>
+        <EntitiesSidebarHeader title="Entities">
+          <div>
+            <Plus /> <span className="ui-sr-only">Add Project</span>
+          </div>
+        </EntitiesSidebarHeader>
+
+        <EntitiesSidebarContent>
+          {sections.map((section) => (
+            <EntitiesSidebarSection key={section.physicalName} title={section.logicalName}>
+              {section.entities && section.entities.length > 0 ? (
+                section.entities.map((entity) => (
+                  <EntitiesSidebarEntity key={entity.physicalName}>
+                    <Link href={`/${params.project}/pages/${entity.physicalName}`}>
+                      <Layers />
+                      <p>{entity.logicalName}</p>
+                    </Link>
+                  </EntitiesSidebarEntity>
+                ))
+              ) : (
+                <EntitiesSidebarSectionEmpty key={section.physicalName} />
+              )}
+            </EntitiesSidebarSection>
+          ))}
+        </EntitiesSidebarContent>
+      </EntitiesSidebar>
+    </Sidebar>
+  );
+}
+
+function NavigationSidebarComponent({ project, current }: { project: string; current: string }) {
+  return (
+    <NavigationSidebar>
+      <NavigationSidebarHeader>
+        <Link href="/" className="ui-p-0 ui-border-none">
+          <div className="ui-flex ui-aspect-square ui-size-8 ui-items-center ui-justify-center ui-rounded-lg ui-bg-sidebar-primary ui-text-sidebar-primary-foreground">
+            <Logo />
+          </div>
+        </Link>
+      </NavigationSidebarHeader>
+
+      <NavigationSidebarContent>
+        {items.map((item) => (
+          <NavigationSidebarItem key={item.id} name={item.name} isActive={`/${current}` === item.url}>
+            <Link href={`/${project}${item.url}`}>{item.icon}</Link>
+          </NavigationSidebarItem>
+        ))}
+      </NavigationSidebarContent>
+
+      <NavigationSidebarFooter>
+        <NavigationSidebarItem name="Settings" isActive={false}>
+          <Link href={`/${project}/settings`}>
+            <Settings />
+          </Link>
+        </NavigationSidebarItem>
+      </NavigationSidebarFooter>
+    </NavigationSidebar>
+  );
+}

@@ -1,4 +1,4 @@
-import { Archive, ChevronRight, Layers, Plus } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import {
   Collapsible,
@@ -8,9 +8,6 @@ import {
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuAction,
@@ -20,17 +17,13 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { Entity, Section } from "@repo/shared";
+import { Section } from "@repo/shared";
 
 type Props = {
-  sections: Array<Section>;
+  children: React.ReactNode;
 };
 
-export function EntitiesSidebar({
-  sections,
-  children,
-  ...props
-}: Props & React.ComponentProps<typeof Sidebar>) {
+export function EntitiesSidebar({ children, ...props }: Props) {
   return (
     <Sidebar collapsible="none" className="ui-flex-1 md:ui-flex" {...props}>
       {children}
@@ -70,7 +63,6 @@ export function EntitiesSidebarHeader({
 }
 
 export type EntitiesSidebarContentProps = {
-  sections: Array<Section>;
   children: React.ReactNode;
 };
 
