@@ -55,13 +55,13 @@ export default function AppSidebar({ sections = undefined }: Props) {
   }
 
   return (
-    <Sidebar collapsible="icon" className="ui-overflow-hidden [&>[data-sidebar=sidebar]]:ui-flex-row">
+    <Sidebar collapsible="icon" className="overflow-hidden [&>[data-sidebar=sidebar]]:flex-row">
       <NavigationSidebarComponent project={params.project} current={currentPath} />
 
       <EntitiesSidebar>
         <EntitiesSidebarHeader title="Entities">
           <div>
-            <Plus /> <span className="ui-sr-only">Add Project</span>
+            <Plus /> <span className="sr-only">Add Project</span>
           </div>
         </EntitiesSidebarHeader>
 
@@ -92,8 +92,8 @@ function NavigationSidebarComponent({ project, current }: { project: string; cur
   return (
     <NavigationSidebar>
       <NavigationSidebarHeader>
-        <Link href="/" className="ui-p-0 ui-border-none">
-          <div className="ui-flex ui-aspect-square ui-size-8 ui-items-center ui-justify-center ui-rounded-lg ui-bg-sidebar-primary ui-text-sidebar-primary-foreground">
+        <Link href="/" className="p-0 border-none">
+          <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
             <Logo />
           </div>
         </Link>
