@@ -90,7 +90,7 @@ export const createEntity = async ({
   const body = await response.json();
 
   if (response.status === 409) {
-    throw new ActionError("Identifier already in use!");
+    throw new ActionError("Identifier already in use.");
   }
 
   if (!response.ok) {
