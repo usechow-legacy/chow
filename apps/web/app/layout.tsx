@@ -1,4 +1,3 @@
-import { Toaster } from "@/components/ui/sonner";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import Image from "next/image";
@@ -6,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import "@repo/ui/dist/index.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@repo/ui";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] });
 

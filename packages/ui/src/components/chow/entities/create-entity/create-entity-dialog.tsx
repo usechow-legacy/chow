@@ -115,7 +115,7 @@ export function CreateEntityDialog({ children, form, onSubmit }: Props) {
                         Description
                       </FormLabel>
 
-                      <span className="ui-text-sm ui-text-muted-foreground">
+                      <span className="ui-text-xs ui-text-muted-foreground">
                         Optional
                       </span>
                     </div>
@@ -141,7 +141,7 @@ export function CreateEntityDialog({ children, form, onSubmit }: Props) {
                         Section
                       </FormLabel>
 
-                      <span className="ui-text-sm ui-text-muted-foreground">
+                      <span className="ui-text-xs ui-text-muted-foreground">
                         Optional
                       </span>
                     </div>
