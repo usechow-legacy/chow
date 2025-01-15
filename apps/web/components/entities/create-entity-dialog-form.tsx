@@ -22,7 +22,7 @@ export default function CreateEntityDialogForm({ children, project, entityType }
         defaultValues: {
           logicalName: "",
           physicalName: "",
-          description: undefined,
+          description: "",
           section: "",
         },
       },
