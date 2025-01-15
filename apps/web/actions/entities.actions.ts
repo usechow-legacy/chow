@@ -24,7 +24,7 @@ export const createEntityAction = authActionClient
         logicalName: parsedInput.logicalName,
         physicalName: parsedInput.physicalName,
         description: parsedInput.description || null,
-        section: parsedInput ? parseInt(parsedInput.section!) : null,
+        section: parsedInput.section || null,
       },
     });
     revalidateTag("entities");

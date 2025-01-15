@@ -16,27 +16,36 @@ const EntityPhysicalNameSchema = v.pipe(
   v.maxLength(50, "Identifier must be at most 50 characters long."),
 );
 
-const EntityDescriptionSchema = v.pipe(
-  v.string("Description must be a valid string."),
-  v.trim(),
-  v.nonEmpty("Description cannot be empty."),
-  v.minLength(1, "Description must be at least 1 character long."),
-  v.maxLength(25, "Description must be at most 25 characters long."),
-);
+const EntityDescriptionSchema = v.union([
+  v.literal(""),
+  v.pipe(
+    v.string("Description must be a valid string."),
+    v.trim(),
+    v.nonEmpty("Description cannot be empty."),
+    v.minLength(1, "Description must be at least 1 character long."),
+    v.maxLength(25, "Description must be at most 25 characters long."),
+  ),
+]);
 
-const EntitySectionSchema = v.pipe(
-  v.string("Section must be a valid section id."),
-  v.trim(),
-  // v.transform((input) => parseInt(input)),
-  // v.number("Section must be a valid section id."),
-  // v.minValue(1, "Section id must be equal or greater than 1."),
+const EntitySectionSchema = v.union(
+  [
+    v.literal(""),
+    v.pipe(
+      v.string("Section must be a valid section id."),
+      v.trim(),
+      v.transform(Number),
+      v.number("Section must be a valid section id."),
+      v.minValue(1, "Section id must be equal or greater than 1."),
+    ),
+  ],
+  "Section must be a valid section id.",
 );
 
 export const createEntitySchema = v.object({
   logicalName: EntityLogicalNameSchema,
   physicalName: EntityPhysicalNameSchema,
-  description: v.optional(EntityDescriptionSchema),
-  section: v.optional(EntitySectionSchema),
+  description: EntityDescriptionSchema,
+  section: EntitySectionSchema,
 });
 export type CreateEntityInput = v.InferInput<typeof createEntitySchema>;
 
