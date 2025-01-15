@@ -1,6 +1,7 @@
 import "./main.css";
 
 export * from "./components/chow";
+export * from "./components/ui";
 
 export * from "@/components/ui/button";
 export * from "@/components/ui/input";

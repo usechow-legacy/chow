@@ -2,10 +2,11 @@
 
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { CreateEntityInput, createEntitySchema, EntityTypes } from "@repo/shared";
-import { CreateEntityDialog } from "@repo/ui";
+import { CreateEntityDialog, ErrorSonner } from "@repo/ui";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createEntityAction } from "@/actions/entities.actions";
 import { UseFormReturn } from "react-hook-form";
+import { toast } from "sonner";
 
 type Props = {
   children: React.ReactNode;
@@ -25,6 +26,14 @@ export default function CreateEntityDialogForm({ children, project, entityType }
           physicalName: "",
           description: "",
           section: "",
+        },
+      },
+      actionProps: {
+        onSuccess: (data) => {
+          console.log(data);
+        },
+        onError: (data) => {
+          toast.custom((t) => <ErrorSonner t={t} message={data.error.serverError?.message!} />, {});
         },
       },
     },
