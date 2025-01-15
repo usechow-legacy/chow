@@ -106,7 +106,7 @@ export class FieldsRepository {
 
   async removeField(entity: Entity, name: string): Promise<Field> {
     const transaction = await this.database.connection.transaction();
-    const field = await this.removeFieldMetadata(transaction, entity.id, name);
+    const field = await this.readFieldByName(entity, name);
     
     // Relation fields don't have a column in the
     // table but we need to remove the relation table
@@ -115,8 +115,25 @@ export class FieldsRepository {
       await transaction.schema
         .withSchema(this.request.project.physical_name)
         .dropTable(relationTableName);
-    } else {
+      await this.removeFieldMetadata(transaction, entity.id, name);
+  } else {
+      // Check if the field is used as relation display field
+      const relations = await transaction
+        .withSchema(this.request.project.physical_name)
+        .table('relations')
+        .where({ target: entity.id, display_field: field.id });
+
+      for (const relation of relations) {
+        const relationField = await this.readFieldById(relation.field);
+        await this.removeField(
+          await this.entities.readEntityById(relation.source),
+          relationField.physicalName,
+        );
+      }
+
+      // After removing the relation target we can remove the column
       await this.removeColumnFromTable(transaction, entity, name);
+      await this.removeFieldMetadata(transaction, entity.id, name);
     }
     
     await transaction.commit();
