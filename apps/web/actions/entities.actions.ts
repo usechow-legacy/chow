@@ -16,7 +16,6 @@ export const createEntityAction = authActionClient
     v.string("Must provide a valid entity type."),
   ])
   .action(async ({ parsedInput, bindArgsParsedInputs: [project, type], ctx: { token } }) => {
-    console.log(parsedInput, project, type, token);
     const entity = await createEntity({
       token,
       project,
