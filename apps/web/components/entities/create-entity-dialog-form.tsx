@@ -1,10 +1,11 @@
 "use client";
 
 import { valibotResolver } from "@hookform/resolvers/valibot";
-import { createEntitySchema, EntityTypes } from "@repo/shared";
+import { CreateEntityInput, createEntitySchema, EntityTypes } from "@repo/shared";
 import { CreateEntityDialog } from "@repo/ui";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createEntityAction } from "@/actions/entities.actions";
+import { UseFormReturn } from "react-hook-form";
 
 type Props = {
   children: React.ReactNode;
@@ -30,7 +31,7 @@ export default function CreateEntityDialogForm({ children, project, entityType }
   );
 
   return (
-    <CreateEntityDialog form={form} onSubmit={handleSubmitWithAction}>
+    <CreateEntityDialog form={form as unknown as UseFormReturn<CreateEntityInput>} onSubmit={handleSubmitWithAction}>
       {children}
     </CreateEntityDialog>
   );
