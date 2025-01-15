@@ -15,32 +15,36 @@ type Props = {
 };
 
 export default function CreateEntityDialogForm({ children, project, entityType }: Props) {
-  const { form, handleSubmitWithAction } = useHookFormAction(
-    createEntityAction.bind(null, project, entityType),
-    valibotResolver(createEntitySchema),
-    {
-      formProps: {
-        mode: "onSubmit",
-        defaultValues: {
-          logicalName: "",
-          physicalName: "",
-          description: "",
-          section: "",
-        },
-      },
-      actionProps: {
-        onSuccess: (data) => {
-          console.log(data);
-        },
-        onError: (data) => {
-          toast.custom((t) => <ErrorSonner t={t} message={data.error.serverError?.message!} />, {});
-        },
+  const {
+    form,
+    handleSubmitWithAction,
+    action: { isPending },
+  } = useHookFormAction(createEntityAction.bind(null, project, entityType), valibotResolver(createEntitySchema), {
+    formProps: {
+      mode: "onSubmit",
+      defaultValues: {
+        logicalName: "",
+        physicalName: "",
+        description: "",
+        section: "",
       },
     },
-  );
+    actionProps: {
+      onSuccess: (data) => {
+        console.log(data);
+      },
+      onError: (data) => {
+        toast.custom((t) => <ErrorSonner t={t} message={data.error.serverError?.message!} />, {});
+      },
+    },
+  });
 
   return (
-    <CreateEntityDialog form={form as unknown as UseFormReturn<CreateEntityInput>} onSubmit={handleSubmitWithAction}>
+    <CreateEntityDialog
+      form={form as unknown as UseFormReturn<CreateEntityInput>}
+      onSubmit={handleSubmitWithAction}
+      isPending={isPending}
+    >
       {children}
     </CreateEntityDialog>
   );
