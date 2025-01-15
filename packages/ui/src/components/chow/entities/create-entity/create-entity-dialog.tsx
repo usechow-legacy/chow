@@ -24,16 +24,23 @@ import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
 import { Textarea } from "@/components/ui/textarea";
 import { CreateEntityInput, getValueSlug } from "@repo/shared";
+import { LoaderCircle } from "lucide-react";
 
 type Props = {
   children: React.ReactNode;
   form: UseFormReturn<CreateEntityInput, any, undefined>;
+  isPending: boolean;
   onSubmit: (
     e?: React.BaseSyntheticEvent<object, any, any> | undefined,
   ) => Promise<void>;
 };
 
-export function CreateEntityDialog({ children, form, onSubmit }: Props) {
+export function CreateEntityDialog({
+  children,
+  form,
+  isPending,
+  onSubmit,
+}: Props) {
   const logicalName = form.watch("logicalName");
 
   useEffect(() => {
@@ -161,7 +168,23 @@ export function CreateEntityDialog({ children, form, onSubmit }: Props) {
                 </Button>
               </DialogClose>
 
-              <Button type="submit">Save</Button>
+              <Button type="submit" disabled={isPending}>
+                {isPending ? (
+                  <div className="ui-relative">
+                    <div className="ui-absolute ui-top-1/2 ui-left-1/2 ui-transform -ui-translate-x-1/2 -ui-translate-y-1/2">
+                      <LoaderCircle
+                        className="ui-animate-spin"
+                        size={16}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <span className="ui-opacity-0">Save</span>
+                  </div>
+                ) : (
+                  "Save"
+                )}
+              </Button>
             </DialogFooter>
           </form>
         </Form>
