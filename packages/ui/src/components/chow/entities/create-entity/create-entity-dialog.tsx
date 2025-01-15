@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import {
   Dialog,
   DialogClose,
@@ -22,7 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
 import { Textarea } from "@/components/ui/textarea";
-import { CreateEntityInput } from "@repo/shared";
+import { CreateEntityInput, getValueSlug } from "@repo/shared";
 
 type Props = {
   children: React.ReactNode;
@@ -33,6 +34,12 @@ type Props = {
 };
 
 export function CreateEntityDialog({ children, form, onSubmit }: Props) {
+  const logicalName = form.watch("logicalName");
+
+  useEffect(() => {
+    form.setValue("physicalName", getValueSlug(logicalName));
+  }, [logicalName]);
+
   return (
     <Dialog>
       <DialogTrigger>{children}</DialogTrigger>
@@ -77,7 +84,13 @@ export function CreateEntityDialog({ children, form, onSubmit }: Props) {
                     <FormItem className="ui-w-full">
                       <FormLabel>Identifier</FormLabel>
                       <FormControl>
-                        <Input placeholder="articles" {...field} />
+                        <Input
+                          placeholder="articles"
+                          {...field}
+                          onChange={(event) =>
+                            field.onChange(getValueSlug(event.target.value))
+                          }
+                        />
                       </FormControl>
                       <p
                         className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
