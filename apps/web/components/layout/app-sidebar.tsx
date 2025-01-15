@@ -18,7 +18,7 @@ import {
   Sidebar,
 } from "@repo/ui";
 import { useParams, usePathname } from "next/navigation";
-import { Section } from "@repo/shared";
+import { EntityTypes, Section } from "@repo/shared";
 import CreateEntityDialogForm from "../entities/create-entity-dialog-form";
 
 const items = [
@@ -44,14 +44,15 @@ const items = [
 
 type Props = {
   sections?: Array<Section>;
+  entityType?: EntityTypes;
 };
 
-export default function AppSidebar({ sections = undefined }: Props) {
+export default function AppSidebar({ sections = undefined, entityType = undefined }: Props) {
   const params = useParams<{ project: string }>();
   const pathname = usePathname();
   const currentPath = pathname.split("/").at(2) || "models";
 
-  if (sections === undefined) {
+  if (sections === undefined || entityType === undefined) {
     return <NavigationSidebarComponent project={params.project} current={currentPath} />;
   }
 
@@ -62,7 +63,7 @@ export default function AppSidebar({ sections = undefined }: Props) {
       <EntitiesSidebar>
         <EntitiesSidebarHeader title="Entities">
           <div>
-            <CreateEntityDialogForm>
+            <CreateEntityDialogForm project={params.project} entityType={entityType}>
               <Plus size={16} /> <span className="sr-only">Add Project</span>
             </CreateEntityDialogForm>
           </div>

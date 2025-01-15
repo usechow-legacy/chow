@@ -18,7 +18,7 @@ export default function MainLayout({ children, sections = undefined, entityType 
         } as React.CSSProperties
       }
     >
-      <AppSidebar sections={sections} />
+      <AppSidebar sections={sections} entityType={entityType} />
 
       <SidebarInset>
         {(entityType === EntityTypesEnum.MODELS || entityType === EntityTypesEnum.PAGES) && <EntitiesHeader />}
