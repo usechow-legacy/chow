@@ -238,7 +238,7 @@ export class ContentService {
           value as Array<number>,
         );
 
-        await this.repository.handleCreateRelationContent(
+        await this.repository.handleCreateOrUpdateRelationContent(
           transaction,
           relation,
           value as Array<number>,
@@ -270,7 +270,7 @@ export class ContentService {
       true,
     );
 
-    return this.repository.updateContent(entity, contentId, fields);
+    return this.repository.updateContent(entity, contentId, fields, relations);
 
     // const transaction = await this.databaseService.connection.transaction();
     // try {
