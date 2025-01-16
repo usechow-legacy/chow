@@ -2,7 +2,7 @@
 
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { CreateEntityInput, createEntitySchema, EntityTypes } from "@repo/shared";
-import { CreateEntityDialog, CreateEntityDialogContent, ErrorSonner } from "@repo/ui";
+import { CreateEntityDialog, CreateEntityDialogContent, ErrorSonner, SuccessSonner } from "@repo/ui";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createEntityAction } from "@/actions/entities.actions";
 import { UseFormReturn } from "react-hook-form";
@@ -44,6 +44,8 @@ export default function CreateEntityDialogForm({ children, project, entityType }
     },
     actionProps: {
       onSuccess: ({ data }) => {
+        toast.custom((t) => <SuccessSonner t={t} message="Entity succcessfully created!" />, {});
+
         if (data) {
           router.push(`/${project}/${entityType}/${data.physicalName}`);
         }
@@ -51,7 +53,12 @@ export default function CreateEntityDialogForm({ children, project, entityType }
         handleDialogClose(false);
       },
       onError: (data) => {
-        toast.custom((t) => <ErrorSonner t={t} message={data.error.serverError?.message!} />, {});
+        toast.custom(
+          (t) => (
+            <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />
+          ),
+          {},
+        );
       },
     },
   });

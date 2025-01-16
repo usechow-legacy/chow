@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import ErrorSonner from "./error-sonner";
+import { ErrorSonner } from "./error-sonner";
 
 const meta: Meta = {
   title: "Components/Chow/Notifications/Error",
