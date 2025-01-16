@@ -2,11 +2,13 @@
 
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { CreateEntityInput, createEntitySchema, EntityTypes } from "@repo/shared";
-import { CreateEntityDialog, ErrorSonner } from "@repo/ui";
+import { CreateEntityDialog, CreateEntityDialogContent, ErrorSonner } from "@repo/ui";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createEntityAction } from "@/actions/entities.actions";
 import { UseFormReturn } from "react-hook-form";
 import { toast } from "sonner";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 type Props = {
   children: React.ReactNode;
@@ -15,9 +17,20 @@ type Props = {
 };
 
 export default function CreateEntityDialogForm({ children, project, entityType }: Props) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+
+  const handleDialogClose = (value: boolean) => {
+    if (!value) {
+      resetFormAndAction();
+    }
+    setOpen(value);
+  };
+
   const {
     form,
     handleSubmitWithAction,
+    resetFormAndAction,
     action: { isPending },
   } = useHookFormAction(createEntityAction.bind(null, project, entityType), valibotResolver(createEntitySchema), {
     formProps: {
@@ -30,8 +43,12 @@ export default function CreateEntityDialogForm({ children, project, entityType }
       },
     },
     actionProps: {
-      onSuccess: (data) => {
-        console.log(data);
+      onSuccess: ({ data }) => {
+        if (data) {
+          router.push(`/${project}/${entityType}/${data.physicalName}`);
+        }
+
+        handleDialogClose(false);
       },
       onError: (data) => {
         toast.custom((t) => <ErrorSonner t={t} message={data.error.serverError?.message!} />, {});
@@ -40,12 +57,14 @@ export default function CreateEntityDialogForm({ children, project, entityType }
   });
 
   return (
-    <CreateEntityDialog
-      form={form as unknown as UseFormReturn<CreateEntityInput>}
-      onSubmit={handleSubmitWithAction}
-      isPending={isPending}
-    >
-      {children}
+    <CreateEntityDialog open={open} onOpenChange={handleDialogClose}>
+      <CreateEntityDialogContent
+        form={form as unknown as UseFormReturn<CreateEntityInput>}
+        onSubmit={handleSubmitWithAction}
+        isPending={isPending}
+      >
+        {children}
+      </CreateEntityDialogContent>
     </CreateEntityDialog>
   );
 }

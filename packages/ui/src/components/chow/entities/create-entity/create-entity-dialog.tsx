@@ -37,6 +37,13 @@ type Props = {
 
 export function CreateEntityDialog({
   children,
+  ...props
+}: React.ComponentProps<typeof Dialog>) {
+  return <Dialog {...props}>{children}</Dialog>;
+}
+
+export function CreateEntityDialogContent({
+  children,
   form,
   isPending,
   onSubmit,
@@ -48,7 +55,7 @@ export function CreateEntityDialog({
   }, [logicalName]);
 
   return (
-    <Dialog>
+    <div>
       <DialogTrigger>{children}</DialogTrigger>
       <DialogContent className="!ui-p-0">
         <DialogHeader className="ui-px-6 ui-pt-4">
@@ -189,6 +196,6 @@ export function CreateEntityDialog({
           </form>
         </Form>
       </DialogContent>
-    </Dialog>
+    </div>
   );
 }
