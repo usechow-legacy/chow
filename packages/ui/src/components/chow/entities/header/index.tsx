@@ -7,9 +7,9 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { EntityTypesEnum } from "@repo/shared";
+import { EntityTypes } from "@repo/shared";
 
-type Props = { entityType: EntityTypesEnum; section: string; entity: string };
+type Props = { entityType: EntityTypes; section: string; entity: string };
 
 export function EntitiesHeader({ entityType, section, entity }: Props) {
   return (

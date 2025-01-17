@@ -1,11 +1,25 @@
-import { EntityTypesEnum } from "@repo/shared";
+import { getEntityByName } from "@/lib/services/entities.service";
+import { EntityTypes, EntityTypesEnum } from "@repo/shared";
 import { EntitiesHeader } from "@repo/ui";
-import React from "react";
 
-export default function Page() {
+type Props = {
+  params: Promise<{ project: string; page: string }>;
+};
+
+export default async function Page({ params }: Props) {
+  const { project, page } = await params;
+  const entity = await getEntityByName({ type: EntityTypesEnum.PAGES, project, entityName: page });
+  console.log(entity);
+
   return (
     <div>
-      <EntitiesHeader entityType={EntityTypesEnum.PAGES} section="Blog" entity="Article" />
+      <EntitiesHeader entityType={getEntityTypeLabel(entity.entityType)} section="Blog" entity="Article" />
+
+      {entity.logicalName}
     </div>
   );
 }
+
+const getEntityTypeLabel = (entityType: string) => {
+  return `${entityType.charAt(0).toUpperCase()}${entityType.slice(1)}` as EntityTypes;
+};
