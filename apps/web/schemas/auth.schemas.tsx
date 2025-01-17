@@ -4,7 +4,7 @@ const EmailSchema = v.pipe(
   v.string("Email must be a valid email address."),
   v.trim(),
   v.email("Email must be a valid email address"),
-  v.maxLength(320, "Email must be at most 320 characters long."),
+  v.maxLength(254, "Email must be at most 254 characters long."),
 );
 
 const PasswordSchema = v.pipe(
