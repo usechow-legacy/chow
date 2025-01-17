@@ -9,7 +9,6 @@ type Props = {
 export default async function Page({ params }: Props) {
   const { project, page } = await params;
   const entity = await getEntityByName({ type: EntityTypesEnum.PAGES, project, entityName: page });
-  console.log(entity);
 
   return (
     <div>
