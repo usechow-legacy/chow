@@ -7,8 +7,11 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { EntityTypesEnum } from "@repo/shared";
 
-export function EntitiesHeader() {
+type Props = { entityType: EntityTypesEnum; section: string; entity: string };
+
+export function EntitiesHeader({ entityType, section, entity }: Props) {
   return (
     <header className="ui-flex ui-shrink-0 ui-items-center ui-gap-2 ui-py-2 ui-border-b ui-transition-[width,height] ui-ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:ui-h-12">
       <div className="ui-flex ui-items-center ui-gap-2 ui-px-4">
@@ -18,18 +21,18 @@ export function EntitiesHeader() {
           <BreadcrumbList>
             <BreadcrumbItem className="ui-hidden md:ui-block">
               <BreadcrumbPage className="ui-text-muted-foreground">
-                Pages
+                {entityType}
               </BreadcrumbPage>
             </BreadcrumbItem>
             <BreadcrumbSeparator className="ui-hidden md:ui-block" />
             <BreadcrumbItem className="ui-hidden md:ui-block">
               <BreadcrumbPage className="ui-text-muted-foreground">
-                Blog
+                {section}
               </BreadcrumbPage>
             </BreadcrumbItem>
             <BreadcrumbSeparator className="ui-hidden md:ui-block" />
             <BreadcrumbItem>
-              <BreadcrumbPage>Articles</BreadcrumbPage>
+              <BreadcrumbPage>{entity}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
