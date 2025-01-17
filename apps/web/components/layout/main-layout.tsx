@@ -1,5 +1,5 @@
-import { EntitiesHeader, SidebarInset, SidebarProvider } from "@repo/ui";
-import { EntityTypes, EntityTypesEnum, Section } from "@repo/shared";
+import { SidebarInset, SidebarProvider } from "@repo/ui";
+import { EntityTypes, Section } from "@repo/shared";
 import AppSidebar from "@/components/layout/app-sidebar";
 
 type Props = {
@@ -20,11 +20,7 @@ export default function MainLayout({ children, sections = undefined, entityType 
     >
       <AppSidebar sections={sections} entityType={entityType} />
 
-      <SidebarInset>
-        {(entityType === EntityTypesEnum.MODELS || entityType === EntityTypesEnum.PAGES) && <EntitiesHeader />}
-
-        {children}
-      </SidebarInset>
+      <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
   );
 }
