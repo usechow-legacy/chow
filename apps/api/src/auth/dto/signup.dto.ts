@@ -4,6 +4,7 @@ import {
   IsNumberString,
   IsString,
   Length,
+  MaxLength,
   MinLength,
 } from 'class-validator';
 
@@ -20,7 +21,8 @@ export class SignupDto {
   @Length(3, 63)
   lastname: string;
 
-  @IsEmail()
+  @IsEmail({ ignore_max_length: true }) // '@IsEmail' uses 254 as max email length, but we need 320
+  @MaxLength(320)
   email: string;
 
   @MinLength(6)
