@@ -10,6 +10,9 @@ import { EntityTypes, Section, SectionEntity, SectionRaw } from "@repo/shared";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 
+/**
+ * @deprecated Use sections.service methods
+ */
 export const getSections: ({
   type,
   project,
