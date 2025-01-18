@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Inject,
   Injectable,
   InternalServerErrorException,
@@ -259,13 +260,19 @@ export class ContentRepository {
     }
   }
 
-  async handleCreateRelationContent(
+  async handleCreateOrUpdateRelationContent(
     transaction: Knex,
     relation: { id: number; table: string; target: string },
     value: Array<number>,
     entity: string,
     id: number,
   ) {
+    await transaction
+      .withSchema(this.request.project.physical_name)
+      .from(relation.table)
+      .where({ [entity]: id })
+      .del();
+
     await transaction
       .withSchema(this.request.project.physical_name)
       .into(relation.table)
@@ -277,10 +284,20 @@ export class ContentRepository {
     entity: Entity,
     id: number,
     fields: Record<string, unknown>,
+    relations: Record<string, unknown>,
   ) {
     const transaction = await this.database.connection.transaction();
 
     const hasFields = Object.keys(fields).length > 0;
+    const hasRelations = Object.keys(relations).length > 0;
+
+    if (!hasFields && !hasRelations) {
+      throw new BadRequestException({
+        message: 'No fields or relations to update',
+        response: ['At least one field or relation is required to update'],
+        input: { fields, relations },
+      })
+    }
 
     const [item] = hasFields
       ? await transaction
@@ -309,7 +326,28 @@ export class ContentRepository {
         },
       });
     }
-    // TODO: Handle relations update
+    
+    for (const [relationName, value] of Object.entries(relations)) {
+      const relation = await this.getRelationMetadata(entity.fields.find((field) => field.physicalName === relationName).id);
+
+      if (!Array.isArray(value)) {
+        throw new UnprocessableEntityException({
+          message: 'Invalid relation value',
+          response: ['Relation value must be an array'],
+          input: { relationName, value },
+        });
+      }
+
+      await this.checkIfRelationItemsExists(relation.target, value);
+
+      await this.handleCreateOrUpdateRelationContent(
+        transaction,
+        relation,
+        value,
+        entity.physicalName,
+        id,
+      );
+    }
 
     await transaction.commit();
     return item;

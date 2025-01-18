@@ -276,6 +276,10 @@ export const validateAndFormatContent = async (
   const relations = {};
 
   entity.fields.forEach((field) => {
+    if (!(field.physicalName in parsed.output)) {
+      return;
+    }
+    
     if (field.type === FieldTypeEnum.RELATION) {
       relations[field.physicalName] = parsed.output[field.physicalName];
     } else {
