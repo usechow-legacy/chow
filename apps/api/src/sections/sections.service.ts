@@ -11,7 +11,7 @@ import constants from "../constants";
 import { CreateSectionDto } from "./dto";
 import { UpdateSectionDto } from "./dto/update-section.dto";
 import { SectionsRepository } from "./sections.repository";
-import { Entity, EntityTypes, EntityTypesEnum, Section } from "@repo/shared";
+import { Entity, EntityTypes, Section } from "@repo/shared";
 import { EntitiesService } from "src/entities/entities.service";
 
 @Injectable()
