@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -18,7 +19,7 @@ import {
   type ProjectDecoratorType,
 } from "src/utils/project.decorator";
 import { ProjectGuard } from "src/projects/guards";
-import { SectionEntity } from "@repo/shared";
+import { EntityTypes, EntityTypesEnum, SectionEntity } from "@repo/shared";
 
 @Controller(":project/sections")
 export class SectionsController {
@@ -31,14 +32,24 @@ export class SectionsController {
     return SectionEntity.toRaw(entity);
   }
 
-  // @Get()
-  // @UseGuards(AtGuard, ProjectGuard)
-  // findAll(
-  //   @ProjectDecorator() { project }: ProjectDecoratorType,
-  //   @Query() query: { type?: string },
-  // ) {
-  //   return this.sectionService.findAll(project, query.type);
-  // }
+  @Get()
+  @UseGuards(AtGuard, ProjectGuard)
+  findAll(@Query() params: { entity_type?: EntityTypes }) {
+    const entityType = params.entity_type;
+    if (
+      entityType &&
+      entityType !== EntityTypesEnum.MODELS &&
+      entityType !== EntityTypesEnum.PAGES
+    ) {
+      throw new BadRequestException({
+        message: `Entity type not valid, type must be "${EntityTypesEnum.MODELS}" or "${EntityTypesEnum.PAGES}".`,
+        entity_type: entityType,
+      });
+    }
+
+    return this.sectionService.findAll(entityType);
+  }
+
   //
   // @Post()
   // @UseGuards(AtGuard, ProjectGuard)

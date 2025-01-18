@@ -6,6 +6,10 @@ import { CreateEntityDto } from "./dto/create-entity.dto";
 import { UpdateEntityDto } from "./dto/update-entity.dto";
 import { Entity, EntityEntity, getTableName } from "./entities/entity.entity";
 import { getEntityTypeFromRequest } from "src/lib/utils";
+import {
+  Entity as EntityShared,
+  EntityEntity as EntityEntityShared,
+} from "@repo/shared";
 
 @Injectable({ scope: Scope.REQUEST })
 export class EntitiesRepository {
@@ -65,6 +69,15 @@ export class EntitiesRepository {
       .where({ entity_type: this.request.params.entity_type });
 
     return entities.map((entity) => EntityEntity.fromRaw(entity));
+  }
+
+  async readEntitiesBySection(id: number): Promise<Array<EntityShared>> {
+    const entities = await this.database.connection
+      .withSchema(this.request.project.physical_name)
+      .from("entities")
+      .where({ section: id });
+
+    return entities.map((entity) => EntityEntityShared.fromRaw(entity));
   }
 
   async createTable(input: CreateEntityDto): Promise<Entity> {
