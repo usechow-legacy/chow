@@ -11,13 +11,18 @@ import constants from "../constants";
 import { CreateSectionDto } from "./dto";
 import { UpdateSectionDto } from "./dto/update-section.dto";
 import { SectionsRepository } from "./sections.repository";
+import { Entity, EntityTypes, EntityTypesEnum, Section } from "@repo/shared";
+import { EntitiesService } from "src/entities/entities.service";
 
 @Injectable()
 export class SectionsService {
-  constructor(private readonly repositoy: SectionsRepository) {}
+  constructor(
+    private readonly repository: SectionsRepository,
+    private readonly entities: EntitiesService,
+  ) {}
 
-  async findOne(id: number) {
-    const section = await this.repositoy.readOneById(id);
+  async findOne(id: number): Promise<Section> {
+    const section = await this.repository.readOneById(id);
     if (!section) {
       throw new NotFoundException({
         message: "Section not found",
@@ -28,58 +33,69 @@ export class SectionsService {
     return section;
   }
 
-  // async findAll(project: Project, type?: string) {
-  //   try {
-  //     const sections = await this.databaseService.connection
-  //       .withSchema(project.physical_name)
-  //       .from(constants.database.tables.tenant.sections)
-  //       .modify((queryBuilder) => {
-  //         if (type) {
-  //           queryBuilder.where({ entity_type: type });
-  //         }
-  //       })
-  //       .orderBy('id');
-  //
-  //     const map = new Map();
-  //
-  //     if (!type || type === 'model') {
-  //       const models = await this.databaseService.connection
-  //         .withSchema(project.physical_name)
-  //         .from(constants.database.tables.tenant.models);
-  //       models.forEach(
-  //         (model) =>
-  //           (map[model.section_id] = map[model.section_id]
-  //             ? [...map[model.section_id], model]
-  //             : [model]),
-  //       );
-  //     }
-  //
-  //     if (!type || type === 'page') {
-  //       const pages = await this.databaseService.connection
-  //         .withSchema(project.physical_name)
-  //         .from(constants.database.tables.tenant.pages);
-  //       pages.forEach(
-  //         (page) =>
-  //           (map[page.section_id] = map[page.section_id]
-  //             ? [...map[page.section_id], page]
-  //             : [page]),
-  //       );
-  //     }
-  //
-  //     const result = sections.map((section) => ({
-  //       ...section,
-  //       models: map[section.id],
-  //     }));
-  //
-  //     return result;
-  //   } catch (error) {
-  //     throw new InternalServerErrorException({
-  //       input: { project, type },
-  //       error: { message: error.message, stack: error.stack },
-  //     });
-  //   }
-  // }
-  //
+  async findAll(entityType: EntityTypes): Promise<Array<Section>> {
+    const sections = await this.repository.readAll(entityType);
+    const entities: Record<number, Array<Entity>> = {};
+    for await (const section of sections) {
+      entities[section.id] = await this.entities.findAllBySection(section.id);
+    }
+
+    return sections.map((section) => ({
+      ...section,
+      entities: entities[section.id],
+    }));
+
+    // try {
+    //   const sections = await this.databaseService.connection
+    //     .withSchema(project.physical_name)
+    //     .from(constants.database.tables.tenant.sections)
+    //     .modify((queryBuilder) => {
+    //       if (type) {
+    //         queryBuilder.where({ entity_type: type });
+    //       }
+    //     })
+    //     .orderBy("id");
+    //
+    //   const map = new Map();
+    //
+    //   if (!type || type === "model") {
+    //     const models = await this.databaseService.connection
+    //       .withSchema(project.physical_name)
+    //       .from(constants.database.tables.tenant.models);
+    //     models.forEach(
+    //       (model) =>
+    //         (map[model.section_id] = map[model.section_id]
+    //           ? [...map[model.section_id], model]
+    //           : [model]),
+    //     );
+    //   }
+    //
+    //   if (!type || type === "page") {
+    //     const pages = await this.databaseService.connection
+    //       .withSchema(project.physical_name)
+    //       .from(constants.database.tables.tenant.pages);
+    //     pages.forEach(
+    //       (page) =>
+    //         (map[page.section_id] = map[page.section_id]
+    //           ? [...map[page.section_id], page]
+    //           : [page]),
+    //     );
+    //   }
+    //
+    //   const result = sections.map((section) => ({
+    //     ...section,
+    //     models: map[section.id],
+    //   }));
+    //
+    //   return result;
+    // } catch (error) {
+    //   throw new InternalServerErrorException({
+    //     input: { project, type },
+    //     error: { message: error.message, stack: error.stack },
+    //   });
+    // }
+  }
+
   // async create(project: Project, createSectionDto: CreateSectionDto) {
   //   const [section] = await this.databaseService.connection
   //     .withSchema(project.physical_name)

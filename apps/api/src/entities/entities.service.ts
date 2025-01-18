@@ -3,11 +3,12 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common';
-import { CreateEntityDto } from './dto/create-entity.dto';
-import { UpdateEntityDto } from './dto/update-entity.dto';
-import { EntitiesRepository } from './entities.repository';
-import { Entity } from './entities/entity.entity';
+} from "@nestjs/common";
+import { CreateEntityDto } from "./dto/create-entity.dto";
+import { UpdateEntityDto } from "./dto/update-entity.dto";
+import { EntitiesRepository } from "./entities.repository";
+import { Entity } from "./entities/entity.entity";
+import { Entity as EntityShared } from "@repo/shared";
 
 @Injectable()
 export class EntitiesService {
@@ -18,7 +19,7 @@ export class EntitiesService {
       const section = await this.repository.getSection(input.section);
 
       if (!section) {
-        throw new NotFoundException({ message: 'Section not found', input });
+        throw new NotFoundException({ message: "Section not found", input });
       }
     }
 
@@ -26,7 +27,7 @@ export class EntitiesService {
       input.physical_name,
     );
     if (entity) {
-      throw new ConflictException({ message: 'Entity already exists', input });
+      throw new ConflictException({ message: "Entity already exists", input });
     }
 
     return this.repository.createTable(input);
@@ -36,11 +37,15 @@ export class EntitiesService {
     return this.repository.readEntities();
   }
 
+  async findAllBySection(id: number): Promise<Array<EntityShared>> {
+    return this.repository.readEntitiesBySection(id);
+  }
+
   async findOne(name: string): Promise<Entity> {
     const entity = await this.repository.readEntityByPhysicalName(name);
     if (!entity) {
       throw new NotFoundException({
-        message: 'Entity not found',
+        message: "Entity not found",
         physical_name: name,
       });
     }
@@ -53,14 +58,14 @@ export class EntitiesService {
       Object.entries(input).filter(([_, value]) => value !== null), // eslint-disable-line @typescript-eslint/no-unused-vars
     );
     if (Object.keys(data).length === 0) {
-      throw new BadRequestException({ message: 'Empty update data', input });
+      throw new BadRequestException({ message: "Empty update data", input });
     }
 
     if (input.section) {
       const section = await this.repository.getSection(input.section);
 
       if (!section) {
-        throw new NotFoundException({ message: 'Section not found', input });
+        throw new NotFoundException({ message: "Section not found", input });
       }
     }
     await this.findOne(name);

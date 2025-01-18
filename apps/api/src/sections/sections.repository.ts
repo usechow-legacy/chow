@@ -2,7 +2,7 @@ import { Inject, Injectable, Scope } from "@nestjs/common";
 import { REQUEST } from "@nestjs/core";
 import { type RequestWithProjectAndEntityType } from "src/common/types";
 import { DatabaseService } from "src/database/database.service";
-import { Section, SectionEntity } from "@repo/shared";
+import { EntityTypes, Section, SectionEntity } from "@repo/shared";
 
 @Injectable({ scope: Scope.REQUEST })
 export class SectionsRepository {
@@ -25,11 +25,18 @@ export class SectionsRepository {
     return SectionEntity.fromRaw(section);
   }
 
-  // getAll(connection: Knex, project: string): Promise<SectionOld[]> {
-  //   return connection
-  //     .withSchema(project)
-  //     .from(constants.database.tables.tenant.sections);
-  // }
+  async readAll(entityType: EntityTypes): Promise<Array<Section>> {
+    const query = this.database.connection
+      .withSchema(this.request.project.physical_name)
+      .from("sections");
+    if (entityType) {
+      query.where({ entity_type: entityType });
+    }
+    const sections = await query;
+
+    return sections.map((section) => SectionEntity.fromRaw(section));
+  }
+
   // get(connection: Knex, project: string, id: string): Promise<SectionOld> {
   //   return connection
   //     .withSchema(project)
