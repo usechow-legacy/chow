@@ -19,7 +19,12 @@ import {
   type ProjectDecoratorType,
 } from "src/utils/project.decorator";
 import { ProjectGuard } from "src/projects/guards";
-import { EntityTypes, EntityTypesEnum, SectionEntity } from "@repo/shared";
+import {
+  EntityTypes,
+  EntityTypesEnum,
+  SectionEntity,
+  SectionRaw,
+} from "@repo/shared";
 
 @Controller(":project/sections")
 export class SectionsController {
@@ -27,14 +32,16 @@ export class SectionsController {
 
   @Get(":id")
   @UseGuards(AtGuard, ProjectGuard)
-  async findOne(@Param("id") id: string) {
-    const entity = await this.sectionService.findOne(Number(id));
-    return SectionEntity.toRaw(entity);
+  async findOne(@Param("id") id: string): Promise<SectionRaw> {
+    const section = await this.sectionService.findOne(Number(id));
+    return SectionEntity.toRaw(section);
   }
 
   @Get()
   @UseGuards(AtGuard, ProjectGuard)
-  findAll(@Query() params: { entity_type?: EntityTypes }) {
+  async findAll(
+    @Query() params: { entity_type?: EntityTypes },
+  ): Promise<Array<SectionRaw>> {
     const entityType = params.entity_type;
     if (
       entityType &&
@@ -47,7 +54,8 @@ export class SectionsController {
       });
     }
 
-    return this.sectionService.findAll(entityType);
+    const sections = await this.sectionService.findAll(entityType);
+    return sections.map((section) => SectionEntity.toRaw(section));
   }
 
   //

@@ -19,7 +19,7 @@ export const getSections: ({
 }) => Promise<Array<Section>> = async ({ type, project }) => {
   const session = await getSession();
 
-  const response = await fetch(getApiUrl(`/${project}/sections?type=${type}`), {
+  const response = await fetch(getApiUrl(`/${project}/sections?entity_type=${type}`), {
     method: "GET",
     headers: {
       Authorization: `Bearer ${session.accessToken}`,
