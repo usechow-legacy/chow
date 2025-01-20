@@ -1,8 +1,9 @@
-import { Field, FieldType } from "@repo/shared";
+import { Field } from "@repo/shared";
 import { FieldCard } from "./field-card";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { twMerge } from "tailwind-merge";
+import { FieldDialog, FieldDialogContent } from "./field-dialog";
 
 type EditorProps = {
   fields: Array<Field>;
@@ -23,9 +24,13 @@ export function EditorHeader() {
     <div className="ui-w-full ui-inline-flex ui-items-center ui-justify-between">
       <h1 className="ui-font-medium">Fields</h1>
 
-      <Button size="icon" variant="ghost">
-        <Plus />
-      </Button>
+      <FieldDialog>
+        <FieldDialogContent>
+          <Button size="icon" variant="ghost">
+            <Plus />
+          </Button>
+        </FieldDialogContent>
+      </FieldDialog>
     </div>
   );
 }
