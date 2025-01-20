@@ -1,7 +1,7 @@
 import { getEntityByName } from "@/lib/services/entities.service";
 import { getSectionById } from "@/lib/services/sections.service";
 import { EntityTypes, EntityTypesEnum } from "@repo/shared";
-import { EntitiesHeader } from "@repo/ui";
+import { Button, EntitiesHeader, EntitiesHeaderActions } from "@repo/ui";
 
 type Props = {
   params: Promise<{ project: string; page: string }>;
@@ -18,7 +18,14 @@ export default async function Page({ params }: Props) {
         entityType={getEntityTypeLabel(entity.entityType)}
         section={section ? section.logicalName : "No section"}
         entity={entity.logicalName}
-      />
+      >
+        <EntitiesHeaderActions>
+          <Button size="sm" variant="ghost">
+            Fields
+          </Button>
+          <Button size="sm">Save</Button>
+        </EntitiesHeaderActions>
+      </EntitiesHeader>
 
       {entity.logicalName}
     </div>
