@@ -26,7 +26,7 @@ export function FieldCard({
           <span className="ui-text-xs ui-font-normal ui-leading-[inherit] ui-text-muted-foreground">
             #{field.physicalName}
           </span>
-        </Label>{" "}
+        </Label>
         <p className="ui-text-xs ui-text-muted-foreground">
           {field.description}
         </p>
