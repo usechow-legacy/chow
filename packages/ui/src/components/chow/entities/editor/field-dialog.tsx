@@ -55,7 +55,7 @@ export function FieldDialogContent({
               </div>
             </div>
 
-            <div className="ui-grid ui-w-full ui-max-w-sm ui-items-center ui-gap-1.5">
+            <div className="ui-grid ui-w-full ui-items-center ui-gap-1.5">
               <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
                 <Label className="ui-leading-6">Description</Label>
 
@@ -66,7 +66,7 @@ export function FieldDialogContent({
               <Textarea placeholder="Description" className="ui-resize-none" />
             </div>
 
-            <div className="ui-grid ui-w-full ui-max-w-sm ui-items-center ui-gap-1.5">
+            <div className="ui-grid ui-w-full ui-items-center ui-gap-1.5">
               <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
                 <Label className="ui-leading-6">Description</Label>
 
