@@ -11,5 +11,4 @@ export * from "@/components/ui/sidebar";
 export * from "@/components/ui/breadcrumb";
 export * from "@/components/ui/separator";
 export * from "@/components/chow/entities/sidebar/sidebar";
-export * from "@/components/chow/entities/editor/editor";
 export * from "@/components/chow/entities/header";
