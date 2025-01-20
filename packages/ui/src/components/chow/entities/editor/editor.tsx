@@ -2,14 +2,15 @@ import { Field, FieldType } from "@repo/shared";
 import { FieldCard } from "./field-card";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 type EditorProps = {
   fields: Array<Field>;
-};
+} & React.ComponentProps<"section">;
 
-export function Editor({ fields }: EditorProps) {
+export function Editor({ fields, className = "" }: EditorProps) {
   return (
-    <section className="ui-flex ui-flex-col ui-gap-2">
+    <section className={twMerge("ui-flex ui-flex-col ui-gap-2", className)}>
       <EditorHeader />
 
       <EditorContent fields={fields} />

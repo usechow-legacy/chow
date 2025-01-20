@@ -11,10 +11,8 @@ export default async function Page({ params }: Props) {
   const entity = await getEntityByName({ type: EntityTypesEnum.PAGES, project, entityName: page });
 
   return (
-    <main className="p-4 w-full">
-      <div className="w-2/3 mx-auto">
-        <Editor fields={entity.fields} />
-      </div>
+    <main className="p-4 grid grid-cols-6">
+      <Editor className="col-start-2 col-span-4" fields={entity.fields} />
     </main>
   );
 }
