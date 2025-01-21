@@ -112,8 +112,7 @@ export const addProject: (data: FormData) => Promise<MutationResponse<"root" | "
       }),
     });
 
-    const { stripe_url } = await response.json();
-    const body = { logo_url: stripe_url };
+    const body: { stripe_url: string; logo_url: string } = await response.json();
 
     if (response.status === 409) {
       return {
