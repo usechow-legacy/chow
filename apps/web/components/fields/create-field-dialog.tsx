@@ -4,11 +4,10 @@ import { createFieldAction } from "@/actions/fields.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createFieldSchema, EntityTypes, FieldType } from "@repo/shared";
-import { Button, ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner } from "@repo/ui";
+import { Button, ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@repo/ui";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { toast } from "sonner";
 
 type Props = {
   entityType: EntityTypes;

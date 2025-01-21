@@ -29,7 +29,7 @@ export const createField = async ({
       logical_name: field.logicalName,
       physical_name: field.physicalName,
       description: field.description || undefined,
-      placeholder: field.placeholder,
+      placeholder: field.placeholder || undefined,
       required: field.required,
       multiple_values: field.hasMultipleValues,
     }),
