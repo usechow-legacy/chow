@@ -46,10 +46,14 @@ const PlaceholderSchema = v.union([
   ),
 ]);
 
+const RequiredSchema = v.boolean();
+
 export const createFieldSchema = v.object({
   logicalName: LogicalNameSchema,
   physicalName: PhysicalNameSchema,
-  description: DescriptionSchema,
   fieldType: FieldTypeSchema,
+  description: DescriptionSchema,
+  placeholder: PlaceholderSchema,
+  required: RequiredSchema,
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;

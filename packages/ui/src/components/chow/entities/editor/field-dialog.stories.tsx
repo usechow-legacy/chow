@@ -15,8 +15,10 @@ const meta: Meta = {
         defaultValues: {
           logicalName: "",
           physicalName: "",
-          description: "",
           fieldType: "",
+          description: "",
+          placeholder: "",
+          required: false,
         },
       });
 

@@ -45,6 +45,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 
 const fieldsData = [
   {
@@ -252,26 +253,36 @@ export function FieldDialogContent({
               <div className="ui-flex ui-flex-col ui-px-6 ui-gap-4 ui-border-t ui-pt-4">
                 <FormField
                   control={form.control}
-                  name="description"
+                  name="placeholder"
                   render={({ field }) => (
                     <FormItem>
-                      <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                        <FormLabel
-                          htmlFor={field.name}
-                          className="ui-leading-6"
-                        >
-                          Description
-                        </FormLabel>
+                      <FormLabel htmlFor={field.name}>Placeholder</FormLabel>
 
-                        <span className="ui-text-xs ui-text-muted-foreground">
-                          Optional
-                        </span>
-                      </div>
                       <FormControl>
-                        <Input placeholder="Placeholder" {...field} />
+                        <Input placeholder="Article" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="required"
+                  render={({ field }) => (
+                    <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
+                      <Switch
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-2 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+                      />
+                      <div className="ui-grid ui-grow ui-gap-2">
+                        <FormLabel>Required</FormLabel>
+                        <FormDescription>
+                          An entity cannot be created without a required field.
+                        </FormDescription>
+                      </div>
+                    </div>
                   )}
                 />
               </div>
