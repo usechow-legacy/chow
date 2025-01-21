@@ -2,6 +2,7 @@ import { getEntityByName } from "@/lib/services/entities.service";
 import { getSectionById } from "@/lib/services/sections.service";
 import { EntityTypes, EntityTypesEnum } from "@repo/shared";
 import { Button, EntitiesHeader, EntitiesHeaderActions } from "@repo/ui";
+import Link from "next/link";
 
 type Props = {
   children: React.ReactNode;
@@ -21,8 +22,8 @@ export default async function Layout({ children, params }: Props) {
         entity={entity.logicalName}
       >
         <EntitiesHeaderActions>
-          <Button size="sm" variant="ghost">
-            Fields
+          <Button size="sm" variant="ghost" asChild>
+            <Link href={`/${project}/pages/${page}/editor`}>Fields</Link>
           </Button>
           <Button size="sm">Save</Button>
         </EntitiesHeaderActions>
