@@ -1,7 +1,7 @@
+import { twMerge } from "tailwind-merge";
 import { Label } from "@/components/ui/label";
 import { Field } from "@repo/shared";
-import { CaseSensitive } from "lucide-react";
-import { twMerge } from "tailwind-merge";
+import { fieldsData } from "@/lib/types/fields";
 
 type Props = {
   field: Field;
@@ -11,6 +11,12 @@ export function FieldCard({
   field,
   className = "",
 }: Props & React.ComponentProps<"div">) {
+  const currentFieldData = fieldsData.find((item) => item.id === field.type);
+  if (!currentFieldData) {
+    throw new Error("Field type not found");
+  }
+  const Icon = currentFieldData.icon;
+
   return (
     <div
       className={twMerge(
@@ -18,7 +24,7 @@ export function FieldCard({
         className,
       )}
     >
-      <CaseSensitive className="ui-size-8 ui-opacity-70" />
+      <Icon className="ui-size-8 ui-shrink-0 ui-text-muted-foreground/80" />
 
       <div className="ui-grid ui-grow ui-gap-2">
         <Label>
