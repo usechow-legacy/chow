@@ -1,3 +1,5 @@
+"use client";
+
 import { LoaderCircle } from "lucide-react";
 import {
   Dialog,
@@ -45,6 +47,8 @@ export function FieldDialogContent({
   onSubmit,
   isPending = false,
 }: FieldDialogContentProps) {
+  const description = form.watch("description");
+
   return (
     <div>
       <DialogTrigger asChild>{children}</DialogTrigger>
@@ -110,6 +114,23 @@ export function FieldDialogContent({
                 />
               </div>
 
+              {/* TODO: Modificare in field type con select (con icona), dopo la scelta visulizzare le advancedOptions */}
+              <FormField
+                control={form.control}
+                name="placeholder"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel htmlFor={field.name} className="ui-leading-6">
+                      Placeholder
+                    </FormLabel>
+                    <FormControl>
+                      <Input placeholder="Placeholder" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               <FormField
                 control={form.control}
                 name="description"
@@ -135,29 +156,36 @@ export function FieldDialogContent({
                   </FormItem>
                 )}
               />
-
-              <FormField
-                control={form.control}
-                name="placeholder"
-                render={({ field }) => (
-                  <FormItem>
-                    <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                      <FormLabel htmlFor={field.name} className="ui-leading-6">
-                        Placeholder
-                      </FormLabel>
-
-                      <span className="ui-text-xs ui-text-muted-foreground">
-                        Optional
-                      </span>
-                    </div>
-                    <FormControl>
-                      <Input placeholder="Placeholder" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
             </div>
+
+            {description === "aaa" && (
+              <div className="ui-flex ui-flex-col ui-px-6 ui-gap-4 ui-border-t ui-pt-4">
+                <FormField
+                  control={form.control}
+                  name="placeholder"
+                  render={({ field }) => (
+                    <FormItem>
+                      <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+                        <FormLabel
+                          htmlFor={field.name}
+                          className="ui-leading-6"
+                        >
+                          Placeholder
+                        </FormLabel>
+
+                        <span className="ui-text-xs ui-text-muted-foreground">
+                          Optional
+                        </span>
+                      </div>
+                      <FormControl>
+                        <Input placeholder="Placeholder" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            )}
 
             <DialogFooter className="ui-border-t ui-border-border ui-py-4 ui-px-6 ui-inline-flex ui-items-center ui-gap-2">
               <DialogClose asChild>
