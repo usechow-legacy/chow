@@ -1,6 +1,19 @@
 "use client";
 
-import { CaseSensitive, LoaderCircle } from "lucide-react";
+import {
+  ArrowRightLeft,
+  Calendar,
+  CaseSensitive,
+  Hash,
+  Image,
+  KeyRound,
+  LetterText,
+  LoaderCircle,
+  Lock,
+  LucideProps,
+  Mail,
+  ToggleRight,
+} from "lucide-react";
 import {
   Dialog,
   DialogClose,
@@ -14,7 +27,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
-import { CreateFieldInput, getValueSlug } from "@repo/shared";
+import { CreateFieldInput, FieldType, getValueSlug } from "@repo/shared";
 import {
   Form,
   FormControl,
@@ -32,6 +45,69 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
+const fieldsData = [
+  {
+    id: FieldType.TEXT,
+    label: "Text",
+    description: "Single-line text field.",
+    icon: CaseSensitive,
+  },
+  {
+    id: FieldType.RICH_TEXT,
+    label: "Rich Text",
+    description: "WYSIWYG editor for rich text.",
+    icon: LetterText,
+  },
+  {
+    id: FieldType.EMAIL,
+    label: "Email",
+    description: "Email field with validation.",
+    icon: Mail,
+  },
+  {
+    id: FieldType.HIDDEN_TEXT,
+    label: "Hidden Text",
+    description: "Hidden text field.",
+    icon: Lock,
+  },
+  {
+    id: FieldType.NUMBER,
+    label: "Number",
+    description: "Number field.",
+    icon: Hash,
+  },
+  {
+    id: FieldType.DATE,
+    label: "Date",
+    description: "Formatted date field.",
+    icon: Calendar,
+  },
+  {
+    id: FieldType.MEDIA,
+    label: "Media",
+    description: "File upload field.",
+    icon: Image,
+  },
+  {
+    id: FieldType.RELATION,
+    label: "Relation",
+    description: "Relation across models.",
+    icon: ArrowRightLeft,
+  },
+  {
+    id: FieldType.BOOLEAN,
+    label: "Boolean",
+    description: "True/False values.",
+    icon: ToggleRight,
+  },
+  {
+    id: FieldType.UUID,
+    label: "UUID",
+    description: "IDs and slugs.",
+    icon: KeyRound,
+  },
+];
 
 export function FieldDialog({
   children,
@@ -126,14 +202,14 @@ export function FieldDialogContent({
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a verified email to display" />
+                          <SelectValue placeholder="Select the field type" />
                         </SelectTrigger>
                       </FormControl>
 
                       <SelectContent>
-                        <FieldTypesSelectItem id="1" />
-                        <FieldTypesSelectItem id="2" />
-                        <FieldTypesSelectItem id="3" />
+                        {fieldsData.map((currentFieldType) => (
+                          <FieldTypesSelectItem item={currentFieldType} />
+                        ))}
                       </SelectContent>
                     </Select>
                     <FormDescription>
@@ -150,9 +226,7 @@ export function FieldDialogContent({
                 render={({ field }) => (
                   <FormItem>
                     <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                      <FormLabel htmlFor={field.name} className="ui-leading-6">
-                        Description
-                      </FormLabel>
+                      <FormLabel htmlFor={field.name}>Description</FormLabel>
 
                       <span className="ui-text-xs ui-text-muted-foreground">
                         Optional
@@ -183,7 +257,7 @@ export function FieldDialogContent({
                           htmlFor={field.name}
                           className="ui-leading-6"
                         >
-                          Placeholder
+                          Description
                         </FormLabel>
 
                         <span className="ui-text-xs ui-text-muted-foreground">
@@ -232,16 +306,28 @@ export function FieldDialogContent({
   );
 }
 
-function FieldTypesSelectItem({ id }: { id: string }) {
+type FieldTypesSelectItemProps = {
+  item: {
+    id: number;
+    label: string;
+    description: string;
+    icon: React.ForwardRefExoticComponent<
+      Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
+    >;
+  };
+};
+
+function FieldTypesSelectItem({ item }: FieldTypesSelectItemProps) {
+  const Icon = item.icon;
+
   return (
-    <SelectItem value={id}>
+    <SelectItem value={String(item.id)}>
       <div className="ui-inline-flex ui-items-center ui-gap-2">
-        <CaseSensitive
-          size={16}
+        <Icon
           aria-hidden="true"
-          className="ui-shrink-0 ui-text-muted-foreground/80"
+          className="ui-shrink-0 ui-text-muted-foreground/80 ui-size-4"
         />
-        <span className="ui-truncate">Option {id}</span>
+        <span className="ui-truncate">{item.label}</span>
       </div>
     </SelectItem>
   );
