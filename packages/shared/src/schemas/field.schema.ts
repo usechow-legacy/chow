@@ -27,6 +27,14 @@ const DescriptionSchema = v.union([
   ),
 ]);
 
+const FieldTypeSchema = v.pipe(
+  v.string("Section must be a valid section id."),
+  v.trim(),
+  v.transform(Number),
+  v.number("Section must be a valid section id."),
+  v.minValue(1, "Section id must be equal or greater than 1."),
+);
+
 const PlaceholderSchema = v.union([
   v.literal(""),
   v.pipe(
@@ -42,6 +50,6 @@ export const createFieldSchema = v.object({
   logicalName: LogicalNameSchema,
   physicalName: PhysicalNameSchema,
   description: DescriptionSchema,
-  placeholder: PlaceholderSchema,
+  fieldType: FieldTypeSchema,
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;

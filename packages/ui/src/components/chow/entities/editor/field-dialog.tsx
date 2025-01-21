@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { CaseSensitive, LoaderCircle } from "lucide-react";
 import {
   Dialog,
   DialogClose,
@@ -18,12 +18,20 @@ import { CreateFieldInput, getValueSlug } from "@repo/shared";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export function FieldDialog({
   children,
@@ -47,7 +55,7 @@ export function FieldDialogContent({
   onSubmit,
   isPending = false,
 }: FieldDialogContentProps) {
-  const description = form.watch("description");
+  const fieldType = form.watch("fieldType");
 
   return (
     <div>
@@ -74,13 +82,9 @@ export function FieldDialogContent({
                       <FormControl>
                         <Input placeholder="Article" {...field} />
                       </FormControl>
-                      <p
-                        className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
-                        role="region"
-                        aria-live="polite"
-                      >
+                      <FormDescription>
                         Display name of this entity.
-                      </p>
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -101,31 +105,40 @@ export function FieldDialogContent({
                           }
                         />
                       </FormControl>
-                      <p
-                        className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
-                        role="region"
-                        aria-live="polite"
-                      >
-                        Must be unique and cannot be changed.
-                      </p>
+                      <FormDescription>
+                        Identifier cannot be changed.
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
               </div>
 
-              {/* TODO: Modificare in field type con select (con icona), dopo la scelta visulizzare le advancedOptions */}
               <FormField
                 control={form.control}
-                name="placeholder"
+                name="fieldType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel htmlFor={field.name} className="ui-leading-6">
-                      Placeholder
-                    </FormLabel>
-                    <FormControl>
-                      <Input placeholder="Placeholder" {...field} />
-                    </FormControl>
+                    <FormLabel>Field type</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a verified email to display" />
+                        </SelectTrigger>
+                      </FormControl>
+
+                      <SelectContent>
+                        <FieldTypesSelectItem id="1" />
+                        <FieldTypesSelectItem id="2" />
+                        <FieldTypesSelectItem id="3" />
+                      </SelectContent>
+                    </Select>
+                    <FormDescription>
+                      Select the type of the field.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -158,11 +171,11 @@ export function FieldDialogContent({
               />
             </div>
 
-            {description === "aaa" && (
+            {fieldType && (
               <div className="ui-flex ui-flex-col ui-px-6 ui-gap-4 ui-border-t ui-pt-4">
                 <FormField
                   control={form.control}
-                  name="placeholder"
+                  name="description"
                   render={({ field }) => (
                     <FormItem>
                       <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
@@ -216,5 +229,20 @@ export function FieldDialogContent({
         </Form>
       </DialogContent>
     </div>
+  );
+}
+
+function FieldTypesSelectItem({ id }: { id: string }) {
+  return (
+    <SelectItem value={id}>
+      <div className="ui-inline-flex ui-items-center ui-gap-2">
+        <CaseSensitive
+          size={16}
+          aria-hidden="true"
+          className="ui-shrink-0 ui-text-muted-foreground/80"
+        />
+        <span className="ui-truncate">Option {id}</span>
+      </div>
+    </SelectItem>
   );
 }

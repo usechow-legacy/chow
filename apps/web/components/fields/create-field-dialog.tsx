@@ -25,7 +25,7 @@ export default function CreateFieldDialog({ entityType }: Props) {
           logicalName: "",
           physicalName: "",
           description: "",
-          placeholder: "",
+          fieldType: "",
         },
       },
     },

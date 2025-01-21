@@ -16,7 +16,7 @@ const meta: Meta = {
           logicalName: "",
           physicalName: "",
           description: "",
-          placeholder: "",
+          fieldType: "",
         },
       });
 
