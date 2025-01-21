@@ -25,15 +25,15 @@ export const createFieldAction = authActionClient
     v.string("Must provide a entity physical name."),
     v.number("Must provide a field type id."),
   ])
-  .action(async ({ parsedInput, bindArgsParsedInputs: [project, entityType, entity, fieldType], ctx }) => {
-    if (fieldType == FieldType.NUMBER && (parsedInput as any)?.isDecimal) fieldType = FieldType.DECIMAL_NUMBER;
+  .action(async ({ parsedInput, bindArgsParsedInputs: [project, entityType, entity], ctx }) => {
+    if (parsedInput.fieldType == FieldType.NUMBER && (parsedInput as any)?.isDecimal)
+      parsedInput.fieldType = FieldType.DECIMAL_NUMBER;
 
     const field = await createField({
       token: ctx.token,
       project,
       entityType,
       entity,
-      fieldType,
       field: parsedInput,
     });
     revalidateTag("entities");

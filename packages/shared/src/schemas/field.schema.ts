@@ -31,9 +31,7 @@ const DescriptionSchema = v.union([
 const FieldTypeSchema = v.pipe(
   v.string("Select a valid field type."),
   v.trim(),
-  v.transform(Number),
-  v.number("Select a valid field type."),
-  v.enum(FieldType, "Select a valid field type."),
+  v.check((input) => !isNaN(Number(input))),
 );
 
 const PlaceholderSchema = v.union([

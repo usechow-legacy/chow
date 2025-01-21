@@ -1,5 +1,4 @@
 import { UpdateFieldInput } from "@/schemas/field.schemas";
-import { FieldType } from "../enums/field-type.enum";
 import { getApiUrl } from "../utils";
 import { ActionError } from "../safe-action";
 import { Field, FieldEntity } from "../entities/field.entity";
@@ -11,14 +10,12 @@ export const createField = async ({
   project,
   entityType,
   entity,
-  fieldType,
   field,
 }: {
   token: string;
   project: string;
   entityType: string;
   entity: string;
-  fieldType: FieldType;
   field: CreateFieldInput;
 }) => {
   const response = await fetch(getApiUrl(`/${project}/entities/${entityType}/${entity}/fields`), {
@@ -28,13 +25,13 @@ export const createField = async ({
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
-      type: fieldType,
+      type: field.fieldType,
       logical_name: field.logicalName,
       physical_name: field.physicalName,
       description: field.description,
       placeholder: field.placeholder,
-      // required: field.required,
-      // multiple_values: field.multipleValues,
+      required: field.required,
+      multiple_values: field.hasMultipleValues,
       // source_field: field.sourceField,
     }),
   });
@@ -46,7 +43,7 @@ export const createField = async ({
 
   if (!response.ok) {
     throw new ActionError("An error occured while creating field, please try again later.", {
-      input: { project, entityType, entity, fieldType, field },
+      input: { project, entityType, entity, fieldType: field.fieldType, field },
       output: body,
     });
   }
