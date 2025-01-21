@@ -1,20 +1,6 @@
 "use client";
 
 import {
-  ArrowRightLeft,
-  Calendar,
-  CaseSensitive,
-  Hash,
-  Image,
-  KeyRound,
-  LetterText,
-  LoaderCircle,
-  Lock,
-  LucideProps,
-  Mail,
-  ToggleRight,
-} from "lucide-react";
-import {
   Dialog,
   DialogClose,
   DialogContent,
@@ -27,7 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
-import { CreateFieldInput, FieldType, getValueSlug } from "@repo/shared";
+import { CreateFieldInput, getValueSlug } from "@repo/shared";
 import {
   Form,
   FormControl,
@@ -37,7 +23,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -47,69 +32,8 @@ import {
 } from "@/components/ui/select";
 import { FieldDetailInputs } from "./field-detail-inputs";
 import { Switch } from "@/components/ui/switch";
-
-const fieldsData = [
-  {
-    id: FieldType.TEXT,
-    label: "Text",
-    description: "Single-line text field.",
-    icon: CaseSensitive,
-  },
-  {
-    id: FieldType.RICH_TEXT,
-    label: "Rich Text",
-    description: "WYSIWYG editor for rich text.",
-    icon: LetterText,
-  },
-  {
-    id: FieldType.EMAIL,
-    label: "Email",
-    description: "Email field with validation.",
-    icon: Mail,
-  },
-  {
-    id: FieldType.HIDDEN_TEXT,
-    label: "Hidden Text",
-    description: "Hidden text field.",
-    icon: Lock,
-  },
-  {
-    id: FieldType.NUMBER,
-    label: "Number",
-    description: "Number field.",
-    icon: Hash,
-  },
-  {
-    id: FieldType.DATE,
-    label: "Date",
-    description: "Formatted date field.",
-    icon: Calendar,
-  },
-  {
-    id: FieldType.MEDIA,
-    label: "Media",
-    description: "File upload field.",
-    icon: Image,
-  },
-  {
-    id: FieldType.RELATION,
-    label: "Relation",
-    description: "Relation across models.",
-    icon: ArrowRightLeft,
-  },
-  {
-    id: FieldType.BOOLEAN,
-    label: "Boolean",
-    description: "True/False values.",
-    icon: ToggleRight,
-  },
-  {
-    id: FieldType.UUID,
-    label: "UUID",
-    description: "IDs and slugs.",
-    icon: KeyRound,
-  },
-];
+import { fieldsData } from "@/lib/types/fields";
+import { LoaderCircle, LucideProps } from "lucide-react";
 
 export function FieldDialog({
   children,
