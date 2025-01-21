@@ -225,30 +225,6 @@ export function FieldDialogContent({
                 )}
               />
 
-              {/* <FormField */}
-              {/*   control={form.control} */}
-              {/*   name="description" */}
-              {/*   render={({ field }) => ( */}
-              {/*     <FormItem> */}
-              {/*       <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1"> */}
-              {/*         <FormLabel htmlFor={field.name}>Description</FormLabel> */}
-              {/**/}
-              {/*         <span className="ui-text-xs ui-text-muted-foreground"> */}
-              {/*           Optional */}
-              {/*         </span> */}
-              {/*       </div> */}
-              {/*       <FormControl> */}
-              {/*         <Textarea */}
-              {/*           placeholder="Description" */}
-              {/*           className="ui-resize-none" */}
-              {/*           {...field} */}
-              {/*         /> */}
-              {/*       </FormControl> */}
-              {/*       <FormMessage /> */}
-              {/*     </FormItem> */}
-              {/*   )} */}
-              {/* /> */}
-
               <FormField
                 control={form.control}
                 name="required"
