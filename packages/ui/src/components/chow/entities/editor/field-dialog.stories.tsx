@@ -19,6 +19,8 @@ const meta: Meta = {
           description: "",
           placeholder: "",
           required: false,
+          isDecimal: false,
+          hasMultipleValues: false,
         },
       });
 

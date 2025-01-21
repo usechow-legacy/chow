@@ -47,6 +47,8 @@ const PlaceholderSchema = v.union([
 ]);
 
 const RequiredSchema = v.boolean();
+const IsDecimalSchema = v.boolean();
+const HasMultipleValuesSchema = v.boolean();
 
 export const createFieldSchema = v.object({
   logicalName: LogicalNameSchema,
@@ -55,5 +57,7 @@ export const createFieldSchema = v.object({
   description: DescriptionSchema,
   placeholder: PlaceholderSchema,
   required: RequiredSchema,
+  isDecimal: IsDecimalSchema,
+  hasMultipleValues: HasMultipleValuesSchema,
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;
