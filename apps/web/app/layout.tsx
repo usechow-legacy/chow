@@ -36,6 +36,7 @@ export default function RootLayout({
             </p>
           </div>
         </div>
+
         <Toaster />
       </body>
     </html>
