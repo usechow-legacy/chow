@@ -34,6 +34,7 @@ import { FieldDetailInputs } from "./field-detail-inputs";
 import { Switch } from "@/components/ui/switch";
 import { fieldsData } from "@/lib/types/fields";
 import { LoaderCircle, LucideProps } from "lucide-react";
+import { useEffect } from "react";
 
 export function FieldDialog({
   children,
@@ -57,7 +58,12 @@ export function FieldDialogContent({
   onSubmit,
   isPending = false,
 }: FieldDialogContentProps) {
+  const logicalName = form.watch("logicalName");
   const fieldType = form.watch("fieldType");
+
+  useEffect(() => {
+    form.setValue("physicalName", getValueSlug(logicalName));
+  }, [logicalName]);
 
   return (
     <div>
