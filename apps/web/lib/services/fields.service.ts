@@ -1,9 +1,10 @@
-import { CreateFieldInput, UpdateFieldInput } from "@/schemas/field.schemas";
+import { UpdateFieldInput } from "@/schemas/field.schemas";
 import { FieldType } from "../enums/field-type.enum";
 import { getApiUrl } from "../utils";
 import { ActionError } from "../safe-action";
 import { Field, FieldEntity } from "../entities/field.entity";
 import EntityTypes from "../types/entity-types";
+import { CreateFieldInput } from "@repo/shared";
 
 export const createField = async ({
   token,
@@ -32,9 +33,9 @@ export const createField = async ({
       physical_name: field.physicalName,
       description: field.description,
       placeholder: field.placeholder,
-      required: field.required,
-      multiple_values: field.multipleValues,
-      source_field: field.sourceField,
+      // required: field.required,
+      // multiple_values: field.multipleValues,
+      // source_field: field.sourceField,
     }),
   });
   const body = await response.json();

@@ -13,6 +13,16 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { UseFormReturn } from "react-hook-form";
+import { CreateFieldInput, getValueSlug } from "@repo/shared";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 
 export function FieldDialog({
   children,
@@ -23,11 +33,17 @@ export function FieldDialog({
 
 type FieldDialogContentProps = {
   children: React.ReactNode;
+  form: UseFormReturn<CreateFieldInput, any, undefined>;
+  onSubmit: (
+    e?: React.BaseSyntheticEvent<object, any, any> | undefined,
+  ) => Promise<void>;
   isPending?: boolean;
 };
 
 export function FieldDialogContent({
   children,
+  form,
+  onSubmit,
   isPending = false,
 }: FieldDialogContentProps) {
   return (
@@ -41,69 +57,136 @@ export function FieldDialogContent({
           </DialogDescription>
         </DialogHeader>
 
-        <form className="ui-flex ui-flex-col ui-gap-4">
-          <div className="ui-flex ui-flex-col ui-gap-4 ui-px-6 ui-pb-2">
-            <div className="ui-inline-flex ui-gap-4">
-              <div className="ui-grid ui-w-full ui-max-w-sm ui-items-center ui-gap-1.5">
-                <Label>Name</Label>
-                <Input placeholder="Title" />
+        <Form {...form}>
+          <form onSubmit={onSubmit} className="ui-flex ui-flex-col ui-gap-4">
+            <div className="ui-flex ui-flex-col ui-gap-4 ui-px-6 ui-pb-2">
+              <div className="ui-inline-flex ui-gap-4">
+                <FormField
+                  control={form.control}
+                  name="logicalName"
+                  render={({ field }) => (
+                    <FormItem className="ui-w-full">
+                      <FormLabel htmlFor={field.name}>Name</FormLabel>
+
+                      <FormControl>
+                        <Input placeholder="Article" {...field} />
+                      </FormControl>
+                      <p
+                        className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
+                        role="region"
+                        aria-live="polite"
+                      >
+                        Display name of this entity.
+                      </p>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="physicalName"
+                  render={({ field }) => (
+                    <FormItem className="ui-w-full">
+                      <FormLabel>Identifier</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="articles"
+                          {...field}
+                          onChange={(event) =>
+                            field.onChange(getValueSlug(event.target.value))
+                          }
+                        />
+                      </FormControl>
+                      <p
+                        className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
+                        role="region"
+                        aria-live="polite"
+                      >
+                        Must be unique and cannot be changed.
+                      </p>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
 
-              <div className="ui-grid ui-w-full ui-max-w-sm ui-items-center ui-gap-1.5">
-                <Label>Identifier</Label>
-                <Input placeholder="title" />
-              </div>
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+                      <FormLabel htmlFor={field.name} className="ui-leading-6">
+                        Description
+                      </FormLabel>
+
+                      <span className="ui-text-xs ui-text-muted-foreground">
+                        Optional
+                      </span>
+                    </div>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Description"
+                        className="ui-resize-none"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="placeholder"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+                      <FormLabel htmlFor={field.name} className="ui-leading-6">
+                        Placeholder
+                      </FormLabel>
+
+                      <span className="ui-text-xs ui-text-muted-foreground">
+                        Optional
+                      </span>
+                    </div>
+                    <FormControl>
+                      <Input placeholder="Placeholder" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
 
-            <div className="ui-grid ui-w-full ui-items-center ui-gap-1.5">
-              <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                <Label className="ui-leading-6">Description</Label>
+            <DialogFooter className="ui-border-t ui-border-border ui-py-4 ui-px-6 ui-inline-flex ui-items-center ui-gap-2">
+              <DialogClose asChild>
+                <Button variant="ghost" type="reset">
+                  Cancel
+                </Button>
+              </DialogClose>
 
-                <span className="ui-text-xs ui-text-muted-foreground">
-                  Optional
-                </span>
-              </div>
-              <Textarea placeholder="Description" className="ui-resize-none" />
-            </div>
-
-            <div className="ui-grid ui-w-full ui-items-center ui-gap-1.5">
-              <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                <Label className="ui-leading-6">Description</Label>
-
-                <span className="ui-text-xs ui-text-muted-foreground">
-                  Optional
-                </span>
-              </div>
-              <Input placeholder="Placeholder" />
-            </div>
-          </div>
-
-          <DialogFooter className="ui-border-t ui-border-border ui-py-4 ui-px-6 ui-inline-flex ui-items-center ui-gap-2">
-            <DialogClose asChild>
-              <Button variant="ghost" type="reset">
-                Cancel
-              </Button>
-            </DialogClose>
-
-            <Button type="submit" disabled={isPending}>
-              {isPending ? (
-                <div className="ui-relative">
-                  <div className="ui-absolute ui-top-1/2 ui-left-1/2 ui-transform -ui-translate-x-1/2 -ui-translate-y-1/2">
-                    <LoaderCircle
-                      className="ui-animate-spin"
-                      size={16}
-                      strokeWidth={2}
-                      aria-hidden="true"
-                    />
+              <Button type="submit" disabled={isPending}>
+                {isPending ? (
+                  <div className="ui-relative">
+                    <div className="ui-absolute ui-top-1/2 ui-left-1/2 ui-transform -ui-translate-x-1/2 -ui-translate-y-1/2">
+                      <LoaderCircle
+                        className="ui-animate-spin"
+                        size={16}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <span className="ui-opacity-0">Save</span>
                   </div>
-                  <span className="ui-opacity-0">Save</span>
-                </div>
-              ) : (
-                "Save"
-              )}
-            </Button>
-          </DialogFooter>
-        </form>
+                ) : (
+                  "Save"
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
       </DialogContent>
     </div>
   );

@@ -5,32 +5,25 @@ import { Plus } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { FieldDialog, FieldDialogContent } from "./field-dialog";
 
-type EditorProps = {
-  fields: Array<Field>;
-} & React.ComponentProps<"section">;
+type EditorProps = {} & React.ComponentProps<"section">;
 
-export function Editor({ fields, className = "" }: EditorProps) {
+export function Editor({ children, className = "" }: EditorProps) {
   return (
     <section className={twMerge("ui-flex ui-flex-col ui-gap-2", className)}>
-      <EditorHeader />
-
-      <EditorContent fields={fields} />
+      {children}
     </section>
   );
 }
 
-export function EditorHeader() {
+type EditorHeaderProps = {
+  children: React.ReactNode;
+};
+
+export function EditorHeader({ children }: EditorHeaderProps) {
   return (
     <div className="ui-w-full ui-inline-flex ui-items-center ui-justify-between">
       <h1 className="ui-font-medium">Fields</h1>
-
-      <FieldDialog>
-        <FieldDialogContent>
-          <Button size="icon" variant="ghost">
-            <Plus />
-          </Button>
-        </FieldDialogContent>
-      </FieldDialog>
+      {children}
     </div>
   );
 }

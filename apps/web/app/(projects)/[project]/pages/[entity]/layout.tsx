@@ -5,11 +5,11 @@ import { Button, EntitiesHeader, EntitiesHeaderActions } from "@repo/ui";
 
 type Props = {
   children: React.ReactNode;
-  params: Promise<{ project: string; page: string }>;
+  params: Promise<{ project: string; entity: string }>;
 };
 
 export default async function Layout({ children, params }: Props) {
-  const { project, page } = await params;
+  const { project, entity: page } = await params;
   const entity = await getEntityByName({ type: EntityTypesEnum.PAGES, project, entityName: page });
   const section = entity.section && (await getSectionById({ project, id: entity.section }));
 
