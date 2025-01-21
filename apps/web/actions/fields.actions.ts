@@ -1,14 +1,13 @@
 "use server";
 
-import { ActionError, authActionClient } from "@/lib/safe-action";
-import { getApiUrl } from "@/lib/utils";
-import { createFieldSchema, deleteFieldSchema, updateFieldSchema } from "@/schemas/field.schemas";
-import { returnValidationErrors } from "next-safe-action";
+import { authActionClient } from "@/lib/safe-action";
+import { deleteFieldSchema, updateFieldSchema } from "@/schemas/field.schemas";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 import { createField, deleteField, updateField } from "@/lib/services/fields.service";
 import EntityTypes from "@/lib/types/entity-types";
 import { FieldType } from "@/lib/enums/field-type.enum";
+import { createFieldSchema } from "@repo/shared";
 
 export const createFieldAction = authActionClient
   .metadata({ actionName: "createField", message: "Create new field" })
@@ -26,15 +25,18 @@ export const createFieldAction = authActionClient
     v.string("Must provide a entity physical name."),
     v.number("Must provide a field type id."),
   ])
-  .action(async ({ parsedInput, bindArgsParsedInputs: [project, entityType, entity, fieldType], ctx }) => {
-    if (fieldType == FieldType.NUMBER && (parsedInput as any)?.isDecimal) fieldType = FieldType.DECIMAL_NUMBER;
+  .action(async ({ parsedInput, bindArgsParsedInputs: [project, entityType, entity], ctx }) => {
+    let fieldType = Number(parsedInput.fieldType);
+    if (fieldType === FieldType.NUMBER && parsedInput.isDecimal) {
+      fieldType = FieldType.DECIMAL_NUMBER;
+    }
+
     const field = await createField({
       token: ctx.token,
       project,
       entityType,
       entity,
-      fieldType,
-      field: parsedInput,
+      field: { ...parsedInput, fieldType },
     });
     revalidateTag("entities");
 

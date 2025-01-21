@@ -1,147 +1,55 @@
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupAction,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "@/components/ui/sidebar";
-import { Textarea } from "@/components/ui/textarea";
+import { Field } from "@repo/shared";
+import { FieldCard } from "./field-card";
+import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import { twMerge } from "tailwind-merge";
+import { FieldDialog, FieldDialogContent } from "./field-dialog";
 
-export function PagesEditor({
-  ...props
-}: React.ComponentProps<typeof Sidebar>) {
+type EditorProps = {} & React.ComponentProps<"section">;
+
+export function Editor({ children, className = "" }: EditorProps) {
   return (
-    <Sidebar
-      side="right"
-      style={
-        {
-          // "--sidebar-width": "24rem",
-          // "--sidebar-width-mobile": "24rem",
-        }
-      }
-      collapsible="none"
-      className="ui-border-l"
-      {...props}
-    >
-      <SidebarHeader className="ui-space-y-4">
-        <div>
-          <p className="ui-font-medium">Articles</p>
-          <span className="ui-text-sm">
-            Update your page’s metadata and fields.
-          </span>
-        </div>
-      </SidebarHeader>
-
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Metadata</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu className="ui-px-2">
-              <SidebarMenuItem>
-                <InfoInput
-                  logicalName="Name"
-                  physicalName="name"
-                  placeholder="Articles"
-                />
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <InfoInput
-                  logicalName="Identifier"
-                  physicalName="identifier"
-                  placeholder="#articles"
-                />
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <InfoInput
-                  logicalName="Section"
-                  physicalName="section"
-                  placeholder="Select a section"
-                />
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <InfoInput
-                  logicalName="Description"
-                  physicalName="description"
-                  placeholder="Page description"
-                >
-                  <Textarea
-                    placeholder="Page description"
-                    className="ui-col-span-3 ui-resize-none"
-                  />
-                </InfoInput>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>Fields</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarGroupAction>
-              <Plus />
-            </SidebarGroupAction>
-
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton>Title</SidebarMenuButton>
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <SidebarMenuButton>Description</SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-    </Sidebar>
+    <section className={twMerge("ui-flex ui-flex-col ui-gap-2", className)}>
+      {children}
+    </section>
   );
 }
 
-type InfoInputProps = {
-  logicalName: string;
-  physicalName: string;
-  placeholder: string;
-  type?: string;
-  children?: React.ReactNode;
+type EditorHeaderProps = {
+  children: React.ReactNode;
 };
 
-export function InfoInput({
-  logicalName,
-  physicalName,
-  placeholder,
-  type = "text",
-  children = undefined,
-}: InfoInputProps) {
+export function EditorHeader({ children }: EditorHeaderProps) {
   return (
-    <div className="ui-grid ui-grid-cols-4 ui-gap-x-2">
-      <Label
-        htmlFor={physicalName}
-        className="ui-mt-3 ui-text-muted-foreground"
-      >
-        {logicalName}
-      </Label>
+    <div className="ui-w-full ui-inline-flex ui-items-center ui-justify-between">
+      <h1 className="ui-font-medium">Fields</h1>
+      {children}
+    </div>
+  );
+}
 
-      {children ? (
-        children
-      ) : (
-        <Input
-          id={physicalName}
-          placeholder={placeholder}
-          type={type}
-          className="ui-col-span-3"
-        />
-      )}
+type EditorContentProps = {
+  fields: Array<Field>;
+};
+
+export function EditorContent({ fields }: EditorContentProps) {
+  if (fields.length < 1) {
+    return <EditorContentEmpty />;
+  }
+
+  return (
+    <div className="ui-grid ui-grid-cols-2 ui-gap-2">
+      {fields.map((field) => (
+        <FieldCard key={field.id} field={field} />
+      ))}
+    </div>
+  );
+}
+
+export function EditorContentEmpty() {
+  return (
+    <div className="ui-text-center ui-text-sm ui-text-muted-foreground">
+      No fields found, create a new one.
     </div>
   );
 }
