@@ -208,7 +208,10 @@ export function FieldDialogContent({
 
                       <SelectContent>
                         {fieldsData.map((currentFieldType) => (
-                          <FieldTypesSelectItem item={currentFieldType} />
+                          <FieldTypesSelectItem
+                            key={currentFieldType.id}
+                            item={currentFieldType}
+                          />
                         ))}
                       </SelectContent>
                     </Select>
