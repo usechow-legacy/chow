@@ -61,8 +61,12 @@ export function FieldDetailInputs({ fieldType, form }: Props) {
         </FieldDetailWrapper>
       );
     }
-    case FieldType.RELATION:
-    case FieldType.UUID:
+    case FieldType.RELATION: {
+      throw new Error(`Implement case: ${fieldType}`);
+    }
+    case FieldType.UUID: {
+      throw new Error(`Implement case: ${fieldType}`);
+    }
 
     default: {
       throw new Error(`Unkown field type: ${fieldType}`);

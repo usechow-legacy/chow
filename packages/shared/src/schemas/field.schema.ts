@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { FieldType } from "../enums";
 
 const LogicalNameSchema = v.pipe(
   v.string("Name must be a valid string."),
@@ -28,11 +29,11 @@ const DescriptionSchema = v.union([
 ]);
 
 const FieldTypeSchema = v.pipe(
-  v.string("Section must be a valid section id."),
+  v.string("Select a valid field type."),
   v.trim(),
   v.transform(Number),
-  v.number("Section must be a valid section id."),
-  v.minValue(1, "Section id must be equal or greater than 1."),
+  v.number("Select a valid field type."),
+  v.enum(FieldType, "Select a valid field type."),
 );
 
 const PlaceholderSchema = v.union([
