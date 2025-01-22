@@ -20,21 +20,19 @@ export function FieldCard({
   return (
     <div
       className={twMerge(
-        "ui-inline-flex ui-py-2 ui-px-4 ui-items-center ui-gap-4 ui-border ui-rounded-md ui-transition-colors ui-cursor-pointer hover:ui-bg-accent hover:ui-text-accent-foreground focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-pointer-events-none",
+        "ui-inline-flex ui-py-2.5 ui-px-4 ui-items-center ui-gap-4 ui-border ui-rounded-md ui-transition-colors ui-cursor-pointer hover:ui-bg-accent hover:ui-text-accent-foreground focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-pointer-events-none",
         className,
       )}
     >
-      <Icon className="ui-size-8 ui-shrink-0 ui-text-muted-foreground/80" />
+      <Icon className="ui-size-8 ui-shrink-0 ui-text-muted-foreground" />
 
-      <div className="ui-grid ui-grow ui-gap-2">
-        <Label>
-          {field.logicalName}{" "}
-          <span className="ui-text-xs ui-font-normal ui-leading-[inherit] ui-text-muted-foreground">
-            #{field.physicalName}
-          </span>
+      <div className="ui-grid ui-grow ui-gap-1">
+        <Label className="ui-inline-flex gap-2 ui-items-baseline">
+          {field.logicalName}
         </Label>
+
         <p className="ui-text-xs ui-text-muted-foreground">
-          {field.description}
+          #{field.physicalName}
         </p>
       </div>
     </div>
