@@ -1,7 +1,8 @@
 import CreateFieldDialog from "@/components/fields/create-field-dialog";
+import UpdateFieldDialogForm from "@/components/fields/update-field-dialog-form";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@repo/shared";
-import { Editor, EditorContent, EditorHeader } from "@repo/ui";
+import { Editor, EditorContent, EditorHeader, FieldCard } from "@repo/ui";
 
 type Props = {
   params: Promise<{ project: string; entity: string }>;
@@ -18,7 +19,13 @@ export default async function Page({ params }: Props) {
           <CreateFieldDialog entityType={EntityTypesEnum.PAGES} />
         </EditorHeader>
 
-        <EditorContent fields={entity.fields} />
+        <EditorContent fields={entity.fields}>
+          {entity.fields.map((field) => (
+            <UpdateFieldDialogForm key={field.id} field={field} entityType={entity.entityType}>
+              <FieldCard field={field} />
+            </UpdateFieldDialogForm>
+          ))}
+        </EditorContent>
       </Editor>
     </main>
   );

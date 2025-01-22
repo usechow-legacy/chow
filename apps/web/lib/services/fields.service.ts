@@ -1,9 +1,8 @@
-import { UpdateFieldInput } from "@/schemas/field.schemas";
 import { getApiUrl } from "../utils";
 import { ActionError } from "../safe-action";
 import { Field, FieldEntity } from "../entities/field.entity";
 import EntityTypes from "../types/entity-types";
-import { CreateFieldInput } from "@repo/shared";
+import { CreateFieldInput, UpdateFieldInput } from "@repo/shared";
 
 export const createField = async ({
   token,
@@ -63,7 +62,7 @@ export const updateField = async ({
   entityType: EntityTypes;
   entity: string;
   field: string;
-  input: UpdateFieldInput;
+  input: Pick<UpdateFieldInput, "logicalName" | "placeholder">;
 }): Promise<Field> => {
   const response = await fetch(getApiUrl(`/${project}/entities/${entityType}/${entity}/fields/${field}`), {
     method: "PATCH",
@@ -73,7 +72,6 @@ export const updateField = async ({
     },
     body: JSON.stringify({
       logical_name: input.logicalName,
-      description: input.description,
       placeholder: input.placeholder,
     }),
   });

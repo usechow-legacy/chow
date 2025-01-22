@@ -14,6 +14,7 @@ import { Switch } from "@/components/ui/switch";
 type Props = {
   fieldType: FieldType;
   form: UseFormReturn<CreateFieldInput, any, undefined>;
+  isUpdate?: boolean;
 };
 
 export function FieldDetailWrapper({
@@ -28,7 +29,11 @@ export function FieldDetailWrapper({
   );
 }
 
-export function FieldDetailInputs({ fieldType, form }: Props) {
+export function FieldDetailInputs({
+  fieldType,
+  form,
+  isUpdate = false,
+}: Props) {
   switch (fieldType) {
     case FieldType.TEXT:
     case FieldType.RICH_TEXT:
@@ -38,7 +43,7 @@ export function FieldDetailInputs({ fieldType, form }: Props) {
     case FieldType.BOOLEAN: {
       return (
         <FieldDetailWrapper>
-          <PlaceholderField form={form} />
+          <PlaceholderField form={form} isUpdate={isUpdate} />
         </FieldDetailWrapper>
       );
     }
@@ -47,9 +52,9 @@ export function FieldDetailInputs({ fieldType, form }: Props) {
     case FieldType.DECIMAL_NUMBER: {
       return (
         <FieldDetailWrapper>
-          <PlaceholderField form={form} />
+          <PlaceholderField form={form} isUpdate={isUpdate} />
 
-          <IsDecimalField form={form} />
+          <IsDecimalField form={form} isUpdate={isUpdate} />
         </FieldDetailWrapper>
       );
     }
@@ -57,7 +62,7 @@ export function FieldDetailInputs({ fieldType, form }: Props) {
     case FieldType.MEDIA: {
       return (
         <FieldDetailWrapper>
-          <HasMultipleValuesField form={form} />
+          <HasMultipleValuesField form={form} isUpdate={isUpdate} />
         </FieldDetailWrapper>
       );
     }
@@ -76,6 +81,7 @@ export function FieldDetailInputs({ fieldType, form }: Props) {
 
 type FieldProps = {
   form: UseFormReturn<CreateFieldInput, any, undefined>;
+  isUpdate?: boolean;
 };
 
 function PlaceholderField({ form }: FieldProps) {
@@ -97,7 +103,7 @@ function PlaceholderField({ form }: FieldProps) {
   );
 }
 
-function IsDecimalField({ form }: FieldProps) {
+function IsDecimalField({ form, isUpdate = false }: FieldProps) {
   return (
     <FormField
       control={form.control}
@@ -105,9 +111,10 @@ function IsDecimalField({ form }: FieldProps) {
       render={({ field }) => (
         <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
           <Switch
+            disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
-            className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-2 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+            className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
           />
           <div className="ui-grid ui-grow ui-gap-2">
             <FormLabel>Allow Decimals?</FormLabel>
@@ -121,17 +128,18 @@ function IsDecimalField({ form }: FieldProps) {
   );
 }
 
-function HasMultipleValuesField({ form }: FieldProps) {
+function HasMultipleValuesField({ form, isUpdate = false }: FieldProps) {
   return (
     <FormField
       control={form.control}
-      name="isDecimal"
+      name="hasMultipleValues"
       render={({ field }) => (
         <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
           <Switch
+            disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
-            className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-2 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+            className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
           />
           <div className="ui-grid ui-grow ui-gap-2">
             <FormLabel>Allow multiple uploads?</FormLabel>

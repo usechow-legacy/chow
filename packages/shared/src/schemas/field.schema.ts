@@ -41,7 +41,7 @@ const PlaceholderSchema = v.union([
     v.trim(),
     v.nonEmpty("Placeholder cannot be empty."),
     v.minLength(1, "Placeholder must be at least 1 character long."),
-    v.maxLength(25, "Placeholder must be at most 64 characters long."),
+    v.maxLength(64, "Placeholder must be at most 64 characters long."),
   ),
 ]);
 
@@ -60,3 +60,6 @@ export const createFieldSchema = v.object({
   hasMultipleValues: HasMultipleValuesSchema,
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;
+
+export const updateFieldSchema = createFieldSchema;
+export type UpdateFieldInput = v.InferInput<typeof updateFieldSchema>;

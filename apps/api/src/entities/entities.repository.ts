@@ -43,6 +43,7 @@ export class EntitiesRepository {
     const fields = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from("fields")
+      .orderBy("id")
       .where({ entity: entity.id });
 
     return EntityEntity.fromRaw({ ...entity, fields });

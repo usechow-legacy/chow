@@ -3,12 +3,12 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common';
-import { CreateFieldDto } from './dto/create-field.dto';
-import { UpdateFieldDto } from './dto/update-field.dto';
-import { FieldsRepository } from './fields.repository';
-import { EntitiesService } from 'src/entities/entities.service';
-import { Field } from './entities/field.entity';
+} from "@nestjs/common";
+import { CreateFieldDto } from "./dto/create-field.dto";
+import { UpdateFieldDto } from "./dto/update-field.dto";
+import { FieldsRepository } from "./fields.repository";
+import { EntitiesService } from "src/entities/entities.service";
+import { Field } from "./entities/field.entity";
 
 @Injectable()
 export class FieldsService {
@@ -33,7 +33,7 @@ export class FieldsService {
       Object.entries(input).filter(
         ([key, value]) =>
           value !== undefined &&
-          (key != 'source_field' || typeof value !== 'object'),
+          (key != "source_field" || typeof value !== "object"),
       ),
     ) as CreateFieldDto;
 
@@ -50,7 +50,7 @@ export class FieldsService {
     const entity = await this.entities.findOne(entityName);
     const field = await this.repository.readFieldByName(entity, name);
     if (!field) {
-      throw new NotFoundException({ message: 'Field not found' });
+      throw new NotFoundException({ message: "Field not found" });
     }
 
     return field;
@@ -65,14 +65,14 @@ export class FieldsService {
       Object.entries(input).filter(([_, value]) => value !== null), // eslint-disable-line @typescript-eslint/no-unused-vars
     );
     if (Object.keys(data).length === 0) {
-      throw new BadRequestException({ message: 'Empty update data', input });
+      throw new BadRequestException({ message: "Empty update data", input });
     }
 
     const entity = await this.entities.findOne(entityName);
     const field = await this.repository.updateField(entity, name, input);
     if (!field) {
       throw new NotFoundException({
-        message: 'Field not found.',
+        message: "Field not found.",
         entity,
         input,
       });

@@ -30,20 +30,15 @@ export function EditorHeader({ children }: EditorHeaderProps) {
 
 type EditorContentProps = {
   fields: Array<Field>;
+  children: React.ReactNode;
 };
 
-export function EditorContent({ fields }: EditorContentProps) {
+export function EditorContent({ fields, children }: EditorContentProps) {
   if (fields.length < 1) {
     return <EditorContentEmpty />;
   }
 
-  return (
-    <div className="ui-grid ui-grid-cols-2 ui-gap-2">
-      {fields.map((field) => (
-        <FieldCard key={field.id} field={field} />
-      ))}
-    </div>
-  );
+  return <div className="ui-grid ui-grid-cols-2 ui-gap-4">{children}</div>;
 }
 
 export function EditorContentEmpty() {

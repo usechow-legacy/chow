@@ -50,6 +50,7 @@ type FieldDialogContentProps = {
     e?: React.BaseSyntheticEvent<object, any, any> | undefined,
   ) => Promise<void>;
   isPending?: boolean;
+  isUpdate?: boolean;
 };
 
 export function FieldDialogContent({
@@ -57,12 +58,15 @@ export function FieldDialogContent({
   form,
   onSubmit,
   isPending = false,
+  isUpdate = false,
 }: FieldDialogContentProps) {
   const logicalName = form.watch("logicalName");
   const fieldType = form.watch("fieldType");
 
   useEffect(() => {
-    form.setValue("physicalName", getValueSlug(logicalName));
+    if (!isUpdate) {
+      form.setValue("physicalName", getValueSlug(logicalName));
+    }
   }, [logicalName]);
 
   return (
@@ -106,6 +110,7 @@ export function FieldDialogContent({
                       <FormLabel>Identifier</FormLabel>
                       <FormControl>
                         <Input
+                          disabled={isUpdate}
                           placeholder="articles"
                           {...field}
                           onChange={(event) =>
@@ -129,6 +134,7 @@ export function FieldDialogContent({
                   <FormItem>
                     <FormLabel>Field type</FormLabel>
                     <Select
+                      disabled={isUpdate}
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                     >
@@ -161,9 +167,10 @@ export function FieldDialogContent({
                 render={({ field }) => (
                   <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
                     <Switch
+                      disabled={isUpdate}
                       checked={field.value}
                       onCheckedChange={field.onChange}
-                      className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-2 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+                      className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
                     />
                     <div className="ui-grid ui-grow ui-gap-2">
                       <FormLabel>Required</FormLabel>
@@ -177,7 +184,11 @@ export function FieldDialogContent({
             </div>
 
             {fieldType && !isNaN(Number(fieldType)) && (
-              <FieldDetailInputs fieldType={Number(fieldType)} form={form} />
+              <FieldDetailInputs
+                fieldType={Number(fieldType)}
+                form={form}
+                isUpdate={isUpdate}
+              />
             )}
 
             <DialogFooter className="ui-border-t ui-border-border ui-py-4 ui-px-6 ui-inline-flex ui-items-center ui-gap-2">
