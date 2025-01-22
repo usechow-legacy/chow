@@ -131,12 +131,12 @@ function IsDecimalField({ form, isUpdate = false }: FieldProps) {
 function HasMultipleValuesField({ form, isUpdate = false }: FieldProps) {
   return (
     <FormField
-      disabled={isUpdate}
       control={form.control}
-      name="isDecimal"
+      name="hasMultipleValues"
       render={({ field }) => (
         <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
           <Switch
+            disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
             className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-2 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"

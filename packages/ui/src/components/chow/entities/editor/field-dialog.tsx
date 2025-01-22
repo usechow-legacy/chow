@@ -187,7 +187,7 @@ export function FieldDialogContent({
               <FieldDetailInputs
                 fieldType={Number(fieldType)}
                 form={form}
-                isUpdate
+                isUpdate={isUpdate}
               />
             )}
 
