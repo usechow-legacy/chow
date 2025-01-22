@@ -47,7 +47,7 @@ export default function CreateFieldDialog({ entityType }: Props) {
         },
       },
       actionProps: {
-        onSuccess: ({ data }) => {
+        onSuccess: () => {
           toast.custom((t) => <SuccessSonner t={t} message="Field succcessfully created!" />, {});
 
           handleDialogClose(false);

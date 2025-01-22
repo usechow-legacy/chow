@@ -103,7 +103,6 @@ export function FieldDialogContent({
                 />
 
                 <FormField
-                  disabled={isUpdate}
                   control={form.control}
                   name="physicalName"
                   render={({ field }) => (
@@ -111,6 +110,7 @@ export function FieldDialogContent({
                       <FormLabel>Identifier</FormLabel>
                       <FormControl>
                         <Input
+                          disabled={isUpdate}
                           placeholder="articles"
                           {...field}
                           onChange={(event) =>
@@ -128,7 +128,6 @@ export function FieldDialogContent({
               </div>
 
               <FormField
-                disabled={isUpdate}
                 control={form.control}
                 name="fieldType"
                 render={({ field }) => (
@@ -163,7 +162,6 @@ export function FieldDialogContent({
               />
 
               <FormField
-                disabled={isUpdate}
                 control={form.control}
                 name="required"
                 render={({ field }) => (
