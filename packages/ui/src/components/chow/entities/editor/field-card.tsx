@@ -29,12 +29,10 @@ export function FieldCard({
         className,
       )}
     >
-      <Icon className="ui-size-8 ui-shrink-0 ui-text-muted-foreground" />
+      <Icon className="ui-size-6 ui-shrink-0 ui-text-muted-foreground/80" />
 
       <div className="ui-grid ui-grow ui-gap-1">
-        <Label className="ui-inline-flex gap-2 ui-items-baseline">
-          {field.logicalName}
-        </Label>
+        <p className="ui-text-sm">{field.logicalName}</p>
 
         <p className="ui-text-xs ui-text-muted-foreground">
           #{field.physicalName}

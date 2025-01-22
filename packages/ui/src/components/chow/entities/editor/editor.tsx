@@ -38,7 +38,7 @@ export function EditorContent({ fields, children }: EditorContentProps) {
     return <EditorContentEmpty />;
   }
 
-  return <div className="ui-grid ui-grid-cols-2 ui-gap-2">{children}</div>;
+  return <div className="ui-grid ui-grid-cols-2 ui-gap-4">{children}</div>;
 }
 
 export function EditorContentEmpty() {
