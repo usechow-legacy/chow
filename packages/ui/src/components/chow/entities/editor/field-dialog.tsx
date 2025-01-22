@@ -170,7 +170,7 @@ export function FieldDialogContent({
                       disabled={isUpdate}
                       checked={field.value}
                       onCheckedChange={field.onChange}
-                      className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-2 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+                      className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
                     />
                     <div className="ui-grid ui-grow ui-gap-2">
                       <FormLabel>Required</FormLabel>
