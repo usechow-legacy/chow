@@ -1,6 +1,6 @@
 import { twMerge } from "tailwind-merge";
 import { Label } from "@/components/ui/label";
-import { Field } from "@repo/shared";
+import { Field, FieldType } from "@repo/shared";
 import { fieldsData } from "@/lib/types/fields";
 
 type Props = {
@@ -11,8 +11,13 @@ export function FieldCard({
   field,
   className = "",
 }: Props & React.ComponentProps<"div">) {
-  const currentFieldData = fieldsData.find((item) => item.id === field.type);
+  const currentFieldData = fieldsData.find(
+    (item) =>
+      item.id ===
+      (field.type === FieldType.DECIMAL_NUMBER ? FieldType.NUMBER : field.type),
+  );
   if (!currentFieldData) {
+    console.log(currentFieldData, field);
     throw new Error("Field type not found");
   }
   const Icon = currentFieldData.icon;
