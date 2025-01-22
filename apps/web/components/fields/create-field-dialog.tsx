@@ -30,7 +30,7 @@ export default function CreateFieldDialog({ entityType }: Props) {
     resetFormAndAction,
     action: { isPending },
   } = useHookFormAction(
-    createFieldAction.bind(null, params.project, entityType, params.entity, FieldType.TEXT),
+    createFieldAction.bind(null, params.project, entityType, params.entity),
     valibotResolver(createFieldSchema),
     {
       formProps: {

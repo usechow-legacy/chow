@@ -60,3 +60,6 @@ export const createFieldSchema = v.object({
   hasMultipleValues: HasMultipleValuesSchema,
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;
+
+export const updateFieldSchema = createFieldSchema;
+export type UpdateFieldInput = v.InferInput<typeof updateFieldSchema>;
