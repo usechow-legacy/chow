@@ -57,7 +57,7 @@ export function CreateEntityDialogContent({
   return (
     <div>
       <DialogTrigger>{children}</DialogTrigger>
-      <DialogContent className="ui-p-0">
+      <DialogContent className="!ui-p-0">
         <DialogHeader className="ui-px-6 ui-pt-4">
           <DialogTitle>Create entity</DialogTitle>
           <DialogDescription>
