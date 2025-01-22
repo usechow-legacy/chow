@@ -14,6 +14,7 @@ import { Switch } from "@/components/ui/switch";
 type Props = {
   fieldType: FieldType;
   form: UseFormReturn<CreateFieldInput, any, undefined>;
+  isUpdate?: boolean;
 };
 
 export function FieldDetailWrapper({
@@ -28,7 +29,11 @@ export function FieldDetailWrapper({
   );
 }
 
-export function FieldDetailInputs({ fieldType, form }: Props) {
+export function FieldDetailInputs({
+  fieldType,
+  form,
+  isUpdate = false,
+}: Props) {
   switch (fieldType) {
     case FieldType.TEXT:
     case FieldType.RICH_TEXT:
@@ -76,6 +81,7 @@ export function FieldDetailInputs({ fieldType, form }: Props) {
 
 type FieldProps = {
   form: UseFormReturn<CreateFieldInput, any, undefined>;
+  isUpdate?: boolean;
 };
 
 function PlaceholderField({ form }: FieldProps) {
@@ -97,9 +103,10 @@ function PlaceholderField({ form }: FieldProps) {
   );
 }
 
-function IsDecimalField({ form }: FieldProps) {
+function IsDecimalField({ form, isUpdate = false }: FieldProps) {
   return (
     <FormField
+      disabled={isUpdate}
       control={form.control}
       name="isDecimal"
       render={({ field }) => (
@@ -121,9 +128,10 @@ function IsDecimalField({ form }: FieldProps) {
   );
 }
 
-function HasMultipleValuesField({ form }: FieldProps) {
+function HasMultipleValuesField({ form, isUpdate = false }: FieldProps) {
   return (
     <FormField
+      disabled={isUpdate}
       control={form.control}
       name="isDecimal"
       render={({ field }) => (
