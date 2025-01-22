@@ -43,7 +43,7 @@ export function FieldDetailInputs({
     case FieldType.BOOLEAN: {
       return (
         <FieldDetailWrapper>
-          <PlaceholderField form={form} />
+          <PlaceholderField form={form} isUpdate={isUpdate} />
         </FieldDetailWrapper>
       );
     }
@@ -52,9 +52,9 @@ export function FieldDetailInputs({
     case FieldType.DECIMAL_NUMBER: {
       return (
         <FieldDetailWrapper>
-          <PlaceholderField form={form} />
+          <PlaceholderField form={form} isUpdate={isUpdate} />
 
-          <IsDecimalField form={form} />
+          <IsDecimalField form={form} isUpdate={isUpdate} />
         </FieldDetailWrapper>
       );
     }
@@ -62,7 +62,7 @@ export function FieldDetailInputs({
     case FieldType.MEDIA: {
       return (
         <FieldDetailWrapper>
-          <HasMultipleValuesField form={form} />
+          <HasMultipleValuesField form={form} isUpdate={isUpdate} />
         </FieldDetailWrapper>
       );
     }
@@ -106,12 +106,12 @@ function PlaceholderField({ form }: FieldProps) {
 function IsDecimalField({ form, isUpdate = false }: FieldProps) {
   return (
     <FormField
-      disabled={isUpdate}
       control={form.control}
       name="isDecimal"
       render={({ field }) => (
         <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
           <Switch
+            disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
             className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-2 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
