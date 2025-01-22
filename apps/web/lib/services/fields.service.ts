@@ -62,7 +62,7 @@ export const updateField = async ({
   entityType: EntityTypes;
   entity: string;
   field: string;
-  input: UpdateFieldInput;
+  input: Pick<UpdateFieldInput, "logicalName" | "placeholder">;
 }): Promise<Field> => {
   const response = await fetch(getApiUrl(`/${project}/entities/${entityType}/${entity}/fields/${field}`), {
     method: "PATCH",

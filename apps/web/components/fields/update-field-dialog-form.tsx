@@ -54,6 +54,7 @@ export default function UpdateFieldDialogForm({ children, entityType, field }: P
           handleDialogClose(false);
         },
         onError: (data) => {
+          console.log(data);
           toast.custom(
             (t) => (
               <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />

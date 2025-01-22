@@ -21,7 +21,7 @@ export default async function Page({ params }: Props) {
 
         <EditorContent fields={entity.fields}>
           {entity.fields.map((field) => (
-            <UpdateFieldDialogForm key={field.id} field={field}>
+            <UpdateFieldDialogForm key={field.id} field={field} entityType={entity.entityType}>
               <FieldCard field={field} />
             </UpdateFieldDialogForm>
           ))}
