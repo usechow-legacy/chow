@@ -1,66 +1,26 @@
-# FROM node:20.11.1-alpine3.18 as builder
-#
-# ENV NODE_ENV=production
-# ENV YARN_VERSION=4.1.1
-# RUN corepack enable && corepack prepare yarn@${YARN_VERSION}
-#
-# WORKDIR /app
-#
-# COPY . .
-# COPY package.json yarn.lock .yarnrc.yml ./
-# COPY .yarn ./.yarn
-#
-# RUN yarn install --immutable
-# RUN yarn build
-#
-# FROM node:20.11.1-alpine3.18
-# WORKDIR /app
-#
-# ENV NODE_ENV=production
-#
-# COPY --from=builder /app/dist ./dist
-# COPY package.json yarn.lock .yarnrc.yml ./
-# COPY .yarn ./.yarn
-# RUN yarn
-#
-# EXPOSE 8080
-# CMD ["node", "dist/src/main.js"]
-
-# Build stage
-FROM node:20-alpine AS builder
-
-# Install pnpm
-RUN corepack enable && corepack prepare pnpm@10.x --activate
-
+FROM node:22.13.1-alpine3.21 AS base
 WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@8.15.6 --activate && npm install -g turbo@2.3.4
 
-# Copy root configuration files
-COPY package.json pnpm-lock.yaml turbo.json ./
-
-# Copy source code and configs
+FROM base AS builder
+WORKDIR /app
+RUN echo "PNPM version:" && pnpm -v
+RUN echo "Turbo version:" && turbo --version
 COPY . .
+RUN turbo prune api --docker
 
-# Install dependencies
-RUN pnpm install --frozen-lockfile
+FROM base AS installer
+WORKDIR /app 
+COPY --from=builder /app/out/json/ .
+RUN pnpm install
+COPY --from=builder /app/out/full/ .
+RUN pnpm build
+RUN echo "Contenuto della directory corrente:" && ls -a 
 
-# Build the API project using Turborepo
-RUN pnpm turbo run build --filter=api
-
-# Production stage
-FROM node:20-alpine AS runner
-
+FROM base AS runner
 WORKDIR /app
+COPY --from=installer /app .
+RUN echo "Contenuto della directory corrente:" && ls -a 
 
-# Install pnpm
-RUN corepack enable && corepack prepare pnpm@10.x --activate
-
-# Copy necessary files from builder
-COPY --from=builder /app/apps/api/package.json ./
-COPY --from=builder /app/apps/api/dist ./dist
-
-ENV NODE_ENV=production
-ENV PORT=3000
-
-EXPOSE 3000
-
-CMD ["node", "dist/main"]
+EXPOSE 8080
+CMD ["node", "apps/api/dist/src/main.js"]

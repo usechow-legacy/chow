@@ -10,18 +10,19 @@ import {
   Populates,
   Sorts,
 } from 'src/content/types/content.types';
+import {ParsedQs} from "qs";
 
 export const ContentQueryDecorator = createParamDecorator(
   (data: string | null, ctx: ExecutionContext) => {
     const req = ctx.switchToHttp().getRequest();
     const params = qs.parse(req.query);
 
-    const { sorts, populates, filters } = Object.keys(params).reduce(
+    const {sorts, populates, filters} = Object.keys(params).reduce(
       (acc, key) => {
         if (key !== 'page' && key !== 'limit') {
-          const { sorting, populates, filters } = buildOtherParameters(
+          const {sorting, populates, filters} = buildOtherParameters(
             key,
-            params[key],
+            params[key] as unknown as string | ParsedQs | string[] | ParsedQs[],
           );
 
           acc['sorts'] = [...acc['sorts'], ...sorting];
@@ -31,7 +32,7 @@ export const ContentQueryDecorator = createParamDecorator(
 
         return acc;
       },
-      { sorts: [], populates: [], filters: [] },
+      {sorts: [], populates: [], filters: []},
     );
 
     const page = Number.parseInt(params.page as string);
@@ -40,23 +41,23 @@ export const ContentQueryDecorator = createParamDecorator(
     if ((!isNaN(page) && page < 0) || (!isNaN(limit) && limit < 1)) {
       throw new UnprocessableEntityException({
         message: 'Invalid pagination parameters',
-        input: { params },
+        input: {params},
         response: [
           (!isNaN(page) && page < 0 && 'page must be >= 0') ||
-            (!isNaN(limit) && limit < 1 && 'limit must be >= 1'),
+          (!isNaN(limit) && limit < 1 && 'limit must be >= 1'),
         ],
       });
     }
     if (limit > 50) {
       throw new UnprocessableEntityException({
         message: 'Limit must be less than or equal to 50',
-        input: { limit },
+        input: {limit},
         response: ['limit must be <= 50'],
       });
     }
 
     return {
-      pagination: { page: page || 0, limit: limit || 20 } as Pagination,
+      pagination: {page: page || 0, limit: limit || 20} as Pagination,
       sorts: sorts as Sorts,
       populates: populates as Populates,
       filters: filters as Filters,
@@ -68,7 +69,7 @@ const buildOtherParameters = (
   key: string,
   params: string | qs.ParsedQs | string[] | qs.ParsedQs[],
 ) => {
-  const { sorting, populates, filters } = Object.keys(params).reduce(
+  const {sorting, populates, filters} = Object.keys(params).reduce(
     (acc, filterKey) => {
       if (filterKey === 'sort') {
         if (
@@ -88,7 +89,7 @@ const buildOtherParameters = (
 
         acc.sorting = [
           ...acc.sorting,
-          { field: key, order: params[filterKey] },
+          {field: key, order: params[filterKey]},
         ];
       } else if (filterKey === 'po') {
         if (
@@ -108,19 +109,19 @@ const buildOtherParameters = (
 
         acc.populates = [
           ...acc.populates,
-          { field: key, value: params[filterKey] === 'true' ? true : false },
+          {field: key, value: params[filterKey] === 'true' ? true : false},
         ];
       } else {
         acc.filters = [
           ...acc.filters,
-          { field: key, filter: filterKey, value: params[filterKey] },
+          {field: key, filter: filterKey, value: params[filterKey]},
         ];
       }
 
       return acc;
     },
-    { sorting: [], populates: [], filters: [] },
+    {sorting: [], populates: [], filters: []},
   );
 
-  return { sorting, populates, filters };
+  return {sorting, populates, filters};
 };
