@@ -4,7 +4,7 @@ import slugify from "slugify";
 import { twMerge } from "tailwind-merge";
 import * as v from "valibot";
 import { Field } from "./entities/field.entity";
-import { Entity, EntityTypesEnum, Section } from "@chow/shared";
+import { Entity, EntityTypes, EntityTypesEnum, Section } from "@chow/shared";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -25,6 +25,10 @@ export function getUUIDSlug(value: string): string {
     trim: true,
   });
 }
+
+export const getEntityTypeLabel = (entityType: string) => {
+  return `${entityType.charAt(0).toUpperCase()}${entityType.slice(1)}` as EntityTypes;
+};
 
 export function getValueSlug(value: string): string {
   if (!value || value === "") {
