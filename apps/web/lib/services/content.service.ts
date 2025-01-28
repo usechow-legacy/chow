@@ -15,7 +15,7 @@ export const readContent = async ({
   entity: string;
   pagination?: { page: string | number; limit: string | number };
 }): Promise<{
-  data: Array<Record<string, unknown>>;
+  items: Array<{ id: number } & Record<string, unknown>>;
   pagination: {
     page: number;
     limit: number;
@@ -47,7 +47,7 @@ export const readContent = async ({
     });
   }
 
-  return body;
+  return { items: body.data, pagination: body.pagination };
 };
 
 export const createContent = async ({
