@@ -48,7 +48,7 @@ type Props = {
 };
 
 export default function AppSidebar({ sections = undefined, entityType = undefined }: Props) {
-  const params = useParams<{ project: string }>();
+  const params = useParams<{ project: string; entity?: string }>();
   const pathname = usePathname();
   const currentPath = pathname.split("/").at(2) || "models";
 
@@ -74,7 +74,10 @@ export default function AppSidebar({ sections = undefined, entityType = undefine
             <EntitiesSidebarSection key={section.physicalName} title={section.logicalName}>
               {section.entities && section.entities.length > 0 ? (
                 section.entities.map((entity) => (
-                  <EntitiesSidebarEntity key={entity.physicalName}>
+                  <EntitiesSidebarEntity
+                    key={entity.physicalName}
+                    isActive={!!params.entity && params.entity === entity.physicalName}
+                  >
                     <Link href={`/${params.project}/${entityType}/${entity.physicalName}`}>
                       <Layers />
                       <p>{entity.logicalName}</p>
