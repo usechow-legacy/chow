@@ -1,27 +1,26 @@
-FROM node:20.11.1-alpine3.18 as builder
-
-ENV NODE_ENV=production
-ENV YARN_VERSION=4.1.1
-RUN corepack enable && corepack prepare yarn@${YARN_VERSION}
-
+FROM node:22.13.1-alpine3.21 AS base
 WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@8.15.6 --activate && npm install -g turbo@2.3.4
 
+FROM base AS builder
+WORKDIR /app
+RUN echo "PNPM version:" && pnpm -v
+RUN echo "Turbo version:" && turbo --version
 COPY . .
-COPY package.json yarn.lock .yarnrc.yml ./
-COPY .yarn ./.yarn
+RUN turbo prune api --docker
 
-RUN yarn install --immutable
-RUN yarn build
+FROM base AS installer
+WORKDIR /app 
+COPY --from=builder /app/out/json/ .
+RUN pnpm install
+COPY --from=builder /app/out/full/ .
+RUN pnpm build
+RUN echo "Contenuto della directory corrente:" && ls -a 
 
-FROM node:20.11.1-alpine3.18
+FROM base AS runner
 WORKDIR /app
-
-ENV NODE_ENV=production
-
-COPY --from=builder /app/dist ./dist
-COPY package.json yarn.lock .yarnrc.yml ./
-COPY .yarn ./.yarn
-RUN yarn
+COPY --from=installer /app .
+RUN echo "Contenuto della directory corrente:" && ls -a 
 
 EXPOSE 8080
-CMD ["node", "dist/src/main.js"]
+CMD ["node", "apps/api/dist/src/main.js"]
