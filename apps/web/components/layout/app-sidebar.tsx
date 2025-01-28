@@ -75,7 +75,7 @@ export default function AppSidebar({ sections = undefined, entityType = undefine
               {section.entities && section.entities.length > 0 ? (
                 section.entities.map((entity) => (
                   <EntitiesSidebarEntity key={entity.physicalName}>
-                    <Link href={`/${params.project}/pages/${entity.physicalName}`}>
+                    <Link href={`/${params.project}/${entityType}/${entity.physicalName}`}>
                       <Layers />
                       <p>{entity.logicalName}</p>
                     </Link>
