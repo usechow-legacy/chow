@@ -34,7 +34,6 @@ export class EntitiesRepository {
     if (!entity) {
       return null;
     }
-    console.log("test");
 
     const fields = await this.database.connection
       .withSchema(this.request.project.physical_name)
