@@ -2,7 +2,7 @@ name: API Build
 
 on:
   push:
-    branches: ["main"]
+    branches: ["feature/eng-202"]
     paths:
       - "apps/api/**"
       - "packages/shared/**"
