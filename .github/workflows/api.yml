@@ -13,8 +13,10 @@ jobs:
   pre-check:
     runs-on: ubuntu-latest
     if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
       github.event.pull_request.merged == true &&
-      github.event.pull_request.title == 'chore(release): version packages'
+      github.event.pull_request.title == 'chore(release): version packages')
     outputs:
       should_run: ${{ steps.filter.outputs.api || false }}
       version: ${{ steps.package-version.outputs.version || 'unknown' }}
@@ -38,6 +40,7 @@ jobs:
           echo "Package version: $VERSION"
 
       - uses: dorny/paths-filter@v3
+        if: github.event_name == 'pull_request'
         id: filter
         with:
           base: main
@@ -45,6 +48,11 @@ jobs:
             api:
               - 'apps/api/**'
               - 'packages/shared/**'
+
+      - name: Set default output if workflow_dispatch
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "api=true" >> $GITHUB_OUTPUT
+        id: filter
 
       - name: Check Changes
         run: |
