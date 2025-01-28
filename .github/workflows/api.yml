@@ -18,7 +18,7 @@ jobs:
       github.event.pull_request.merged == true &&
       github.event.pull_request.title == 'chore(release): version packages')
     outputs:
-      should_run: ${{ steps.filter.outputs.api || false }}
+      should_run: ${{ steps.filter-paths.outputs.api || steps.filter-manual.outputs.api || false }}
       version: ${{ steps.package-version.outputs.version || 'unknown' }}
     steps:
       - name: Checkout repository
@@ -41,7 +41,7 @@ jobs:
 
       - uses: dorny/paths-filter@v3
         if: github.event_name == 'pull_request'
-        id: filter
+        id: filter-paths
         with:
           base: main
           filters: |
@@ -52,7 +52,7 @@ jobs:
       - name: Set default output if workflow_dispatch
         if: github.event_name == 'workflow_dispatch'
         run: echo "api=true" >> $GITHUB_OUTPUT
-        id: filter
+        id: filter-manual
 
       - name: Check Changes
         run: |
