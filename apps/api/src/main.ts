@@ -12,7 +12,7 @@ import { AppModule } from "./app.module";
 import { HttpExceptionFilter } from "./lib/filters/http-exception.filter";
 
 async function bootstrap() {
-  console.log("test");
+  console.log(process.env.NODE_ENV, "test");
   if (process.env.NODE_ENV === "production") {
     otelSDK.start();
   }
