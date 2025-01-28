@@ -10,7 +10,7 @@
   "fixed": [],
   "linked": [],
   "access": "restricted",
-  "baseBranch": "feature/eng-202",
+  "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": []
 }
