@@ -80,6 +80,7 @@ jobs:
         with:
           context: .
           file: ./apps/api/Dockerfile
+          platforms: linux/amd64
           push: true
           tags: |
             registry.digitalocean.com/chow/api:latest
