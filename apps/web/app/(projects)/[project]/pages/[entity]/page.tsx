@@ -1,5 +1,5 @@
 import { getEntityByName } from "@/lib/services/entities.service";
-import { EntityTypesEnum } from "@repo/shared";
+import { EntityTypesEnum } from "@chow/shared";
 
 type Props = {
   params: Promise<{ project: string; entity: string }>;

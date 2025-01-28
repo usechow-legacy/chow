@@ -1,5 +1,5 @@
 {
-  "name": "@repo/shared",
+  "name": "@chow/shared",
   "version": "0.1.0",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -12,8 +12,8 @@
   },
   "keywords": [],
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@chow/eslint-config": "workspace:*",
+    "@chow/typescript-config": "workspace:*",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2"
   },

@@ -23,7 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
 import { Textarea } from "@/components/ui/textarea";
-import { CreateEntityInput, getValueSlug } from "@repo/shared";
+import { CreateEntityInput, getValueSlug } from "@chow/shared";
 import { LoaderCircle } from "lucide-react";
 
 type Props = {

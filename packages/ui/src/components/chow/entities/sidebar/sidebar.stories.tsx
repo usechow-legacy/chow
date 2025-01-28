@@ -9,7 +9,7 @@ import {
   EntitiesSidebarSectionEmpty,
 } from "./sidebar";
 import { Layers, Plus } from "lucide-react";
-import { Section } from "@repo/shared";
+import { Section } from "@chow/shared";
 
 const meta: Meta = {
   title: "Components/Chow/Entities/Sidebar",

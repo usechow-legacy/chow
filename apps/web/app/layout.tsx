@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import type {Metadata} from "next";
+import {Poppins} from "next/font/google";
 import Image from "next/image";
-import { twMerge } from "tailwind-merge";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@repo/ui";
-import "@repo/ui/dist/index.css";
+import {twMerge} from "tailwind-merge";
+import {ThemeProvider} from "@/components/theme-provider";
+import {Toaster} from "@chow/ui";
+import "@chow/ui/dist/index.css";
 import "./globals.css";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] });
+const poppins = Poppins({subsets: ["latin"], weight: ["400", "500", "600"]});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://app.usechow.com"),
@@ -16,29 +16,29 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-  children,
-}: Readonly<{
+                                     children,
+                                   }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={twMerge(poppins.className, "no-scrollbar h-screen")}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="hidden w-full h-screen lg:block">{children}</div>
-        </ThemeProvider>
-        <div className="flex flex-col items-center justify-center w-full h-full space-y-4 lg:hidden">
-          <Image src="/logo.jpg" alt="Project Cover" width={32} height={32} className="cursor-pointer" />
+    <body className={twMerge(poppins.className, "no-scrollbar h-screen")}>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <div className="hidden w-full h-screen lg:block">{children}</div>
+    </ThemeProvider>
+    <div className="flex flex-col items-center justify-center w-full h-full space-y-4 lg:hidden">
+      <Image src="/logo.jpg" alt="Project Cover" width={32} height={32} className="cursor-pointer"/>
 
-          <div className="flex flex-col items-center justify-center text-center">
-            <h2 className="font-medium">Mobile device detected</h2>
-            <p>
-              Currently, we don&apos;t support mobile devices. <br /> Please visit Chow from a desktop browser.
-            </p>
-          </div>
-        </div>
+      <div className="flex flex-col items-center justify-center text-center">
+        <h2 className="font-medium">Mobile device detected</h2>
+        <p>
+          Currently, we don&apos;t support mobile devices. <br/> Please visit Chow from a desktop browser.
+        </p>
+      </div>
+    </div>
 
-        <Toaster />
-      </body>
+    <Toaster/>
+    </body>
     </html>
   );
 }

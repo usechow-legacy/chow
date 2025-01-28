@@ -8,7 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { EntityTypes } from "@repo/shared";
+import { EntityTypes } from "@chow/shared";
 import { twMerge } from "tailwind-merge";
 
 type Props = {

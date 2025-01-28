@@ -7,7 +7,7 @@ import { Connection } from "src/database/connection";
 import { connection } from "test/global";
 import { CreateEntityDto } from "./dto/create-entity.dto";
 import * as utils from "src/lib/utils";
-import { EntityTypesEnum } from "@repo/shared";
+import { EntityTypesEnum } from "@chow/shared";
 import { getTableName } from "./entities/entity.entity";
 
 describe("EntitiesRepository", () => {

@@ -2,7 +2,7 @@ import { getApiUrl } from "../utils";
 import { ActionError } from "../safe-action";
 import { Field, FieldEntity } from "../entities/field.entity";
 import EntityTypes from "../types/entity-types";
-import { CreateFieldInput, UpdateFieldInput } from "@repo/shared";
+import { CreateFieldInput, UpdateFieldInput } from "@chow/shared";
 
 export const createField = async ({
   token,

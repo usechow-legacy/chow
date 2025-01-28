@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { valibotResolver } from "@hookform/resolvers/valibot";
-import { CreateEntityInput, createEntitySchema, EntityTypes } from "@repo/shared";
-import { CreateEntityDialog, CreateEntityDialogContent, toast, ErrorSonner, SuccessSonner } from "@repo/ui";
+import { CreateEntityInput, createEntitySchema, EntityTypes } from "@chow/shared";
+import { CreateEntityDialog, CreateEntityDialogContent, toast, ErrorSonner, SuccessSonner } from "@chow/ui";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createEntityAction } from "@/actions/entities.actions";
 import { UseFormReturn } from "react-hook-form";

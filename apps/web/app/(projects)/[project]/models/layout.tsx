@@ -1,15 +1,15 @@
-import { EntityTypesEnum } from "@repo/shared";
-import { getSections } from "@/actions/sections.actions";
-import { getEntities } from "@/lib/services/entities.service";
-import { linkEntitiesToSections } from "@/lib/utils";
+import {EntityTypesEnum} from "@chow/shared";
+import {getSections} from "@/actions/sections.actions";
+import {getEntities} from "@/lib/services/entities.service";
+import {linkEntitiesToSections} from "@/lib/utils";
 import MainLayout from "@/components/layout/main-layout";
 
 export default async function Layout(props: { params: Promise<{ project: string }>; children: React.ReactNode }) {
   const params = await props.params;
-  const { children } = props;
+  const {children} = props;
 
-  const sections = await getSections({ type: EntityTypesEnum.MODELS, project: params.project });
-  const entities = await getEntities({ type: EntityTypesEnum.MODELS, project: params.project });
+  const sections = await getSections({type: EntityTypesEnum.MODELS, project: params.project});
+  const entities = await getEntities({type: EntityTypesEnum.MODELS, project: params.project});
 
   return (
     <MainLayout sections={linkEntitiesToSections(sections, entities)} entityType={EntityTypesEnum.MODELS}>

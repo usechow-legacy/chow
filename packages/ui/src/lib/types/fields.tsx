@@ -1,4 +1,4 @@
-import { FieldType } from "@repo/shared";
+import {FieldType} from "@chow/shared";
 import {
   ArrowRightLeft,
   Calendar,

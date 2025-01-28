@@ -1,6 +1,6 @@
 import * as crypto from "crypto";
 import { RequestWithProjectAndEntityType } from "src/common/types";
-import { EntityTypes } from "@repo/shared";
+import { EntityTypes } from "@chow/shared";
 
 export const generateOTP = (length: number) => {
   let code = "";

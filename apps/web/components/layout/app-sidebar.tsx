@@ -16,9 +16,9 @@ import {
   NavigationSidebarHeader,
   NavigationSidebarItem,
   Sidebar,
-} from "@repo/ui";
+} from "@chow/ui";
 import { useParams, usePathname } from "next/navigation";
-import { EntityTypes, Section } from "@repo/shared";
+import { EntityTypes, Section } from "@chow/shared";
 import CreateEntityDialogForm from "../entities/create-entity-dialog-form";
 
 const items = [

@@ -24,7 +24,7 @@ import {
   EntityTypesEnum,
   SectionEntity,
   SectionRaw,
-} from "@repo/shared";
+} from "@chow/shared";
 
 @Controller(":project/sections")
 export class SectionsController {

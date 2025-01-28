@@ -5,7 +5,7 @@ import { DatabaseService } from "src/database/database.service";
 import { Connection } from "src/database/connection";
 import { ConfigService } from "@nestjs/config";
 import { connection } from "test/global";
-import { EntityTypesEnum, SectionRaw } from "@repo/shared";
+import { EntityTypesEnum, SectionRaw } from "@chow/shared";
 
 describe("SectionsRepository", () => {
   const schema = "sections_test";

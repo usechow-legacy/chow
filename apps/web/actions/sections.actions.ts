@@ -6,7 +6,7 @@ import { getSession } from "@/lib/session";
 import { MutationResponse } from "@/lib/types/mutation-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
 import { createSectionSchema } from "@/schemas/sections.schema";
-import { EntityTypes, Section, SectionEntity, SectionRaw } from "@repo/shared";
+import { EntityTypes, Section, SectionEntity, SectionRaw } from "@chow/shared";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 

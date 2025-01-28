@@ -1,5 +1,5 @@
-import { SidebarInset, SidebarProvider } from "@repo/ui";
-import { EntityTypes, Section } from "@repo/shared";
+import {SidebarInset, SidebarProvider} from "@chow/ui";
+import {EntityTypes, Section} from "@chow/shared";
 import AppSidebar from "@/components/layout/app-sidebar";
 
 type Props = {
@@ -8,7 +8,7 @@ type Props = {
   entityType?: EntityTypes;
 };
 
-export default function MainLayout({ children, sections = undefined, entityType = undefined }: Props) {
+export default function MainLayout({children, sections = undefined, entityType = undefined}: Props) {
   return (
     <SidebarProvider
       style={
@@ -18,7 +18,7 @@ export default function MainLayout({ children, sections = undefined, entityType 
         } as React.CSSProperties
       }
     >
-      <AppSidebar sections={sections} entityType={entityType} />
+      <AppSidebar sections={sections} entityType={entityType}/>
 
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>

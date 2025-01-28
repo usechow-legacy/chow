@@ -1,4 +1,4 @@
-import { CreateFieldInput, FieldType } from "@repo/shared";
+import { CreateFieldInput, FieldType } from "@chow/shared";
 import { Input } from "@/components/ui/input";
 import {
   FormControl,

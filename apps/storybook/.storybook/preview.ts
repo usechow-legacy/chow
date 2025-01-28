@@ -1,4 +1,4 @@
-import "@repo/ui/dist/index.css";
+import "@chow/ui/dist/index.css";
 import type { Preview } from "@storybook/react";
 import { withThemeByClassName } from "@storybook/addon-themes";
 

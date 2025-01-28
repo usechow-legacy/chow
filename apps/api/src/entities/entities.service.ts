@@ -8,7 +8,7 @@ import { CreateEntityDto } from "./dto/create-entity.dto";
 import { UpdateEntityDto } from "./dto/update-entity.dto";
 import { EntitiesRepository } from "./entities.repository";
 import { Entity } from "./entities/entity.entity";
-import { Entity as EntityShared } from "@repo/shared";
+import { Entity as EntityShared } from "@chow/shared";
 
 @Injectable()
 export class EntitiesService {

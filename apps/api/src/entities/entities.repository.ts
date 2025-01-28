@@ -8,7 +8,7 @@ import { Entity, EntityEntity, getTableName } from "./entities/entity.entity";
 import {
   Entity as EntityShared,
   EntityEntity as EntityEntityShared,
-} from "@repo/shared";
+} from "@chow/shared";
 import { getEntityTypeFromRequest } from "src/lib/utils";
 
 @Injectable({ scope: Scope.REQUEST })

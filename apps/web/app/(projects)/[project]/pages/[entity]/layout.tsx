@@ -1,7 +1,7 @@
-import { getEntityByName } from "@/lib/services/entities.service";
-import { getSectionById } from "@/lib/services/sections.service";
-import { EntityTypes, EntityTypesEnum } from "@repo/shared";
-import { Button, EntitiesHeader, EntitiesHeaderActions } from "@repo/ui";
+import {getEntityByName} from "@/lib/services/entities.service";
+import {getSectionById} from "@/lib/services/sections.service";
+import {EntityTypes, EntityTypesEnum} from "@chow/shared";
+import {Button, EntitiesHeader, EntitiesHeaderActions} from "@chow/ui";
 import Link from "next/link";
 
 type Props = {
@@ -9,10 +9,10 @@ type Props = {
   params: Promise<{ project: string; entity: string }>;
 };
 
-export default async function Layout({ children, params }: Props) {
-  const { project, entity: page } = await params;
-  const entity = await getEntityByName({ type: EntityTypesEnum.PAGES, project, entityName: page });
-  const section = entity.section && (await getSectionById({ project, id: entity.section }));
+export default async function Layout({children, params}: Props) {
+  const {project, entity: page} = await params;
+  const entity = await getEntityByName({type: EntityTypesEnum.PAGES, project, entityName: page});
+  const section = entity.section && (await getSectionById({project, id: entity.section}));
 
   return (
     <div>

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { FieldCard } from "./field-card";
-import { FieldType } from "@repo/shared";
+import type {Meta, StoryObj} from "@storybook/react";
+import {FieldCard} from "./field-card";
+import {FieldType} from "@chow/shared";
 
 const meta = {
   title: "Components/Chow/Entities/Editor/FieldCard",

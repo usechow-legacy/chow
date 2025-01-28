@@ -8,7 +8,7 @@
     "build": "storybook build"
   },
   "dependencies": {
-    "@repo/ui": "workspace:^",
+    "@chow/ui": "workspace:^",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },

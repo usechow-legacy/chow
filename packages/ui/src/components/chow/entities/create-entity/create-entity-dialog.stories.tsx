@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react";
-import { CreateEntityDialog } from "./create-entity-dialog";
-import { useForm } from "react-hook-form";
-import { valibotResolver } from "@hookform/resolvers/valibot";
-import { CreateEntityInput, createEntitySchema } from "@repo/shared";
+import {Meta, StoryObj} from "@storybook/react";
+import {CreateEntityDialog} from "./create-entity-dialog";
+import {useForm} from "react-hook-form";
+import {valibotResolver} from "@hookform/resolvers/valibot";
+import {CreateEntityInput, createEntitySchema} from "@chow/shared";
 
 const meta: Meta = {
   title: "Components/Chow/Entities/CreateEntity",
@@ -24,7 +24,7 @@ const meta: Meta = {
       }
 
       return (
-        <Story args={{ children: <p>Create Entity</p>, form, onSubmit }} />
+        <Story args={{children: <p>Create Entity</p>, form, onSubmit}}/>
       );
     },
   ],

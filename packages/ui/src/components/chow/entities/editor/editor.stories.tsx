@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { Editor } from "./editor";
-import { Field, FieldType } from "@repo/shared";
+import type {Meta, StoryObj} from "@storybook/react";
+import {Editor} from "./editor";
+import {Field, FieldType} from "@chow/shared";
 
 const fields: Array<Field> = [
   {
@@ -72,9 +72,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { fields },
+  args: {fields},
 };
 
 export const Empty: Story = {
-  args: { fields: [] },
+  args: {fields: []},
 };

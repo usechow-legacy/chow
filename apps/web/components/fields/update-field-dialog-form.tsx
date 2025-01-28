@@ -3,8 +3,8 @@
 import { updateFieldAction } from "@/actions/fields.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { EntityTypes, Field, FieldType, updateFieldSchema } from "@repo/shared";
-import { ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@repo/ui";
+import { EntityTypes, Field, FieldType, updateFieldSchema } from "@chow/shared";
+import { ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@chow/ui";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 

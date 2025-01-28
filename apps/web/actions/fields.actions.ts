@@ -7,7 +7,7 @@ import * as v from "valibot";
 import { createField, deleteField, updateField } from "@/lib/services/fields.service";
 import EntityTypes from "@/lib/types/entity-types";
 import { FieldType } from "@/lib/enums/field-type.enum";
-import { createFieldSchema, updateFieldSchema } from "@repo/shared";
+import { createFieldSchema, updateFieldSchema } from "@chow/shared";
 
 export const createFieldAction = authActionClient
   .metadata({ actionName: "createField", message: "Create new field" })

@@ -1,5 +1,5 @@
 {
-  "extends": "@repo/typescript-config/node.json",
+  "extends": "@chow/typescript-config/node.json",
   "compilerOptions": {
     "incremental": true,
     "emitDecoratorMetadata": true,

@@ -1,4 +1,4 @@
-import { EntityTypesEnum } from "@repo/shared";
+import { EntityTypesEnum } from "@chow/shared";
 import { getEntities } from "@/lib/services/entities.service";
 import { linkEntitiesToSections } from "@/lib/utils";
 import MainLayout from "@/components/layout/main-layout";

@@ -2,7 +2,7 @@ import { Inject, Injectable, Scope } from "@nestjs/common";
 import { REQUEST } from "@nestjs/core";
 import { type RequestWithProjectAndEntityType } from "src/common/types";
 import { DatabaseService } from "src/database/database.service";
-import { EntityTypes, Section, SectionEntity } from "@repo/shared";
+import { EntityTypes, Section, SectionEntity } from "@chow/shared";
 
 @Injectable({ scope: Scope.REQUEST })
 export class SectionsRepository {

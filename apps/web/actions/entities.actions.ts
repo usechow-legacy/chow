@@ -6,7 +6,7 @@ import { updateEntityDescriptionSchema, updateEntityLogicalNameSchema } from "@/
 import { createEntity, updateEntity } from "@/lib/services/entities.service";
 import EntityTypes from "@/lib/types/entity-types";
 import { revalidateTag } from "next/cache";
-import { createEntitySchema } from "@repo/shared";
+import { createEntitySchema } from "@chow/shared";
 
 export const createEntityAction = authActionClient
   .metadata({ actionName: "createEntity", message: "Create entity" })

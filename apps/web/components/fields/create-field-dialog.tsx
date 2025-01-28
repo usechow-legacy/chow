@@ -3,8 +3,8 @@
 import { createFieldAction } from "@/actions/fields.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { createFieldSchema, EntityTypes, FieldType } from "@repo/shared";
-import { Button, ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@repo/ui";
+import { createFieldSchema, EntityTypes, FieldType } from "@chow/shared";
+import { Button, ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@chow/ui";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";

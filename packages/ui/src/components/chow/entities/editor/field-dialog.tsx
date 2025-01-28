@@ -13,7 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
-import { CreateFieldInput, getValueSlug } from "@repo/shared";
+import { CreateFieldInput, getValueSlug } from "@chow/shared";
 import {
   Form,
   FormControl,

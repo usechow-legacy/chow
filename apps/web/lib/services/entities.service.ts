@@ -1,6 +1,6 @@
 "use server";
 
-import { Entity, EntityEntity, EntityRaw } from "@repo/shared";
+import { Entity, EntityEntity, EntityRaw } from "@chow/shared";
 import { logger } from "../logger";
 import { ActionError } from "../safe-action";
 import { getSession } from "../session";

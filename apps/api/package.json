@@ -77,15 +77,15 @@
     "testcontainers": "^10.16.0",
     "uuid": "^9.0.0",
     "valibot": "^0.41.0",
-    "@repo/shared": "workspace:^"
+    "@chow/shared": "workspace:^"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
     "@nestjs/cli": "^10.0.3",
     "@nestjs/schematics": "^10.0.1",
     "@nestjs/testing": "^10.0.3",
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@chow/eslint-config": "workspace:*",
+    "@chow/typescript-config": "workspace:*",
     "@testcontainers/postgresql": "^10.16.0",
     "@types/bcrypt": "^5.0.0",
     "@types/jest": "29.5.2",
