@@ -5,11 +5,6 @@ import { DatabaseService } from "src/database/database.service";
 import { CreateEntityDto } from "./dto/create-entity.dto";
 import { UpdateEntityDto } from "./dto/update-entity.dto";
 import { Entity, EntityEntity, getTableName } from "./entities/entity.entity";
-import { getEntityTypeFromRequest } from "src/lib/utils";
-import {
-  Entity as EntityShared,
-  EntityEntity as EntityEntityShared,
-} from "@repo/shared";
 
 @Injectable({ scope: Scope.REQUEST })
 export class EntitiesRepository {
@@ -17,7 +12,7 @@ export class EntitiesRepository {
     @Inject(REQUEST)
     private request: RequestWithProjectAndEntityType,
     private readonly database: DatabaseService,
-  ) {}
+  ) { }
 
   async getSection(id: number) {
     const [section] = await this.database.connection
@@ -43,7 +38,6 @@ export class EntitiesRepository {
     const fields = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from("fields")
-      .orderBy("id")
       .where({ entity: entity.id });
 
     return EntityEntity.fromRaw({ ...entity, fields });
