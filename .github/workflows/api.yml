@@ -80,5 +80,5 @@ jobs:
           file: ./apps/api/Dockerfile
           push: true
           tags: |
-            registry.digitalocean.com/chow/chow-cms/chow-backend:latest
-            registry.digitalocean.com/chow/chow-cms/chow-backend:${{ needs.pre-check.outputs.version }}
+            registry.digitalocean.com/chow/api:latest
+            registry.digitalocean.com/chow/api:${{ needs.pre-check.outputs.version }}
