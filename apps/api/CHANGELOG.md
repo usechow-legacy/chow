@@ -1,5 +1,11 @@
 # api
 
+## 0.1.3
+
+### Patch Changes
+
+- [`ba80101`](https://github.com/usechow/chow/commit/ba8010106ef85234a0fac7085f38e9dbd58506cd) Thanks [@sonomandeep](https://github.com/sonomandeep)! - remove log
+
 ## 0.1.2
 
 ### Patch Changes
