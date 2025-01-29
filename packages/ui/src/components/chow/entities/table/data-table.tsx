@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ColumnDef,
   flexRender,
   getCoreRowModel,
   getSortedRowModel,
@@ -19,18 +18,19 @@ import {
 } from "@/components/ui/table";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { Field } from "@chow/shared";
+import { getColumns } from "./columns";
 
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
+interface DataTableProps<TData> {
+  fields: Array<Field>;
   data: TData[];
 }
 
-export function ContentDataTable<TData, TValue>({
-  columns,
+export function ContentDataTable<TData>({
+  fields,
   data,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [rowSelection, setRowSelection] = useState({});
   const [sorting, setSorting] = useState<SortingState>([
     {
@@ -41,7 +41,7 @@ export function ContentDataTable<TData, TValue>({
 
   const table = useReactTable({
     data,
-    columns,
+    columns: getColumns(fields),
     onRowSelectionChange: setRowSelection,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -67,7 +67,7 @@ export function ContentDataTable<TData, TValue>({
                   <TableHead
                     key={header.id}
                     className={cn(
-                      "ui-h-10 ui-text-sm",
+                      "ui-h-10 ui-text-xs",
                       header.id === "select" && "ui-size-10 ui-px-3",
                     )}
                   >
@@ -137,7 +137,7 @@ export function ContentDataTable<TData, TValue>({
                     key={cell.id}
                     className={cn(
                       cell.column.id === "select" &&
-                      "ui-w-10 ui-px-3 ui-text-sm",
+                      "ui-w-10 ui-px-3 ui-text-xs",
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -148,7 +148,7 @@ export function ContentDataTable<TData, TValue>({
           ) : (
             <TableRow>
               <TableCell
-                colSpan={columns.length}
+                // colSpan={columns.length}
                 className="ui-h-24 ui-text-center"
               >
                 No results.
