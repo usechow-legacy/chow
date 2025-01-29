@@ -12,9 +12,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const sizes = [10, 20, 50];
 
-export default function Pagination({ total }: { total: number }) {
+export function Pagination({ total }: { total: number }) {
   return (
-    <div className="ui-inline-flex ui-items-center ui-p-4 ui-space-x-2">
+    <div className="ui-inline-flex ui-items-center ui-px-4 ui-py-2 ui-space-x-2">
       <Select defaultValue={String(sizes[0])}>
         <SelectTrigger className="ui-w-40 ui-text-xs">
           <SelectValue placeholder="Page Size" />

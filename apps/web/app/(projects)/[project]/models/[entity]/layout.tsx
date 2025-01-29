@@ -16,7 +16,7 @@ export default async function Layout({ children, params }: Props) {
   const section = entity.section && (await getSectionById({ project, id: entity.section }));
 
   return (
-    <div>
+    <div className="flex flex-col h-full max-h-screen">
       <EntitiesHeader
         entityType={getEntityTypeLabel(entity.entityType)}
         section={section ? section.logicalName : "No section"}
@@ -30,7 +30,7 @@ export default async function Layout({ children, params }: Props) {
         </EntitiesHeaderActions>
       </EntitiesHeader>
 
-      {children}
+      <div className="flex-1 flex flex-col overflow-hidden">{children}</div>
     </div>
   );
 }

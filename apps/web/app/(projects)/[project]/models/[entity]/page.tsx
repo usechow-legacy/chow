@@ -1,8 +1,7 @@
 import { readContent } from "@/lib/services/content.service";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
-import { ContentDataTable } from "@chow/ui";
-import React from "react";
+import { ContentDataTable, ScrollArea, Pagination } from "@chow/ui";
 
 type Props = {
   params: Promise<{ project: string; entity: string }>;
@@ -23,9 +22,13 @@ export default async function Page({ params }: Props) {
   }
 
   return (
-    <div className="">
-      <div className="border-border border-b">
+    <div className="flex flex-col h-full">
+      <ScrollArea className="flex-1">
         <ContentDataTable data={items} fields={entity.fields} />
+      </ScrollArea>
+
+      <div className="w-full border-t border-border inline-flex justify-end">
+        <Pagination total={1000} />
       </div>
     </div>
   );

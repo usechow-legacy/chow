@@ -54,8 +54,8 @@ export function ContentDataTable<TData>({
   });
 
   return (
-    <div className="ui-overflow-hidden ui-bg-background">
-      <Table className="ui-table-fixed">
+    <div>
+      <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow
