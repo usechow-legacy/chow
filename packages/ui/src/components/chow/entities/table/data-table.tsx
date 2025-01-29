@@ -75,7 +75,7 @@ export function ContentDataTable<TData, TValue>({
                       <div
                         className={cn(
                           header.column.getCanSort() &&
-                            "ui-flex ui-h-full ui-cursor-pointer ui-select-none ui-items-center ui-justify-between ui-gap-2",
+                          "ui-flex ui-h-full ui-cursor-pointer ui-select-none ui-items-center ui-justify-between ui-gap-2",
                         )}
                         onClick={header.column.getToggleSortingHandler()}
                         onKeyDown={(e) => {
@@ -137,7 +137,7 @@ export function ContentDataTable<TData, TValue>({
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      cell.id === "select" && "ui-w-10 ui-pl-3 ui-bg-muted",
+                      cell.column.id === "select" && "ui-w-10 ui-p-3",
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
