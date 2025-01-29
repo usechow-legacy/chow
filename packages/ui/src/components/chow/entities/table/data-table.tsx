@@ -55,13 +55,13 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className="ui-space-y-4">
-      <div className="ui-overflow-hidden ui-rounded-lg ui-border ui-border-border ui-bg-background">
+      <div className="ui-overflow-hidden ui-bg-background">
         <Table className="ui-table-fixed">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
-                className="ui-hover:bg-transparent"
+                className="ui-hover:bg-transparent *:ui-border-border [&>:not(:last-child)]:ui-border-r"
               >
                 {headerGroup.headers.map((header) => {
                   return (
@@ -130,7 +130,7 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
-                  className="ui-h-10"
+                  className="ui-h-10 *:ui-border-border [&>:not(:last-child)]:ui-border-r"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>

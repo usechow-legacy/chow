@@ -1,6 +1,7 @@
 import { readContent } from "@/lib/services/content.service";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
+import { columns, DataTable } from "@chow/ui";
 import React from "react";
 
 type Props = {
@@ -18,9 +19,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <div>
-      {items.map((item) => (
-        <div key={item.id}>{JSON.stringify(item)}</div>
-      ))}
+      <DataTable data={items} columns={columns} />
     </div>
   );
 }
