@@ -23,7 +23,6 @@ const Checkbox = React.forwardRef<
         "ui-flex ui-items-center ui-justify-center ui-text-current",
       )}
     >
-      {/* <Check className="ui-size-full" /> */}
       {props.checked === "indeterminate" ? (
         <Minus className="ui-size-full" />
       ) : (
