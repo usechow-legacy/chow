@@ -77,7 +77,11 @@ const getCellValue = (row: Row<unknown>, field: Field) => {
   switch (field?.type) {
     case FieldType.TEXT:
     case FieldType.UUID: {
-      return <div className="ui-truncate ui-max-w-full">{value as string}</div>;
+      return (
+        <div className="ui-truncate ui-max-w-full ui-text-xs">
+          {value as string}
+        </div>
+      );
     }
 
     case FieldType.RICH_TEXT:

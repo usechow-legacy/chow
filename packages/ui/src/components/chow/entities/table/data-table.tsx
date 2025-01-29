@@ -136,8 +136,8 @@ export function ContentDataTable<TData>({
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      cell.column.id === "select" &&
-                      "ui-w-10 ui-px-3 ui-text-xs",
+                      "ui-text-xs",
+                      cell.column.id === "select" && "ui-w-10 ui-px-3",
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
