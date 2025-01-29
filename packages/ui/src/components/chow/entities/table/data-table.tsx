@@ -54,109 +54,107 @@ export function ContentDataTable<TData>({
   });
 
   return (
-    <div>
-      <Table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow
-              key={headerGroup.id}
-              className="ui-hover:bg-transparent *:ui-border-border [&>:not(:last-child)]:ui-border-r ui-h-10"
-            >
-              {headerGroup.headers.map((header) => {
-                return (
-                  <TableHead
-                    key={header.id}
-                    className={cn(
-                      "ui-h-10 ui-text-xs",
-                      header.id === "select" && "ui-size-10 ui-px-3",
-                    )}
-                  >
-                    {header.isPlaceholder ? null : header.column.getCanSort() ? (
-                      <div
-                        className={cn(
-                          header.column.getCanSort() &&
+    <Table className="ui-border-separate ui-border-spacing-0 [&_td]:ui-border-border [&_tfoot_td]:ui-border-t [&_th]:ui-border-b [&_th]:ui-border-border [&_tr:not(:last-child)_td]:ui-border-b [&_tr]:ui-border-none">
+      <TableHeader className="ui-sticky ui-top-0 ui-bg-background ui-z-10">
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableRow
+            key={headerGroup.id}
+            className="hover:ui-bg-transparent *:ui-border-border [&>:not(:last-child)]:ui-border-r ui-h-10"
+          >
+            {headerGroup.headers.map((header) => {
+              return (
+                <TableHead
+                  key={header.id}
+                  className={cn(
+                    "ui-h-10 ui-text-xs",
+                    header.id === "select" && "ui-size-10 ui-px-3",
+                  )}
+                >
+                  {header.isPlaceholder ? null : header.column.getCanSort() ? (
+                    <div
+                      className={cn(
+                        header.column.getCanSort() &&
                           "ui-flex ui-h-full ui-cursor-pointer ui-select-none ui-items-center ui-justify-between ui-gap-2",
-                        )}
-                        onClick={header.column.getToggleSortingHandler()}
-                        onKeyDown={(e) => {
-                          if (
-                            header.column.getCanSort() &&
-                            (e.key === "Enter" || e.key === " ")
-                          ) {
-                            e.preventDefault();
-                            header.column.getToggleSortingHandler()?.(e);
-                          }
-                        }}
-                        tabIndex={header.column.getCanSort() ? 0 : undefined}
-                      >
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                        {{
-                          asc: (
-                            <ChevronUp
-                              className="ui-shrink-0 ui-opacity-60"
-                              size={16}
-                              strokeWidth={2}
-                              aria-hidden="true"
-                            />
-                          ),
-                          desc: (
-                            <ChevronDown
-                              className="ui-shrink-0 ui-opacity-60"
-                              size={16}
-                              strokeWidth={2}
-                              aria-hidden="true"
-                            />
-                          ),
-                        }[header.column.getIsSorted() as string] ?? null}
-                      </div>
-                    ) : (
-                      flexRender(
+                      )}
+                      onClick={header.column.getToggleSortingHandler()}
+                      onKeyDown={(e) => {
+                        if (
+                          header.column.getCanSort() &&
+                          (e.key === "Enter" || e.key === " ")
+                        ) {
+                          e.preventDefault();
+                          header.column.getToggleSortingHandler()?.(e);
+                        }
+                      }}
+                      tabIndex={header.column.getCanSort() ? 0 : undefined}
+                    >
+                      {flexRender(
                         header.column.columnDef.header,
                         header.getContext(),
-                      )
-                    )}
-                  </TableHead>
-                );
-              })}
+                      )}
+                      {{
+                        asc: (
+                          <ChevronUp
+                            className="ui-shrink-0 ui-opacity-60"
+                            size={16}
+                            strokeWidth={2}
+                            aria-hidden="true"
+                          />
+                        ),
+                        desc: (
+                          <ChevronDown
+                            className="ui-shrink-0 ui-opacity-60"
+                            size={16}
+                            strokeWidth={2}
+                            aria-hidden="true"
+                          />
+                        ),
+                      }[header.column.getIsSorted() as string] ?? null}
+                    </div>
+                  ) : (
+                    flexRender(
+                      header.column.columnDef.header,
+                      header.getContext(),
+                    )
+                  )}
+                </TableHead>
+              );
+            })}
+          </TableRow>
+        ))}
+      </TableHeader>
+      <TableBody>
+        {table.getRowModel().rows?.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow
+              key={row.id}
+              data-state={row.getIsSelected() && "selected"}
+              className="ui-h-10 *:ui-border-border [&>:not(:last-child)]:ui-border-r"
+            >
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  className={cn(
+                    "ui-text-xs",
+                    cell.column.id === "select" && "ui-w-10 ui-px-3",
+                  )}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
             </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                data-state={row.getIsSelected() && "selected"}
-                className="ui-h-10 *:ui-border-border [&>:not(:last-child)]:ui-border-r"
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      "ui-text-xs",
-                      cell.column.id === "select" && "ui-w-10 ui-px-3",
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableRow>
-              <TableCell
-                // colSpan={columns.length}
-                className="ui-h-24 ui-text-center"
-              >
-                No results.
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-    </div>
+          ))
+        ) : (
+          <TableRow>
+            <TableCell
+              // colSpan={columns.length}
+              className="ui-h-24 ui-text-center"
+            >
+              No results.
+            </TableCell>
+          </TableRow>
+        )}
+      </TableBody>
+    </Table>
   );
 }
