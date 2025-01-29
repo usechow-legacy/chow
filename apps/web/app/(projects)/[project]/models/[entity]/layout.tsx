@@ -12,8 +12,8 @@ type Props = {
 };
 
 export default async function Layout({ children, params }: Props) {
-  const { project, entity: page } = await params;
-  const entity = await getEntityByName({ type: EntityTypesEnum.MODELS, project, entityName: page });
+  const { project, entity: model } = await params;
+  const entity = await getEntityByName({ type: EntityTypesEnum.MODELS, project, entityName: model });
   const section = entity.section && (await getSectionById({ project, id: entity.section }));
 
   return (
@@ -25,11 +25,14 @@ export default async function Layout({ children, params }: Props) {
       >
         <EntitiesHeaderActions>
           <Button size="sm" variant="ghost" asChild>
-            <Link href={`/${project}/models/${page}/editor`}>Edit Model</Link>
+            <Link href={`/${project}/models/${model}/editor`}>Edit Model</Link>
           </Button>
-          <Button size="sm">
-            <Plus className="-ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
-            Add Item
+
+          <Button size="sm" asChild>
+            <Link href={`/${project}/models/${model}/content`}>
+              <Plus className="-ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
+              Add Item
+            </Link>
           </Button>
         </EntitiesHeaderActions>
       </EntitiesHeader>
