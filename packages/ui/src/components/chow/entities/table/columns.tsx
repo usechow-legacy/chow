@@ -56,14 +56,18 @@ export const getColumns: (fields: Array<Field>) => Array<ColumnDef<unknown>> = (
       accessorKey: "created_at",
       header: "Created at",
       cell: ({ row }: { row: Row<unknown> }) => (
-        <span>{dayjs(row.getValue("created_at")).format("DD MMM YYYY")}</span>
+        <span className="ui-text-nowrap">
+          {dayjs(row.getValue("created_at")).format("DD MMM YYYY")}
+        </span>
       ),
     },
     {
       accessorKey: "updated_at",
       header: "Updated at",
       cell: ({ row }: { row: Row<unknown> }) => (
-        <span>{dayjs(row.getValue("updated_at")).format("DD MMM YYYY")}</span>
+        <span className="ui-text-nowrap">
+          {dayjs(row.getValue("updated_at")).format("DD MMM YYYY")}
+        </span>
       ),
     },
   );
