@@ -31,8 +31,8 @@ export const columns: ColumnDef<Item>[] = [
         aria-label="Select row"
       />
     ),
+    size: 28,
     enableSorting: false,
-    enableHiding: false,
   },
   {
     accessorKey: "id",
