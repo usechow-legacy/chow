@@ -68,8 +68,7 @@ export function ContentDataTable<TData, TValue>({
                     key={header.id}
                     className={cn(
                       "ui-h-10",
-                      header.id === "select" &&
-                      "ui-w-10 ui-flex ui-items-center ui-justify-center ui-px-0 [&>[role=checkbox]]:ui-translate-y-[0px]",
+                      header.id === "select" && "ui-size-10 ui-px-3",
                     )}
                   >
                     {header.isPlaceholder ? null : header.column.getCanSort() ? (
@@ -138,8 +137,7 @@ export function ContentDataTable<TData, TValue>({
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      cell.column.id === "select" &&
-                      "ui-w-10 ui-p-3 ui-flex ui-items-center ui-justify-center ui-px-0 [&>[role=checkbox]]:ui-translate-y-[0px]",
+                      cell.column.id === "select" && "ui-w-10 ui-p-3",
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
