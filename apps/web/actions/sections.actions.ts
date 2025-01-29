@@ -76,7 +76,7 @@ export const createSection = authActionClient
       }
 
       revalidateTag("sections");
-      return SectionEntity.fromJson(body as SectionRaw);
+      return SectionEntity.fromRaw(body as SectionRaw);
     },
   );
 

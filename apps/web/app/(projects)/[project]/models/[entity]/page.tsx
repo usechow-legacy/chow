@@ -6,12 +6,12 @@ import { ContentDataTable, ScrollArea } from "@chow/ui";
 
 type Props = {
   params: Promise<{ project: string; entity: string }>;
-  searchParams: { page?: string; limit?: string };
+  searchParams: Promise<{ page?: string; limit?: string }>;
 };
 
 export default async function Page({ params, searchParams }: Props) {
   const { project, entity: model } = await params;
-  const { page, limit } = searchParams;
+  const { page, limit } = await searchParams;
 
   const entity = await getEntityByName({ type: EntityTypesEnum.MODELS, project, entityName: model });
   const { items, pagination } = await readContent({
@@ -28,7 +28,9 @@ export default async function Page({ params, searchParams }: Props) {
   return (
     <div className="flex flex-col h-full">
       <ScrollArea className="flex-1">
-        <ContentDataTable data={items} fields={entity.fields} />
+        <div className="border-b border-border">
+          <ContentDataTable data={items} fields={entity.fields} />
+        </div>
       </ScrollArea>
 
       <div className="w-full border-t border-border inline-flex justify-end">
