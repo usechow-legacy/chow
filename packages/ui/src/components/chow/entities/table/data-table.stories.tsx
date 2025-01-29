@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react";
-import { DataTable } from "./data-table";
+import { ContentDataTable } from "./data-table";
 import { columns, Item } from "./columns";
 
 const items: Array<Item> = [
@@ -21,10 +21,16 @@ const items: Array<Item> = [
 
 const meta: Meta = {
   title: "Components/Chow/Entities/Table",
-  component: DataTable,
-  decorators: [(Story) => <Story />],
+  component: ContentDataTable,
+  decorators: [
+    (Story) => (
+      <div className="ui-border-border ui-border">
+        <Story />
+      </div>
+    ),
+  ],
   tags: ["autodocs"],
-} satisfies Meta<typeof DataTable>;
+} satisfies Meta<typeof ContentDataTable>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

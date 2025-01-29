@@ -1,7 +1,7 @@
 import { readContent } from "@/lib/services/content.service";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
-import { columns, DataTable } from "@chow/ui";
+import { columns, ContentDataTable } from "@chow/ui";
 import React from "react";
 
 type Props = {
@@ -18,8 +18,10 @@ export default async function Page({ params }: Props) {
   }
 
   return (
-    <div>
-      <DataTable data={items} columns={columns} />
+    <div className="">
+      <div className="border-border border-b">
+        <ContentDataTable data={items} columns={columns} />
+      </div>
     </div>
   );
 }
