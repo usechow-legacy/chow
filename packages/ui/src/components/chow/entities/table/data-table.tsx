@@ -67,7 +67,7 @@ export function ContentDataTable<TData, TValue>({
                   <TableHead
                     key={header.id}
                     className={cn(
-                      "ui-h-10",
+                      "ui-h-10 ui-text-sm",
                       header.id === "select" && "ui-size-10 ui-px-3",
                     )}
                   >
@@ -79,7 +79,6 @@ export function ContentDataTable<TData, TValue>({
                         )}
                         onClick={header.column.getToggleSortingHandler()}
                         onKeyDown={(e) => {
-                          // Enhanced keyboard handling for sorting
                           if (
                             header.column.getCanSort() &&
                             (e.key === "Enter" || e.key === " ")
@@ -137,7 +136,8 @@ export function ContentDataTable<TData, TValue>({
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      cell.column.id === "select" && "ui-w-10 ui-px-3",
+                      cell.column.id === "select" &&
+                      "ui-w-10 ui-px-3 ui-text-sm",
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
