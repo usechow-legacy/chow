@@ -6,10 +6,12 @@ import { Field, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createContentAction } from "@/actions/content.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
+import { useParams } from "next/navigation";
 
 export default function CreateContentForm({ fields }: { fields: Array<Field> }) {
+  const { project, entity } = useParams<{ project: string; entity: string }>();
   const { form, handleSubmitWithAction } = useHookFormAction(
-    createContentAction.bind(null, "acme_project", "second_model"),
+    createContentAction.bind(null, project, entity),
     valibotResolver(getContentValidator(fields)),
     {
       formProps: {
