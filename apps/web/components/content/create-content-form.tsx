@@ -1,0 +1,47 @@
+"use client";
+
+import React from "react";
+import { Button, Form, TextInput } from "@chow/ui";
+import { Field, getContentValidator } from "@chow/shared";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
+import { createContentAction } from "@/actions/content.actions";
+import { valibotResolver } from "@hookform/resolvers/valibot";
+
+export default function CreateContentForm({ fields }: { fields: Array<Field> }) {
+  const { form, handleSubmitWithAction } = useHookFormAction(
+    createContentAction.bind(null, "acme_project", "second_model"),
+    valibotResolver(getContentValidator(fields)),
+    {
+      formProps: {
+        mode: "onSubmit",
+        defaultValues: fields.reduce((acc, field) => ({ ...acc, [field.physicalName]: "" }), {}),
+      },
+    },
+  );
+
+  return (
+    <Form {...form}>
+      <form onSubmit={handleSubmitWithAction} className="flex flex-col h-full">
+        <div className="grid grid-cols-2 gap-4 flex-1 w-2/3 mx-auto grid-flow-row auto-rows-min">
+          {fields.map((field) => (
+            <div key={field.id} className="h-min">
+              <TextInput control={form.control} currentField={field} />
+            </div>
+          ))}
+        </div>
+
+        <div className="py-2 border-t border-border">
+          <div className="mx-auto w-2/3 inline-flex items-center justify-end gap-2">
+            <Button size="sm" variant="ghost">
+              Cancel
+            </Button>
+
+            <Button size="sm" type="submit">
+              Save
+            </Button>
+          </div>
+        </div>
+      </form>
+    </Form>
+  );
+}

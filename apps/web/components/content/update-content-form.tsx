@@ -4,17 +4,25 @@ import React from "react";
 import { Button, Form, TextInput } from "@chow/ui";
 import { Field, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { createContentAction } from "@/actions/content.actions";
+import { updateContentAction } from "@/actions/content.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 
-export default function ContentForm({ fields }: { fields: Array<Field> }) {
+type Props = {
+  fields: Array<Field>;
+  item: { id: number } & Record<string, unknown>;
+};
+
+export default function UpdateContentForm({ fields, item }: Props) {
   const { form, handleSubmitWithAction } = useHookFormAction(
-    createContentAction.bind(null, "acme_project", "second_model"),
+    updateContentAction.bind(null, "acme_project", "second_model", item.id),
     valibotResolver(getContentValidator(fields)),
     {
       formProps: {
         mode: "onSubmit",
-        defaultValues: fields.reduce((acc, field) => ({ ...acc, [field.physicalName]: "" }), {}),
+        defaultValues: fields.reduce(
+          (acc, field) => ({ ...acc, [field.physicalName]: item[field.physicalName] || "" }),
+          {},
+        ),
       },
     },
   );

@@ -3,8 +3,7 @@ import Pagination from "@/components/core/pagination";
 import { readContent } from "@/lib/services/content.service";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
-import { ContentTable, ContentTableBody, ContentTableHeader, ContentTableRow, ScrollArea } from "@chow/ui";
-import Link from "next/link";
+import { ContentTable, ScrollArea } from "@chow/ui";
 
 type Props = {
   params: Promise<{ project: string; entity: string }>;

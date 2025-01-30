@@ -1,4 +1,4 @@
-import ContentForm from "@/components/content/content-form";
+import CreateContentForm from "@/components/content/create-content-form";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
 import React from "react";
@@ -8,9 +8,8 @@ type Props = {
 };
 
 export default async function Page({ params }: Props) {
-  const { project, entity: model } = await params;
-
-  const entity = await getEntityByName({ type: EntityTypesEnum.MODELS, project, entityName: model });
+  const { project, entity: entityName } = await params;
+  const entity = await getEntityByName({ type: EntityTypesEnum.MODELS, project, entityName });
 
   return (
     <main className="h-full">
@@ -19,7 +18,7 @@ export default async function Page({ params }: Props) {
           <h1 className="ui-font-medium">Fields</h1>
         </div>
 
-        <ContentForm fields={entity.fields} />
+        <CreateContentForm fields={entity.fields} />
       </div>
     </main>
   );

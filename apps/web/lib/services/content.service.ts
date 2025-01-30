@@ -4,6 +4,39 @@ import { getSession } from "../session";
 import EntityTypes from "../types/entity-types";
 import { getApiUrl } from "../utils";
 
+export const readContentById = async ({
+  project,
+  entityType,
+  entity,
+  id,
+}: {
+  project: string;
+  entityType: EntityEntity;
+  entity: string;
+  id: number;
+}): Promise<{ id: number } & Record<string, unknown>> => {
+  const session = await getSession();
+
+  const response = await fetch(getApiUrl(`/content/${entityType}/${entity}/${id}`), {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${session.accessToken}`,
+      project,
+    },
+  });
+  const body = await response.json();
+
+  if (!response.ok) {
+    throw new ActionError("An error occured while reading content, please try again later.", {
+      input: { project, entityType, entity, id },
+      output: body,
+      status: response.status,
+    });
+  }
+
+  return body;
+};
+
 export const readContent = async ({
   project,
   entityType,
