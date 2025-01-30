@@ -5,6 +5,11 @@ import { DatabaseService } from "src/database/database.service";
 import { CreateEntityDto } from "./dto/create-entity.dto";
 import { UpdateEntityDto } from "./dto/update-entity.dto";
 import { Entity, EntityEntity, getTableName } from "./entities/entity.entity";
+import {
+  Entity as EntityShared,
+  EntityEntity as EntityEntityShared,
+} from "@chow/shared";
+import { getEntityTypeFromRequest } from "src/lib/utils";
 
 @Injectable({ scope: Scope.REQUEST })
 export class EntitiesRepository {
@@ -38,7 +43,8 @@ export class EntitiesRepository {
     const fields = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from("fields")
-      .where({ entity: entity.id });
+      .where({ entity: entity.id })
+      .orderBy("id");
 
     return EntityEntity.fromRaw({ ...entity, fields });
   }
@@ -66,13 +72,25 @@ export class EntitiesRepository {
     return entities.map((entity) => EntityEntity.fromRaw(entity));
   }
 
+  async readEntitiesBySection(id: number): Promise<Array<EntityShared>> {
+    const entities = await this.database.connection
+      .withSchema(this.request.project.physical_name)
+      .from("entities")
+      .where({ section: id });
+
+    return entities.map((entity) => EntityEntityShared.fromRaw(entity));
+  }
+
   async createTable(input: CreateEntityDto): Promise<Entity> {
     const transaction = await this.database.connection.transaction();
 
     await transaction.schema
       .withSchema(this.request.project.physical_name)
       .createTable(
-        getTableName(input.physical_name, this.request.params.entity_type),
+        getTableName(
+          input.physical_name,
+          getEntityTypeFromRequest(this.request),
+        ),
         (table) => {
           table.increments("id");
           table.timestamps(false, true);
@@ -86,7 +104,7 @@ export class EntitiesRepository {
         physical_name: input.physical_name,
         description: input.description,
         section: input.section,
-        entity_type: this.request.params.entity_type,
+        entity_type: getEntityTypeFromRequest(this.request),
       })
       .returning("*");
     await transaction.commit();

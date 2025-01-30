@@ -1,5 +1,6 @@
-import "@repo/ui/dist/index.css";
+import "@chow/ui/dist/index.css";
 import type { Preview } from "@storybook/react";
+import { withThemeByClassName } from "@storybook/addon-themes";
 
 const preview: Preview = {
   parameters: {
@@ -10,6 +11,15 @@ const preview: Preview = {
       },
     },
   },
+  decorators: [
+    withThemeByClassName({
+      themes: {
+        Light: "light",
+        Dark: "dark",
+      },
+      defaultTheme: "Light",
+    }),
+  ],
 };
 
 export default preview;

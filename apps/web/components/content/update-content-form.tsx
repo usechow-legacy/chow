@@ -1,0 +1,68 @@
+"use client";
+
+import React from "react";
+import { Button, ErrorSonner, Form, SuccessSonner, TextInput, toast } from "@chow/ui";
+import { Field, getContentValidator } from "@chow/shared";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
+import { updateContentAction } from "@/actions/content.actions";
+import { valibotResolver } from "@hookform/resolvers/valibot";
+import { useParams, useRouter } from "next/navigation";
+
+type Props = {
+  fields: Array<Field>;
+  item: { id: number } & Record<string, unknown>;
+};
+
+export default function UpdateContentForm({ fields, item }: Props) {
+  const router = useRouter();
+  const { project, entity } = useParams<{ project: string; entity: string }>();
+  const { form, handleSubmitWithAction } = useHookFormAction(
+    updateContentAction.bind(null, project, entity, item.id),
+    valibotResolver(getContentValidator(fields)),
+    {
+      formProps: {
+        mode: "onSubmit",
+        defaultValues: fields.reduce(
+          (acc, field) => ({ ...acc, [field.physicalName]: item[field.physicalName] || "" }),
+          {},
+        ),
+      },
+      actionProps: {
+        onSuccess: () => {
+          toast.custom((t) => <SuccessSonner t={t} message={"Entity updated successfully!"} />);
+        },
+        onError: (data) => {
+          toast.custom((t) => (
+            <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />
+          ));
+        },
+      },
+    },
+  );
+
+  return (
+    <Form {...form}>
+      <form onSubmit={handleSubmitWithAction} className="flex flex-col h-full">
+        <div className="grid grid-cols-2 gap-4 flex-1 w-2/3 mx-auto grid-flow-row auto-rows-min">
+          {fields.map((field) => (
+            <div key={field.id} className="h-min">
+              <TextInput control={form.control} currentField={field} />
+            </div>
+          ))}
+        </div>
+
+        <div className="py-2 border-t border-border">
+          <div className="mx-auto w-2/3 inline-flex items-center justify-end gap-2">
+            <Button size="sm" variant="ghost" type="button" onClick={() => router.back()}>
+              Cancel
+            </Button>
+
+            <Button size="sm" type="submit">
+              Save
+            </Button>
+          </div>
+        </div>
+      </form>
+    </Form>
+  );
+}
