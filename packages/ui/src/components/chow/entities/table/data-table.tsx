@@ -2,6 +2,7 @@
 
 import {
   type Table as TableType,
+  type Row,
   flexRender,
   getCoreRowModel,
   getSortedRowModel,
@@ -81,7 +82,7 @@ export function ContentTable<TData>({
 
   return (
     <ContentTableContext.Provider value={{ table }}>
-      <Table className="ui-border-separate ui-border-spacing-0 [&_td]:ui-border-border [&_tfoot_td]:ui-border-t [&_th]:ui-border-b [&_th]:ui-border-border [&_tr:not(:last-child)_td]:ui-border-b [&_tr]:ui-border-none">
+      <Table className="ui-select-none ui-border-separate ui-border-spacing-0 [&_td]:ui-border-border [&_tfoot_td]:ui-border-t [&_th]:ui-border-b [&_th]:ui-border-border [&_tr:not(:last-child)_td]:ui-border-b [&_tr]:ui-border-none">
         {children}
       </Table>
     </ContentTableContext.Provider>
@@ -163,31 +164,17 @@ export function ContentTableHeader() {
   );
 }
 
-export function ContentTableBody() {
+type ContentTableBodyProps = {
+  children: (row: Row<unknown>) => React.ReactNode;
+};
+
+export function ContentTableBody({ children }: ContentTableBodyProps) {
   const { table } = useContentTableContext();
 
   return (
     <TableBody>
       {table.getRowModel().rows?.length ? (
-        table.getRowModel().rows.map((row) => (
-          <TableRow
-            key={row.id}
-            data-state={row.getIsSelected() && "selected"}
-            className="ui-h-10 *:ui-border-border [&>:not(:last-child)]:ui-border-r"
-          >
-            {row.getVisibleCells().map((cell) => (
-              <TableCell
-                key={cell.id}
-                className={cn(
-                  "ui-text-xs",
-                  cell.column.id === "select" && "ui-w-10 ui-px-3",
-                )}
-              >
-                {flexRender(cell.column.columnDef.cell, cell.getContext())}
-              </TableCell>
-            ))}
-          </TableRow>
-        ))
+        table.getRowModel().rows.map((row) => children(row))
       ) : (
         <TableRow>
           <TableCell
@@ -202,24 +189,30 @@ export function ContentTableBody() {
   );
 }
 
-// export function ContentTableRow() {
-//   return (
-//     <TableRow
-//       key={row.id}
-//       data-state={row.getIsSelected() && "selected"}
-//       className="ui-h-10 *:ui-border-border [&>:not(:last-child)]:ui-border-r"
-//     >
-//       {row.getVisibleCells().map((cell) => (
-//         <TableCell
-//           key={cell.id}
-//           className={cn(
-//             "ui-text-xs",
-//             cell.column.id === "select" && "ui-w-10 ui-px-3",
-//           )}
-//         >
-//           {flexRender(cell.column.columnDef.cell, cell.getContext())}
-//         </TableCell>
-//       ))}
-//     </TableRow>
-//   );
-// }
+type ContentTableRowProps = {
+  row: Row<unknown>;
+  onClick: () => void;
+};
+
+export function ContentTableRow({ row, onClick }: ContentTableRowProps) {
+  return (
+    <TableRow
+      key={row.id}
+      data-state={row.getIsSelected() && "selected"}
+      className="ui-h-10 *:ui-border-border [&>:not(:last-child)]:ui-border-r ui-cursor-pointer"
+      onClick={onClick}
+    >
+      {row.getVisibleCells().map((cell) => (
+        <TableCell
+          key={cell.id}
+          className={cn(
+            "ui-text-xs ui-select-none",
+            cell.column.id === "select" && "ui-w-10 ui-px-3",
+          )}
+        >
+          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+        </TableCell>
+      ))}
+    </TableRow>
+  );
+}
