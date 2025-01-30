@@ -58,7 +58,7 @@ export async function up(knex: Knex): Promise<void> {
       table.string('relation_table').notNullable();
 
       table.integer('field').notNullable();
-      table.foreign('field').references('id').inTable(`${schemaName}.fields`);
+      table.foreign('field').references('id').inTable(`${schemaName}.fields`).onDelete('CASCADE');
 
       table.integer('display_field').notNullable();
       table
@@ -70,13 +70,13 @@ export async function up(knex: Knex): Promise<void> {
       table
         .foreign('source')
         .references('id')
-        .inTable(`${schemaName}.entities`);
+        .inTable(`${schemaName}.entities`).onDelete('CASCADE');
 
       table.integer('target').notNullable();
       table
         .foreign('target')
         .references('id')
-        .inTable(`${schemaName}.entities`);
+        .inTable(`${schemaName}.entities`).onDelete('CASCADE');
 
       table.timestamps(false, true);
     });

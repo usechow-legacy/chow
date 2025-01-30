@@ -3,8 +3,11 @@ import { EntitiesService } from './entities.service';
 import { EntitiesRepository } from './entities.repository';
 import { DatabaseService } from 'src/database/database.service';
 import { ConfigService } from '@nestjs/config';
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import { ConflictException, forwardRef, NotFoundException } from '@nestjs/common';
 import { Connection } from 'src/database/connection';
+import { FieldsModule } from 'src/fields/fields.module';
+import { FieldsService } from 'src/fields/fields.service';
+import { find, remove } from 'lodash';
 
 describe('EntitiesService', () => {
   let service: EntitiesService;
@@ -19,6 +22,13 @@ describe('EntitiesService', () => {
         Connection,
         ConfigService,
         EntitiesRepository,
+        {
+          provide: FieldsService,
+          useValue: {
+            findAll: async () => [],
+            remove: async () => {},
+          }
+        }
       ],
     })
       .overrideProvider(EntitiesRepository)
@@ -49,7 +59,7 @@ describe('EntitiesService', () => {
       );
     });
 
-    it('should trow entity already exists', async () => {
+    it('should throw entity already exists', async () => {
       const input = { logical_name: '', physical_name: '' };
       jest.spyOn(repository, 'readEntityByPhysicalName').mockResolvedValue({
         id: 0,

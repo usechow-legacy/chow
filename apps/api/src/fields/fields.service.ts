@@ -1,6 +1,8 @@
 import {
   BadRequestException,
   ConflictException,
+  forwardRef,
+  Inject,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -14,7 +16,7 @@ import { Field } from "./entities/field.entity";
 export class FieldsService {
   constructor(
     private readonly repository: FieldsRepository,
-    private readonly entities: EntitiesService,
+    @Inject(forwardRef(() => EntitiesService)) private readonly entities: EntitiesService,
   ) {}
 
   async create(entityName: string, input: CreateFieldDto): Promise<Field> {
