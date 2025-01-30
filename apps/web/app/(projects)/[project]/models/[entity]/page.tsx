@@ -2,7 +2,7 @@ import Pagination from "@/components/core/pagination";
 import { readContent } from "@/lib/services/content.service";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
-import { ContentDataTable, ScrollArea } from "@chow/ui";
+import { ContentTable, ContentTableBody, ContentTableHeader, ScrollArea } from "@chow/ui";
 
 type Props = {
   params: Promise<{ project: string; entity: string }>;
@@ -29,7 +29,10 @@ export default async function Page({ params, searchParams }: Props) {
     <div className="flex flex-col h-full">
       <ScrollArea className="flex-1">
         <div className="border-b border-border">
-          <ContentDataTable data={items} fields={entity.fields} />
+          <ContentTable fields={entity.fields} items={items}>
+            <ContentTableHeader />
+            <ContentTableBody />
+          </ContentTable>
         </div>
       </ScrollArea>
 
