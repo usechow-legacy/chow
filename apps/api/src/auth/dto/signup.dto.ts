@@ -2,7 +2,6 @@ import {
   IsAlpha,
   IsEmail,
   IsNumberString,
-  IsString,
   Length,
   MinLength,
 } from 'class-validator';

@@ -1,10 +1,15 @@
-import { Inject, Injectable, NotFoundException, Scope } from '@nestjs/common';
-import { REQUEST } from '@nestjs/core';
-import { type RequestWithProjectAndEntityType } from 'src/common/types';
-import { DatabaseService } from 'src/database/database.service';
-import { CreateEntityDto } from './dto/create-entity.dto';
-import { UpdateEntityDto } from './dto/update-entity.dto';
-import { Entity, EntityEntity, getTableName } from './entities/entity.entity';
+import { Inject, Injectable, NotFoundException, Scope } from "@nestjs/common";
+import { REQUEST } from "@nestjs/core";
+import { type RequestWithProjectAndEntityType } from "src/common/types";
+import { DatabaseService } from "src/database/database.service";
+import { CreateEntityDto } from "./dto/create-entity.dto";
+import { UpdateEntityDto } from "./dto/update-entity.dto";
+import { Entity, EntityEntity, getTableName } from "./entities/entity.entity";
+import {
+  Entity as EntityShared,
+  EntityEntity as EntityEntityShared,
+} from "@chow/shared";
+import { getEntityTypeFromRequest } from "src/lib/utils";
 
 @Injectable({ scope: Scope.REQUEST })
 export class EntitiesRepository {
@@ -12,12 +17,12 @@ export class EntitiesRepository {
     @Inject(REQUEST)
     private request: RequestWithProjectAndEntityType,
     private readonly database: DatabaseService,
-  ) {}
+  ) { }
 
   async getSection(id: number) {
     const [section] = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('sections')
+      .from("sections")
       .where({ id, entity_type: this.request.params.entity_type });
 
     return section;
@@ -26,7 +31,7 @@ export class EntitiesRepository {
   async readEntityByPhysicalName(name: string): Promise<Entity> | null {
     const [entity] = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('entities')
+      .from("entities")
       .where({
         physical_name: name,
         entity_type: this.request.params.entity_type,
@@ -37,8 +42,9 @@ export class EntitiesRepository {
 
     const fields = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('fields')
-      .where({ entity: entity.id });
+      .from("fields")
+      .where({ entity: entity.id })
+      .orderBy("id");
 
     return EntityEntity.fromRaw({ ...entity, fields });
   }
@@ -46,12 +52,12 @@ export class EntitiesRepository {
   async readEntityById(id: number): Promise<Entity> {
     const [entity] = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('entities')
+      .from("entities")
       .where({
         id,
       });
     if (!entity) {
-      throw new NotFoundException({ message: 'Entity not found.' });
+      throw new NotFoundException({ message: "Entity not found." });
     }
 
     return entity ? EntityEntity.fromRaw(entity) : null;
@@ -60,10 +66,19 @@ export class EntitiesRepository {
   async readEntities(): Promise<Array<Entity>> {
     const entities = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('entities')
+      .from("entities")
       .where({ entity_type: this.request.params.entity_type });
 
     return entities.map((entity) => EntityEntity.fromRaw(entity));
+  }
+
+  async readEntitiesBySection(id: number): Promise<Array<EntityShared>> {
+    const entities = await this.database.connection
+      .withSchema(this.request.project.physical_name)
+      .from("entities")
+      .where({ section: id });
+
+    return entities.map((entity) => EntityEntityShared.fromRaw(entity));
   }
 
   async createTable(input: CreateEntityDto): Promise<Entity> {
@@ -72,23 +87,26 @@ export class EntitiesRepository {
     await transaction.schema
       .withSchema(this.request.project.physical_name)
       .createTable(
-        getTableName(input.physical_name, this.request.params.entity_type),
+        getTableName(
+          input.physical_name,
+          getEntityTypeFromRequest(this.request),
+        ),
         (table) => {
-          table.increments('id');
+          table.increments("id");
           table.timestamps(false, true);
         },
       );
     const [entity] = await transaction
       .withSchema(this.request.project.physical_name)
-      .table('entities')
+      .table("entities")
       .insert({
         logical_name: input.logical_name,
         physical_name: input.physical_name,
         description: input.description,
         section: input.section,
-        entity_type: this.request.params.entity_type,
+        entity_type: getEntityTypeFromRequest(this.request),
       })
-      .returning('*');
+      .returning("*");
     await transaction.commit();
 
     return entity ? EntityEntity.fromRaw(entity) : null;
@@ -97,13 +115,13 @@ export class EntitiesRepository {
   async updateEntity(name: string, input: UpdateEntityDto): Promise<Entity> {
     const [entity] = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .table('entities')
+      .table("entities")
       .update(input)
       .where({
         physical_name: name,
         entity_type: this.request.params.entity_type,
       })
-      .returning('*');
+      .returning("*");
 
     return entity ? EntityEntity.fromRaw(entity) : null;
   }
@@ -113,13 +131,13 @@ export class EntitiesRepository {
 
     const [entity] = await transaction
       .withSchema(this.request.project.physical_name)
-      .table('entities')
+      .table("entities")
       .del()
       .where({
         physical_name: name,
         entity_type: this.request.params.entity_type,
       })
-      .returning('*');
+      .returning("*");
 
     const table_name = getTableName(name, entity.entity_type);
     await transaction.schema

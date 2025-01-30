@@ -4,18 +4,18 @@ import {
   Injectable,
   NotFoundException,
   Scope,
-} from '@nestjs/common';
-import { REQUEST } from '@nestjs/core';
-import { type RequestWithProjectAndEntityType } from 'src/common/types';
-import { DatabaseService } from 'src/database/database.service';
-import { Entity, getTableName } from 'src/entities/entities/entity.entity';
-import { CreateFieldDto } from './dto/create-field.dto';
-import { Knex } from 'knex';
-import { FieldTypeEnum } from 'src/constants/fieldTypes';
-import { Field, FieldEntity } from './entities/field.entity';
-import { UpdateFieldDto } from './dto/update-field.dto';
-import RelationEnum from 'src/lib/types/relation.enum';
-import { EntitiesRepository } from 'src/entities/entities.repository';
+} from "@nestjs/common";
+import { REQUEST } from "@nestjs/core";
+import { type RequestWithProjectAndEntityType } from "src/common/types";
+import { DatabaseService } from "src/database/database.service";
+import { Entity, getTableName } from "src/entities/entities/entity.entity";
+import { CreateFieldDto } from "./dto/create-field.dto";
+import { Knex } from "knex";
+import { FieldTypeEnum } from "src/constants/fieldTypes";
+import { Field, FieldEntity } from "./entities/field.entity";
+import { UpdateFieldDto } from "./dto/update-field.dto";
+import RelationEnum from "src/lib/types/relation.enum";
+import { EntitiesRepository } from "src/entities/entities.repository";
 
 @Injectable({ scope: Scope.REQUEST })
 export class FieldsRepository {
@@ -29,7 +29,8 @@ export class FieldsRepository {
   async readFields(entity: Entity): Promise<Array<Field>> {
     const fields = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('fields')
+      .from("fields")
+      .orderBy("id")
       .where({ entity: entity.id });
 
     return fields.map((field) => FieldEntity.fromRaw(field));
@@ -38,7 +39,7 @@ export class FieldsRepository {
   async readFieldByName(entity: Entity, name: string): Promise<Field | null> {
     const [field] = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('fields')
+      .from("fields")
       .where({ physical_name: name, entity: entity.id });
 
     return field ? FieldEntity.fromRaw(field) : null;
@@ -47,12 +48,12 @@ export class FieldsRepository {
   async readFieldById(id: number): Promise<Field> {
     const [field] = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('fields')
+      .from("fields")
       .where({
         id,
       });
     if (!field) {
-      throw new NotFoundException({ message: 'Field not found.' });
+      throw new NotFoundException({ message: "Field not found." });
     }
 
     return FieldEntity.fromRaw(field);
@@ -96,10 +97,10 @@ export class FieldsRepository {
   ): Promise<Field | null> {
     const [field] = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .table('fields')
+      .table("fields")
       .update(input)
       .where({ physical_name: name, entity: entity.id })
-      .returning('*');
+      .returning("*");
 
     return field ? FieldEntity.fromRaw(field) : null;
   }
@@ -148,7 +149,7 @@ export class FieldsRepository {
   ): Promise<Field> {
     const [field] = await transaction
       .withSchema(this.request.project.physical_name)
-      .table('fields')
+      .table("fields")
       .insert({
         logical_name: meta.logical_name,
         physical_name: meta.physical_name,
@@ -160,7 +161,7 @@ export class FieldsRepository {
         multiple_values: meta.multiple_values,
         source_field: meta.source_field,
       })
-      .returning('*');
+      .returning("*");
 
     return FieldEntity.fromRaw(field);
   }
@@ -193,7 +194,7 @@ export class FieldsRepository {
   ) {
     await transaction
       .withSchema(this.request.project.physical_name)
-      .table('relations')
+      .table("relations")
       .insert(
         {
           type: input.type,
@@ -203,7 +204,7 @@ export class FieldsRepository {
           source: input.source,
           target: input.target,
         },
-        '*',
+        "*",
       );
   }
 
@@ -216,23 +217,23 @@ export class FieldsRepository {
     return transaction.schema
       .withSchema(this.request.project.physical_name)
       .createTable(tableName, (table) => {
-        table.increments('id').primary();
+        table.increments("id").primary();
         table.integer(source.physicalName).unsigned().notNullable();
         table
           .foreign(source.physicalName)
-          .references('id')
+          .references("id")
           .inTable(
             `${this.request.project.physical_name}.m_${source.physicalName}`,
           )
-          .onDelete('CASCADE');
+          .onDelete("CASCADE");
         table.integer(target.physicalName).unsigned().notNullable();
         table
           .foreign(target.physicalName)
-          .references('id')
+          .references("id")
           .inTable(
             `${this.request.project.physical_name}.m_${target.physicalName}`,
           )
-          .onDelete('CASCADE');
+          .onDelete("CASCADE");
         table.timestamps(false, true);
       });
   }
@@ -264,7 +265,7 @@ export class FieldsRepository {
       }
 
       case FieldTypeEnum.MEDIA: {
-        return table.specificType(meta.physical_name, 'INTEGER[]');
+        return table.specificType(meta.physical_name, "INTEGER[]");
       }
 
       case FieldTypeEnum.RELATION: {
@@ -299,12 +300,12 @@ export class FieldsRepository {
   ): Promise<Field> {
     const [field] = await transaction
       .withSchema(this.request.project.physical_name)
-      .from('fields')
+      .from("fields")
       .where({ physical_name: name, entity })
-      .del('*');
+      .del("*");
 
     if (!field) {
-      throw new NotFoundException({ message: 'Field not found' });
+      throw new NotFoundException({ message: "Field not found" });
     }
 
     return FieldEntity.fromRaw(field);

@@ -11,6 +11,7 @@ import { UpdateEntityDto } from "./dto/update-entity.dto";
 import { EntitiesRepository } from "./entities.repository";
 import { Entity } from "./entities/entity.entity";
 import { FieldsService } from "src/fields/fields.service";
+import { Entity as EntityShared } from "@chow/shared";
 
 @Injectable()
 export class EntitiesService {
@@ -40,6 +41,10 @@ export class EntitiesService {
 
   async findAll(): Promise<Array<Entity>> {
     return this.repository.readEntities();
+  }
+
+  async findAllBySection(id: number): Promise<Array<EntityShared>> {
+    return this.repository.readEntitiesBySection(id);
   }
 
   async findOne(name: string): Promise<Entity> {

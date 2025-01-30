@@ -1,6 +1,6 @@
 "use server";
 
-import { Entity, EntityEntity, EntityRaw } from "../entities/entity.entity";
+import { Entity, EntityEntity, EntityRaw } from "@chow/shared";
 import { logger } from "../logger";
 import { ActionError } from "../safe-action";
 import { getSession } from "../session";
@@ -90,11 +90,11 @@ export const createEntity = async ({
   const body = await response.json();
 
   if (response.status === 409) {
-    throw new ActionError("An entity with this identifier already exists, try changing it.");
+    throw new ActionError("Identifier already in use.");
   }
 
   if (!response.ok) {
-    throw new ActionError("An error occured while createing new model, please try again later.", {
+    throw new ActionError("An error occured, please try again later.", {
       input: {
         project,
         type,

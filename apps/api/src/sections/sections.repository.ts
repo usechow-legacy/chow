@@ -1,55 +1,77 @@
-import { GenericRepository } from 'src/repositories/generic.repository';
-import { Knex } from 'knex';
-import constants from 'src/constants';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Scope } from "@nestjs/common";
+import { REQUEST } from "@nestjs/core";
+import { type RequestWithProjectAndEntityType } from "src/common/types";
+import { DatabaseService } from "src/database/database.service";
+import { EntityTypes, Section, SectionEntity } from "@chow/shared";
 
-class Section {
-  id: number;
-  logical_name: string;
-  physical_name: string;
-  section_for: 'model' | 'page';
-  created_at: Date;
-  updated_at: Date;
-}
+@Injectable({ scope: Scope.REQUEST })
+export class SectionsRepository {
+  constructor(
+    @Inject(REQUEST)
+    private request: RequestWithProjectAndEntityType,
+    private readonly database: DatabaseService,
+  ) {}
 
-@Injectable()
-export class SectionsRepository extends GenericRepository<Section> {
-  getAll(connection: Knex, project: string): Promise<Section[]> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.tenant.sections);
+  async readOneById(id: number): Promise<Section | null> {
+    const [section] = await this.database.connection
+      .withSchema(this.request.project.physical_name)
+      .from("sections")
+      .where({ id });
+
+    if (!section) {
+      return null;
+    }
+
+    return SectionEntity.fromRaw(section);
   }
-  get(connection: Knex, project: string, id: string): Promise<Section> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.tenant.sections)
-      .where({
-        id,
-      })[0];
+
+  async readAll(entityType: EntityTypes): Promise<Array<Section>> {
+    const query = this.database.connection
+      .withSchema(this.request.project.physical_name)
+      .from("sections");
+    if (entityType) {
+      query.where({ entity_type: entityType });
+    }
+    const sections = await query;
+
+    return sections.map((section) => SectionEntity.fromRaw(section));
   }
-  create(connection: Knex, project: string, item: Section): Promise<Section> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.tenant.sections)
-      .insert(item);
-  }
-  update(
-    connection: Knex,
-    project: string,
-    id: string,
-    item: Section,
-  ): Promise<Section> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.tenant.sections)
-      .where({ id })
-      .update(item);
-  }
-  delete(connection: Knex, project: string, id: string): Promise<Section> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.tenant.sections)
-      .where({ id })
-      .del();
-  }
+
+  // get(connection: Knex, project: string, id: string): Promise<SectionOld> {
+  //   return connection
+  //     .withSchema(project)
+  //     .from(constants.database.tables.tenant.sections)
+  //     .where({
+  //       id,
+  //     })[0];
+  // }
+  // create(
+  //   connection: Knex,
+  //   project: string,
+  //   item: SectionOld,
+  // ): Promise<SectionOld> {
+  //   return connection
+  //     .withSchema(project)
+  //     .from(constants.database.tables.tenant.sections)
+  //     .insert(item);
+  // }
+  // update(
+  //   connection: Knex,
+  //   project: string,
+  //   id: string,
+  //   item: SectionOld,
+  // ): Promise<SectionOld> {
+  //   return connection
+  //     .withSchema(project)
+  //     .from(constants.database.tables.tenant.sections)
+  //     .where({ id })
+  //     .update(item);
+  // }
+  // delete(connection: Knex, project: string, id: string): Promise<SectionOld> {
+  //   return connection
+  //     .withSchema(project)
+  //     .from(constants.database.tables.tenant.sections)
+  //     .where({ id })
+  //     .del();
+  // }
 }

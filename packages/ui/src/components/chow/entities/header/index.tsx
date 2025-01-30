@@ -1,0 +1,72 @@
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { EntityTypes } from "@chow/shared";
+import { twMerge } from "tailwind-merge";
+
+type Props = {
+  entityType: EntityTypes;
+  section: string;
+  entity: string;
+  children?: React.ReactNode;
+};
+
+export function EntitiesHeader({
+  entityType,
+  section,
+  entity,
+  children = null,
+}: Props) {
+  return (
+    <header className="ui-flex ui-flex-row ui-items-center ui-justify-between ui-shrink-0 ui-w-full ui-gap-2 ui-px-4 ui-py-2 ui-border-b ui-transition-[width,height] ui-ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:ui-h-12">
+      <div className="ui-flex ui-items-center ui-gap-2">
+        <SidebarTrigger className="ui-ml-1" />
+        <Separator orientation="vertical" className="ui-mr-2 ui-h-4" />
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem className="ui-hidden md:ui-block">
+              <BreadcrumbPage className="ui-text-muted-foreground">
+                {entityType}
+              </BreadcrumbPage>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator className="ui-hidden md:ui-block" />
+            <BreadcrumbItem className="ui-hidden md:ui-block">
+              <BreadcrumbPage className="ui-text-muted-foreground">
+                {section}
+              </BreadcrumbPage>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator className="ui-hidden md:ui-block" />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{entity}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
+      {children}
+    </header>
+  );
+}
+
+type EntitiesHeaderActionsProps = {
+  children: React.ReactNode;
+  className?: string;
+};
+
+export function EntitiesHeaderActions({
+  children,
+  className = "",
+}: EntitiesHeaderActionsProps) {
+  return (
+    <div className={twMerge("ui-inline-flex ui-gap-2", className)}>
+      {children}
+    </div>
+  );
+}

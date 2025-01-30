@@ -1,14 +1,19 @@
-import Sidebar from "@/app/(projects)/[project]/models/components/sidebar";
+import { EntityTypesEnum } from "@chow/shared";
+import { getEntities } from "@/lib/services/entities.service";
+import { linkEntitiesToSections } from "@/lib/utils";
+import MainLayout from "@/components/layout/main-layout";
+import { getSections } from "@/lib/services/sections.service";
 
-export default async function Layout(props: { children: React.ReactNode; params: Promise<{ project: string }> }) {
+export default async function Layout(props: { params: Promise<{ project: string }>; children: React.ReactNode }) {
   const params = await props.params;
-
   const { children } = props;
 
+  const sections = await getSections({ type: EntityTypesEnum.MODELS, project: params.project });
+  const entities = await getEntities({ type: EntityTypesEnum.MODELS, project: params.project });
+
   return (
-    <div className="h-full w-full grid grid-rows-1 grid-cols-5">
-      <Sidebar project={params.project} />
-      <div className="col-span-4">{children}</div>
-    </div>
+    <MainLayout sections={linkEntitiesToSections(sections, entities)} entityType={EntityTypesEnum.MODELS}>
+      {children}
+    </MainLayout>
   );
 }
