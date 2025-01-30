@@ -2,6 +2,7 @@
 
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -39,6 +40,10 @@ export function TextInput({ control, currentField }: Props) {
               {...field}
             />
           </FormControl>
+
+          {currentField.description && (
+            <FormDescription>{currentField.description}</FormDescription>
+          )}
           <FormMessage />
         </FormItem>
       )}
