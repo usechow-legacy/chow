@@ -21,16 +21,26 @@ export default function ContentForm({ fields }: { fields: Array<Field> }) {
 
   return (
     <Form {...form}>
-      <form onSubmit={handleSubmitWithAction}>
-        <div className="grid grid-cols-2 gap-4">
+      <form onSubmit={handleSubmitWithAction} className="flex flex-col h-full">
+        <div className="grid grid-cols-2 gap-4 flex-1 w-2/3 mx-auto grid-flow-row auto-rows-min">
           {fields.map((field) => (
-            <div key={field.id}>
+            <div key={field.id} className="h-min">
               <TextInput control={form.control} currentField={field} />
             </div>
           ))}
         </div>
 
-        <Button type="submit">Save</Button>
+        <div className="py-2 border-t border-border">
+          <div className="mx-auto w-2/3 inline-flex items-center justify-end gap-2">
+            <Button size="sm" variant="ghost">
+              Cancel
+            </Button>
+
+            <Button size="sm" type="submit">
+              Save
+            </Button>
+          </div>
+        </div>
       </form>
     </Form>
   );

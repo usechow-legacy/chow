@@ -13,9 +13,11 @@ export default async function Page({ params }: Props) {
   const entity = await getEntityByName({ type: EntityTypesEnum.MODELS, project, entityName: model });
 
   return (
-    <main className="p-4 grid grid-cols-6">
-      <div className="col-start-2 col-span-4 flex flex-col gap-2">
-        <h1 className="ui-font-medium">Fields</h1>
+    <main className="h-full">
+      <div className="flex flex-col gap-2 h-full pt-4">
+        <div className="w-2/3 mx-auto">
+          <h1 className="ui-font-medium">Fields</h1>
+        </div>
 
         <ContentForm fields={entity.fields} />
       </div>
