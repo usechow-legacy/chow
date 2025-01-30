@@ -1,3 +1,4 @@
+import ContentForm from "@/components/content/content-form";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
 import React from "react";
@@ -16,11 +17,7 @@ export default async function Page({ params }: Props) {
       <div className="col-start-2 col-span-4 flex flex-col gap-2">
         <h1 className="ui-font-medium">Fields</h1>
 
-        <div className="grid grid-cols-2 gap-4">
-          {entity.fields.map((field) => (
-            <div key={field.id}>{field.logicalName}</div>
-          ))}
-        </div>
+        <ContentForm fields={entity.fields} />
       </div>
     </main>
   );
