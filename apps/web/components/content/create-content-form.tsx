@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Button, Form, TextInput } from "@chow/ui";
+import { Button, ErrorSonner, Form, SuccessSonner, TextInput, toast } from "@chow/ui";
 import { Field, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createContentAction } from "@/actions/content.actions";
@@ -17,6 +17,16 @@ export default function CreateContentForm({ fields }: { fields: Array<Field> }) 
       formProps: {
         mode: "onSubmit",
         defaultValues: fields.reduce((acc, field) => ({ ...acc, [field.physicalName]: "" }), {}),
+      },
+      actionProps: {
+        onSuccess: () => {
+          toast.custom((t) => <SuccessSonner t={t} message={"Entity created successfully!"} />);
+        },
+        onError: (data) => {
+          toast.custom((t) => (
+            <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />
+          ));
+        },
       },
     },
   );

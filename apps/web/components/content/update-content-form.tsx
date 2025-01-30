@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Button, Form, TextInput } from "@chow/ui";
+import { Button, ErrorSonner, Form, SuccessSonner, TextInput, toast } from "@chow/ui";
 import { Field, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { updateContentAction } from "@/actions/content.actions";
@@ -25,6 +25,16 @@ export default function UpdateContentForm({ fields, item }: Props) {
           (acc, field) => ({ ...acc, [field.physicalName]: item[field.physicalName] || "" }),
           {},
         ),
+      },
+      actionProps: {
+        onSuccess: () => {
+          toast.custom((t) => <SuccessSonner t={t} message={"Entity updated successfully!"} />);
+        },
+        onError: (data) => {
+          toast.custom((t) => (
+            <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />
+          ));
+        },
       },
     },
   );

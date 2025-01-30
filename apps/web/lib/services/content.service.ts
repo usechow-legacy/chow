@@ -27,7 +27,7 @@ export const readContentById = async ({
   const body = await response.json();
 
   if (!response.ok) {
-    throw new ActionError("An error occured while reading content, please try again later.", {
+    throw new ActionError("An error occured, please try again later.", {
       input: { project, entityType, entity, id },
       output: body,
       status: response.status,
@@ -73,7 +73,7 @@ export const readContent = async ({
   const body = await response.json();
 
   if (!response.ok) {
-    throw new ActionError("An error occured while reading content, please try again later.", {
+    throw new ActionError("An error occured, please try again later.", {
       input: { project, entityType, entity },
       output: body,
       status: response.status,
@@ -108,7 +108,7 @@ export const createContent = async ({
   const body = await response.json();
 
   if (!response.ok) {
-    throw new ActionError("An error occured while creating the item, please try again later.", {
+    throw new ActionError("An error occured, please try again later.", {
       input: { project, entityType, entity, data },
       output: body,
       status: response.status,
@@ -146,7 +146,7 @@ export const updateContent = async ({
 
   if (!response.ok) {
     throw (
-      (new ActionError("An error occured while updating item, please try again later."),
+      (new ActionError("An error occured, please try again later."),
       {
         input: { project, type, entity, id, data },
         output: body,
@@ -181,7 +181,7 @@ export const deleteContent = async ({
   const body = await response.json();
 
   if (!response.ok) {
-    throw new ActionError("An error occured while deleting item, please try again later.", {
+    throw new ActionError("An error occured, please try again later.", {
       input: { project, type, entity, id },
       output: body,
       status: response.status,
