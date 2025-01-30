@@ -6,9 +6,10 @@ import { Field, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createContentAction } from "@/actions/content.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 
 export default function CreateContentForm({ fields }: { fields: Array<Field> }) {
+  const router = useRouter();
   const { project, entity } = useParams<{ project: string; entity: string }>();
   const { form, handleSubmitWithAction } = useHookFormAction(
     createContentAction.bind(null, project, entity),
@@ -44,7 +45,7 @@ export default function CreateContentForm({ fields }: { fields: Array<Field> }) 
 
         <div className="py-2 border-t border-border">
           <div className="mx-auto w-2/3 inline-flex items-center justify-end gap-2">
-            <Button size="sm" variant="ghost">
+            <Button size="sm" variant="ghost" type="button" onClick={() => router.back()}>
               Cancel
             </Button>
 
