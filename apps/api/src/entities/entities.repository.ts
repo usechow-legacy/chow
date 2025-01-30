@@ -17,7 +17,7 @@ export class EntitiesRepository {
     @Inject(REQUEST)
     private request: RequestWithProjectAndEntityType,
     private readonly database: DatabaseService,
-  ) {}
+  ) { }
 
   async getSection(id: number) {
     const [section] = await this.database.connection
@@ -43,7 +43,8 @@ export class EntitiesRepository {
     const fields = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from("fields")
-      .where({ entity: entity.id });
+      .where({ entity: entity.id })
+      .orderBy("id");
 
     return EntityEntity.fromRaw({ ...entity, fields });
   }

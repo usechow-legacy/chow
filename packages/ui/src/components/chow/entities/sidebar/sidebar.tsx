@@ -107,13 +107,15 @@ export function EntitiesSidebarSection({
 
 export type EntitiesSidebarEntityProps = {
   children: React.ReactNode;
+  isActive?: boolean;
 };
 
 export function EntitiesSidebarEntity({
   children,
+  isActive = false,
 }: EntitiesSidebarEntityProps) {
   return (
-    <SidebarMenuSubButton size="sm" asChild>
+    <SidebarMenuSubButton size="sm" asChild isActive={isActive}>
       {children}
     </SidebarMenuSubButton>
   );
