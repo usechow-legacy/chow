@@ -183,15 +183,11 @@ export function MediaDialogForm({}: MediaDialogFormProps) {
                   aria-hidden="true"
                 />
               </div>
-              <span className="ui-opacity-0">Save</span>
+              <span className="ui-opacity-0">Upload</span>
             </div>
           ) : (
-            "Save"
+            "Upload"
           )}
-        </Button>
-
-        <Button size="sm" type="submit" disabled={form.formState.isSubmitting}>
-          Save
         </Button>
       </DialogFooter>
     </div>
