@@ -21,8 +21,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import Dropzone from "react-dropzone";
-import { Control, Controller, FormState } from "react-hook-form";
-import { CreateFieldInput, CreateMediaInput } from "@chow/shared";
+import { Control, Controller, useFormContext } from "react-hook-form";
+import { CreateMediaInput } from "@chow/shared";
 import { Copy } from "lucide-react";
 
 export function MediaDialog({
@@ -67,15 +67,17 @@ export function MediaDialogContent({ children }: MediaDialogContentProps) {
   );
 }
 
-type MediaDialogFormProps = { control: Control<CreateMediaInput, any> };
+type MediaDialogFormProps = {};
 
-export function MediaDialogForm({ control }: MediaDialogFormProps) {
+export function MediaDialogForm({}: MediaDialogFormProps) {
+  const form = useFormContext();
+
   return (
     <div className="ui-flex ui-flex-col ui-gap-4">
       <div className="ui-flex ui-flex-col ui-gap-4 ui-px-6 ui-pb-2">
         <div className="ui-flex ui-flex-col ui-space-y-1">
           <Controller
-            control={control}
+            control={form.control}
             name="file"
             render={({ field }) => (
               <Dropzone
@@ -87,7 +89,7 @@ export function MediaDialogForm({ control }: MediaDialogFormProps) {
                     <div
                       {...getRootProps()}
                       className={cn(
-                        "ui-relative ui-flex ui-items-center ui-justify-center ui-w-full ui-h-full ui-border ui-border-tertiary ui-rounded-md ui-cursor-pointer focus-within:ui-ring-0",
+                        "ui-relative ui-flex ui-items-center ui-justify-center ui-w-full ui-h-full ui-border ui-border-input ui-rounded-md ui-cursor-pointer ui-bg-transparent ui-text-base ui-shadow-sm ui-transition-colors file:ui-border-0 file:ui-bg-transparent file:ui-text-sm file:ui-font-medium file:ui-text-foreground placeholder:ui-text-muted-foreground focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-cursor-not-allowed disabled:ui-opacity-50 md:ui-text-sm",
                         field.value && "ui-bg-secondary",
                       )}
                     >
@@ -122,13 +124,15 @@ export function MediaDialogForm({ control }: MediaDialogFormProps) {
             )}
           />
 
-          {/* {!!form.formState.errors.file?.message && ( */}
-          {/*   <FormMessage>{form.formState.errors.file.message}</FormMessage> */}
-          {/* )} */}
+          {!!form.formState.errors.file?.message && (
+            <FormMessage>
+              {form.formState.errors.file.message as string}
+            </FormMessage>
+          )}
         </div>
 
         <FormField
-          control={control}
+          control={form.control}
           name="name"
           render={({ field }) => (
             <FormItem className="ui-w-full">
@@ -144,7 +148,7 @@ export function MediaDialogForm({ control }: MediaDialogFormProps) {
         />
 
         <FormField
-          control={control}
+          control={form.control}
           name="description"
           render={({ field }) => (
             <FormItem>

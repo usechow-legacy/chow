@@ -30,10 +30,7 @@ const meta: Meta = {
             children: (
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(handleSubmit)}>
-                  <MediaDialogForm
-                    control={form.control}
-                    formState={form.formState}
-                  />
+                  <MediaDialogForm />
                 </form>
               </Form>
             ),
