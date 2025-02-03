@@ -15,10 +15,12 @@ import {
 } from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { Upload } from "lucide-react";
+import { useParams } from "next/navigation";
 import React, { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 
 export default function UploadMediaForm() {
+  const params = useParams<{ project: string }>();
   const [open, setOpen] = useState(false);
 
   const form = useForm<CreateMediaInput>({
@@ -36,11 +38,12 @@ export default function UploadMediaForm() {
     body.append("name", values.name);
     body.append("description", values.description || "");
 
-    const response = await addMedia("acme_project", body);
+    const response = await addMedia(params.project, body);
     console.log(response);
 
     if (!response.success) {
       toast.custom((t) => <ErrorSonner t={t} message="An error occured, try again later." />, {});
+      return;
     }
 
     setOpen(false);

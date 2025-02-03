@@ -83,7 +83,7 @@ export const addMedia: (project: string, data: FormData) => Promise<MutationResp
         { context: "content.actions, addMedia", data: { status: response.status, body } },
         "Failed to add media",
       );
-      throw new Error("Failed to add media");
+      return { success: false, message: "An error occured, please try again later." };
     }
 
     const upload = await fetch(body.url, {
@@ -96,11 +96,11 @@ export const addMedia: (project: string, data: FormData) => Promise<MutationResp
         { context: "content.actions, addMedia", data: { status: upload.status, body } },
         "Failed to upload file",
       );
-      throw new Error("Failed to upload file");
+      return { success: false, message: "An error occured, please try again later." };
     }
 
     revalidateTag("media");
-    return { success: true, errors: [] };
+    return { success: true };
   } catch (error) {
     logger.error(
       { context: "content.actions, addMedia", data: { project, error: getErrorData(error) } },
