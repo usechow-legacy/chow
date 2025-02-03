@@ -1,4 +1,5 @@
 import { getMedia } from "@/actions/media.actions";
+import UploadMediaForm from "@/components/media/upload-media-form";
 import { Button } from "@chow/ui";
 import { Upload } from "lucide-react";
 
@@ -15,12 +16,7 @@ export default async function Page(props: { params: Promise<{ project: string }>
       <div className="inline-flex w-full items-center justify-between px-4 py-2 border-b border-border">
         <span className="ui-font-semibold">Media</span>
 
-        <div>
-          <Button size="sm">
-            <Upload className="-ms-1 opacity-60" strokeWidth={2} aria-hidden="true" />
-            Upload
-          </Button>
-        </div>
+        <UploadMediaForm />
       </div>
 
       <section className="grid grid-cols-5 p-4">

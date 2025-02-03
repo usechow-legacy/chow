@@ -50,10 +50,10 @@ export const getMedia: (projectPhysicalName: string) => Promise<ServiceResponse<
   }
 };
 
-export const addMedia: (
-  projectPhysicalName: string,
+export const addMedia: (project: string, data: FormData) => Promise<MutationResponse<"root" | "file">> = async (
+  project: string,
   data: FormData,
-) => Promise<MutationResponse<"root" | "file">> = async (projectPhysicalName: string, data: FormData) => {
+) => {
   try {
     const session = await getSession();
 
@@ -66,7 +66,7 @@ export const addMedia: (
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${session.accessToken}`,
-        project: projectPhysicalName,
+        project,
       },
       body: JSON.stringify({
         name: name,
@@ -103,7 +103,7 @@ export const addMedia: (
     return { success: true, errors: [] };
   } catch (error) {
     logger.error(
-      { context: "content.actions, addMedia", data: { projectPhysicalName, error: getErrorData(error) } },
+      { context: "content.actions, addMedia", data: { project, error: getErrorData(error) } },
       "Error adding media",
     );
     return { success: false, message: Errors.SERVER_ERROR };

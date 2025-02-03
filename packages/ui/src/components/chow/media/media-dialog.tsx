@@ -21,23 +21,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import Dropzone from "react-dropzone";
-import { Control, Controller, useFormContext } from "react-hook-form";
-import { CreateMediaInput } from "@chow/shared";
-import { Copy } from "lucide-react";
+import { Controller, useFormContext } from "react-hook-form";
+import { Copy, LoaderCircle } from "lucide-react";
 
 export function MediaDialog({
   children,
   ...props
 }: React.ComponentProps<typeof Dialog>) {
-  return (
-    <Dialog {...props}>
-      <MediaDialogTrigger>
-        <Button size="sm">Upload</Button>
-      </MediaDialogTrigger>
-
-      <MediaDialogContent>{children}</MediaDialogContent>
-    </Dialog>
-  );
+  return <Dialog {...props}>{children}</Dialog>;
 }
 
 type MediaDialogTriggerProps = {
@@ -181,7 +172,25 @@ export function MediaDialogForm({}: MediaDialogFormProps) {
           </Button>
         </DialogClose>
 
-        <Button size="sm" type="submit">
+        <Button size="sm" type="submit" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting ? (
+            <div className="ui-relative">
+              <div className="ui-absolute ui-top-1/2 ui-left-1/2 ui-transform -ui-translate-x-1/2 -ui-translate-y-1/2">
+                <LoaderCircle
+                  className="ui-animate-spin"
+                  size={16}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+              </div>
+              <span className="ui-opacity-0">Save</span>
+            </div>
+          ) : (
+            "Save"
+          )}
+        </Button>
+
+        <Button size="sm" type="submit" disabled={form.formState.isSubmitting}>
           Save
         </Button>
       </DialogFooter>
