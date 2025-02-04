@@ -60,7 +60,7 @@ export function MediaDialogContent({ children }: MediaDialogContentProps) {
 
 type MediaDialogFormProps = {};
 
-export function MediaDialogForm({}: MediaDialogFormProps) {
+export function MediaDialogForm({ }: MediaDialogFormProps) {
   const form = useFormContext();
 
   return (

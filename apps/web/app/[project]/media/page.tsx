@@ -1,7 +1,6 @@
+import { MediaCard } from "@chow/ui";
 import { getMedia } from "@/actions/media.actions";
 import UploadMediaForm from "@/components/media/upload-media-form";
-import { Button } from "@chow/ui";
-import { Upload } from "lucide-react";
 
 export default async function Page(props: { params: Promise<{ project: string }> }) {
   const params = await props.params;
@@ -19,12 +18,9 @@ export default async function Page(props: { params: Promise<{ project: string }>
         <UploadMediaForm />
       </div>
 
-      <section className="grid grid-cols-5 p-4">
+      <section className="grid grid-cols-5 p-4 gap-4">
         {response.data.map((media) => (
-          <div key={media.id}>
-            <img src={media.url} alt={media.name} />
-            <span>{media.name}</span>
-          </div>
+          <MediaCard key={media.id} media={media} />
         ))}
       </section>
     </main>
