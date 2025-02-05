@@ -17,7 +17,7 @@ import { valibotResolver } from "@hookform/resolvers/valibot";
 import { Upload } from "lucide-react";
 import { useParams } from "next/navigation";
 import React, { useState } from "react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import { SubmitHandler, useForm, UseFormReturn } from "react-hook-form";
 
 export default function UploadMediaForm() {
   const params = useParams<{ project: string }>();
@@ -65,7 +65,7 @@ export default function UploadMediaForm() {
         </Button>
       </MediaDialogTrigger>
       <MediaDialogContent>
-        <Form {...form}>
+        <Form {...(form as any)}>
           <form onSubmit={form.handleSubmit(handleSubmit)}>
             <MediaDialogForm />
           </form>
