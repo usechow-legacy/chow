@@ -9,25 +9,25 @@ import {
   PutObjectCommand,
   PutObjectCommandInput,
   S3Client,
-} from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { File } from '@nest-lab/fastify-multer';
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { File } from "@nest-lab/fastify-multer";
 import {
   BadRequestException,
   Injectable,
   InternalServerErrorException,
   Logger,
   NotFoundException,
-} from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { Knex } from 'knex';
-import { lookup } from 'mime-types';
-import constants from 'src/constants';
-import { MetricsService } from 'src/metrics/metrics.service';
-import { Project } from 'src/projects/entities';
-import { v4 } from 'uuid';
-import { CreateMediaDto, CreateMediaInternalDto, UpdateMediaDto } from './dto';
-import { DatabaseService } from 'src/database/database.service';
+} from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { Knex } from "knex";
+import { lookup } from "mime-types";
+import constants from "src/constants";
+import { MetricsService } from "src/metrics/metrics.service";
+import { Project } from "src/projects/entities";
+import { v4 } from "uuid";
+import { CreateMediaDto, CreateMediaInternalDto, UpdateMediaDto } from "./dto";
+import { DatabaseService } from "src/database/database.service";
 
 @Injectable()
 export class MediaService {
@@ -40,11 +40,11 @@ export class MediaService {
     private metricsService: MetricsService,
   ) {
     this.s3 = new S3Client({
-      endpoint: `https://${this.configService.get<string>('spaces.region')}.digitaloceanspaces.com`,
-      region: this.configService.get<string>('spaces.region'),
+      endpoint: `https://${this.configService.get<string>("spaces.region")}.digitaloceanspaces.com`,
+      region: this.configService.get<string>("spaces.region"),
       credentials: {
-        accessKeyId: this.configService.get<string>('spaces.key.access'),
-        secretAccessKey: this.configService.get<string>('spaces.key.secret'),
+        accessKeyId: this.configService.get<string>("spaces.key.access"),
+        secretAccessKey: this.configService.get<string>("spaces.key.secret"),
       },
     });
   }
@@ -55,22 +55,22 @@ export class MediaService {
   ): Promise<Array<unknown>> {
     const items = await this.database.connection
       .withSchema(project)
-      .from('media')
+      .from("media")
       .select(
-        'id',
-        'name',
-        'description',
-        'resource_name',
-        'size',
-        'created_at',
-        'updated_at',
+        "id",
+        "name",
+        "description",
+        "resource_name",
+        "size",
+        "created_at",
+        "updated_at",
       )
-      .whereIn('id', ids);
+      .whereIn("id", ids);
 
     for (const media of items) {
-      media['url'] = await this.getPresignedUrl(
+      media["url"] = await this.getPresignedUrl(
         new GetObjectCommand({
-          Bucket: this.configService.get<string>('spaces.bucket'),
+          Bucket: this.configService.get<string>("spaces.bucket"),
           Key: `projects/${project}/media/${media.resource_name}`,
         }),
       );
@@ -82,12 +82,13 @@ export class MediaService {
   async findAll(connection: Knex, project: Project) {
     const mediaCollection = await connection
       .withSchema(project.physical_name)
-      .from(constants.database.tables.tenant.media);
+      .from(constants.database.tables.tenant.media)
+      .orderBy("id");
 
     const promises = mediaCollection.map(async (media) => {
       const presignedUrl = await this.getPresignedUrl(
         new GetObjectCommand({
-          Bucket: this.configService.get<string>('spaces.bucket'),
+          Bucket: this.configService.get<string>("spaces.bucket"),
           Key: `projects/${project.physical_name}/media/${media.resource_name}`,
         }),
       );
@@ -99,21 +100,21 @@ export class MediaService {
 
   async findOne(connection: Knex, project: Project, mediaId: number) {
     if (!mediaId)
-      throw new BadRequestException(['media id must be present in the param']);
+      throw new BadRequestException(["media id must be present in the param"]);
 
     const [media] = await connection
       .withSchema(project.physical_name)
       .from(constants.database.tables.tenant.media)
-      .select('*')
+      .select("*")
       .where({
         id: mediaId,
       });
 
-    if (!media) throw new NotFoundException(['media not found']);
+    if (!media) throw new NotFoundException(["media not found"]);
 
     const presignedUrl = await this.getPresignedUrl(
       new GetObjectCommand({
-        Bucket: this.configService.get<string>('spaces.bucket'),
+        Bucket: this.configService.get<string>("spaces.bucket"),
         Key: `projects/${project.physical_name}/media/${media.resource_name}`,
       }),
     );
@@ -131,7 +132,7 @@ export class MediaService {
     try {
       const [mediaTypeMatched] = await connection
         .from(constants.database.tables.main.media_types)
-        .select('*')
+        .select("*")
         .where({ mimetype: lookup(createMediaDto.filename) });
 
       const [media] = await connection
@@ -144,13 +145,13 @@ export class MediaService {
           media_type_id: mediaTypeMatched ? mediaTypeMatched.id : undefined,
           size: createMediaDto.size,
         })
-        .returning('*');
+        .returning("*");
 
       const url = await this.getPresignedUrl(
         new PutObjectCommand({
-          Bucket: this.configService.get<string>('spaces.bucket'),
+          Bucket: this.configService.get<string>("spaces.bucket"),
           Key: `projects/${project.physical_name}/media/${resourceName}`,
-          ACL: 'public-read',
+          ACL: "public-read",
         }),
       );
       await this.metricsService.addUsedStorageSpace(
@@ -163,7 +164,7 @@ export class MediaService {
       };
     } catch (error) {
       console.log(error);
-      throw new InternalServerErrorException('Database error');
+      throw new InternalServerErrorException("Database error");
     }
   }
 
@@ -178,7 +179,7 @@ export class MediaService {
     try {
       const [mediaTypeMatched] = await connection
         .from(constants.database.tables.main.media_types)
-        .select('*')
+        .select("*")
         .where({ mimetype: file.mimetype });
 
       const [media] = await connection
@@ -191,7 +192,7 @@ export class MediaService {
           media_type_id: mediaTypeMatched ? mediaTypeMatched.id : undefined,
           size: file.size,
         })
-        .returning('*');
+        .returning("*");
 
       await this.CDNuploadFile(
         file,
@@ -205,7 +206,7 @@ export class MediaService {
       // Generate the url for accessing to the resource and return it
       const presignedUrl = await this.getPresignedUrl(
         new GetObjectCommand({
-          Bucket: this.configService.get<string>('spaces.bucket'),
+          Bucket: this.configService.get<string>("spaces.bucket"),
           Key: `projects/${project.physical_name}/media/${media.resource_name}`,
         }),
       );
@@ -216,7 +217,7 @@ export class MediaService {
       };
     } catch (error) {
       console.log(error);
-      throw new InternalServerErrorException('Database error');
+      throw new InternalServerErrorException("Database error");
     }
   }
 
@@ -229,15 +230,15 @@ export class MediaService {
     const [media] = await connection
       .withSchema(project.physical_name)
       .from(constants.database.tables.tenant.media)
-      .select('*')
+      .select("*")
       .where({
         id: mediaId,
       });
 
-    if (!media) throw new NotFoundException(['media to be updated not found']);
+    if (!media) throw new NotFoundException(["media to be updated not found"]);
 
     if (!updateMediaDto.name && !updateMediaDto.description)
-      throw new BadRequestException(['one field must be provided at least']);
+      throw new BadRequestException(["one field must be provided at least"]);
 
     let mediaUpdated;
     try {
@@ -252,7 +253,7 @@ export class MediaService {
           size: updateMediaDto.size ? updateMediaDto.size : undefined,
         })
         .where({ id: mediaId })
-        .returning('*');
+        .returning("*");
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException();
@@ -275,7 +276,7 @@ export class MediaService {
       });
 
     if (!media) {
-      throw new NotFoundException(['media to be deleted not found']);
+      throw new NotFoundException(["media to be deleted not found"]);
     }
 
     try {
@@ -309,21 +310,21 @@ export class MediaService {
   async CDNuploadFile(file: File, path: string) {
     try {
       const params: PutObjectCommandInput = {
-        Bucket: this.configService.get<string>('spaces.bucket'),
+        Bucket: this.configService.get<string>("spaces.bucket"),
         Body: file.buffer,
-        ACL: 'public-read',
+        ACL: "public-read",
         Key: path,
       };
 
       return this.s3.send(new PutObjectCommand(params));
     } catch (error) {
       this.logger.error({
-        message: 'projects.service, updateLogo',
+        message: "projects.service, updateLogo",
         error: error.message,
         stack: error.stack,
         data: { file, path },
       });
-      throw new InternalServerErrorException('Error during file uploading');
+      throw new InternalServerErrorException("Error during file uploading");
     }
   }
 
@@ -335,7 +336,7 @@ export class MediaService {
    */
   async CDNremoveFile(path: string) {
     const params: DeleteObjectCommandInput = {
-      Bucket: this.configService.get<string>('spaces.bucket'),
+      Bucket: this.configService.get<string>("spaces.bucket"),
       Key: path,
     };
 
@@ -343,20 +344,20 @@ export class MediaService {
       await this.s3.send(new DeleteObjectCommand(params));
     } catch (error) {
       this.logger.error({
-        message: 'media.service, CDNremoveFile',
+        message: "media.service, CDNremoveFile",
         error: error.message,
         stack: error.stack,
         data: { path },
       });
-      throw new InternalServerErrorException('Error during file removing');
+      throw new InternalServerErrorException("Error during file removing");
     }
   }
 
   private async CDNlistFiles(directoryPath?: string) {
     const params = {
-      Bucket: this.configService.get<string>('spaces.bucket'),
-      Delimiter: directoryPath ? '/' : undefined,
-      Prefix: directoryPath ? directoryPath + '/' : undefined,
+      Bucket: this.configService.get<string>("spaces.bucket"),
+      Delimiter: directoryPath ? "/" : undefined,
+      Prefix: directoryPath ? directoryPath + "/" : undefined,
     };
 
     try {
@@ -380,7 +381,7 @@ export class MediaService {
     });
 
     const params: DeleteObjectsCommandInput = {
-      Bucket: this.configService.get<string>('spaces.bucket'),
+      Bucket: this.configService.get<string>("spaces.bucket"),
       Delete: { Objects: objects },
     };
 
@@ -399,7 +400,7 @@ export class MediaService {
    * @returns The generated key
    */
   _generateFileKey = (filename: string) => {
-    return `${v4()}_${filename.replace(/[^a-zA-Z0-9_.]/g, '')}`;
+    return `${v4()}_${filename.replace(/[^a-zA-Z0-9_.]/g, "")}`;
   };
 
   /**

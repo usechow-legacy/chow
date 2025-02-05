@@ -1,5 +1,4 @@
 import * as v from "valibot";
-import { FieldType } from "../enums";
 
 const LogicalNameSchema = v.pipe(
   v.string("Name must be a valid string."),

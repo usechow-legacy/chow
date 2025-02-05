@@ -193,12 +193,12 @@ export function FieldDialogContent({
 
             <DialogFooter className="ui-border-t ui-border-border ui-py-4 ui-px-6 ui-inline-flex ui-items-center ui-gap-2">
               <DialogClose asChild>
-                <Button variant="ghost" type="reset">
+                <Button size="sm" variant="ghost" type="reset">
                   Cancel
                 </Button>
               </DialogClose>
 
-              <Button type="submit" disabled={isPending}>
+              <Button size="sm" type="submit" disabled={isPending}>
                 {isPending ? (
                   <div className="ui-relative">
                     <div className="ui-absolute ui-top-1/2 ui-left-1/2 ui-transform -ui-translate-x-1/2 -ui-translate-y-1/2">

@@ -15,7 +15,7 @@ const meta: Meta = {
   component: NavigationSidebar,
   decorators: [
     (Story) => (
-      <SidebarProvider>
+      <SidebarProvider defaultOpen={false}>
         <Story />
       </SidebarProvider>
     ),
@@ -49,6 +49,7 @@ const items = [
 
 export const Default: Story = {
   args: {
+    hasEntitiesSidebar: false,
     children: (
       <div className="ui-flex ui-flex-col ui-items-center">
         <NavigationSidebarHeader>

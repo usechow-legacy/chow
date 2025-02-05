@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import {
   Sidebar,
   SidebarContent,
@@ -12,13 +13,20 @@ import {
 
 export type NavigationSidebarProps = {
   children: React.ReactNode;
+  hasEntitiesSidebar?: boolean;
 };
 
-export function NavigationSidebar({ children }: NavigationSidebarProps) {
+export function NavigationSidebar({
+  children,
+  hasEntitiesSidebar = false,
+}: NavigationSidebarProps) {
   return (
     <Sidebar
-      collapsible="none"
-      className="!ui-w-[calc(var(--sidebar-width-icon)_+_1px)] ui-border-r"
+      collapsible={hasEntitiesSidebar ? "none" : "icon"}
+      className={cn(
+        hasEntitiesSidebar &&
+          "!ui-w-[calc(var(--sidebar-width-icon)_+_1px)] ui-border-r",
+      )}
     >
       {children}
     </Sidebar>
