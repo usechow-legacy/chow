@@ -21,9 +21,15 @@ const DescriptionSchema = v.union([
   ),
 ]);
 
-export const createMediaSchema = v.object({
+export const uploadMediaSchema = v.object({
   file: FileSchema,
   name: NameSchema,
   description: DescriptionSchema,
 });
-export type CreateMediaInput = v.InferInput<typeof createMediaSchema>;
+export type UploadMediaInput = v.InferInput<typeof uploadMediaSchema>;
+
+export const updateMediaSchema = v.object({
+  name: NameSchema,
+  description: DescriptionSchema,
+});
+export type UpdateMediaInput = v.InferInput<typeof updateMediaSchema>;

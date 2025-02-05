@@ -8,7 +8,7 @@ import { getSession } from "@/lib/session";
 import { MutationResponse } from "@/lib/types/mutation-response.type";
 import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
-import { updateMediaSchema } from "@/schemas/media.schemas";
+import { updateMediaSchema } from "@chow/shared";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 
@@ -50,7 +50,7 @@ export const getMedia: (projectPhysicalName: string) => Promise<ServiceResponse<
   }
 };
 
-export const addMedia: (project: string, data: FormData) => Promise<MutationResponse<"root" | "file">> = async (
+export const uploadMedia: (project: string, data: FormData) => Promise<MutationResponse<"root" | "file">> = async (
   project: string,
   data: FormData,
 ) => {

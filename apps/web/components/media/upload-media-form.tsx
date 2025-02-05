@@ -1,7 +1,7 @@
 "use client";
 
-import { addMedia } from "@/actions/media.actions";
-import { CreateMediaInput, createMediaSchema } from "@chow/shared";
+import { uploadMedia } from "@/actions/media.actions";
+import { UploadMediaInput, uploadMediaSchema } from "@chow/shared";
 import {
   Button,
   ErrorSonner,
@@ -17,14 +17,14 @@ import { valibotResolver } from "@hookform/resolvers/valibot";
 import { Upload } from "lucide-react";
 import { useParams } from "next/navigation";
 import React, { useState } from "react";
-import { SubmitHandler, useForm, UseFormReturn } from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 
 export default function UploadMediaForm() {
   const params = useParams<{ project: string }>();
   const [open, setOpen] = useState(false);
 
-  const form = useForm<CreateMediaInput>({
-    resolver: valibotResolver(createMediaSchema),
+  const form = useForm<UploadMediaInput>({
+    resolver: valibotResolver(uploadMediaSchema),
     defaultValues: {
       file: undefined,
       name: "",
@@ -32,15 +32,13 @@ export default function UploadMediaForm() {
     },
   });
 
-  const handleSubmit: SubmitHandler<CreateMediaInput> = async (values) => {
+  const handleSubmit: SubmitHandler<UploadMediaInput> = async (values) => {
     const body = new FormData();
     body.append("file", values.file);
     body.append("name", values.name);
     body.append("description", values.description || "");
 
-    const response = await addMedia(params.project, body);
-    console.log(response);
-
+    const response = await uploadMedia(params.project, body);
     if (!response.success) {
       toast.custom((t) => <ErrorSonner t={t} message="An error occured, try again later." />, {});
       return;
