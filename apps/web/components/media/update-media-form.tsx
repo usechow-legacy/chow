@@ -2,7 +2,16 @@
 
 import { updateMediaAction } from "@/actions/media.actions";
 import { Media, updateMediaSchema } from "@chow/shared";
-import { Form, MediaDialog, MediaDialogContent, MediaDialogForm, MediaDialogTrigger } from "@chow/ui";
+import {
+  ErrorSonner,
+  Form,
+  MediaDialog,
+  MediaDialogContent,
+  MediaDialogForm,
+  MediaDialogTrigger,
+  SuccessSonner,
+  toast,
+} from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { useParams } from "next/navigation";
@@ -28,7 +37,17 @@ export default function UpdateMediaForm({ media, children }: Props) {
           description: media.description || "",
         },
       },
-      actionProps: {},
+      actionProps: {
+        onSuccess: () => {
+          setOpen(false);
+          toast.custom((t) => <SuccessSonner t={t} message={"Media updated successfully!"} />);
+        },
+        onError: (data) => {
+          toast.custom((t) => (
+            <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />
+          ));
+        },
+      },
     },
   );
 
