@@ -4,6 +4,7 @@ import MediaEntity, { Media, MediaRaw } from "@/lib/entities/media.entity";
 import { Errors } from "@/lib/enums/errors.enum";
 import { logger } from "@/lib/logger";
 import { ActionError, authActionClient } from "@/lib/safe-action";
+import { updateMedia } from "@/lib/services/media.service";
 import { getSession } from "@/lib/session";
 import { MutationResponse } from "@/lib/types/mutation-response.type";
 import { ServiceResponse } from "@/lib/types/service-response.type";
@@ -110,40 +111,20 @@ export const uploadMedia: (project: string, data: FormData) => Promise<MutationR
   }
 };
 
-export const updateMedia = authActionClient
+export const updateMediaAction = authActionClient
   .metadata({ actionName: "updateMedia", message: "Update media" })
   .schema(updateMediaSchema)
-  .bindArgsSchemas<[project: v.StringSchema<string>, media: v.NumberSchema<string>]>([
+  .bindArgsSchemas<[project: v.StringSchema<string>, id: v.NumberSchema<string>]>([
     v.string("Must provide a project physical name."),
     v.number("Must provide a media ID."),
   ])
-  .action(async ({ parsedInput, bindArgsParsedInputs: [project, media] }) => {
-    const session = await getSession();
-
-    const response = await fetch(getApiUrl(`/media/${media}`), {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${session.accessToken}`,
-        project,
-      },
-      body: JSON.stringify({
-        name: parsedInput.name,
-        description: parsedInput.description,
-      }),
-    });
-    const body = await response.json();
-
-    if (!response.ok) {
-      throw new ActionError("Failed to update media", {
-        success: false,
-        request: { body: parsedInput },
-        response: { status: response.status, body },
-      });
-    }
-
+  .action(async ({ parsedInput, bindArgsParsedInputs: [project, id], ctx: { token } }) => {
+    console.log({ parsedInput, project, id });
+    const media = await updateMedia({ token, project, id, input: parsedInput });
     revalidateTag("media");
-    return { success: true, response: { status: response.status, body } };
+
+    console.log({ media });
+    return media;
   });
 
 export const deleteMedia = authActionClient

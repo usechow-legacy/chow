@@ -1,6 +1,6 @@
 "use client";
 
-import { updateMedia } from "@/actions/media.actions";
+import { updateMediaAction } from "@/actions/media.actions";
 import { Media, updateMediaSchema } from "@chow/shared";
 import { Form, MediaDialog, MediaDialogContent, MediaDialogForm, MediaDialogTrigger } from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
@@ -18,7 +18,7 @@ export default function UpdateMediaForm({ media, children }: Props) {
   const [open, setOpen] = useState(false);
 
   const { form, handleSubmitWithAction } = useHookFormAction(
-    updateMedia.bind(null, params.project, media.id),
+    updateMediaAction.bind(null, params.project, media.id),
     valibotResolver(updateMediaSchema),
     {
       formProps: {
