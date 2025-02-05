@@ -6,7 +6,7 @@ import {
   MediaDialogTrigger,
 } from "./media-dialog";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { CreateMediaInput, createMediaSchema } from "@chow/shared";
+import { UploadMediaInput, uploadMediaSchema } from "@chow/shared";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { Form } from "@/components/ui";
 import { Button } from "@/components/ui/button";
@@ -20,15 +20,15 @@ const meta: Meta = {
   },
   decorators: [
     (Story) => {
-      const form = useForm<CreateMediaInput>({
-        resolver: valibotResolver(createMediaSchema),
+      const form = useForm<UploadMediaInput>({
+        resolver: valibotResolver(uploadMediaSchema),
         defaultValues: {
           name: "",
           description: "",
         },
       });
 
-      const handleSubmit: SubmitHandler<CreateMediaInput> = (values) =>
+      const handleSubmit: SubmitHandler<UploadMediaInput> = (values) =>
         console.log(values);
 
       return (
@@ -36,7 +36,7 @@ const meta: Meta = {
           args={{
             children: (
               <>
-                <MediaDialogTrigger>
+                <MediaDialogTrigger asChild>
                   <Button size="sm">
                     <Upload
                       className="-ms-1 opacity-60"

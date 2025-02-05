@@ -1,3 +1,4 @@
+import { type Media } from "@chow/shared";
 import {
   FormControl,
   FormDescription,
@@ -19,24 +20,61 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
-import Dropzone from "react-dropzone";
-import { Controller, useFormContext } from "react-hook-form";
-import { Copy, LoaderCircle } from "lucide-react";
+import { useFormContext } from "react-hook-form";
+import { LoaderCircle } from "lucide-react";
+import { createContext, useContext } from "react";
+import MediaUpload from "./media-upload";
+
+type MediaDialogContextState = {
+  isUpdate: boolean;
+  media: Media | null;
+};
+const mediaDialogContextInitialState: MediaDialogContextState = {
+  isUpdate: false,
+  media: null,
+};
+
+const MediaDialogContext = createContext<MediaDialogContextState>(
+  mediaDialogContextInitialState,
+);
+
+function useMediaDialogContext() {
+  const context = useContext(MediaDialogContext);
+
+  if (context.isUpdate && context.media === null) {
+    throw new Error(
+      "Invalid media dialog context, make sure to inizialize context correctly",
+    );
+  }
+
+  return { isUpdate: context.isUpdate, media: context.media };
+}
+
+type MediaDialogProps = {
+  media?: Media | null;
+};
 
 export function MediaDialog({
   children,
+  media = null,
   ...props
-}: React.ComponentProps<typeof Dialog>) {
-  return <Dialog {...props}>{children}</Dialog>;
+}: MediaDialogProps & React.ComponentProps<typeof Dialog>) {
+  return (
+    <MediaDialogContext.Provider value={{ isUpdate: media !== null, media }}>
+      <Dialog {...props}>{children}</Dialog>
+    </MediaDialogContext.Provider>
+  );
 }
 
 type MediaDialogTriggerProps = {
   children: React.ReactNode;
 };
 
-export function MediaDialogTrigger({ children }: MediaDialogTriggerProps) {
-  return <DialogTrigger asChild>{children}</DialogTrigger>;
+export function MediaDialogTrigger({
+  children,
+  asChild,
+}: MediaDialogTriggerProps & React.ComponentProps<typeof DialogTrigger>) {
+  return <DialogTrigger asChild={asChild}>{children}</DialogTrigger>;
 }
 
 type MediaDialogContentProps = {
@@ -62,65 +100,12 @@ type MediaDialogFormProps = {};
 
 export function MediaDialogForm({ }: MediaDialogFormProps) {
   const form = useFormContext();
+  const { isUpdate, media } = useMediaDialogContext();
 
   return (
     <div className="ui-flex ui-flex-col ui-gap-4">
       <div className="ui-flex ui-flex-col ui-gap-4 ui-px-6 ui-pb-2">
-        <div className="ui-flex ui-flex-col ui-space-y-1">
-          <Controller
-            control={form.control}
-            name="file"
-            render={({ field }) => (
-              <Dropzone
-                onDrop={(acceptedFiles) => field.onChange(acceptedFiles[0])}
-                multiple={false}
-              >
-                {({ getRootProps, getInputProps }) => (
-                  <section className="ui-w-full ui-aspect-video">
-                    <div
-                      {...getRootProps()}
-                      className={cn(
-                        "ui-relative ui-flex ui-items-center ui-justify-center ui-w-full ui-h-full ui-border ui-border-input ui-rounded-md ui-cursor-pointer ui-bg-transparent ui-text-base ui-shadow-sm ui-transition-colors file:ui-border-0 file:ui-bg-transparent file:ui-text-sm file:ui-font-medium file:ui-text-foreground placeholder:ui-text-muted-foreground focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-cursor-not-allowed disabled:ui-opacity-50 md:ui-text-sm",
-                        field.value && "ui-bg-secondary",
-                      )}
-                    >
-                      <input {...getInputProps()} />
-
-                      {field.value ? (
-                        <img
-                          src={URL.createObjectURL(field.value)}
-                          alt="Project Logo"
-                          className="ui-object-contain ui-w-full ui-h-full ui-p-4"
-                        />
-                      ) : (
-                        <div className="ui-flex ui-flex-col ui-items-center ui-justify-center ui-space-y-3 ui-text-center">
-                          <div className="ui-p-3 ui-border ui-border-tertiary ui-rounded-md ui-w-min">
-                            <Copy className="ui-text-dark-gray ui-size-6" />
-                          </div>
-
-                          <div className="ui-flex ui-flex-col ui-space-y-1">
-                            <h2 className="ui-text-xs ui-font-medium">
-                              Choose a file or drag & drop it here
-                            </h2>
-                            <p className="ui-text-xs ui-text-dark-gray">
-                              50 MB max file size
-                            </p>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </section>
-                )}
-              </Dropzone>
-            )}
-          />
-
-          {!!form.formState.errors.file?.message && (
-            <FormMessage>
-              {form.formState.errors.file.message as string}
-            </FormMessage>
-          )}
-        </div>
+        <MediaUpload isUpdate={isUpdate} media={media} />
 
         <FormField
           control={form.control}
@@ -183,10 +168,12 @@ export function MediaDialogForm({ }: MediaDialogFormProps) {
                   aria-hidden="true"
                 />
               </div>
-              <span className="ui-opacity-0">Upload</span>
+              <span className="ui-opacity-0">
+                {isUpdate ? "Update" : "Upload"}
+              </span>
             </div>
           ) : (
-            "Upload"
+            <>{isUpdate ? "Update" : "Upload"}</>
           )}
         </Button>
       </DialogFooter>

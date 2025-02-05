@@ -18,7 +18,7 @@ export function MediaCard({ media }: Props) {
       </div>
 
       <div className="ui-flex ui-flex-col ui-space-y-0.5 ui-px-2">
-        <h2 className="text-sm">{media.name}</h2>
+        <h2 className="ui-text-sm ui-text-left">{media.name}</h2>
 
         <div className="ui-flex ui-flex-row ui-space-x-2 ui-text-xs ui-items-center ui-justify-between ui-text-muted-foreground">
           <p>{byteSize(Number(media.size)).toString()}</p>

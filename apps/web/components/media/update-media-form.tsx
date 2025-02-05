@@ -1,0 +1,54 @@
+"use client";
+
+import { updateMedia } from "@/actions/media.actions";
+import { Media, updateMediaSchema } from "@chow/shared";
+import { Form, MediaDialog, MediaDialogContent, MediaDialogForm, MediaDialogTrigger } from "@chow/ui";
+import { valibotResolver } from "@hookform/resolvers/valibot";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
+import { useParams } from "next/navigation";
+import { useState } from "react";
+
+type Props = {
+  media: Media;
+  children: React.ReactNode;
+};
+
+export default function UpdateMediaForm({ media, children }: Props) {
+  const params = useParams<{ project: string }>();
+  const [open, setOpen] = useState(false);
+
+  const { form, handleSubmitWithAction } = useHookFormAction(
+    updateMedia.bind(null, params.project, media.id),
+    valibotResolver(updateMediaSchema),
+    {
+      formProps: {
+        mode: "onSubmit",
+        defaultValues: {
+          name: media.name || "",
+          description: media.description || "",
+        },
+      },
+      actionProps: {},
+    },
+  );
+
+  return (
+    <MediaDialog
+      media={media}
+      open={open}
+      onOpenChange={(value) => {
+        form.reset();
+        setOpen(value);
+      }}
+    >
+      <MediaDialogTrigger>{children}</MediaDialogTrigger>
+      <MediaDialogContent>
+        <Form {...(form as any)}>
+          <form onSubmit={handleSubmitWithAction}>
+            <MediaDialogForm />
+          </form>
+        </Form>
+      </MediaDialogContent>
+    </MediaDialog>
+  );
+}

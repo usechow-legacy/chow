@@ -1,0 +1,88 @@
+import { FormMessage } from "@/components/ui";
+import { cn } from "@/lib/utils";
+import { Media } from "@chow/shared";
+import { Copy } from "lucide-react";
+import Dropzone from "react-dropzone";
+import { Controller, useFormContext } from "react-hook-form";
+
+export default function MediaUpload({
+  isUpdate,
+  media,
+}: {
+  isUpdate: boolean;
+  media: Media | null;
+}) {
+  const form = useFormContext();
+
+  if (isUpdate && media) {
+    return (
+      <section className="ui-w-full ui-aspect-video">
+        <div className="ui-relative ui-flex ui-items-center ui-justify-center ui-w-full ui-h-full ui-border ui-border-input ui-rounded-md ui-shadow-sm ui-bg-muted">
+          <img
+            src={media.url}
+            alt="Project Logo"
+            className="ui-object-contain ui-w-full ui-h-full ui-p-4"
+          />
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <div className="ui-flex ui-flex-col ui-space-y-1">
+      <Controller
+        control={form.control}
+        name="file"
+        render={({ field }) => (
+          <Dropzone
+            onDrop={(acceptedFiles) => field.onChange(acceptedFiles[0])}
+            multiple={false}
+          >
+            {({ getRootProps, getInputProps }) => (
+              <section className="ui-w-full ui-aspect-video">
+                <div
+                  {...getRootProps()}
+                  className={cn(
+                    "ui-relative ui-flex ui-items-center ui-justify-center ui-w-full ui-h-full ui-border ui-border-input ui-rounded-md ui-cursor-pointer ui-bg-transparent ui-text-base ui-shadow-sm ui-transition-colors file:ui-border-0 file:ui-bg-transparent file:ui-text-sm file:ui-font-medium file:ui-text-foreground placeholder:ui-text-muted-foreground focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-cursor-not-allowed disabled:ui-opacity-50 md:ui-text-sm",
+                    field.value && "ui-bg-muted",
+                  )}
+                >
+                  <input {...getInputProps()} />
+
+                  {field.value ? (
+                    <img
+                      src={URL.createObjectURL(field.value)}
+                      alt="Project Logo"
+                      className="ui-object-contain ui-w-full ui-h-full ui-p-4"
+                    />
+                  ) : (
+                    <div className="ui-flex ui-flex-col ui-items-center ui-justify-center ui-space-y-3 ui-text-center">
+                      <div className="ui-p-3 ui-border ui-border-tertiary ui-rounded-md ui-w-min">
+                        <Copy className="ui-text-dark-gray ui-size-6" />
+                      </div>
+
+                      <div className="ui-flex ui-flex-col ui-space-y-1">
+                        <h2 className="ui-text-xs ui-font-medium">
+                          Choose a file or drag & drop it here
+                        </h2>
+                        <p className="ui-text-xs ui-text-dark-gray">
+                          50 MB max file size
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </section>
+            )}
+          </Dropzone>
+        )}
+      />
+
+      {!!form.formState.errors.file?.message && (
+        <FormMessage>
+          {form.formState.errors.file.message as string}
+        </FormMessage>
+      )}
+    </div>
+  );
+}
