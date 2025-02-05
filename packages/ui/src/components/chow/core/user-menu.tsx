@@ -2,14 +2,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
-import { Bolt, BookOpen, Layers2, LogOut, Pin, UserPen } from "lucide-react";
 
 type UserMenuProps = {
   children: React.ReactNode;
@@ -24,9 +18,11 @@ type UserMenuTriggerProps = { image: string; label: string };
 export function UserMenuTrigger({ image, label }: UserMenuTriggerProps) {
   return (
     <DropdownMenuTrigger>
-      <Avatar className="ui-rounded-md">
+      <Avatar className="ui-rounded-md ui-h-8 ui-w-8">
         <AvatarImage src={image} alt="Profile image" />
-        <AvatarFallback>{label}</AvatarFallback>
+        <AvatarFallback className="ui-text-xs ui-font-medium ui-rounded-md">
+          {label}
+        </AvatarFallback>
       </Avatar>
     </DropdownMenuTrigger>
   );

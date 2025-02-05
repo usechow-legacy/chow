@@ -1,3 +1,5 @@
 export * from "./sonner";
 export * from "./scroll-area";
 export * from "./form";
+export * from "./avatar";
+export * from "./dropdown-menu";

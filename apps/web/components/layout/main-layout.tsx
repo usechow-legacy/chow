@@ -1,6 +1,6 @@
-import { SidebarInset, SidebarProvider } from "@chow/ui";
 import { EntityTypes, Section } from "@chow/shared";
 import AppSidebar from "@/components/layout/app-sidebar";
+import { getCurrentAdmin } from "@/lib/services/admin.service";
 
 type Props = {
   children: React.ReactNode;
@@ -8,9 +8,12 @@ type Props = {
   entityType?: EntityTypes;
 };
 
-export default function MainLayout({ children, sections = undefined, entityType = undefined }: Props) {
+export default async function MainLayout({ children, sections = undefined, entityType = undefined }: Props) {
+  // TODO: refactor from action to service with error handling
+  const admin = await getCurrentAdmin();
+
   return (
-    <AppSidebar sections={sections} entityType={entityType}>
+    <AppSidebar sections={sections} entityType={entityType} admin={admin}>
       {children}
     </AppSidebar>
   );
