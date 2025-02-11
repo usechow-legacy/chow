@@ -6,12 +6,12 @@ import { setSession } from "@/lib/session";
 import { getApiUrl } from "@/lib/utils";
 import {
   forgotPasswordSchema,
-  loginSchema,
   resetPasswordSchema,
   sendVerificationEmailSchema,
   signupSchema,
   verifyEmailSchema,
 } from "@/schemas/auth.schemas";
+import { loginSchema } from "@chow/shared";
 import { returnValidationErrors } from "next-safe-action";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
