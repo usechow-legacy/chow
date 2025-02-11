@@ -42,7 +42,7 @@ export const login = actionClient
       throw new ActionError("Failed to login", { status: response.status, body });
     }
 
-    setSession(body.access_token, body.refresh_token);
+    await setSession(body.access_token, body.refresh_token);
 
     return {
       success: true,

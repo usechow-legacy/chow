@@ -20,7 +20,7 @@ export default function LoginForm() {
   return (
     <div>
       <LoginCard>
-        <Form {...form}>
+        <Form {...(form as any)}>
           <form onSubmit={handleSubmitWithAction}>
             <LoginCardContent />
           </form>
