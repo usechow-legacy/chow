@@ -1,7 +1,7 @@
 "use client";
 
 import { signup } from "@/actions/auth.actions";
-import { default as errors, default as messages } from "@/lib/constants/messages";
+import messages from "@/lib/constants/messages";
 import { signupSchema } from "@chow/shared";
 import {
   AuthCard,
@@ -50,7 +50,7 @@ export default function SignupForm({ email = undefined, code = undefined }: Prop
       onError: (data) => {
         if (!data.error.validationErrors) {
           toast.custom(
-            (t) => <ErrorSonner t={t} message={data.error.serverError?.message || errors.core.errors.generic} />,
+            (t) => <ErrorSonner t={t} message={data.error.serverError?.message || messages.core.errors.generic} />,
             {},
           );
         }

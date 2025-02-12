@@ -47,3 +47,15 @@ export const signupSchema = v.object({
   password: PasswordSchema,
 });
 export type SignupInput = v.InferInput<typeof signupSchema>;
+
+export const sendVerificationEmailSchema = v.object({
+  email: EmailSchema,
+});
+export type SendVerificationEmailInput = v.InferInput<
+  typeof sendVerificationEmailSchema
+>;
+
+export const forgotPasswordSchema = v.object({
+  email: EmailSchema,
+});
+export type ForgotPasswordInput = v.InferInput<typeof forgotPasswordSchema>;

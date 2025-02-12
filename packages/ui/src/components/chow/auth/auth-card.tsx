@@ -65,7 +65,7 @@ export function AuthCardFooter({
 }
 
 type AuthCardFooterLinkProps = {
-  label: string;
+  label?: string;
 } & React.ComponentProps<"div">;
 
 export function AuthCardFooterLink({

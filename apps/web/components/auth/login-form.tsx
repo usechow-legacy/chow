@@ -1,7 +1,7 @@
 "use client";
 
 import { login } from "@/actions/auth.actions";
-import errors from "@/lib/constants/messages";
+import messages from "@/lib/constants/messages";
 import { loginSchema } from "@chow/shared";
 import {
   AuthCard,
@@ -42,7 +42,7 @@ export default function LoginForm() {
       },
       onError: (data) => {
         toast.custom(
-          (t) => <ErrorSonner t={t} message={data.error.serverError?.message || errors.core.errors.generic} />,
+          (t) => <ErrorSonner t={t} message={data.error.serverError?.message || messages.core.errors.generic} />,
           {},
         );
       },

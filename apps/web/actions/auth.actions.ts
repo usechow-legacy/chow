@@ -4,14 +4,8 @@ import { logger } from "@/lib/logger";
 import { actionClient, ActionError } from "@/lib/safe-action";
 import { setSession } from "@/lib/session";
 import { getApiUrl } from "@/lib/utils";
-import {
-  forgotPasswordSchema,
-  resetPasswordSchema,
-  sendVerificationEmailSchema,
-  signupSchema,
-  verifyEmailSchema,
-} from "@/schemas/auth.schemas";
-import { loginSchema } from "@chow/shared";
+import { resetPasswordSchema, verifyEmailSchema } from "@/schemas/auth.schemas";
+import { forgotPasswordSchema, loginSchema, sendVerificationEmailSchema, signupSchema } from "@chow/shared";
 import { returnValidationErrors } from "next-safe-action";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -125,7 +119,7 @@ export const sendVerificationEmail = actionClient
   .metadata({ actionName: "sendVerificationEmail", message: "Sending verification email" })
   .schema(sendVerificationEmailSchema)
   .action(async ({ parsedInput: { email } }) => {
-    const response = await fetch(getApiUrl("/auth/send-verify-email"), {
+    const { error } = await $fetch("/auth/send-verify-email", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -133,9 +127,8 @@ export const sendVerificationEmail = actionClient
       body: JSON.stringify({ email }),
     });
 
-    if (!response.ok) {
-      const body = await response.json();
-      throw new ActionError("Failed to send verification email", { status: response.status, body });
+    if (error) {
+      throw new ActionError(messages.core.errors.generic, error);
     }
   });
 
@@ -143,7 +136,7 @@ export const forgotPassword = actionClient
   .metadata({ actionName: "forgotPassword", message: "Forgot Password" })
   .schema(forgotPasswordSchema)
   .action(async ({ parsedInput: { email } }) => {
-    const response = await fetch(getApiUrl("/auth/forgot-password"), {
+    const { error } = await $fetch("/auth/forgot-password", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -151,9 +144,8 @@ export const forgotPassword = actionClient
       body: JSON.stringify({ email }),
     });
 
-    if (response.status !== 204) {
-      const body = await response.json();
-      throw new ActionError("Failed to send password reset email.", { status: response.status, body });
+    if (error) {
+      throw new ActionError(messages.core.errors.generic, error);
     }
   });
 
