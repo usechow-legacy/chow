@@ -16,12 +16,14 @@ import { returnValidationErrors } from "next-safe-action";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import * as v from "valibot";
+import { $fetch } from "@/lib/fetch";
+import errors from "../lib/constants/errors";
 
 export const login = actionClient
   .metadata({ actionName: "login", message: "Log in" })
   .schema(loginSchema)
   .action(async ({ parsedInput }) => {
-    const response = await fetch(getApiUrl("/auth/login"), {
+    const { data, error } = await $fetch<{ access_token: string; refresh_token: string }>("/auth/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -29,25 +31,25 @@ export const login = actionClient
       body: JSON.stringify({ email: parsedInput.email, password: parsedInput.password }),
     });
 
-    const body = await response.json();
+    if (error) {
+      switch (error.message) {
+        case "ACCOUNT_NOT_VERIFIED": {
+          sendVerificationEmail({ email: parsedInput.email });
+          throw new ActionError(errors.auth.notVerified);
+        }
 
-    if (response.status === 401) {
-      return {
-        success: false,
-        message: body.message,
-      };
+        case "WRONG_CREDENTIALS": {
+          throw new ActionError(errors.auth.wrongCredentials);
+        }
+
+        default: {
+          throw new ActionError(errors.generic);
+        }
+      }
     }
 
-    if (!response.ok) {
-      throw new ActionError("Failed to login", { status: response.status, body });
-    }
-
-    await setSession(body.access_token, body.refresh_token);
-
-    return {
-      success: true,
-      message: "Logged in successfully",
-    };
+    await setSession(data.access_token, data.refresh_token);
+    return true;
   });
 
 export const signup = actionClient

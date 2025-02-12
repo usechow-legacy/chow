@@ -4,9 +4,12 @@ import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hoo
 import { login } from "@/actions/auth.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { loginSchema } from "@chow/shared";
-import { Form, LoginCard, LoginCardContent } from "@chow/ui";
+import { ErrorSonner, Form, LoginCard, LoginCardContent, toast } from "@chow/ui";
+import { useRouter } from "next/navigation";
+import errors from "@/lib/constants/errors";
 
 export default function LoginForm() {
+  const router = useRouter();
   const { form, handleSubmitWithAction } = useHookFormAction(login, valibotResolver(loginSchema), {
     formProps: {
       defaultValues: {
@@ -14,7 +17,14 @@ export default function LoginForm() {
         password: "",
       },
     },
-    actionProps: {},
+    actionProps: {
+      onSuccess: () => {
+        router.push("/");
+      },
+      onError: (data) => {
+        toast.custom((t) => <ErrorSonner t={t} message={data.error.serverError?.message || errors.generic} />, {});
+      },
+    },
   });
 
   return (
