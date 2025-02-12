@@ -1,12 +1,13 @@
 "use client";
 
-import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { login } from "@/actions/auth.actions";
-import { valibotResolver } from "@hookform/resolvers/valibot";
+import errors from "@/lib/constants/errors";
 import { loginSchema } from "@chow/shared";
 import { ErrorSonner, Form, LoginCard, LoginCardContent, LoginCardFooter, toast } from "@chow/ui";
+import { valibotResolver } from "@hookform/resolvers/valibot";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import errors from "@/lib/constants/errors";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -41,9 +42,9 @@ export default function LoginForm() {
             <LoginCardFooter isPending={isPending}>
               <div className="mt-4 text-center text-sm text-muted-foreground">
                 Don&apos;t have an account?&nbsp;
-                <a href="/auth/signup" className="underline underline-offset-4">
-                  Sign up
-                </a>
+                <Link href="/auth/signup" className="underline underline-offset-4">
+                  Signup
+                </Link>
               </div>
             </LoginCardFooter>
           </form>

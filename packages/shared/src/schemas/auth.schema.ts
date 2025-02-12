@@ -18,8 +18,32 @@ const PasswordSchema = v.pipe(
   // )
 );
 
+const InviteCodeSchema = v.pipe(
+  v.string("Enter a valid invite code."),
+  v.length(6, "Invite code must be exactly 6 digits."),
+);
+
+const FirstNameSchema = v.pipe(
+  v.string("First name must be a valid string."),
+  v.minLength(2, "First name must be at least 2 characters long."),
+);
+
+const LastNameSchema = v.pipe(
+  v.string("Last name must be a valid string."),
+  v.minLength(2, "Last name must be at least 2 characters long."),
+);
+
 export const loginSchema = v.object({
   email: EmailSchema,
   password: PasswordSchema,
 });
 export type LoginInput = v.InferInput<typeof loginSchema>;
+
+export const signupSchema = v.object({
+  code: InviteCodeSchema,
+  email: EmailSchema,
+  firstname: FirstNameSchema,
+  lastname: LastNameSchema,
+  password: PasswordSchema,
+});
+export type SignupInput = v.InferInput<typeof signupSchema>;

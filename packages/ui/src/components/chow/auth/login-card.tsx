@@ -12,7 +12,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useFormContext } from "react-hook-form";
 
@@ -54,7 +53,11 @@ export function LoginCardContent({
             <FormLabel htmlFor={field.name}>Email</FormLabel>
 
             <FormControl>
-              <Input placeholder="example@example.com" {...field} />
+              <Input
+                type="email"
+                placeholder="example@example.com"
+                {...field}
+              />
             </FormControl>
             <FormMessage />
           </FormItem>
