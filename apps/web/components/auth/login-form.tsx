@@ -4,13 +4,17 @@ import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hoo
 import { login } from "@/actions/auth.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { loginSchema } from "@chow/shared";
-import { ErrorSonner, Form, LoginCard, LoginCardContent, toast } from "@chow/ui";
+import { ErrorSonner, Form, LoginCard, LoginCardContent, LoginCardFooter, toast } from "@chow/ui";
 import { useRouter } from "next/navigation";
 import errors from "@/lib/constants/errors";
 
 export default function LoginForm() {
   const router = useRouter();
-  const { form, handleSubmitWithAction } = useHookFormAction(login, valibotResolver(loginSchema), {
+  const {
+    form,
+    handleSubmitWithAction,
+    action: { isPending },
+  } = useHookFormAction(login, valibotResolver(loginSchema), {
     formProps: {
       defaultValues: {
         email: "",
@@ -32,7 +36,16 @@ export default function LoginForm() {
       <LoginCard>
         <Form {...(form as any)}>
           <form onSubmit={handleSubmitWithAction}>
-            <LoginCardContent />
+            <LoginCardContent forgotPasswordLink="/auth/forgot-password" />
+
+            <LoginCardFooter>
+              <div className="mt-4 text-center text-sm text-muted-foreground">
+                Don&apos;t have an account?&nbsp;
+                <a href="/auth/signup" className="underline underline-offset-4">
+                  Sign up
+                </a>
+              </div>
+            </LoginCardFooter>
           </form>
         </Form>
       </LoginCard>

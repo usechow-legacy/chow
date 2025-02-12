@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react";
-import { LoginCard, LoginCardContent } from "./login-card";
+import { LoginCard, LoginCardContent, LoginCardFooter } from "./login-card";
 import { LoginInput, loginSchema } from "@chow/shared";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { valibotResolver } from "@hookform/resolvers/valibot";
@@ -30,7 +30,18 @@ const meta: Meta = {
             children: (
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(handleSubmit)}>
-                  <LoginCardContent />
+                  <LoginCardContent forgotPasswordLink="#" />
+                  <LoginCardFooter>
+                    <div className="ui-mt-4 ui-text-center ui-text-sm ui-text-muted-foreground">
+                      Don&apos;t have an account?&nbsp;
+                      <a
+                        href="#"
+                        className="ui-underline ui-underline-offset-4"
+                      >
+                        Sign up
+                      </a>
+                    </div>
+                  </LoginCardFooter>
                 </form>
               </Form>
             ),
