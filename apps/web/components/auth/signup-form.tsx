@@ -1,14 +1,27 @@
 "use client";
 
 import { signup } from "@/actions/auth.actions";
-import messages from "@/lib/constants/messages";
-import errors from "@/lib/constants/messages";
+import { default as errors, default as messages } from "@/lib/constants/messages";
 import { signupSchema } from "@chow/shared";
-import { ErrorSonner, Form, SignupCard, SignupCardContent, SignupCardFooter, SuccessSonner, toast } from "@chow/ui";
+import {
+  AuthCard,
+  AuthCardContent,
+  AuthCardFooter,
+  AuthCardFooterLink,
+  ErrorSonner,
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  Input,
+  SuccessSonner,
+  toast,
+} from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 type Props = {
   email?: string;
@@ -16,7 +29,6 @@ type Props = {
 };
 
 export default function SignupForm({ email = undefined, code = undefined }: Props) {
-  const router = useRouter();
   const {
     form,
     handleSubmitWithAction,
@@ -48,22 +60,105 @@ export default function SignupForm({ email = undefined, code = undefined }: Prop
 
   return (
     <div>
-      <SignupCard>
-        <Form {...(form as any)}>
+      <AuthCard title="Create your account" description="Enter your details below to create your account">
+        <Form {...form}>
           <form onSubmit={handleSubmitWithAction}>
-            <SignupCardContent email={email} code={code} />
+            <AuthCardContent>
+              <FormField
+                control={form.control}
+                name="code"
+                render={({ field }) => (
+                  <FormItem className="">
+                    <FormLabel>Invite Code</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="000000"
+                        type="text"
+                        disabled={!!code}
+                        {...field}
+                        onChange={(event) => {
+                          const pattern = new RegExp("^[0-9]*$");
+                          if (event.target.value.length > 6 || !pattern.test(event.target.value)) {
+                            return;
+                          }
 
-            <SignupCardFooter isPending={isPending}>
-              <div className="mt-4 text-center text-sm text-muted-foreground">
-                Already have an account?&nbsp;
-                <Link href="/auth/login" className="underline underline-offset-4">
-                  Login
-                </Link>
+                          form.setValue("code", event.target.value);
+                        }}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <div className="ui-flex ui-flex-row ui-max-w-sm ui-space-x-2">
+                <FormField
+                  control={form.control}
+                  name="firstname"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>First Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="John" type="text" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="lastname"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Last Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Doe" type="text" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
-            </SignupCardFooter>
+
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem className="ui-w-full">
+                    <FormLabel htmlFor={field.name}>Email</FormLabel>
+
+                    <FormControl>
+                      <Input disabled={!!email} type="email" placeholder="example@example.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem className="ui-w-full">
+                    <FormLabel htmlFor={field.name}>Password</FormLabel>
+
+                    <FormControl>
+                      <Input placeholder="Enter password..." type="password" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </AuthCardContent>
+
+            <AuthCardFooter label="Signup" isPending={isPending}>
+              <AuthCardFooterLink label="Already have an account?">
+                <Link href="/auth/login">Login</Link>
+              </AuthCardFooterLink>
+            </AuthCardFooter>
           </form>
         </Form>
-      </SignupCard>
+      </AuthCard>
     </div>
   );
 }
