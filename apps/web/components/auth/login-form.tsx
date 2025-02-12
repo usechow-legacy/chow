@@ -38,7 +38,7 @@ export default function LoginForm() {
           <form onSubmit={handleSubmitWithAction}>
             <LoginCardContent forgotPasswordLink="/auth/forgot-password" />
 
-            <LoginCardFooter>
+            <LoginCardFooter isPending={isPending}>
               <div className="mt-4 text-center text-sm text-muted-foreground">
                 Don&apos;t have an account?&nbsp;
                 <a href="/auth/signup" className="underline underline-offset-4">

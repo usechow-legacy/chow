@@ -1,4 +1,5 @@
 import {
+  ButtonWithLoader,
   Card,
   CardContent,
   CardDescription,
@@ -93,14 +94,18 @@ export function LoginCardContent({
 
 type LoginCardFooterProps = {
   children: React.ReactNode;
+  isPending?: boolean;
 };
 
-export function LoginCardFooter({ children }: LoginCardFooterProps) {
+export function LoginCardFooter({
+  children,
+  isPending = false,
+}: LoginCardFooterProps) {
   return (
     <CardFooter className="ui-flex-col ui-mt-4 !ui-p-0">
-      <Button className="ui-w-full" type="submit">
+      <ButtonWithLoader className="ui-w-full" isPending={isPending}>
         Login
-      </Button>
+      </ButtonWithLoader>
 
       {children}
     </CardFooter>
