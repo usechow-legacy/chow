@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui";
+import { cn } from "@/lib/utils";
 import React from "react";
 
 type AuthCardProps = {
@@ -14,9 +15,14 @@ type AuthCardProps = {
   description: string;
 } & React.ComponentProps<typeof Card>;
 
-export function AuthCard({ title, description, children }: AuthCardProps) {
+export function AuthCard({
+  title,
+  description,
+  children,
+  className,
+}: AuthCardProps) {
   return (
-    <Card className="ui-w-full">
+    <Card className={cn("ui-w-full", className)}>
       <CardHeader>
         <CardTitle className="ui-text-2xl">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
@@ -30,7 +36,11 @@ export function AuthCard({ title, description, children }: AuthCardProps) {
 type AuthCardContentProps = {} & React.ComponentProps<typeof CardContent>;
 
 export function AuthCardContent({ children }: AuthCardContentProps) {
-  return <CardContent>{children}</CardContent>;
+  return (
+    <CardContent className="ui-flex ui-flex-col ui-gap-4">
+      {children}
+    </CardContent>
+  );
 }
 
 type AuthCardFooterProps = {
@@ -65,7 +75,7 @@ export function AuthCardFooterLink({
   return (
     <div className="ui-inline-flex ui-items-center ui-gap-2 ui-text-sm ui-text-muted-foreground">
       {label}
-      <p className="ui-underline ui-underline-offset-4">{children}</p>
+      <p className="ui-underline-offset-4 hover:ui-underline">{children}</p>
     </div>
   );
 }

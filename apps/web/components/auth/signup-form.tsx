@@ -60,7 +60,11 @@ export default function SignupForm({ email = undefined, code = undefined }: Prop
 
   return (
     <div>
-      <AuthCard title="Create your account" description="Enter your details below to create your account">
+      <AuthCard
+        title="Create your account"
+        description="Enter your details below to create your account"
+        className="max-w-md"
+      >
         <Form {...form}>
           <form onSubmit={handleSubmitWithAction}>
             <AuthCardContent>
@@ -91,7 +95,7 @@ export default function SignupForm({ email = undefined, code = undefined }: Prop
                 )}
               />
 
-              <div className="ui-flex ui-flex-row ui-max-w-sm ui-space-x-2">
+              <div className="flex flex-row space-x-2">
                 <FormField
                   control={form.control}
                   name="firstname"
@@ -124,7 +128,7 @@ export default function SignupForm({ email = undefined, code = undefined }: Prop
                 control={form.control}
                 name="email"
                 render={({ field }) => (
-                  <FormItem className="ui-w-full">
+                  <FormItem>
                     <FormLabel htmlFor={field.name}>Email</FormLabel>
 
                     <FormControl>
@@ -139,7 +143,7 @@ export default function SignupForm({ email = undefined, code = undefined }: Prop
                 control={form.control}
                 name="password"
                 render={({ field }) => (
-                  <FormItem className="ui-w-full">
+                  <FormItem>
                     <FormLabel htmlFor={field.name}>Password</FormLabel>
 
                     <FormControl>

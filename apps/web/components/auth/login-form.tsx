@@ -3,7 +3,21 @@
 import { login } from "@/actions/auth.actions";
 import errors from "@/lib/constants/messages";
 import { loginSchema } from "@chow/shared";
-import { ErrorSonner, Form, LoginCard, LoginCardContent, LoginCardFooter, toast } from "@chow/ui";
+import {
+  AuthCard,
+  AuthCardContent,
+  AuthCardFooter,
+  AuthCardFooterLink,
+  ErrorSonner,
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  Input,
+  toast,
+} from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import Link from "next/link";
@@ -37,22 +51,58 @@ export default function LoginForm() {
 
   return (
     <div>
-      <LoginCard>
-        <Form {...(form as any)}>
+      <AuthCard title="Login" description="Enter your email below to login to your account" className="max-w-md">
+        <Form {...form}>
           <form onSubmit={handleSubmitWithAction}>
-            <LoginCardContent forgotPasswordLink="/auth/forgot-password" />
+            <AuthCardContent>
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel htmlFor={field.name}>Email</FormLabel>
 
-            <LoginCardFooter isPending={isPending}>
-              <div className="mt-4 text-center text-sm text-muted-foreground">
-                Don&apos;t have an account?&nbsp;
-                <Link href="/auth/signup" className="underline underline-offset-4">
-                  Signup
-                </Link>
-              </div>
-            </LoginCardFooter>
+                    <FormControl>
+                      <Input type="email" placeholder="example@example.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="flex items-center">
+                      <FormLabel htmlFor={field.name}>Password</FormLabel>
+
+                      <Link
+                        href="/auth/forgot-password"
+                        className="ml-auto inline-block text-sm underline-offset-4 text-muted-foreground hover:underline"
+                      >
+                        Forgot your password?
+                      </Link>
+                    </div>
+
+                    <FormControl>
+                      <Input placeholder="Enter password..." type="password" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </AuthCardContent>
+
+            <AuthCardFooter label="Signup" isPending={isPending}>
+              <AuthCardFooterLink label="Don't have an account?">
+                <Link href="/auth/signup">Signup</Link>
+              </AuthCardFooterLink>
+            </AuthCardFooter>
           </form>
         </Form>
-      </LoginCard>
+      </AuthCard>
     </div>
   );
 }
