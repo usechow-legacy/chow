@@ -1,7 +1,7 @@
 "use client";
 
 import { login } from "@/actions/auth.actions";
-import errors from "@/lib/constants/errors";
+import errors from "@/lib/constants/messages";
 import { loginSchema } from "@chow/shared";
 import { ErrorSonner, Form, LoginCard, LoginCardContent, LoginCardFooter, toast } from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
@@ -27,7 +27,10 @@ export default function LoginForm() {
         router.push("/");
       },
       onError: (data) => {
-        toast.custom((t) => <ErrorSonner t={t} message={data.error.serverError?.message || errors.generic} />, {});
+        toast.custom(
+          (t) => <ErrorSonner t={t} message={data.error.serverError?.message || errors.core.errors.generic} />,
+          {},
+        );
       },
     },
   });

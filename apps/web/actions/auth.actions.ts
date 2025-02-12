@@ -17,7 +17,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import * as v from "valibot";
 import { $fetch } from "@/lib/fetch";
-import errors from "../lib/constants/errors";
+import messages from "../lib/constants/messages";
 
 export const login = actionClient
   .metadata({ actionName: "login", message: "Log in" })
@@ -35,15 +35,15 @@ export const login = actionClient
       switch (error.message) {
         case "ACCOUNT_NOT_VERIFIED": {
           sendVerificationEmail({ email: parsedInput.email });
-          throw new ActionError(errors.auth.notVerified);
+          throw new ActionError(messages.auth.errors.notVerified);
         }
 
         case "WRONG_CREDENTIALS": {
-          throw new ActionError(errors.auth.wrongCredentials);
+          throw new ActionError(messages.auth.errors.wrongCredentials);
         }
 
         default: {
-          throw new ActionError(errors.generic);
+          throw new ActionError(messages.core.errors.generic);
         }
       }
     }
@@ -56,7 +56,7 @@ export const signup = actionClient
   .metadata({ actionName: "signup", message: "Sign up" })
   .schema(signupSchema)
   .action(async ({ parsedInput }) => {
-    const response = await fetch(getApiUrl("/auth/signup"), {
+    const { error } = await $fetch("/auth/signup", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -70,28 +70,29 @@ export const signup = actionClient
       }),
     });
 
-    if (response.status === 404) {
-      returnValidationErrors(signupSchema, {
-        code: {
-          _errors: ["Invalid verification code."],
-        },
-      });
+    if (error) {
+      switch (error.status) {
+        case 404: {
+          throw returnValidationErrors(signupSchema, {
+            code: {
+              _errors: ["Invalid or expired verification code."],
+            },
+          });
+        }
+        case 409: {
+          throw returnValidationErrors(signupSchema, {
+            email: {
+              _errors: ["Email already exists."],
+            },
+          });
+        }
+        default: {
+          throw new ActionError(messages.core.errors.generic);
+        }
+      }
     }
 
-    if (response.status === 409) {
-      returnValidationErrors(signupSchema, {
-        email: {
-          _errors: ["Email already exists."],
-        },
-      });
-    }
-
-    if (!response.ok) {
-      const body = await response.json();
-      throw new ActionError("Failed to signup", { status: response.status, body });
-    }
-
-    return { success: true, message: "Signed up successfully" };
+    return true;
   });
 
 export async function logout(): Promise<void> {
