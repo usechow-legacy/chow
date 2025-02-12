@@ -38,7 +38,7 @@ export default function ForgotPassword() {
     },
     actionProps: {
       onSuccess: () => {
-        toast.custom((t) => <SuccessSonner t={t} message={messages.auth.signup.accountCreated} />, {});
+        toast.custom((t) => <SuccessSonner t={t} message={messages.auth.password.emailSent} />, {});
       },
       onError: (data) => {
         if (!data.error.validationErrors) {

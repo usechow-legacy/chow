@@ -1,16 +1,22 @@
 "use server";
 
+import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
 import { actionClient, ActionError } from "@/lib/safe-action";
 import { setSession } from "@/lib/session";
 import { getApiUrl } from "@/lib/utils";
-import { resetPasswordSchema, verifyEmailSchema } from "@/schemas/auth.schemas";
-import { forgotPasswordSchema, loginSchema, sendVerificationEmailSchema, signupSchema } from "@chow/shared";
+import { verifyEmailSchema } from "@/schemas/auth.schemas";
+import {
+  forgotPasswordSchema,
+  loginSchema,
+  resetPasswordSchema,
+  sendVerificationEmailSchema,
+  signupSchema,
+} from "@chow/shared";
 import { returnValidationErrors } from "next-safe-action";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import * as v from "valibot";
-import { $fetch } from "@/lib/fetch";
 import messages from "../lib/constants/messages";
 
 export const login = actionClient
@@ -154,7 +160,7 @@ export const resetPassword = actionClient
   .schema(resetPasswordSchema)
   .bindArgsSchemas<[code: v.StringSchema<string>]>([v.string("Must provide a code.")])
   .action(async ({ parsedInput: { password, passwordConfirmation }, bindArgsParsedInputs: [code] }) => {
-    const response = await fetch(getApiUrl("/auth/reset-password"), {
+    const { error } = await $fetch("/auth/reset-password", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -162,8 +168,7 @@ export const resetPassword = actionClient
       body: JSON.stringify({ code, password, passwordConfirmation }),
     });
 
-    if (response.status !== 204) {
-      const body = await response.json();
-      throw new ActionError("Failed to send password reset email.", { status: response.status, body });
+    if (error) {
+      throw new ActionError(messages.core.errors.generic, error);
     }
   });

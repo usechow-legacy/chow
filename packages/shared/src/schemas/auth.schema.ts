@@ -59,3 +59,19 @@ export const forgotPasswordSchema = v.object({
   email: EmailSchema,
 });
 export type ForgotPasswordInput = v.InferInput<typeof forgotPasswordSchema>;
+
+export const resetPasswordSchema = v.pipe(
+  v.object({
+    password: PasswordSchema,
+    passwordConfirmation: PasswordSchema,
+  }),
+  v.forward(
+    v.partialCheck(
+      [["password"], ["passwordConfirmation"]],
+      (input) => input.password === input.passwordConfirmation,
+      "Password and confirmation must match.",
+    ),
+    ["passwordConfirmation"],
+  ),
+);
+export type ResetPasswordInput = v.InferInput<typeof resetPasswordSchema>;
