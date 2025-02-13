@@ -1,9 +1,9 @@
 "use server";
 
+import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
 import { actionClient, ActionError } from "@/lib/safe-action";
 import { setSession } from "@/lib/session";
-import { getApiUrl } from "@/lib/utils";
 import {
   forgotPasswordSchema,
   loginSchema,
@@ -11,17 +11,18 @@ import {
   sendVerificationEmailSchema,
   signupSchema,
   verifyEmailSchema,
-} from "@/schemas/auth.schemas";
+} from "@chow/shared";
 import { returnValidationErrors } from "next-safe-action";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import * as v from "valibot";
+import messages from "../lib/constants/messages";
 
 export const login = actionClient
   .metadata({ actionName: "login", message: "Log in" })
   .schema(loginSchema)
   .action(async ({ parsedInput }) => {
-    const response = await fetch(getApiUrl("/auth/login"), {
+    const { data, error } = await $fetch<{ access_token: string; refresh_token: string }>("/auth/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -29,32 +30,32 @@ export const login = actionClient
       body: JSON.stringify({ email: parsedInput.email, password: parsedInput.password }),
     });
 
-    const body = await response.json();
+    if (error) {
+      switch (error.message) {
+        case "ACCOUNT_NOT_VERIFIED": {
+          sendVerificationEmail({ email: parsedInput.email });
+          throw new ActionError(messages.auth.errors.notVerified);
+        }
 
-    if (response.status === 401) {
-      return {
-        success: false,
-        message: body.message,
-      };
+        case "WRONG_CREDENTIALS": {
+          throw new ActionError(messages.auth.errors.wrongCredentials);
+        }
+
+        default: {
+          throw new ActionError(messages.core.errors.generic);
+        }
+      }
     }
 
-    if (!response.ok) {
-      throw new ActionError("Failed to login", { status: response.status, body });
-    }
-
-    setSession(body.access_token, body.refresh_token);
-
-    return {
-      success: true,
-      message: "Logged in successfully",
-    };
+    await setSession(data.access_token, data.refresh_token);
+    return true;
   });
 
 export const signup = actionClient
   .metadata({ actionName: "signup", message: "Sign up" })
   .schema(signupSchema)
   .action(async ({ parsedInput }) => {
-    const response = await fetch(getApiUrl("/auth/signup"), {
+    const { error } = await $fetch("/auth/signup", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -68,28 +69,29 @@ export const signup = actionClient
       }),
     });
 
-    if (response.status === 404) {
-      returnValidationErrors(signupSchema, {
-        code: {
-          _errors: ["Invalid verification code."],
-        },
-      });
+    if (error) {
+      switch (error.status) {
+        case 404: {
+          throw returnValidationErrors(signupSchema, {
+            code: {
+              _errors: ["Invalid or expired verification code."],
+            },
+          });
+        }
+        case 409: {
+          throw returnValidationErrors(signupSchema, {
+            email: {
+              _errors: ["Email already exists."],
+            },
+          });
+        }
+        default: {
+          throw new ActionError(messages.core.errors.generic);
+        }
+      }
     }
 
-    if (response.status === 409) {
-      returnValidationErrors(signupSchema, {
-        email: {
-          _errors: ["Email already exists."],
-        },
-      });
-    }
-
-    if (!response.ok) {
-      const body = await response.json();
-      throw new ActionError("Failed to signup", { status: response.status, body });
-    }
-
-    return { success: true, message: "Signed up successfully" };
+    return true;
   });
 
 export async function logout(): Promise<void> {
@@ -98,31 +100,32 @@ export async function logout(): Promise<void> {
   redirect("/auth/login");
 }
 
-export const verifyEmail = actionClient
-  .metadata({ actionName: "verifyEmail", message: "Verifying email" })
-  .schema(verifyEmailSchema)
-  .action(async ({ parsedInput: { email, code } }) => {
-    const response = await fetch(getApiUrl("/auth/verify-email"), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, code }),
-    });
-    const body = await response.json();
+export const verifyEmail = async ({ email, code }: { email: string; code: string }) => {
+  const result = v.safeParse(verifyEmailSchema, { email, code });
+  if (!result.success) {
+    throw new ActionError("Failed to verify email", { errors: result.issues });
+  }
 
-    if (!response.ok) {
-      throw new ActionError("Failed to verify email", { status: response.status, body });
-    }
-
-    setSession(body.access_token, body.refresh_token);
+  const { data, error } = await $fetch<{ access_token: string; refresh_token: string }>("/auth/verify-email", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email, code }),
   });
+
+  if (error) {
+    throw new ActionError("Failed to verify email", error);
+  }
+
+  setSession(data.access_token, data.refresh_token);
+};
 
 export const sendVerificationEmail = actionClient
   .metadata({ actionName: "sendVerificationEmail", message: "Sending verification email" })
   .schema(sendVerificationEmailSchema)
   .action(async ({ parsedInput: { email } }) => {
-    const response = await fetch(getApiUrl("/auth/send-verify-email"), {
+    const { error } = await $fetch("/auth/send-verify-email", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -130,9 +133,8 @@ export const sendVerificationEmail = actionClient
       body: JSON.stringify({ email }),
     });
 
-    if (!response.ok) {
-      const body = await response.json();
-      throw new ActionError("Failed to send verification email", { status: response.status, body });
+    if (error) {
+      throw new ActionError(messages.core.errors.generic, error);
     }
   });
 
@@ -140,7 +142,7 @@ export const forgotPassword = actionClient
   .metadata({ actionName: "forgotPassword", message: "Forgot Password" })
   .schema(forgotPasswordSchema)
   .action(async ({ parsedInput: { email } }) => {
-    const response = await fetch(getApiUrl("/auth/forgot-password"), {
+    const { error } = await $fetch("/auth/forgot-password", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -148,9 +150,8 @@ export const forgotPassword = actionClient
       body: JSON.stringify({ email }),
     });
 
-    if (response.status !== 204) {
-      const body = await response.json();
-      throw new ActionError("Failed to send password reset email.", { status: response.status, body });
+    if (error) {
+      throw new ActionError(messages.core.errors.generic, error);
     }
   });
 
@@ -159,7 +160,7 @@ export const resetPassword = actionClient
   .schema(resetPasswordSchema)
   .bindArgsSchemas<[code: v.StringSchema<string>]>([v.string("Must provide a code.")])
   .action(async ({ parsedInput: { password, passwordConfirmation }, bindArgsParsedInputs: [code] }) => {
-    const response = await fetch(getApiUrl("/auth/reset-password"), {
+    const { error } = await $fetch("/auth/reset-password", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -167,8 +168,7 @@ export const resetPassword = actionClient
       body: JSON.stringify({ code, password, passwordConfirmation }),
     });
 
-    if (response.status !== 204) {
-      const body = await response.json();
-      throw new ActionError("Failed to send password reset email.", { status: response.status, body });
+    if (error) {
+      throw new ActionError(messages.core.errors.generic, error);
     }
   });

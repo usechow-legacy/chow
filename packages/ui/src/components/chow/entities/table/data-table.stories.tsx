@@ -1,6 +1,4 @@
 import { Meta, StoryObj } from "@storybook/react";
-import { ContentDataTable } from "./data-table";
-import { columns, Item } from "./columns";
 
 const items: Array<Item> = [
   {

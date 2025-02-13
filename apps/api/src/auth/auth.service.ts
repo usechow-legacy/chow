@@ -6,11 +6,11 @@ import {
   InternalServerErrorException,
   NotFoundException,
   Logger,
-} from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import * as bcrypt from 'bcrypt';
-import { Admin } from '../admins/entities';
-import { DatabaseService } from '../database/database.service';
+} from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import * as bcrypt from "bcrypt";
+import { Admin } from "../admins/entities";
+import { DatabaseService } from "../database/database.service";
 import {
   LoginDto,
   Payload,
@@ -18,12 +18,12 @@ import {
   ResetPasswordDto,
   ForgotPasswordDto,
   VerifyEmailDto,
-} from './dto';
-import constants from '../constants';
-import { ConfigService } from '@nestjs/config';
-import * as crypto from 'crypto';
-import { MailService } from 'src/mail/mail.service';
-import { v4 } from 'uuid';
+} from "./dto";
+import constants from "../constants";
+import { ConfigService } from "@nestjs/config";
+import * as crypto from "crypto";
+import { MailService } from "src/mail/mail.service";
+import { v4 } from "uuid";
 
 @Injectable()
 export class AuthService {
@@ -45,14 +45,14 @@ export class AuthService {
   async signup(signupDto: SignupDto) {
     let hash = null;
 
-    const [invite] = await this.database.connection('beta_invites').where({
+    const [invite] = await this.database.connection("beta_invites").where({
       email: signupDto.email,
       code: signupDto.code,
     });
 
     if (!invite) {
       return new NotFoundException({
-        fields: ['code'],
+        fields: ["code"],
       });
     }
 
@@ -65,7 +65,7 @@ export class AuthService {
 
     if (emailFound) {
       throw new ConflictException({
-        fields: ['email'],
+        fields: ["email"],
       });
     }
 
@@ -74,11 +74,11 @@ export class AuthService {
       hash = await bcrypt.hash(signupDto.password, 12);
     } catch (error) {
       this.logger.error({
-        message: 'auth.service, signup',
+        message: "auth.service, signup",
         error: error.message,
         stack: error.stack,
       });
-      throw new Error('Error during password hash');
+      throw new Error("Error during password hash");
     }
 
     const verificationCode = v4();
@@ -86,7 +86,7 @@ export class AuthService {
     // Creates new admin user
     try {
       await this.database.connection.transaction(async (trx) => {
-        await trx('beta_invites').del().where({
+        await trx("beta_invites").del().where({
           email: signupDto.email,
           code: signupDto.code,
         });
@@ -98,7 +98,7 @@ export class AuthService {
             email: signupDto.email,
             hash,
           })
-          .returning<Admin>('*');
+          .returning<Admin>("*");
 
         await trx(constants.database.tables.main.verification_codes).insert({
           code: verificationCode,
@@ -112,11 +112,11 @@ export class AuthService {
       this.sendVerifyEmail(signupDto.email);
     } catch (error) {
       this.logger.error({
-        message: 'auth.service, signup',
+        message: "auth.service, signup",
         error: error.message,
         stack: error.stack,
       });
-      throw new Error('Error during user save');
+      throw new Error("Error during user save");
     }
   }
 
@@ -128,10 +128,10 @@ export class AuthService {
       .connection(constants.database.tables.main.admins)
       .where({ email });
 
-    if (!admin) throw new UnauthorizedException('WRONG_CREDENTIALS');
+    if (!admin) throw new UnauthorizedException("WRONG_CREDENTIALS");
 
     if (!admin.verified)
-      throw new UnauthorizedException('ACCOUNT_NOT_VERIFIED');
+      throw new UnauthorizedException("ACCOUNT_NOT_VERIFIED");
 
     let authenticated = false;
 
@@ -139,11 +139,11 @@ export class AuthService {
       authenticated = await bcrypt.compare(password, admin.hash);
       delete admin.hash;
     } catch (error) {
-      throw new Error('Auth service - Login');
+      throw new Error("Auth service - Login");
     }
 
     if (!authenticated) {
-      throw new UnauthorizedException('WRONG_CREDENTIALS');
+      throw new UnauthorizedException("WRONG_CREDENTIALS");
     }
 
     const client_id = v4();
@@ -164,7 +164,7 @@ export class AuthService {
   async sendVerifyEmail(email: string) {
     const [alreadyVerified] = await this.database
       .connection(constants.database.tables.main.admins)
-      .select('verified')
+      .select("verified")
       .where({
         email,
       });
@@ -218,14 +218,14 @@ export class AuthService {
   async verifyEmail(verifyEmailDto: VerifyEmailDto) {
     const [selectResult] = await this.database
       .connection(constants.database.tables.main.verification_codes)
-      .select('*')
+      .select("*")
       .where({
         code: verifyEmailDto.code,
         email: verifyEmailDto.email,
       });
 
     if (!selectResult) {
-      throw new BadRequestException('The code provided is invalid');
+      throw new BadRequestException("The code provided is invalid");
     }
 
     await this.database
@@ -237,7 +237,7 @@ export class AuthService {
       });
 
     if (selectResult.expires_in < new Date()) {
-      throw new BadRequestException('The code provided is invalid');
+      throw new BadRequestException("The code provided is invalid");
     }
 
     await this.database
@@ -251,7 +251,7 @@ export class AuthService {
 
     const [admin] = await this.database
       .connection(constants.database.tables.main.admins)
-      .select('*')
+      .select("*")
       .where({ email: selectResult.email });
 
     const client_id = v4();
@@ -288,12 +288,12 @@ export class AuthService {
   // Sign the access and refresh tokens
   signTokens(payload: Payload) {
     const access_token = this.jwtService.sign(payload, {
-      expiresIn: this.configService.get<number>('jwt.at.expiresIn'),
-      secret: this.configService.get<string>('jwt.at.secret'),
+      expiresIn: this.configService.get<number>("jwt.at.expiresIn"),
+      secret: this.configService.get<string>("jwt.at.secret"),
     });
     const refresh_token = this.jwtService.sign(payload, {
-      expiresIn: this.configService.get<number>('jwt.rt.expiresIn'),
-      secret: this.configService.get<string>('jwt.rt.secret'),
+      expiresIn: this.configService.get<number>("jwt.rt.expiresIn"),
+      secret: this.configService.get<string>("jwt.rt.secret"),
     });
 
     return { access_token, refresh_token };
@@ -350,7 +350,7 @@ export class AuthService {
             client_id,
           });
       } else {
-        throw new UnauthorizedException(['invalid client id']);
+        throw new UnauthorizedException(["invalid client id"]);
       }
     } catch (error) {
       throw new InternalServerErrorException();
@@ -364,7 +364,7 @@ export class AuthService {
       const ts = new Date().getTime().toString(16);
       const otp = (
         ts +
-        crypto.randomBytes(Math.round((32 - ts.length) / 2)).toString('hex')
+        crypto.randomBytes(Math.round((32 - ts.length) / 2)).toString("hex")
       ).substring(0, 32);
 
       const user = await this.database
@@ -400,12 +400,12 @@ export class AuthService {
       );
     } catch (error) {
       this.logger.error({
-        context: 'auth.service, sendResetPasswordEmail',
-        message: 'Failed to update reset password record',
+        context: "auth.service, sendResetPasswordEmail",
+        message: "Failed to update reset password record",
         data: { message: error.message, stack: error.stack },
       });
       throw new InternalServerErrorException(
-        'Failed to update reset password record',
+        "Failed to update reset password record",
       );
     }
   }
@@ -415,18 +415,18 @@ export class AuthService {
       const { password, passwordConfirmation, code } = resetPasswordDto;
 
       if (password !== passwordConfirmation) {
-        throw new BadRequestException('The passwords do not match');
+        throw new BadRequestException("The passwords do not match");
       }
 
       const [selectResult] = await this.database
         .connection(constants.database.tables.main.reset_passwords)
-        .select('*')
+        .select("*")
         .where({
           token: code,
         });
 
       if (!selectResult) {
-        throw new BadRequestException('The code provided is invalid');
+        throw new BadRequestException("The code provided is invalid");
       }
 
       await this.database
@@ -437,7 +437,7 @@ export class AuthService {
         });
 
       if (selectResult.expires_in < new Date()) {
-        throw new BadRequestException('The code provided is invalid');
+        throw new BadRequestException("The code provided is invalid");
       }
 
       const hash = await bcrypt.hash(resetPasswordDto.password, 10);
@@ -458,8 +458,8 @@ export class AuthService {
       );
     } catch (error) {
       this.logger.error({
-        context: 'auth.service, assignNewPassword',
-        message: 'Failed to update password',
+        context: "auth.service, assignNewPassword",
+        message: "Failed to update password",
         data: { message: error.message, stack: error.stack },
       });
       throw error;

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Image, Layers, PanelsTopLeft, Plus, Settings } from "lucide-react";
+import { Image, Layers, LogOut, PanelsTopLeft, Plus, Settings } from "lucide-react";
 import {
+  DropdownMenuItem,
   EntitiesSidebar,
   EntitiesSidebarContent,
   EntitiesSidebarEntity,
@@ -18,10 +19,14 @@ import {
   Sidebar,
   SidebarInset,
   SidebarProvider,
+  UserMenu,
+  UserMenuContent,
+  UserMenuTrigger,
 } from "@chow/ui";
 import { useParams, usePathname } from "next/navigation";
-import { EntityTypes, Section } from "@chow/shared";
+import { Admin, EntityTypes, Section } from "@chow/shared";
 import CreateEntityDialogForm from "../entities/create-entity-dialog-form";
+import { logout } from "@/actions/auth.actions";
 
 const items = [
   {
@@ -46,11 +51,12 @@ const items = [
 
 type Props = {
   children: React.ReactNode;
+  admin: Admin;
   sections?: Array<Section>;
   entityType?: EntityTypes;
 };
 
-export default function AppSidebar({ children, sections = undefined, entityType = undefined }: Props) {
+export default function AppSidebar({ children, admin, sections = undefined, entityType = undefined }: Props) {
   const params = useParams<{ project: string; entity?: string }>();
   const pathname = usePathname();
   const currentPath = pathname.split("/").at(2) || "models";
@@ -60,6 +66,7 @@ export default function AppSidebar({ children, sections = undefined, entityType 
     return (
       <SidebarProvider defaultOpen={false}>
         <NavigationSidebarComponent
+          admin={admin}
           project={params.project}
           current={currentPath}
           hasEntitiesSidebar={!isSingleSidebar}
@@ -81,6 +88,7 @@ export default function AppSidebar({ children, sections = undefined, entityType 
     >
       <Sidebar collapsible="icon" className="overflow-hidden [&>[data-sidebar=sidebar]]:flex-row">
         <NavigationSidebarComponent
+          admin={admin}
           project={params.project}
           current={currentPath}
           hasEntitiesSidebar={!isSingleSidebar}
@@ -124,10 +132,12 @@ export default function AppSidebar({ children, sections = undefined, entityType 
 }
 
 function NavigationSidebarComponent({
+  admin,
   hasEntitiesSidebar,
   project,
   current,
 }: {
+  admin: Admin;
   hasEntitiesSidebar: boolean;
   project: string;
   current: string;
@@ -151,10 +161,16 @@ function NavigationSidebarComponent({
       </NavigationSidebarContent>
 
       <NavigationSidebarFooter>
-        <NavigationSidebarItem name="Settings" isActive={false}>
-          <Link href={`/${project}/settings`}>
-            <Settings />
-          </Link>
+        <NavigationSidebarItem name="User settings" isActive={false}>
+          <UserMenu>
+            <UserMenuTrigger image="" label={`${admin.firstname.charAt(0)}${admin.lastname.charAt(0)}`} />
+            <UserMenuContent>
+              <DropdownMenuItem onClick={() => logout()}>
+                <LogOut size={16} strokeWidth={2} className="ui-opacity-60" aria-hidden="true" />
+                <span>Logout</span>
+              </DropdownMenuItem>
+            </UserMenuContent>
+          </UserMenu>
         </NavigationSidebarItem>
       </NavigationSidebarFooter>
     </NavigationSidebar>

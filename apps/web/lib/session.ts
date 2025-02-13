@@ -1,5 +1,5 @@
 import { jwtDecode } from "jwt-decode";
-import { cookies, type UnsafeUnwrappedCookies } from "next/headers";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { getApiUrl, getErrorData } from "./utils";
 import { logger } from "./logger";
@@ -24,18 +24,15 @@ export const decodeJWT = (token: string): JWTPayload => {
   }
 };
 
-export const setSession = (accessToken: string, refreshToken: string) => {
+export const setSession = async (accessToken: string, refreshToken: string) => {
   try {
     const payload = decodeJWT(refreshToken);
+    const cookieStore = await cookies();
 
-    (cookies() as unknown as UnsafeUnwrappedCookies).set(
-      "session",
-      JSON.stringify({ access_token: accessToken, refresh_token: refreshToken }),
-      {
-        expires: new Date(payload.exp * 1000),
-        httpOnly: true,
-      },
-    );
+    cookieStore.set("session", JSON.stringify({ access_token: accessToken, refresh_token: refreshToken }), {
+      expires: new Date(payload.exp * 1000),
+      httpOnly: true,
+    });
   } catch (error) {
     logger.error({ context: "session.ts, setSession", error: getErrorData(error) }, "Failed to set session");
     throw new Error("Failed to set session");

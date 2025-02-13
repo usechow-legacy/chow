@@ -1,23 +1,34 @@
 "use client";
 
 import { forgotPassword } from "@/actions/auth.actions";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import Spinner from "@/components/ui/spinner";
-import { forgotPasswordSchema } from "@/schemas/auth.schemas";
+import messages from "@/lib/constants/messages";
+import { forgotPasswordSchema } from "@chow/shared";
+import {
+  AuthCard,
+  AuthCardContent,
+  AuthCardFooter,
+  AuthCardFooterLink,
+  ErrorSonner,
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  Input,
+  SuccessSonner,
+  toast,
+} from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { ArrowLeftIcon } from "@radix-ui/react-icons";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { toast } from "sonner";
 
 export default function ForgotPassword() {
   const {
     form,
     handleSubmitWithAction,
-    action: { isExecuting },
+    action: { isPending },
   } = useHookFormAction(forgotPassword, valibotResolver(forgotPasswordSchema), {
     formProps: {
       mode: "onSubmit",
@@ -27,56 +38,57 @@ export default function ForgotPassword() {
     },
     actionProps: {
       onSuccess: () => {
-        toast("Email sent!", { description: "Check your inbox for the password reset link." });
+        toast.custom((t) => <SuccessSonner t={t} message={messages.auth.password.emailSent} />, {});
       },
-      onError: () => {
-        toast("Failed to send email", {
-          description: "An error occurred, please try again later.",
-        });
+      onError: (data) => {
+        if (!data.error.validationErrors) {
+          toast.custom(
+            (t) => <ErrorSonner t={t} message={data.error.serverError?.message || messages.core.errors.generic} />,
+            {},
+          );
+        }
       },
     },
   });
 
   return (
     <div className="flex flex-row items-center justify-center w-full h-screen">
-      <Card className="w-full max-w-md p-2">
-        <CardHeader>
-          <CardTitle className="text-2xl font-medium">Forgot password</CardTitle>
-          <CardDescription>Please enter your email, we&apos;ll send a link to reset your password.</CardDescription>
-        </CardHeader>
+      <div>
+        <AuthCard
+          title="Forgot password"
+          description="Please enter your email, we'll send a link to reset your password."
+          className="max-w-sm"
+        >
+          <Form {...form}>
+            <form onSubmit={handleSubmitWithAction}>
+              <AuthCardContent>
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input placeholder="example@example.com" type="email" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </AuthCardContent>
 
-        <Form {...form}>
-          <form onSubmit={handleSubmitWithAction}>
-            <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem className="">
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input placeholder="example@example.com" type="email" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-            <CardFooter className="flex flex-col space-y-4">
-              <Button className="flex flex-row items-center justify-center w-full" type="submit" disabled={isExecuting}>
-                {isExecuting ? <Spinner /> : "Send Email"}
-              </Button>
-              <Link
-                href="/auth/login"
-                className="text-sm text-dark-gray transition-colors hover:text-white space-x-2 flex items-center"
-              >
-                <ArrowLeftIcon className="inline" />
-                <span>Back to login</span>
-              </Link>
-            </CardFooter>
-          </form>
-        </Form>
-      </Card>
+              <AuthCardFooter label="Send email" isPending={isPending}>
+                <AuthCardFooterLink>
+                  <Link href="/auth/login" className="inline-flex items-center gap-2">
+                    <ArrowLeft size={16} />
+                    <span>Back to login</span>
+                  </Link>
+                </AuthCardFooterLink>
+              </AuthCardFooter>
+            </form>
+          </Form>
+        </AuthCard>
+      </div>
     </div>
   );
 }
