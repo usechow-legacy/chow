@@ -4,14 +4,13 @@ import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
 import { actionClient, ActionError } from "@/lib/safe-action";
 import { setSession } from "@/lib/session";
-import { getApiUrl } from "@/lib/utils";
-import { verifyEmailSchema } from "@/schemas/auth.schemas";
 import {
   forgotPasswordSchema,
   loginSchema,
   resetPasswordSchema,
   sendVerificationEmailSchema,
   signupSchema,
+  verifyEmailSchema,
 } from "@chow/shared";
 import { returnValidationErrors } from "next-safe-action";
 import { cookies } from "next/headers";
@@ -101,25 +100,26 @@ export async function logout(): Promise<void> {
   redirect("/auth/login");
 }
 
-export const verifyEmail = actionClient
-  .metadata({ actionName: "verifyEmail", message: "Verifying email" })
-  .schema(verifyEmailSchema)
-  .action(async ({ parsedInput: { email, code } }) => {
-    const response = await fetch(getApiUrl("/auth/verify-email"), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, code }),
-    });
-    const body = await response.json();
+export const verifyEmail = async ({ email, code }: { email: string; code: string }) => {
+  const result = v.safeParse(verifyEmailSchema, { email, code });
+  if (!result.success) {
+    throw new ActionError("Failed to verify email", { errors: result.issues });
+  }
 
-    if (!response.ok) {
-      throw new ActionError("Failed to verify email", { status: response.status, body });
-    }
-
-    setSession(body.access_token, body.refresh_token);
+  const { data, error } = await $fetch<{ access_token: string; refresh_token: string }>("/auth/verify-email", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email, code }),
   });
+
+  if (error) {
+    throw new ActionError("Failed to verify email", error);
+  }
+
+  setSession(data.access_token, data.refresh_token);
+};
 
 export const sendVerificationEmail = actionClient
   .metadata({ actionName: "sendVerificationEmail", message: "Sending verification email" })

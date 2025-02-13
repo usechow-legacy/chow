@@ -55,6 +55,12 @@ export type SendVerificationEmailInput = v.InferInput<
   typeof sendVerificationEmailSchema
 >;
 
+export const verifyEmailSchema = v.object({
+  code: v.pipe(v.string(), v.trim(), v.nonEmpty(), v.uuid()),
+  email: EmailSchema,
+});
+export type VerifyEmailInput = v.InferInput<typeof verifyEmailSchema>;
+
 export const forgotPasswordSchema = v.object({
   email: EmailSchema,
 });

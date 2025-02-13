@@ -1,21 +1,32 @@
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import VerifyEmailForm from "./components/verify-email-form";
+"use client";
 
-export default async function VerifyEmail(props: { searchParams: Promise<{ email: string; code: string }> }) {
-  const searchParams = await props.searchParams;
+import { verifyEmail } from "@/actions/auth.actions";
+import messages from "@/lib/constants/messages";
+import { ErrorSonner, toast } from "@chow/ui";
+import { LoaderCircle } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 
-  const { email, code } = searchParams;
+export default function VerifyEmail() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const code = searchParams.get("code") || "";
+  const email = searchParams.get("email") || "";
+
+  useEffect(() => {
+    console.log("entrato");
+    verifyEmail({ code, email })
+      .then(() => {
+        router.push("/auth/login");
+      })
+      .catch(() => {
+        toast.custom((t) => <ErrorSonner t={t} message={messages.core.errors.generic} />);
+      });
+  }, []);
 
   return (
     <div className="flex flex-row items-center justify-center w-full h-screen gap-x-2">
-      <Card className="w-full max-w-md p-2">
-        <CardHeader>
-          <CardTitle className="text-2xl font-medium">Verify your account</CardTitle>
-          <CardDescription className="w-4/5 font-normal">We sent a code to your email address.</CardDescription>
-        </CardHeader>
-
-        <VerifyEmailForm email={email} code={code} />
-      </Card>
+      <LoaderCircle className="animate-spin" size={16} strokeWidth={2} aria-hidden="true" />
     </div>
   );
 }
