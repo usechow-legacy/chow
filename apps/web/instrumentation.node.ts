@@ -8,10 +8,10 @@ const sdk = new NodeSDK({
   resource: new Resource({
     [ATTR_SERVICE_NAME]: "frontend",
   }),
-  spanProcessor: new BatchSpanProcessor(
-    new OTLPTraceExporter({
-      url: process.env.TEMPO_BACKEND_URL,
-    }),
-  ),
+  //   spanProcessor: new BatchSpanProcessor(
+  //     new OTLPTraceExporter({
+  //       url: process.env.TEMPO_BACKEND_URL,
+  //     }),
+  //   ),
 });
 sdk.start();

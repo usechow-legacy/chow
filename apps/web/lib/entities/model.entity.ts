@@ -50,7 +50,7 @@ export default class ModelEntity {
       physicalName: entity.physical_name,
       description: entity.description,
       sectionId: entity.section_id,
-      fields: entity.fields?.map((field) => FieldEntity.fromJson(field)),
+      fields: entity.fields?.map((field) => FieldEntity.fromRaw(field)),
       createdAt: new Date(entity.created_at),
       updatedAt: new Date(entity.updated_at),
     };
@@ -63,7 +63,7 @@ export default class ModelEntity {
       physical_name: entity.physicalName,
       description: entity.description,
       section_id: entity.sectionId,
-      fields: entity.fields?.map((field) => FieldEntity.toJson(field)),
+      fields: entity.fields?.map((field) => FieldEntity.toRaw(field)),
       created_at: entity.createdAt.toISOString(),
       updated_at: entity.updatedAt.toISOString(),
     };

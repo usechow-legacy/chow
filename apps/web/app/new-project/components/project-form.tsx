@@ -2,13 +2,12 @@
 
 import { addProject } from "@/actions/projects.actions";
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import Spinner from "@/components/ui/spinner";
 import { regex } from "@/lib/constants";
 import { getValueSlug } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RocketIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import Dropzone from "react-dropzone";
@@ -86,7 +85,7 @@ export default function ProjectForm() {
         <div className="flex flex-col items-center space-y-3">
           <Dropzone
             onDrop={(acceptedFiles) =>
-              setLogo({ file: acceptedFiles[0], preview: URL.createObjectURL(acceptedFiles[0]) })
+              setLogo({ file: acceptedFiles[0], preview: URL.createObjectURL(acceptedFiles[0]!) })
             }
             multiple={false}
             accept={{
