@@ -1,5 +1,11 @@
 # storybook
 
+## 1.0.2
+
+### Patch Changes
+
+- [#53](https://github.com/usechow/chow/pull/53) [`1fb000c`](https://github.com/usechow/chow/commit/1fb000c874385a389541a3df2ac250bd52567f99) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix web build errors, Update web Dockerfile, Add web github workflow
+
 ## 1.0.1
 
 ### Patch Changes
