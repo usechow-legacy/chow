@@ -1,47 +1,48 @@
-FROM node:22.7.0-alpine3.19 AS base
-
-ENV NODE_ENV=production
-ENV YARN_VERSION=4.1.1
-RUN corepack enable && corepack prepare yarn@${YARN_VERSION}
-
-# 1. Install dependencies only when needed
-FROM base AS deps
+# Fase base con node alpine
+FROM node:22.13.1-alpine3.20 AS base
 RUN apk add --no-cache libc6-compat
+RUN corepack enable && corepack prepare pnpm@8.15.6 --activate
 
-WORKDIR /app
-
-# Install dependencies based on the preferred package manager
-COPY package.json yarn.lock .yarnrc.yml ./
-
-RUN yarn
-
-
-# 2. Rebuild the source code only when needed
+# Fase builder per il prune
 FROM base AS builder
 WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
+RUN npm install -g turbo
 COPY . .
-# This will do the trick, use the corresponding env file for each environment.
-RUN yarn build
+RUN turbo prune web --docker
 
-# 3. Production image, copy all the files and run next
+# Fase installer per le dipendenze
+FROM base AS installer
+WORKDIR /app
+
+# Installa le dipendenze
+COPY --from=builder /app/out/json/ .
+COPY --from=builder /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
+RUN pnpm install --frozen-lockfile
+
+# Copia i sorgenti e esegue la build
+COPY --from=builder /app/out/full/ .
+COPY turbo.json turbo.json
+RUN pnpm turbo run build --filter=web...
+
+# Fase finale di runtime
 FROM base AS runner
 WORKDIR /app
 
+# Crea un utente non-root
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+USER nextjs
+
+# Copia solo i file necessari per il runtime
+COPY --from=installer /app/apps/web/next.config.ts .
+COPY --from=installer /app/apps/web/package.json .
+COPY --from=installer /app/apps/web/.next/standalone ./
+COPY --from=installer /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=installer /app/apps/web/public ./apps/web/public
+
 ENV NODE_ENV=production
-
-RUN addgroup -g 1001 -S nodejs
-RUN adduser -S nextjs -u 1001
-
-COPY --from=builder /app/public ./public
-
-# Automatically leverage output traces to reduce image size
-# https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
+ENV PORT=3000
 EXPOSE 3000
 
-ENV PORT=3000
+CMD ["node", "apps/web/server.js"]
 
-CMD ["node", "server.js"]

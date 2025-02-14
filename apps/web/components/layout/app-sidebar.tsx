@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Image, Layers, LogOut, PanelsTopLeft, Plus, Settings } from "lucide-react";
+import { Image, Layers, LogOut, PanelsTopLeft, Plus } from "lucide-react";
 import {
   DropdownMenuItem,
   EntitiesSidebar,
