@@ -1,5 +1,11 @@
 # api
 
+## 0.2.2
+
+### Patch Changes
+
+- [#57](https://github.com/usechow/chow/pull/57) [`c109cb6`](https://github.com/usechow/chow/commit/c109cb6e89b9ac4192512e0dc043ed7754424267) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Remove SSL verification from database connection in staging environment
+
 ## 0.2.1
 
 ### Patch Changes
