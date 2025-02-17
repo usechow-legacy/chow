@@ -41,7 +41,7 @@ export class Connection implements OnModuleInit, OnModuleDestroy {
     this._connection.destroy();
   }
 
-  _getMainConfig = (): any => {
+  _getMainConfig = () => {
     const connectionConfig = {};
 
     connectionConfig["host"] = this.configService.get<string>("database.host");
@@ -51,16 +51,11 @@ export class Connection implements OnModuleInit, OnModuleDestroy {
     connectionConfig["database"] =
       this.configService.get<string>("database.name");
 
-    if (
-      this.configService.get<string>("env") === "production" ||
-      this.configService.get<string>("env") === "staging"
-    ) {
+    if (this.configService.get<string>("env") === "production") {
       connectionConfig["ssl"] = {
         ca: this.configService.get<string>("database.certificate"),
       };
     }
-
-    console.log(connectionConfig);
 
     return connectionConfig;
   };
