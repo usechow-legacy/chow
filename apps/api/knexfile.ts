@@ -1,8 +1,8 @@
-import type { Knex } from 'knex';
+import type { Knex } from "knex";
 
 const config: { [key: string]: Knex.Config } = {
   development: {
-    client: 'pg',
+    client: "pg",
     connection: {
       host: process.env.PGHOST,
       user: process.env.PGUSER,
@@ -11,29 +11,26 @@ const config: { [key: string]: Knex.Config } = {
     },
     pool: { min: 0, max: 7 },
     migrations: {
-      extension: 'ts',
+      extension: "ts",
     },
   },
 
   staging: {
-    client: 'pg',
+    client: "pg",
     connection: {
       host: process.env.PGHOST,
       user: process.env.PGUSER,
       password: process.env.PGPASSWORD,
       database: process.env.PGDATABASE,
-      ssl: {
-        ca: process.env.DB_CERT,
-      },
     },
     pool: { min: 0, max: 7 },
     migrations: {
-      extension: 'ts',
+      extension: "ts",
     },
   },
 
   production: {
-    client: 'pg',
+    client: "pg",
     connection: {
       host: process.env.PGHOST,
       user: process.env.PGUSER,
@@ -45,21 +42,21 @@ const config: { [key: string]: Knex.Config } = {
     },
     pool: { min: 0, max: 7 },
     migrations: {
-      extension: 'ts',
+      extension: "ts",
     },
   },
 
   test: {
-    client: 'pg',
+    client: "pg",
     connection: {
       host: process.env.PGHOST,
       user: process.env.PGUSER,
       password: process.env.PGPASSWORD,
-      database: 'test',
+      database: "test",
     },
     pool: { min: 0, max: 7 },
     migrations: {
-      extension: 'ts',
+      extension: "ts",
     },
   },
 };

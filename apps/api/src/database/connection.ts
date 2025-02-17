@@ -1,6 +1,6 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import knex, { Knex } from 'knex';
+import { Injectable, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import knex, { Knex } from "knex";
 
 @Injectable()
 export class Connection implements OnModuleInit, OnModuleDestroy {
@@ -10,7 +10,7 @@ export class Connection implements OnModuleInit, OnModuleDestroy {
 
   get connection(): Knex {
     if (!this._connection) {
-      throw new Error('Connection not found', {});
+      throw new Error("Connection not found", {});
     }
 
     return this._connection;
@@ -19,19 +19,19 @@ export class Connection implements OnModuleInit, OnModuleDestroy {
   async onModuleInit() {
     try {
       console.log(
-        `Connecting to database: ${this.configService.get<string>('database.host')}`,
+        `Connecting to database: ${this.configService.get<string>("database.host")}`,
       );
 
       this._connection = knex({
-        client: 'pg',
+        client: "pg",
         connection: this._getMainConfig(),
 
         pool: { min: 0, max: 7 },
       });
 
-      console.log('Connected successfully to database.');
+      console.log("Connected successfully to database.");
     } catch (error) {
-      throw new Error('Failed to connect to database', {
+      throw new Error("Failed to connect to database", {
         cause: error.message,
       });
     }
@@ -44,21 +44,23 @@ export class Connection implements OnModuleInit, OnModuleDestroy {
   _getMainConfig = (): any => {
     const connectionConfig = {};
 
-    connectionConfig['host'] = this.configService.get<string>('database.host');
-    connectionConfig['user'] = this.configService.get<string>('database.user');
-    connectionConfig['password'] =
-      this.configService.get<string>('database.password');
-    connectionConfig['database'] =
-      this.configService.get<string>('database.name');
+    connectionConfig["host"] = this.configService.get<string>("database.host");
+    connectionConfig["user"] = this.configService.get<string>("database.user");
+    connectionConfig["password"] =
+      this.configService.get<string>("database.password");
+    connectionConfig["database"] =
+      this.configService.get<string>("database.name");
 
     if (
-      this.configService.get<string>('env') === 'production' ||
-      this.configService.get<string>('env') === 'staging'
+      this.configService.get<string>("env") === "production" ||
+      this.configService.get<string>("env") === "staging"
     ) {
-      connectionConfig['ssl'] = {
-        ca: this.configService.get<string>('database.certificate'),
+      connectionConfig["ssl"] = {
+        ca: this.configService.get<string>("database.certificate"),
       };
     }
+
+    console.log(connectionConfig);
 
     return connectionConfig;
   };
