@@ -1,5 +1,11 @@
 # api
 
+## 0.2.1
+
+### Patch Changes
+
+- [#55](https://github.com/usechow/chow/pull/55) [`1458b26`](https://github.com/usechow/chow/commit/1458b260a60cfddcffdc1c075791b621183e8ebd) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix DB connection, Update storybook name
+
 ## 0.2.0
 
 ### Minor Changes
