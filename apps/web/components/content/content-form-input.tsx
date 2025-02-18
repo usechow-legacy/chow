@@ -1,0 +1,33 @@
+import { Field, FieldType } from "@chow/shared";
+import { HiddenInput, TextInput } from "@chow/ui";
+import React from "react";
+
+type Props = {
+  field: Field;
+};
+
+export default function ContentFormInput({ field }: Props) {
+  switch (field.type) {
+    case FieldType.TEXT:
+      return <TextInput currentField={field} />;
+
+    case FieldType.RICH_TEXT:
+    case FieldType.EMAIL:
+      return <TextInput currentField={field} />;
+
+    case FieldType.HIDDEN_TEXT:
+      return <HiddenInput currentField={field} />;
+
+    case FieldType.NUMBER:
+    case FieldType.DATE:
+    case FieldType.MEDIA:
+    case FieldType.RELATION:
+    case FieldType.DECIMAL_NUMBER:
+    case FieldType.BOOLEAN:
+    case FieldType.UUID:
+      return <TextInput currentField={field} />;
+
+    default:
+      throw new Error(`Field type ${field.type} is not supported.`);
+  }
+}

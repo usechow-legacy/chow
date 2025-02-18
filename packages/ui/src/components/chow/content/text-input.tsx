@@ -11,10 +11,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Field, FieldType } from "@chow/shared";
 import React from "react";
-import { Control } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 
 type Props = {
-  control: Control;
   currentField: Field;
 };
 
@@ -22,9 +21,6 @@ const getInputType = (fieldType: FieldType): React.HTMLInputTypeAttribute => {
   switch (fieldType) {
     case FieldType.TEXT:
       return "text";
-
-    case FieldType.HIDDEN_TEXT:
-      return "password";
 
     case FieldType.EMAIL:
       return "email";
@@ -38,10 +34,12 @@ const getInputType = (fieldType: FieldType): React.HTMLInputTypeAttribute => {
   }
 };
 
-export function TextInput({ control, currentField }: Props) {
+export function TextInput({ currentField }: Props) {
+  const form = useFormContext();
+
   return (
     <FormField
-      control={control}
+      control={form.control}
       name={currentField.physicalName}
       render={({ field }) => (
         <FormItem>
