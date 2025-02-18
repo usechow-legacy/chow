@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
-import { Button, ErrorSonner, Form, SuccessSonner, TextInput, toast } from "@chow/ui";
-import { Field, getContentValidator } from "@chow/shared";
+import { Button, ErrorSonner, Form, HiddenInput, SuccessSonner, TextInput, toast } from "@chow/ui";
+import { Field, FieldType, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { updateContentAction } from "@/actions/content.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useParams, useRouter } from "next/navigation";
+import ContentFormInput from "./content-form-input";
 
 type Props = {
   fields: Array<Field>;
@@ -46,7 +47,7 @@ export default function UpdateContentForm({ fields, item }: Props) {
         <div className="grid grid-cols-2 gap-4 flex-1 w-2/3 mx-auto grid-flow-row auto-rows-min">
           {fields.map((field) => (
             <div key={field.id} className="h-min">
-              <TextInput control={form.control} currentField={field} />
+              <ContentFormInput field={field} />
             </div>
           ))}
         </div>
