@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { Button, ErrorSonner, Form, HiddenInput, SuccessSonner, TextInput, toast } from "@chow/ui";
-import { Field, FieldType, getContentValidator } from "@chow/shared";
+import { Button, ErrorSonner, Form, SuccessSonner, toast } from "@chow/ui";
+import { Field, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { updateContentAction } from "@/actions/content.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
@@ -31,6 +31,7 @@ export default function UpdateContentForm({ fields, item }: Props) {
       actionProps: {
         onSuccess: () => {
           toast.custom((t) => <SuccessSonner t={t} message={"Entity updated successfully!"} />);
+          router.push(`/${project}/models/${entity}`);
         },
         onError: (data) => {
           toast.custom((t) => (
