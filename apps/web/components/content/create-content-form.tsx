@@ -23,6 +23,7 @@ export default function CreateContentForm({ fields }: { fields: Array<Field> }) 
       actionProps: {
         onSuccess: () => {
           toast.custom((t) => <SuccessSonner t={t} message={"Entity created successfully!"} />);
+          router.push(`/${project}/models/${entity}`);
         },
         onError: (data) => {
           toast.custom((t) => (
