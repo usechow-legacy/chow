@@ -440,7 +440,7 @@ export class AuthService {
         throw new BadRequestException("The code provided is invalid");
       }
 
-      const hash = await bcrypt.hash(resetPasswordDto.password, 10);
+      const hash = await bcrypt.hash(resetPasswordDto.password, 12);
 
       await this.database
         .connection(constants.database.tables.main.admins)
