@@ -1,4 +1,5 @@
 import TextAlign from "@tiptap/extension-text-align";
+import Underline from "@tiptap/extension-underline";
 import { EditorProvider } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Toolbar from "./toolbar/toolbar";
@@ -9,6 +10,7 @@ const extensions = [
       levels: [1, 2, 3],
     },
   }),
+  Underline,
   TextAlign.configure({
     types: ["heading", "paragraph"],
     defaultAlignment: "left",

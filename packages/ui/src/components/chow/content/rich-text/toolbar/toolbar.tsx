@@ -23,12 +23,14 @@ import {
   ItalicIcon,
   StrikethroughIcon,
   Text,
+  Underline,
 } from "lucide-react";
 import { useState } from "react";
 
 enum marks {
   BOLD = "bold",
   ITALIC = "italic",
+  UNDERLINE = "underline",
   STRIKE = "strike",
 }
 
@@ -50,6 +52,7 @@ export default function Toolbar() {
           const activeMarks = new Set(Object.values(value));
           Object.values(marks).forEach((mark) => {
             if (activeMarks.has(mark)) {
+              editor?.chain().focus().setMark("underline").run();
               editor?.chain().focus().setMark(mark).run();
             } else {
               editor?.chain().focus().unsetMark(mark).run();
@@ -61,11 +64,15 @@ export default function Toolbar() {
           <Bold />
         </ToggleGroupItem>
 
-        <ToggleGroupItem size="sm" value="italic">
+        <ToggleGroupItem size="sm" value={marks.ITALIC}>
           <ItalicIcon />
         </ToggleGroupItem>
 
-        <ToggleGroupItem size="sm" value="strike">
+        <ToggleGroupItem size="sm" value={marks.UNDERLINE}>
+          <Underline />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value={marks.STRIKE}>
           <StrikethroughIcon />
         </ToggleGroupItem>
       </ToggleGroup>
