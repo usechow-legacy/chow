@@ -1,11 +1,32 @@
-import { EditorProvider, BubbleMenu, useCurrentEditor } from "@tiptap/react";
+import { Separator } from "@/components/ui/separator";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { BubbleMenu, EditorProvider, useCurrentEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, ItalicIcon, StrikethroughIcon } from "lucide-react";
-import { Toggle } from "@/components/ui/toggle";
+import TextAlign from "@tiptap/extension-text-align";
+import {
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
+  Bold,
+  ItalicIcon,
+  StrikethroughIcon,
+} from "lucide-react";
 
-const extensions = [StarterKit];
+const extensions = [
+  StarterKit,
+  TextAlign.configure({
+    types: ["heading", "paragraph"],
+    defaultAlignment: "left",
+  }),
+];
 
 const content = "<p>Hello World!</p>";
+enum marks {
+  BOLD = "bold",
+  ITALIC = "italic",
+  STRIKE = "strike",
+}
 
 export function RichTextInput() {
   return (
@@ -21,7 +42,7 @@ export function RichTextInput() {
           },
         }}
       >
-        <BubbleMenu editor={null}>This is the bubble menu</BubbleMenu>
+        {/* <BubbleMenu editor={null}>This is the bubble menu</BubbleMenu> */}
       </EditorProvider>
     </div>
   );
@@ -31,34 +52,61 @@ function RichTextInputToolbar() {
   const { editor } = useCurrentEditor();
 
   return (
-    <div className="ui-inline-flex ui-py-1 ui-border-b ui-border-border ui-w-full ui-rounded-md ui-p-2">
-      <Toggle
+    <div className="ui-inline-flex ui-py-1 ui-border-b ui-border-border ui-w-full ui-rounded-md ui-p-2 ui-gap-2">
+      <ToggleGroup
         size="sm"
-        pressed={editor?.isActive("bold")}
-        onPressedChange={() => editor?.chain().focus().toggleBold().run()}
-      >
-        <Bold />
-      </Toggle>
-
-      <Toggle
-        size="sm"
-        pressed={editor?.isActive("italic")}
-        onPressedChange={() => {
-          editor?.chain().focus().toggleItalic().run();
+        type="multiple"
+        onValueChange={(value) => {
+          const activeMarks = new Set(Object.values(value));
+          Object.values(marks).forEach((mark) => {
+            if (activeMarks.has(mark)) {
+              editor?.chain().focus().setMark(mark).run();
+            } else {
+              editor?.chain().focus().unsetMark(mark).run();
+            }
+          });
         }}
       >
-        <ItalicIcon />
-      </Toggle>
+        <ToggleGroupItem size="sm" value={marks.BOLD}>
+          <Bold />
+        </ToggleGroupItem>
 
-      <Toggle
+        <ToggleGroupItem size="sm" value="italic">
+          <ItalicIcon />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="strike">
+          <StrikethroughIcon />
+        </ToggleGroupItem>
+      </ToggleGroup>
+
+      <div className="ui-py-2">
+        <Separator orientation="vertical" />
+      </div>
+
+      <ToggleGroup
         size="sm"
-        pressed={editor?.isActive("strike")}
-        onPressedChange={() => {
-          editor?.chain().focus().toggleStrike().run();
-        }}
+        type="single"
+        onValueChange={(value) =>
+          editor?.chain().focus().setTextAlign(value).run()
+        }
       >
-        <StrikethroughIcon />
-      </Toggle>
+        <ToggleGroupItem size="sm" value="left">
+          <AlignLeft />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="center">
+          <AlignCenter />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="right">
+          <AlignRight />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="justify">
+          <AlignJustify />
+        </ToggleGroupItem>
+      </ToggleGroup>
     </div>
   );
 }
