@@ -14,14 +14,18 @@ import {
 } from "lucide-react";
 
 const extensions = [
-  StarterKit,
+  StarterKit.configure({
+    heading: {
+      levels: [1, 2, 3],
+    },
+  }),
   TextAlign.configure({
     types: ["heading", "paragraph"],
     defaultAlignment: "left",
   }),
 ];
 
-const content = "<p>Hello World!</p>";
+const content = "<h1>Hello World!</h1>";
 enum marks {
   BOLD = "bold",
   ITALIC = "italic",
@@ -38,7 +42,7 @@ export function RichTextInput() {
         injectCSS
         editorProps={{
           attributes: {
-            class: "ui-p-4",
+            class: "rich-text ui-p-4",
           },
         }}
       >
