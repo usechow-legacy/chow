@@ -1,4 +1,5 @@
 import { UnprocessableEntityException } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 import { Knex } from 'knex';
 import { FieldTypeEnum } from 'src/constants/fieldTypes';
 import { Entity } from 'src/entities/entities/entity.entity';
@@ -275,17 +276,19 @@ export const validateAndFormatContent = async (
   const fields = {};
   const relations = {};
 
-  entity.fields.forEach((field) => {
+  for await (const field of entity.fields) {
     if (!(field.physicalName in parsed.output)) {
       return;
     }
     
     if (field.type === FieldTypeEnum.RELATION) {
       relations[field.physicalName] = parsed.output[field.physicalName];
+    } else if (field.type === FieldTypeEnum.HIDDEN_TEXT) {
+      fields[field.physicalName] = await bcrypt.hash(parsed.output[field.physicalName], 12);
     } else {
       fields[field.physicalName] = parsed.output[field.physicalName];
     }
-  });
+  };
 
   return { fields, relations };
 };
