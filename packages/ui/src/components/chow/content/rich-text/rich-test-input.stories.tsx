@@ -10,7 +10,7 @@ const meta: Meta = {
   decorators: [
     (Story) => {
       return (
-        <div className="ui-w-96">
+        <div>
           <Story />
         </div>
       );

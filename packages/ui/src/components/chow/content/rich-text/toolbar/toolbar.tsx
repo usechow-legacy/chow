@@ -1,0 +1,175 @@
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Separator } from "@/components/ui/separator";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Editor, useCurrentEditor } from "@tiptap/react";
+import {
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
+  Bold,
+  ChevronDown,
+  Heading1,
+  Heading2,
+  Heading3,
+  ItalicIcon,
+  StrikethroughIcon,
+  Text,
+} from "lucide-react";
+import { useState } from "react";
+
+enum marks {
+  BOLD = "bold",
+  ITALIC = "italic",
+  STRIKE = "strike",
+}
+
+export default function Toolbar() {
+  const { editor } = useCurrentEditor();
+
+  return (
+    <div className="ui-inline-flex ui-py-2 ui-border-b ui-border-border ui-w-full ui-rounded-md ui-p-2 ui-gap-2">
+      <TextMenu />
+
+      <ToggleGroup
+        size="sm"
+        type="multiple"
+        onValueChange={(value) => {
+          const activeMarks = new Set(Object.values(value));
+          Object.values(marks).forEach((mark) => {
+            if (activeMarks.has(mark)) {
+              editor?.chain().focus().setMark(mark).run();
+            } else {
+              editor?.chain().focus().unsetMark(mark).run();
+            }
+          });
+        }}
+      >
+        <ToggleGroupItem size="sm" value={marks.BOLD}>
+          <Bold />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="italic">
+          <ItalicIcon />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="strike">
+          <StrikethroughIcon />
+        </ToggleGroupItem>
+      </ToggleGroup>
+
+      <div className="ui-py-2">
+        <Separator orientation="vertical" />
+      </div>
+
+      <ToggleGroup
+        size="sm"
+        type="single"
+        onValueChange={(value) =>
+          editor?.chain().focus().setTextAlign(value).run()
+        }
+      >
+        <ToggleGroupItem size="sm" value="left">
+          <AlignLeft />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="center">
+          <AlignCenter />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="right">
+          <AlignRight />
+        </ToggleGroupItem>
+
+        <ToggleGroupItem size="sm" value="justify">
+          <AlignJustify />
+        </ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  );
+}
+
+const textMenuOptions = [
+  {
+    id: 0,
+    name: "Heading 1",
+    value: "1",
+    icon: <Heading1 size={16} />,
+    onSelect: (editor: Editor) =>
+      editor.chain().focus().toggleHeading({ level: 1 }).run(),
+  },
+  {
+    id: 1,
+    name: "Heading 2",
+    value: "2",
+    icon: <Heading2 size={16} />,
+    onSelect: (editor: Editor) =>
+      editor.chain().focus().toggleHeading({ level: 2 }).run(),
+  },
+  {
+    id: 2,
+    name: "Heading 3",
+    value: "3",
+    icon: <Heading3 size={16} />,
+    onSelect: (editor: Editor) =>
+      editor.chain().focus().toggleHeading({ level: 3 }).run(),
+  },
+  {
+    id: 3,
+    name: "Paragraph",
+    value: "paragraph",
+    icon: <Text size={16} />,
+    onSelect: (editor: Editor) => editor.chain().focus().setParagraph().run(),
+  },
+];
+
+function TextMenu() {
+  const { editor } = useCurrentEditor();
+  const [selected, setSelected] = useState(textMenuOptions[0]!);
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="ui-h-8 ui-w-max ui-font-normal"
+        >
+          <span className="ui-mr-2">{selected.icon}</span>
+          {selected.name}
+          <ChevronDown className="ui-ml-2 ui-h-4 ui-w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent
+        loop
+        onCloseAutoFocus={(e) => {
+          e.preventDefault();
+        }}
+      >
+        {textMenuOptions.map((option) => (
+          <DropdownMenuItem
+            key={option.value}
+            className="ui-w-full ui-flex ui-items-center"
+            onSelect={() => {
+              setSelected(option);
+
+              if (editor) {
+                option.onSelect(editor);
+              }
+            }}
+          >
+            <span className="ui-mr-2">{option.icon}</span>
+            {option.name}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
