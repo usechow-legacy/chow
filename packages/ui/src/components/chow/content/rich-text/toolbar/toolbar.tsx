@@ -15,6 +15,8 @@ import {
   AlignRight,
   Bold,
   ChevronDown,
+  CornerUpLeftIcon,
+  CornerUpRightIcon,
   Heading1,
   Heading2,
   Heading3,
@@ -36,6 +38,10 @@ export default function Toolbar() {
   return (
     <div className="ui-inline-flex ui-py-2 ui-border-b ui-border-border ui-w-full ui-rounded-md ui-p-2 ui-gap-2">
       <TextMenu />
+
+      <div className="ui-py-2">
+        <Separator orientation="vertical" />
+      </div>
 
       <ToggleGroup
         size="sm"
@@ -91,6 +97,36 @@ export default function Toolbar() {
           <AlignJustify />
         </ToggleGroupItem>
       </ToggleGroup>
+
+      <div className="ui-py-2">
+        <Separator orientation="vertical" />
+      </div>
+
+      <div>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="ui-h-8 ui-w-8"
+          onClick={() => {
+            editor?.chain().focus().undo().run();
+          }}
+          disabled={!editor?.can().chain().focus().undo().run()}
+        >
+          <CornerUpLeftIcon />
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="icon"
+          className="ui-h-8 ui-w-8"
+          onClick={() => {
+            editor?.chain().focus().redo().run();
+          }}
+          disabled={!editor?.can().chain().focus().redo().run()}
+        >
+          <CornerUpRightIcon />
+        </Button>
+      </div>
     </div>
   );
 }
