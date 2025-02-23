@@ -278,7 +278,7 @@ export const validateAndFormatContent = async (
 
   for await (const field of entity.fields) {
     if (!(field.physicalName in parsed.output)) {
-      return;
+      continue;
     }
     
     if (field.type === FieldTypeEnum.RELATION) {

@@ -32,7 +32,7 @@ const meta: Meta = {
       return (
         <Form {...form}>
           <form className="ui-w-64">
-            <Story args={{ currentField: field }} />
+            <Story />
           </form>
         </Form>
       );
@@ -45,5 +45,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {},
+  args: {
+    currentField: field
+  },
 };
