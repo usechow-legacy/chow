@@ -1,5 +1,14 @@
 # api
 
+## 0.2.3
+
+### Patch Changes
+
+- [#63](https://github.com/usechow/chow/pull/63) [`0995ffd`](https://github.com/usechow/chow/commit/0995ffd6f446cc20fbe82fe5d6c6304f19085d03) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add rich-text component input, fix rich text input hash
+
+- Updated dependencies [[`0995ffd`](https://github.com/usechow/chow/commit/0995ffd6f446cc20fbe82fe5d6c6304f19085d03)]:
+  - @chow/shared@0.1.2
+
 ## 0.2.2
 
 ### Patch Changes
