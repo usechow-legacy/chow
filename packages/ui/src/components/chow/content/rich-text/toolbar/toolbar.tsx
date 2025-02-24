@@ -48,6 +48,7 @@ export default function Toolbar() {
       <ToggleGroup
         size="sm"
         type="multiple"
+        value={Object.values(marks).filter((item) => editor?.isActive(item))}
         onValueChange={(value) => {
           const activeMarks = new Set(Object.values(value));
           Object.values(marks).forEach((mark) => {
@@ -84,6 +85,7 @@ export default function Toolbar() {
       <ToggleGroup
         size="sm"
         type="single"
+        value={getActiveTextAlign(editor!)}
         onValueChange={(value) =>
           editor?.chain().focus().setTextAlign(value).run()
         }
@@ -215,4 +217,36 @@ function TextMenu() {
       </DropdownMenuContent>
     </DropdownMenu>
   );
+}
+
+function getActiveTextAlign(editor: Editor) {
+  if (editor.isActive({ textAlign: "left" })) {
+    return "left";
+  }
+
+  if (editor.isActive({ textAlign: "center" })) {
+    return "center";
+  }
+
+  if (editor.isActive({ textAlign: "right" })) {
+    return "right";
+  }
+
+  return "justify";
+}
+
+function getActiveHeading(editor: Editor) {
+  if (editor.isActive({ heading: { level: 1 } })) {
+    return "1";
+  }
+
+  if (editor.isActive({ heading: { level: 2 } })) {
+    return "2";
+  }
+
+  if (editor.isActive({ heading: { level: 3 } })) {
+    return "3";
+  }
+
+  return "paragraph";
 }
