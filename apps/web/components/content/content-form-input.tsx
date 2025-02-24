@@ -14,7 +14,7 @@ export default function ContentFormInput({ field }: Props) {
     case FieldType.RICH_TEXT:
       return (
         <div className="col-span-2">
-          <RichTextInput />
+          <RichTextInput currentField={field} />
         </div>
       );
 

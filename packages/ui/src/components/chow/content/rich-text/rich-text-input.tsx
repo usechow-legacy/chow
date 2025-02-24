@@ -1,14 +1,32 @@
 import TextAlign from "@tiptap/extension-text-align";
 import Underline from "@tiptap/extension-underline";
+import Placeholder from "@tiptap/extension-placeholder";
 import { EditorProvider } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import { useFormContext } from "react-hook-form";
 import Toolbar from "./toolbar/toolbar";
+import { Field } from "@chow/shared";
+import {
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui";
+
+type Props = {
+  currentField: Field;
+};
 
 const extensions = [
   StarterKit.configure({
     heading: {
       levels: [1, 2, 3],
     },
+  }),
+  Placeholder.configure({
+    placeholder: "Start typing...",
   }),
   Underline,
   TextAlign.configure({
@@ -17,24 +35,50 @@ const extensions = [
   }),
 ];
 
-const content = "<h1>Hello World!</h1>";
+export function RichTextInput({ currentField }: Props) {
+  const form = useFormContext();
 
-export function RichTextInput() {
   return (
-    <div className="ui-border ui-border-border ui-rounded-md ui-w-full ui-h-full">
-      <EditorProvider
-        extensions={extensions}
-        content={content}
-        slotBefore={<Toolbar />}
-        injectCSS
-        editorProps={{
-          attributes: {
-            class: "rich-text ui-p-4",
-          },
-        }}
-      >
-        {/* <BubbleMenu editor={null}>This is the bubble menu</BubbleMenu> */}
-      </EditorProvider>
-    </div>
+    <FormField
+      control={form.control}
+      name={currentField.physicalName}
+      render={({ field }) => (
+        <FormItem>
+          <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+            <FormLabel>{currentField.logicalName}</FormLabel>
+
+            {!currentField.required && (
+              <span className="ui-text-xs ui-text-muted-foreground">
+                Optional
+              </span>
+            )}
+          </div>
+
+          <FormControl>
+            <div className="ui-border ui-border-border ui-rounded-md ui-w-full ui-h-full">
+              <EditorProvider
+                extensions={extensions}
+                content={field.value || {}}
+                slotBefore={<Toolbar />}
+                injectCSS
+                immediatelyRender={false}
+                editorProps={{
+                  attributes: {
+                    class: "rich-text ui-p-4",
+                  },
+                }}
+              >
+                {/* <BubbleMenu editor={null}>This is the bubble menu</BubbleMenu> */}
+              </EditorProvider>
+            </div>
+          </FormControl>
+
+          {currentField.description && (
+            <FormDescription>{currentField.description}</FormDescription>
+          )}
+          <FormMessage />
+        </FormItem>
+      )}
+    />
   );
 }
