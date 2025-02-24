@@ -38,7 +38,7 @@ export default function Toolbar() {
   const { editor } = useCurrentEditor();
 
   return (
-    <div className="ui-inline-flex ui-py-2 ui-border-b ui-border-border ui-w-full ui-rounded-md ui-p-2 ui-gap-2">
+    <div className="ui-inline-flex ui-border-b ui-border-border ui-w-full ui-rounded-md ui-p-1 ui-gap-2">
       <TextMenu />
 
       <div className="ui-py-2">
