@@ -55,7 +55,7 @@ export function RichTextInput({ currentField }: Props) {
           </div>
 
           <FormControl>
-            <div className="ui-border ui-border-border ui-rounded-md ui-w-full ui-h-full">
+            <div className="ui-border ui-border-border ui-rounded-md ui-w-full">
               <EditorProvider
                 extensions={extensions}
                 content={field.value || {}}
@@ -67,7 +67,7 @@ export function RichTextInput({ currentField }: Props) {
                 }}
                 editorProps={{
                   attributes: {
-                    class: "rich-text ui-p-4",
+                    class: "rich-text ui-p-4 ui-h-40",
                   },
                 }}
               >

@@ -25,7 +25,7 @@ import {
   Text,
   Underline,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 enum marks {
   BOLD = "bold",
@@ -178,13 +178,25 @@ function TextMenu() {
   const { editor } = useCurrentEditor();
   const [selected, setSelected] = useState(textMenuOptions[0]!);
 
+  useEffect(() => {
+    if (editor) {
+      const found = textMenuOptions.find(
+        (option) => option.value === getActiveHeading(editor),
+      );
+
+      if (found) {
+        setSelected(found);
+      }
+    }
+  }, [editor, editor?.state]);
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
           size="sm"
-          className="ui-h-8 ui-w-max ui-font-normal"
+          className="ui-h-8 ui-w-36 ui-font-normal"
         >
           <span className="ui-mr-2">{selected.icon}</span>
           {selected.name}
@@ -236,15 +248,15 @@ function getActiveTextAlign(editor: Editor) {
 }
 
 function getActiveHeading(editor: Editor) {
-  if (editor.isActive({ heading: { level: 1 } })) {
+  if (editor.isActive("heading", { level: 1 })) {
     return "1";
   }
 
-  if (editor.isActive({ heading: { level: 2 } })) {
+  if (editor.isActive("heading", { level: 2 })) {
     return "2";
   }
 
-  if (editor.isActive({ heading: { level: 3 } })) {
+  if (editor.isActive("heading", { level: 3 })) {
     return "3";
   }
 
