@@ -1,5 +1,5 @@
 import { Field, FieldType } from "@chow/shared";
-import { HiddenInput, TextInput } from "@chow/ui";
+import { HiddenInput, RichTextInput, TextInput } from "@chow/ui";
 import React from "react";
 
 type Props = {
@@ -12,6 +12,12 @@ export default function ContentFormInput({ field }: Props) {
       return <TextInput currentField={field} />;
 
     case FieldType.RICH_TEXT:
+      return (
+        <div className="col-span-2">
+          <RichTextInput currentField={field} />
+        </div>
+      );
+
     case FieldType.EMAIL:
       return <TextInput currentField={field} />;
 

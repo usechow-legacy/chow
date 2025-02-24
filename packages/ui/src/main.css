@@ -93,3 +93,20 @@ body {
   }
 }
 
+@layer components {
+  .rich-text * {
+    @apply ui-py-0.5;
+  }
+
+  .rich-text h1 {
+    @apply ui-text-2xl ui-font-extrabold ui-tracking-tight;
+  }
+
+  .rich-text h2 {
+    @apply ui-text-lg ui-font-semibold ui-tracking-tight;
+  }
+
+  .rich-text h3 {
+    @apply ui-text-base ui-font-semibold ui-tracking-tight;
+  }
+}
