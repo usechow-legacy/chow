@@ -1,7 +1,7 @@
 import TextAlign from "@tiptap/extension-text-align";
 import Underline from "@tiptap/extension-underline";
 import Placeholder from "@tiptap/extension-placeholder";
-import { EditorProvider } from "@tiptap/react";
+import { EditorProvider, useCurrentEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useFormContext } from "react-hook-form";
 import Toolbar from "./toolbar/toolbar";
@@ -62,6 +62,9 @@ export function RichTextInput({ currentField }: Props) {
                 slotBefore={<Toolbar />}
                 injectCSS
                 immediatelyRender={false}
+                editorContainerProps={{
+                  className: "",
+                }}
                 editorProps={{
                   attributes: {
                     class: "rich-text ui-p-4",
@@ -69,6 +72,7 @@ export function RichTextInput({ currentField }: Props) {
                 }}
               >
                 {/* <BubbleMenu editor={null}>This is the bubble menu</BubbleMenu> */}
+                <EditorContent />
               </EditorProvider>
             </div>
           </FormControl>
@@ -81,4 +85,19 @@ export function RichTextInput({ currentField }: Props) {
       )}
     />
   );
+}
+
+function EditorContent() {
+  const { editor } = useCurrentEditor();
+  const form = useFormContext();
+
+  if (editor === null) {
+    throw new Error("EditorContent must be under a editor provider component.");
+  }
+
+  editor.on("update", () => {
+    form.setValue("content", editor.getJSON());
+  });
+
+  return null;
 }
