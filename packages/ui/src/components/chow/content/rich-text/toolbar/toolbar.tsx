@@ -196,7 +196,7 @@ function TextMenu() {
         <Button
           variant="ghost"
           size="sm"
-          className="ui-h-8 ui-w-36 ui-font-normal"
+          className="ui-h-8 ui-w-36 ui-font-normal focus-visible:ui-bg-muted focus-visible:ui-ring-transparent"
         >
           <span className="ui-mr-2">{selected.icon}</span>
           {selected.name}

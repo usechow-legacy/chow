@@ -55,24 +55,20 @@ export function RichTextInput({ currentField }: Props) {
           </div>
 
           <FormControl>
-            <div className="ui-border ui-border-border ui-rounded-md ui-w-full">
+            <div className="ui-border ui-border-input ui-bg-transparent ui-text-base ui-shadow-sm ui-transition-colors ui-rounded-md ui-w-full has-[:focus]:ui-ring-1 has-[:focus]:ui-ring-ring disabled:ui-cursor-not-allowed disabled:ui-opacity-50 md:ui-text-sm">
               <EditorProvider
                 extensions={extensions}
                 content={field.value || {}}
                 slotBefore={<Toolbar />}
                 injectCSS
                 immediatelyRender={false}
-                editorContainerProps={{
-                  className: "",
-                }}
                 editorProps={{
                   attributes: {
-                    class: "rich-text ui-p-4 ui-h-40",
+                    class: "rich-text ui-p-4 ui-h-40 focus:ui-outline-none",
                   },
                 }}
               >
                 {/* <BubbleMenu editor={null}>This is the bubble menu</BubbleMenu> */}
-                <EditorContent />
               </EditorProvider>
             </div>
           </FormControl>
