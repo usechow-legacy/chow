@@ -17,9 +17,8 @@ import {
 } from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { Upload } from "lucide-react";
-import { revalidateTag } from "next/cache";
 import { useParams } from "next/navigation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 
 export default function UploadMediaForm() {

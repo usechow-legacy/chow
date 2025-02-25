@@ -7,7 +7,6 @@ import { logger } from "@/lib/logger";
 import { ActionError, authActionClient } from "@/lib/safe-action";
 import { updateMedia } from "@/lib/services/media.service";
 import { getSession } from "@/lib/session";
-import { MutationResponse } from "@/lib/types/mutation-response.type";
 import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
 import { updateMediaSchema } from "@chow/shared";
