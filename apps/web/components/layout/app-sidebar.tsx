@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { Image, Layers, LogOut, PanelsTopLeft, Plus } from "lucide-react";
+import { Image, Layers, LogOut, MonitorIcon, MoonIcon, PanelsTopLeft, Plus, SunIcon } from "lucide-react";
+import { useTheme } from "next-themes";
 import {
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   EntitiesSidebar,
   EntitiesSidebarContent,
   EntitiesSidebarEntity,
@@ -142,6 +149,8 @@ function NavigationSidebarComponent({
   project: string;
   current: string;
 }) {
+  const { setTheme } = useTheme();
+
   return (
     <NavigationSidebar hasEntitiesSidebar={hasEntitiesSidebar}>
       <NavigationSidebarHeader>
@@ -165,10 +174,38 @@ function NavigationSidebarComponent({
           <UserMenu>
             <UserMenuTrigger image="" label={`${admin.firstname.charAt(0)}${admin.lastname.charAt(0)}`} />
             <UserMenuContent>
-              <DropdownMenuItem onClick={() => logout()}>
-                <LogOut size={16} strokeWidth={2} className="ui-opacity-60" aria-hidden="true" />
-                <span>Logout</span>
-              </DropdownMenuItem>
+              <DropdownMenuGroup>
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger>Theme</DropdownMenuSubTrigger>
+                  <DropdownMenuPortal>
+                    <DropdownMenuSubContent>
+                      <DropdownMenuItem onClick={() => setTheme("light")}>
+                        <SunIcon size={12} className="opacity-60" aria-hidden="true" />
+                        <span>Light</span>
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem onClick={() => setTheme("dark")}>
+                        <MoonIcon size={12} className="opacity-60" aria-hidden="true" />
+                        <span>Dark</span>
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem onClick={() => setTheme("system")}>
+                        <MonitorIcon size={12} className="opacity-60" aria-hidden="true" />
+                        <span>System</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuPortal>
+                </DropdownMenuSub>
+              </DropdownMenuGroup>
+
+              <DropdownMenuSeparator />
+
+              <DropdownMenuGroup>
+                <DropdownMenuItem onClick={() => logout()}>
+                  <LogOut size={16} strokeWidth={2} className="ui-opacity-60" aria-hidden="true" />
+                  <span>Logout</span>
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
             </UserMenuContent>
           </UserMenu>
         </NavigationSidebarItem>
