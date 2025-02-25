@@ -1,5 +1,11 @@
 # web
 
+## 0.2.4
+
+### Patch Changes
+
+- [#67](https://github.com/usechow/chow/pull/67) [`a0bbad4`](https://github.com/usechow/chow/commit/a0bbad43d0fb4c796ae2241bae19216f9df3de73) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add theme dropdown
+
 ## 0.2.3
 
 ### Patch Changes
