@@ -19,13 +19,19 @@ export default async function Page(props: { params: Promise<{ project: string }>
         <UploadMediaForm />
       </div>
 
-      <section className="grid grid-cols-5 p-4 gap-4">
-        {response.data.map((media) => (
-          <UpdateMediaForm key={media.id} media={media}>
-            <MediaCard media={media} />
-          </UpdateMediaForm>
-        ))}
-      </section>
+      {response.data.length < 1 ? (
+        <div className="w-full pt-32 flex items-center justify-center text-muted-foreground text-sm">
+          No media found.
+        </div>
+      ) : (
+        <section className="grid grid-cols-5 p-4 gap-4">
+          {response.data.map((media) => (
+            <UpdateMediaForm key={media.id} media={media}>
+              <MediaCard media={media} />
+            </UpdateMediaForm>
+          ))}
+        </section>
+      )}
     </main>
   );
 }
