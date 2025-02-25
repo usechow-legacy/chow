@@ -20,7 +20,7 @@ export default function MediaUpload({
         <div className="ui-relative ui-flex ui-items-center ui-justify-center ui-w-full ui-h-full ui-border ui-border-input ui-rounded-md ui-shadow-sm ui-bg-muted">
           <img
             src={media.url}
-            alt="Project Logo"
+            alt={media.name || "Media upload"}
             className="ui-object-contain ui-w-full ui-h-full ui-p-4"
           />
         </div>

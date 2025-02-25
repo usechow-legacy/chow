@@ -2,6 +2,7 @@
 
 import MediaEntity, { Media, MediaRaw } from "@/lib/entities/media.entity";
 import { Errors } from "@/lib/enums/errors.enum";
+import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
 import { ActionError, authActionClient } from "@/lib/safe-action";
 import { updateMedia } from "@/lib/services/media.service";
@@ -51,63 +52,38 @@ export const getMedia: (projectPhysicalName: string) => Promise<ServiceResponse<
   }
 };
 
-export const uploadMedia: (project: string, data: FormData) => Promise<MutationResponse<"root" | "file">> = async (
+export const uploadMedia: (
   project: string,
-  data: FormData,
-) => {
+  input: { name: string; description: string; filename: string; size: number },
+) => Promise<{ uploadUrl: string }> = async (project, input) => {
   try {
     const session = await getSession();
 
-    const file = data.get("file") as File;
-    const name = data.get("name") as string;
-    const description = data.get("description") as string;
-
-    const response = await fetch(getApiUrl("/media/internal"), {
-      method: "POST",
+    const { data, error } = await $fetch<{ url: string }>("/media/internal", {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${session.accessToken}`,
         project,
       },
       body: JSON.stringify({
-        name: name,
-        filename: file.name as string,
-        description: description,
-        size: file.size as number,
+        name: input.name,
+        description: input.description,
+        filename: input.filename,
+        size: input.size,
       }),
     });
 
-    const body = (await response.json()) as { url: string };
-
-    if (!response.ok) {
-      logger.error(
-        { context: "content.actions, addMedia", data: { status: response.status, body } },
-        "Failed to add media",
-      );
-      return { success: false, message: "An error occured, please try again later." };
+    if (error) {
+      throw new Error("Failed to add media");
     }
 
-    const upload = await fetch(body.url, {
-      method: "PUT",
-      body: file,
-    });
-
-    if (!upload.ok) {
-      logger.error(
-        { context: "content.actions, addMedia", data: { status: upload.status, body } },
-        "Failed to upload file",
-      );
-      return { success: false, message: "An error occured, please try again later." };
-    }
-
-    revalidateTag("media");
-    return { success: true };
+    return { uploadUrl: data.url };
   } catch (error) {
     logger.error(
       { context: "content.actions, addMedia", data: { project, error: getErrorData(error) } },
       "Error adding media",
     );
-    return { success: false, message: Errors.SERVER_ERROR };
+    throw error;
   }
 };
 

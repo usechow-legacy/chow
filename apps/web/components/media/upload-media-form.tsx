@@ -1,6 +1,8 @@
 "use client";
 
+import { revalidateCache } from "@/actions/actions";
 import { uploadMedia } from "@/actions/media.actions";
+import messages from "@/lib/constants/messages";
 import { UploadMediaInput, uploadMediaSchema } from "@chow/shared";
 import {
   Button,
@@ -15,6 +17,7 @@ import {
 } from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { Upload } from "lucide-react";
+import { revalidateTag } from "next/cache";
 import { useParams } from "next/navigation";
 import React, { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -33,19 +36,30 @@ export default function UploadMediaForm() {
   });
 
   const handleSubmit: SubmitHandler<UploadMediaInput> = async (values) => {
-    const body = new FormData();
-    body.append("file", values.file);
-    body.append("name", values.name);
-    body.append("description", values.description || "");
+    try {
+      const { uploadUrl } = await uploadMedia(params.project, {
+        name: values.name,
+        description: values.description,
+        filename: values.file.name,
+        size: values.file.size,
+      });
 
-    const response = await uploadMedia(params.project, body);
-    if (!response.success) {
-      toast.custom((t) => <ErrorSonner t={t} message="An error occured, try again later." />, {});
-      return;
+      await fetch(uploadUrl, {
+        method: "PUT",
+        body: values.file,
+        headers: {
+          "Content-Type": values.file.type,
+          "x-amz-acl": "public-read",
+        },
+      });
+      await revalidateCache("media");
+
+      setOpen(false);
+      toast.custom((t) => <SuccessSonner t={t} message={messages.media.uploaded} />, {});
+    } catch (error) {
+      console.log(error);
+      toast.custom((t) => <ErrorSonner t={t} message={messages.media.errors.upload} />, {});
     }
-
-    setOpen(false);
-    toast.custom((t) => <SuccessSonner t={t} message="Media uploaded successfully." />, {});
   };
 
   return (
