@@ -96,9 +96,7 @@ export function MediaDialogContent({ children }: MediaDialogContentProps) {
   );
 }
 
-type MediaDialogFormProps = {};
-
-export function MediaDialogForm({ }: MediaDialogFormProps) {
+export function MediaDialogForm() {
   const form = useFormContext();
   const { isUpdate, media } = useMediaDialogContext();
 

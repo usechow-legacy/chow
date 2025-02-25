@@ -18,4 +18,11 @@ const auth = {
   },
 };
 
-export default { core, auth };
+const media = {
+  uploaded: "Media uploaded successfully.",
+  errors: {
+    upload: "Oops! Something went wrong while uploading the media.",
+  },
+};
+
+export default { core, auth, media };
