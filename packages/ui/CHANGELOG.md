@@ -1,5 +1,11 @@
 # @chow/ui
 
+## 0.1.3
+
+### Patch Changes
+
+- [#69](https://github.com/usechow/chow/pull/69) [`bf91018`](https://github.com/usechow/chow/commit/bf910189f1c541636c7dc1ab536353a93040d389) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix media upload flow
+
 ## 0.1.2
 
 ### Patch Changes

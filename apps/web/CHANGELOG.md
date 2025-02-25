@@ -1,5 +1,14 @@
 # web
 
+## 0.2.5
+
+### Patch Changes
+
+- [#69](https://github.com/usechow/chow/pull/69) [`bf91018`](https://github.com/usechow/chow/commit/bf910189f1c541636c7dc1ab536353a93040d389) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix media upload flow
+
+- Updated dependencies [[`bf91018`](https://github.com/usechow/chow/commit/bf910189f1c541636c7dc1ab536353a93040d389)]:
+  - @chow/ui@0.1.3
+
 ## 0.2.4
 
 ### Patch Changes
