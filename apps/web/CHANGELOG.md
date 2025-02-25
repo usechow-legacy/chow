@@ -1,5 +1,11 @@
 # web
 
+## 0.2.3
+
+### Patch Changes
+
+- [#65](https://github.com/usechow/chow/pull/65) [`4dbd779`](https://github.com/usechow/chow/commit/4dbd779114209b5a7ec47a237752690f7421037c) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix form typings build errors
+
 ## 0.2.2
 
 ### Patch Changes
