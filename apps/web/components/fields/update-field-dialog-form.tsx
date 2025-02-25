@@ -68,7 +68,7 @@ export default function UpdateFieldDialogForm({ children, entityType, field }: P
 
   return (
     <FieldDialog open={open} onOpenChange={handleDialogClose}>
-      <FieldDialogContent form={form} onSubmit={handleSubmitWithAction} isPending={isPending} isUpdate>
+      <FieldDialogContent form={form as any} onSubmit={handleSubmitWithAction} isPending={isPending} isUpdate>
         <div>{children}</div>
       </FieldDialogContent>
     </FieldDialog>
