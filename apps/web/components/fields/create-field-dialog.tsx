@@ -66,7 +66,7 @@ export default function CreateFieldDialog({ entityType }: Props) {
 
   return (
     <FieldDialog open={open} onOpenChange={handleDialogClose}>
-      <FieldDialogContent form={form} onSubmit={handleSubmitWithAction} isPending={isPending}>
+      <FieldDialogContent form={form as any} onSubmit={handleSubmitWithAction} isPending={isPending}>
         <Button size="icon" variant="ghost">
           <Plus />
         </Button>

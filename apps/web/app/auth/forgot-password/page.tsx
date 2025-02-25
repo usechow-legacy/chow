@@ -59,11 +59,11 @@ export default function ForgotPassword() {
           description="Please enter your email, we'll send a link to reset your password."
           className="max-w-sm"
         >
-          <Form {...form}>
+          <Form {...(form as any)}>
             <form onSubmit={handleSubmitWithAction}>
               <AuthCardContent>
                 <FormField
-                  control={form.control}
+                  control={form.control as any}
                   name="email"
                   render={({ field }) => (
                     <FormItem>
