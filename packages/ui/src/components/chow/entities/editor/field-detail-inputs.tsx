@@ -51,31 +51,7 @@ export function FieldDetailInputs({
     case FieldType.BOOLEAN: {
       return (
         <FieldDetailWrapper>
-          <FormField
-            control={form.control}
-            name="description"
-            render={({ field }) => (
-              <FormItem>
-                <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                  <FormLabel htmlFor={field.name} className="ui-leading-6">
-                    Description
-                  </FormLabel>
-
-                  <span className="ui-text-xs ui-text-muted-foreground">
-                    Optional
-                  </span>
-                </div>
-                <FormControl>
-                  <Textarea
-                    placeholder="Description"
-                    className="ui-resize-none"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          <DescriptionField />
         </FieldDetailWrapper>
       );
     }
@@ -115,6 +91,38 @@ type FieldProps = {
   form: UseFormReturn<CreateFieldInput, any, undefined>;
   isUpdate?: boolean;
 };
+
+function DescriptionField() {
+  const form = useFormContext();
+
+  return (
+    <FormField
+      control={form.control}
+      name="description"
+      render={({ field }) => (
+        <FormItem>
+          <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+            <FormLabel htmlFor={field.name} className="ui-leading-6">
+              Description
+            </FormLabel>
+
+            <span className="ui-text-xs ui-text-muted-foreground">
+              Optional
+            </span>
+          </div>
+          <FormControl>
+            <Textarea
+              placeholder="Description"
+              className="ui-resize-none"
+              {...field}
+            />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+}
 
 function PlaceholderField() {
   const form = useFormContext();
