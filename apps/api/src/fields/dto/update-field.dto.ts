@@ -2,5 +2,9 @@ import { PartialType, PickType } from "@nestjs/swagger";
 import { CreateFieldDto } from "./create-field.dto";
 
 export class UpdateFieldDto extends PartialType(
-  PickType(CreateFieldDto, ["logical_name", "placeholder"] as const),
+  PickType(CreateFieldDto, [
+    "logical_name",
+    "description",
+    "placeholder",
+  ] as const),
 ) {}

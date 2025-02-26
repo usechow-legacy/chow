@@ -60,7 +60,11 @@ export const updateFieldAction = authActionClient
       entityType: entityType as EntityTypes,
       entity,
       field: fieldName,
-      input: { logicalName: parsedInput.logicalName, placeholder: parsedInput.placeholder },
+      input: {
+        logicalName: parsedInput.logicalName,
+        description: parsedInput.description,
+        placeholder: parsedInput.placeholder,
+      },
     });
     revalidateTag("entities");
 
