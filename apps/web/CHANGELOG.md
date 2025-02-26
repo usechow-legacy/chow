@@ -1,5 +1,16 @@
 # web
 
+## 0.2.6
+
+### Patch Changes
+
+- [#71](https://github.com/usechow/chow/pull/71) [`74fde82`](https://github.com/usechow/chow/commit/74fde821858f18e46ea822316e75c5f6e4da57aa) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add media empty page
+
+- [#73](https://github.com/usechow/chow/pull/73) [`f7038a5`](https://github.com/usechow/chow/commit/f7038a5327cf058ed3438da0bbfa8a2a7420c014) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update boolean field type
+
+- Updated dependencies [[`f7038a5`](https://github.com/usechow/chow/commit/f7038a5327cf058ed3438da0bbfa8a2a7420c014)]:
+  - @chow/ui@0.1.4
+
 ## 0.2.5
 
 ### Patch Changes
