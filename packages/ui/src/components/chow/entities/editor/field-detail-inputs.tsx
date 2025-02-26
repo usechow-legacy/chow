@@ -8,8 +8,9 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { UseFormReturn } from "react-hook-form";
+import { useFormContext, UseFormReturn } from "react-hook-form";
 import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
   fieldType: FieldType;
@@ -39,16 +40,51 @@ export function FieldDetailInputs({
     case FieldType.RICH_TEXT:
     case FieldType.EMAIL:
     case FieldType.HIDDEN_TEXT:
-    case FieldType.DATE:
+    case FieldType.DATE: {
+      return (
+        <FieldDetailWrapper>
+          <PlaceholderField />
+        </FieldDetailWrapper>
+      );
+    }
+
     case FieldType.BOOLEAN: {
-      return null;
+      return (
+        <FieldDetailWrapper>
+          <FormField
+            control={form.control}
+            name="description"
+            render={({ field }) => (
+              <FormItem>
+                <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+                  <FormLabel htmlFor={field.name} className="ui-leading-6">
+                    Description
+                  </FormLabel>
+
+                  <span className="ui-text-xs ui-text-muted-foreground">
+                    Optional
+                  </span>
+                </div>
+                <FormControl>
+                  <Textarea
+                    placeholder="Description"
+                    className="ui-resize-none"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </FieldDetailWrapper>
+      );
     }
 
     case FieldType.NUMBER:
     case FieldType.DECIMAL_NUMBER: {
       return (
         <FieldDetailWrapper>
-          <PlaceholderField form={form} isUpdate={isUpdate} />
+          <PlaceholderField />
 
           <IsDecimalField form={form} isUpdate={isUpdate} />
         </FieldDetailWrapper>
@@ -80,7 +116,9 @@ type FieldProps = {
   isUpdate?: boolean;
 };
 
-function PlaceholderField({ form }: FieldProps) {
+function PlaceholderField() {
+  const form = useFormContext();
+
   return (
     <FormField
       control={form.control}
