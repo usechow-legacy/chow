@@ -1,6 +1,5 @@
 import { Field, FieldType } from "@chow/shared";
-import { HiddenInput, RichTextInput, TextInput } from "@chow/ui";
-import React from "react";
+import { BooleanInput, HiddenInput, RichTextInput, TextInput } from "@chow/ui";
 
 type Props = {
   field: Field;
@@ -24,12 +23,14 @@ export default function ContentFormInput({ field }: Props) {
     case FieldType.HIDDEN_TEXT:
       return <HiddenInput currentField={field} />;
 
+    case FieldType.BOOLEAN:
+      return <BooleanInput currentField={field} />;
+
     case FieldType.NUMBER:
     case FieldType.DATE:
     case FieldType.MEDIA:
     case FieldType.RELATION:
     case FieldType.DECIMAL_NUMBER:
-    case FieldType.BOOLEAN:
     case FieldType.UUID:
       return <TextInput currentField={field} />;
 

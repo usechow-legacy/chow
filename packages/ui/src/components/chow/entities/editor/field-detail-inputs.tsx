@@ -41,11 +41,7 @@ export function FieldDetailInputs({
     case FieldType.HIDDEN_TEXT:
     case FieldType.DATE:
     case FieldType.BOOLEAN: {
-      return (
-        <FieldDetailWrapper>
-          <PlaceholderField form={form} isUpdate={isUpdate} />
-        </FieldDetailWrapper>
-      );
+      return null;
     }
 
     case FieldType.NUMBER:

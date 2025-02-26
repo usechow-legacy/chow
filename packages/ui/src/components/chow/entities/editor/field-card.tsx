@@ -1,16 +1,15 @@
-import {twMerge} from "tailwind-merge";
-import {Label} from "@/components/ui/label";
-import {Field, FieldType} from "@chow/shared";
-import {fieldsData} from "@/lib/types/fields";
+import { twMerge } from "tailwind-merge";
+import { Field, FieldType } from "@chow/shared";
+import { fieldsData } from "@/lib/types/fields";
 
 type Props = {
   field: Field;
 };
 
 export function FieldCard({
-                            field,
-                            className = "",
-                          }: Props & React.ComponentProps<"div">) {
+  field,
+  className = "",
+}: Props & React.ComponentProps<"div">) {
   const currentFieldData = fieldsData.find(
     (item) =>
       item.id ===
@@ -29,7 +28,7 @@ export function FieldCard({
         className,
       )}
     >
-      <Icon className="ui-size-6 ui-shrink-0 ui-text-muted-foreground/80"/>
+      <Icon className="ui-size-6 ui-shrink-0 ui-text-muted-foreground/80" />
 
       <div className="ui-grid ui-grow ui-gap-1">
         <p className="ui-text-sm">{field.logicalName}</p>
