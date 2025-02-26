@@ -1,5 +1,11 @@
 # api
 
+## 0.2.4
+
+### Patch Changes
+
+- [#73](https://github.com/usechow/chow/pull/73) [`f7038a5`](https://github.com/usechow/chow/commit/f7038a5327cf058ed3438da0bbfa8a2a7420c014) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update boolean field type
+
 ## 0.2.3
 
 ### Patch Changes

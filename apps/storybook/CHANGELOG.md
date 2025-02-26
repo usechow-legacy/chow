@@ -1,5 +1,12 @@
 # storybook
 
+## 1.0.6
+
+### Patch Changes
+
+- Updated dependencies [[`f7038a5`](https://github.com/usechow/chow/commit/f7038a5327cf058ed3438da0bbfa8a2a7420c014)]:
+  - @chow/ui@0.1.4
+
 ## 1.0.5
 
 ### Patch Changes
