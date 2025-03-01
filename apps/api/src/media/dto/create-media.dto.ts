@@ -6,6 +6,5 @@ export class CreateMediaDto {
   name: string;
 
   @IsString()
-  @IsNotEmpty()
   description: string;
 }
