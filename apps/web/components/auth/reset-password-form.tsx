@@ -62,11 +62,11 @@ export default function ResetPasswordForm({ code }: Props) {
 
   return (
     <AuthCard title="Reset password" description="Reset your account password" className="max-w-md">
-      <Form {...form}>
+      <Form {...(form as any)}>
         <form onSubmit={handleSubmitWithAction}>
           <AuthCardContent>
             <FormField
-              control={form.control}
+              control={form.control as any}
               name="password"
               render={({ field }) => (
                 <FormItem>
@@ -80,7 +80,7 @@ export default function ResetPasswordForm({ code }: Props) {
             />
 
             <FormField
-              control={form.control}
+              control={form.control as any}
               name="passwordConfirmation"
               render={({ field }) => (
                 <FormItem>

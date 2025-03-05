@@ -51,11 +51,11 @@ export default function LoginForm() {
 
   return (
     <AuthCard title="Login" description="Enter your email below to login to your account" className="max-w-md">
-      <Form {...form}>
+      <Form {...(form as any)}>
         <form onSubmit={handleSubmitWithAction}>
           <AuthCardContent>
             <FormField
-              control={form.control}
+              control={form.control as any}
               name="email"
               render={({ field }) => (
                 <FormItem>
@@ -70,7 +70,7 @@ export default function LoginForm() {
             />
 
             <FormField
-              control={form.control}
+              control={form.control as any}
               name="password"
               render={({ field }) => (
                 <FormItem>

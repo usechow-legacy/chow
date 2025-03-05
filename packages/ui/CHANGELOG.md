@@ -1,5 +1,28 @@
 # @chow/ui
 
+## 0.1.4
+
+### Patch Changes
+
+- [#73](https://github.com/usechow/chow/pull/73) [`f7038a5`](https://github.com/usechow/chow/commit/f7038a5327cf058ed3438da0bbfa8a2a7420c014) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update boolean field type
+
+## 0.1.3
+
+### Patch Changes
+
+- [#69](https://github.com/usechow/chow/pull/69) [`bf91018`](https://github.com/usechow/chow/commit/bf910189f1c541636c7dc1ab536353a93040d389) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix media upload flow
+
+## 0.1.2
+
+### Patch Changes
+
+- [#59](https://github.com/usechow/chow/pull/59) [`63d46e0`](https://github.com/usechow/chow/commit/63d46e0db02f14a37b91087589f73f1ed7d2c922) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update hidden text component
+
+- [#63](https://github.com/usechow/chow/pull/63) [`0995ffd`](https://github.com/usechow/chow/commit/0995ffd6f446cc20fbe82fe5d6c6304f19085d03) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add rich-text component input, fix rich text input hash
+
+- Updated dependencies [[`0995ffd`](https://github.com/usechow/chow/commit/0995ffd6f446cc20fbe82fe5d6c6304f19085d03)]:
+  - @chow/shared@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

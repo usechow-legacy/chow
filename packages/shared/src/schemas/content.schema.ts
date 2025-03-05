@@ -37,7 +37,7 @@ export const fieldSchemas = {
     const schema = v.pipe(
       // v.string(`${config.name} must be a valid string.`),
       v.any(),
-      v.trim(),
+      // v.trim(),
       v.nonEmpty(`${config.name} cannot be empty.`),
     );
     if (!config.required) {

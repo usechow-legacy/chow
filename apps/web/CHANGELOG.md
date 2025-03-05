@@ -1,5 +1,51 @@
 # web
 
+## 0.2.6
+
+### Patch Changes
+
+- [#71](https://github.com/usechow/chow/pull/71) [`74fde82`](https://github.com/usechow/chow/commit/74fde821858f18e46ea822316e75c5f6e4da57aa) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add media empty page
+
+- [#73](https://github.com/usechow/chow/pull/73) [`f7038a5`](https://github.com/usechow/chow/commit/f7038a5327cf058ed3438da0bbfa8a2a7420c014) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update boolean field type
+
+- Updated dependencies [[`f7038a5`](https://github.com/usechow/chow/commit/f7038a5327cf058ed3438da0bbfa8a2a7420c014)]:
+  - @chow/ui@0.1.4
+
+## 0.2.5
+
+### Patch Changes
+
+- [#69](https://github.com/usechow/chow/pull/69) [`bf91018`](https://github.com/usechow/chow/commit/bf910189f1c541636c7dc1ab536353a93040d389) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix media upload flow
+
+- Updated dependencies [[`bf91018`](https://github.com/usechow/chow/commit/bf910189f1c541636c7dc1ab536353a93040d389)]:
+  - @chow/ui@0.1.3
+
+## 0.2.4
+
+### Patch Changes
+
+- [#67](https://github.com/usechow/chow/pull/67) [`a0bbad4`](https://github.com/usechow/chow/commit/a0bbad43d0fb4c796ae2241bae19216f9df3de73) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add theme dropdown
+
+## 0.2.3
+
+### Patch Changes
+
+- [#65](https://github.com/usechow/chow/pull/65) [`4dbd779`](https://github.com/usechow/chow/commit/4dbd779114209b5a7ec47a237752690f7421037c) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix form typings build errors
+
+## 0.2.2
+
+### Patch Changes
+
+- [#59](https://github.com/usechow/chow/pull/59) [`63d46e0`](https://github.com/usechow/chow/commit/63d46e0db02f14a37b91087589f73f1ed7d2c922) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update hidden text component
+
+- [#61](https://github.com/usechow/chow/pull/61) [`aff6146`](https://github.com/usechow/chow/commit/aff614621020ec190a88fa4ac10059616333b6b5) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add navigation after content create/update
+
+- [#63](https://github.com/usechow/chow/pull/63) [`0995ffd`](https://github.com/usechow/chow/commit/0995ffd6f446cc20fbe82fe5d6c6304f19085d03) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add rich-text component input, fix rich text input hash
+
+- Updated dependencies [[`63d46e0`](https://github.com/usechow/chow/commit/63d46e0db02f14a37b91087589f73f1ed7d2c922), [`0995ffd`](https://github.com/usechow/chow/commit/0995ffd6f446cc20fbe82fe5d6c6304f19085d03)]:
+  - @chow/ui@0.1.2
+  - @chow/shared@0.1.2
+
 ## 0.2.1
 
 ### Patch Changes

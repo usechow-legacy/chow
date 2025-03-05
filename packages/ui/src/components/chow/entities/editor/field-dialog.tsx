@@ -13,7 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
-import { CreateFieldInput, getValueSlug } from "@chow/shared";
+import { CreateFieldInput, FieldType, getValueSlug } from "@chow/shared";
 import {
   Form,
   FormControl,
@@ -161,26 +161,28 @@ export function FieldDialogContent({
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="required"
-                render={({ field }) => (
-                  <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
-                    <Switch
-                      disabled={isUpdate}
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                      className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
-                    />
-                    <div className="ui-grid ui-grow ui-gap-2">
-                      <FormLabel>Required</FormLabel>
-                      <FormDescription>
-                        An entity cannot be created without a required field.
-                      </FormDescription>
+              {Number(fieldType) !== FieldType.BOOLEAN && (
+                <FormField
+                  control={form.control}
+                  name="required"
+                  render={({ field }) => (
+                    <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
+                      <Switch
+                        disabled={isUpdate}
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+                      />
+                      <div className="ui-grid ui-grow ui-gap-2">
+                        <FormLabel>Required</FormLabel>
+                        <FormDescription>
+                          An entity cannot be created without a required field.
+                        </FormDescription>
+                      </div>
                     </div>
-                  </div>
-                )}
-              />
+                  )}
+                />
+              )}
             </div>
 
             {fieldType && !isNaN(Number(fieldType)) && (

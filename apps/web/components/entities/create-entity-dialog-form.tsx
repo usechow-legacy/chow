@@ -64,11 +64,7 @@ export default function CreateEntityDialogForm({ children, project, entityType }
 
   return (
     <CreateEntityDialog open={open} onOpenChange={handleDialogClose}>
-      <CreateEntityDialogContent
-        form={form as unknown as UseFormReturn<CreateEntityInput>}
-        onSubmit={handleSubmitWithAction}
-        isPending={isPending}
-      >
+      <CreateEntityDialogContent form={form as any} onSubmit={handleSubmitWithAction} isPending={isPending}>
         {children}
       </CreateEntityDialogContent>
     </CreateEntityDialog>
