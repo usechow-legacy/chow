@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Button, ErrorSonner, Form, SuccessSonner, toast } from "@chow/ui";
-import { Field, getContentValidator } from "@chow/shared";
+import { Field, FieldType, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { updateContentAction } from "@/actions/content.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
@@ -17,16 +17,19 @@ type Props = {
 export default function UpdateContentForm({ fields, item }: Props) {
   const router = useRouter();
   const { project, entity } = useParams<{ project: string; entity: string }>();
+
+  const originalValue = fields.reduce(
+    (acc, field) => ({ ...acc, [field.physicalName]: field.type != FieldType.HIDDEN_TEXT ? (item[field.physicalName] || "") : ""}),
+    {},
+  );
+
   const { form, handleSubmitWithAction } = useHookFormAction(
-    updateContentAction.bind(null, project, entity, item.id),
+    updateContentAction.bind(null, project, entity, item.id, originalValue),
     valibotResolver(getContentValidator(fields)),
     {
       formProps: {
         mode: "onSubmit",
-        defaultValues: fields.reduce(
-          (acc, field) => ({ ...acc, [field.physicalName]: item[field.physicalName] || "" }),
-          {},
-        ),
+        defaultValues: originalValue,
       },
       actionProps: {
         onSuccess: () => {

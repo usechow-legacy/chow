@@ -108,7 +108,9 @@ export const fieldSchemas = {
       return v.union([v.literal(""), schema]);
     }
 
-    return schema;
+    // return schema;
+    // This allows hidden fields to not be passed in the update form
+    return v.union([v.literal(""), schema]);
   },
   [FieldType.MEDIA]: (config: FieldSchemaInput) => {
     const schema = v.pipe(

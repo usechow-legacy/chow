@@ -74,19 +74,25 @@ export const createContentAction = authActionClient
 export const updateContentAction = authActionClient
   .metadata({ actionName: "updateContent", message: "Update content" })
   .schema(v.any())
-  .bindArgsSchemas<[project: v.StringSchema<string>, entity: v.StringSchema<string>, id: v.NumberSchema<string>]>([
+  .bindArgsSchemas<[project: v.StringSchema<string>, entity: v.StringSchema<string>, id: v.NumberSchema<string>, originalValue: v.AnySchema]>([
     v.string("Must provide a project physical name."),
     v.string("Must provide a entity physical name."),
     v.number("Must provide a content ID."),
+    v.any(),
   ])
-  .action(async ({ parsedInput, bindArgsParsedInputs: [project, entity, id], ctx: { token } }) => {
+  .action(async ({ parsedInput, bindArgsParsedInputs: [project, entity, id, originalValue], ctx: { token } }) => {
+    const modifiedInput = Object.entries(parsedInput).reduce((acc, [key, value]) => (value != originalValue[key]) ? { ...acc, [key]: value } : { ...acc }, {});
+
+    // If we don't update at least one value, the backend will throw an exception
+    if (Object.keys(modifiedInput).length == 0) return;
+
     const content = await updateContent({
       token,
       project,
       type: EntityTypesEnum.MODELS,
       entity,
       id,
-      data: parsedInput,
+      data: modifiedInput,
     });
     revalidateTag("content");
 
