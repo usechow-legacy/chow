@@ -1,5 +1,14 @@
 # @chow/ui
 
+## 0.1.5
+
+### Patch Changes
+
+- [#64](https://github.com/usechow/chow/pull/64) [`889b60d`](https://github.com/usechow/chow/commit/889b60db6b98a14c1fdbfef3f240e64205fac7fc) Thanks [@Pippopad](https://github.com/Pippopad)! - Fix update hidden field value
+
+- Updated dependencies [[`889b60d`](https://github.com/usechow/chow/commit/889b60db6b98a14c1fdbfef3f240e64205fac7fc)]:
+  - @chow/shared@0.1.3
+
 ## 0.1.4
 
 ### Patch Changes

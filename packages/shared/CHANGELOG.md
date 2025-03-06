@@ -1,5 +1,11 @@
 # @chow/shared
 
+## 0.1.3
+
+### Patch Changes
+
+- [#64](https://github.com/usechow/chow/pull/64) [`889b60d`](https://github.com/usechow/chow/commit/889b60db6b98a14c1fdbfef3f240e64205fac7fc) Thanks [@Pippopad](https://github.com/Pippopad)! - Fix update hidden field value
+
 ## 0.1.2
 
 ### Patch Changes

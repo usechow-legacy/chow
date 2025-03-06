@@ -1,5 +1,16 @@
 # api
 
+## 0.2.5
+
+### Patch Changes
+
+- [#74](https://github.com/usechow/chow/pull/74) [`3245551`](https://github.com/usechow/chow/commit/324555195a06a24e39587cc420b81fea67f0bebd) Thanks [@Pippopad](https://github.com/Pippopad)! - Fix create media optional description
+
+- [#64](https://github.com/usechow/chow/pull/64) [`889b60d`](https://github.com/usechow/chow/commit/889b60db6b98a14c1fdbfef3f240e64205fac7fc) Thanks [@Pippopad](https://github.com/Pippopad)! - Fix update hidden field value
+
+- Updated dependencies [[`889b60d`](https://github.com/usechow/chow/commit/889b60db6b98a14c1fdbfef3f240e64205fac7fc)]:
+  - @chow/shared@0.1.3
+
 ## 0.2.4
 
 ### Patch Changes
