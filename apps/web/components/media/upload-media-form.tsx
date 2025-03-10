@@ -1,7 +1,7 @@
 "use client";
 
 import { revalidateCache } from "@/actions/actions";
-import { uploadMedia } from "@/actions/media.actions";
+import { deleteMedia, uploadMedia } from "@/actions/media.actions";
 import messages from "@/lib/constants/messages";
 import { UploadMediaInput, uploadMediaSchema } from "@chow/shared";
 import {
@@ -36,21 +36,32 @@ export default function UploadMediaForm() {
 
   const handleSubmit: SubmitHandler<UploadMediaInput> = async (values) => {
     try {
-      const { uploadUrl } = await uploadMedia(params.project, {
+      const { mediaId, uploadUrl } = await uploadMedia(params.project, {
         name: values.name,
         description: values.description,
         filename: values.file.name,
         size: values.file.size,
       });
 
-      await fetch(uploadUrl, {
-        method: "PUT",
-        body: values.file,
-        headers: {
-          "Content-Type": values.file.type,
-          "x-amz-acl": "public-read",
-        },
-      });
+      try {
+        await fetch(uploadUrl, {
+          method: "GET",
+          body: values.file,
+          headers: {
+            "Content-Type": values.file.type,
+            "x-amz-acl": "public-read",
+          },
+        }).then((res) => {
+          // 'fetch' doesn't throw exception when the response code isn't in the range 200-299 (e.g. 400)
+          if (!res.ok) {
+            throw new Error(`HTTP error! Status: ${res.status}`);
+          }
+        });
+      } catch (error) {
+        // If upload fails, remove the metadata from db
+        await deleteMedia(params.project, mediaId);
+        throw error;
+      }
       await revalidateCache("media");
 
       setOpen(false);

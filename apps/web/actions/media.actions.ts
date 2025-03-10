@@ -54,11 +54,11 @@ export const getMedia: (projectPhysicalName: string) => Promise<ServiceResponse<
 export const uploadMedia: (
   project: string,
   input: { name: string; description: string; filename: string; size: number },
-) => Promise<{ uploadUrl: string }> = async (project, input) => {
+) => Promise<{ mediaId: number, uploadUrl: string }> = async (project, input) => {
   try {
     const session = await getSession();
 
-    const { data, error } = await $fetch<{ url: string }>("/media/internal", {
+    const { data, error } = await $fetch<{ id: number, url: string }>("/media/internal", {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${session.accessToken}`,
@@ -76,7 +76,7 @@ export const uploadMedia: (
       throw new Error("Failed to add media");
     }
 
-    return { uploadUrl: data.url };
+    return { mediaId: data.id, uploadUrl: data.url };
   } catch (error) {
     logger.error(
       { context: "content.actions, addMedia", data: { project, error: getErrorData(error) } },
