@@ -13,7 +13,7 @@ type Props = {
   entityType: EntityTypes;
 };
 
-export default function CreateFieldDialog({ entityType }: Props) {
+export function CreateField({ entityType }: Props) {
   const params = useParams<{ project: string; entity: string }>();
   const [open, setOpen] = useState(false);
 

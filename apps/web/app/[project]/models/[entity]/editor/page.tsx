@@ -1,5 +1,4 @@
-import CreateFieldDialog from "@/components/fields/create-field-dialog";
-import UpdateFieldDialogForm from "@/components/fields/update-field-dialog-form";
+import { CreateField, UpdateField } from "@/components/fields";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
 import { Editor, EditorContent, EditorHeader, FieldCard } from "@chow/ui";
@@ -16,14 +15,14 @@ export default async function Page({ params }: Props) {
     <main className="p-4 grid grid-cols-6">
       <Editor className="col-start-2 col-span-4">
         <EditorHeader>
-          <CreateFieldDialog entityType={EntityTypesEnum.MODELS} />
+          <CreateField entityType={EntityTypesEnum.MODELS} />
         </EditorHeader>
 
         <EditorContent fields={entity.fields}>
           {entity.fields.map((field) => (
-            <UpdateFieldDialogForm key={field.id} field={field} entityType={entity.entityType}>
+            <UpdateField key={field.id} field={field} entityType={entity.entityType}>
               <FieldCard field={field} />
-            </UpdateFieldDialogForm>
+            </UpdateField>
           ))}
         </EditorContent>
       </Editor>

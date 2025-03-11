@@ -14,7 +14,7 @@ type Props = {
   field: Field;
 };
 
-export default function UpdateFieldDialogForm({ children, entityType, field }: Props) {
+export function UpdateField({ children, entityType, field }: Props) {
   const params = useParams<{ project: string; entity: string }>();
   const [open, setOpen] = useState(false);
 
