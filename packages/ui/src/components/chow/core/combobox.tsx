@@ -18,30 +18,11 @@ import {
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 
-const items = [
-  {
-    value: "next.js",
-    label: "Next.js",
-  },
-  {
-    value: "sveltekit",
-    label: "SvelteKit",
-  },
-  {
-    value: "nuxt.js",
-    label: "Nuxt.js",
-  },
-  {
-    value: "remix",
-    label: "Remix",
-  },
-  {
-    value: "astro",
-    label: "Astro",
-  },
-];
+type Props = {
+  items: Array<{ value: string; label: string }>;
+};
 
-export function Combobox() {
+export function Combobox({ items }: Props) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [selected, setSelected] = React.useState(items[0]?.value || "");
@@ -61,6 +42,7 @@ export function Combobox() {
         className="ui-relative"
       >
         <Input
+          placeholder="Select an option"
           ref={inputRef}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -80,20 +62,9 @@ export function Combobox() {
             <ChevronsUpDown className="ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50" />
           )}
         </div>
-        {/* <Button */}
-        {/*   variant="outline" */}
-        {/*   role="combobox" */}
-        {/*   aria-expanded={open} */}
-        {/*   className="ui-w-[200px] ui-justify-between" */}
-        {/* > */}
-        {/*   {value */}
-        {/*     ? frameworks.find((framework) => framework.value === value)?.label */}
-        {/*     : "Select framework..."} */}
-        {/*   <ChevronsUpDown className="ui-ml-2 ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50" /> */}
-        {/* </Button> */}
       </PopoverTrigger>
       <PopoverContent
-        className="ui-w-[--radix-popover-trigger-width] ui-p-0"
+        className="ui-w-[--radix-popover-trigger-width] ui-px-0 ui-py-0"
         onMouseLeave={() => setOpen(false)}
       >
         <Command>
@@ -112,16 +83,18 @@ export function Combobox() {
                       );
                       setOpen(false);
                     }}
+                    className="ui-inline-flex ui-justify-between ui-w-full"
                   >
+                    {item.label}
+
                     <Check
                       className={cn(
-                        "ui-mr-2 ui-h-4 ui-w-4",
+                        "ui-h-4 ui-w-4",
                         selected === item.value
                           ? "ui-opacity-100"
                           : "ui-opacity-0",
                       )}
                     />
-                    {item.label}
                   </CommandItem>
                 ))}
             </CommandGroup>

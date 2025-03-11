@@ -15,5 +15,28 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {},
+  args: {
+    items: [
+      {
+        value: "next.js",
+        label: "Next.js",
+      },
+      {
+        value: "sveltekit",
+        label: "SvelteKit",
+      },
+      {
+        value: "nuxt.js",
+        label: "Nuxt.js",
+      },
+      {
+        value: "remix",
+        label: "Remix",
+      },
+      {
+        value: "astro",
+        label: "Astro",
+      },
+    ],
+  },
 };
