@@ -1,29 +1,28 @@
 "use client";
 
 import { createFieldAction } from "@/actions/fields.actions";
-import { valibotResolver } from "@hookform/resolvers/valibot";
-import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createFieldSchema, EntityTypes, FieldType } from "@chow/shared";
 import {
-  Dialog,
   Button,
-  ErrorSonner,
-  FieldDialog,
-  FieldDialogContent,
-  SuccessSonner,
-  toast,
-  DialogTrigger,
+  Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-  Form,
+  DialogTrigger,
+  ErrorSonner,
   FieldForm,
   FieldFormActions,
+  Form,
+  SuccessSonner,
+  toast,
 } from "@chow/ui";
+import { valibotResolver } from "@hookform/resolvers/valibot";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { AdvancedOptions } from "./advances-options";
 
 type Props = {
   entityType: EntityTypes;
@@ -80,6 +79,8 @@ export function CreateField({ entityType }: Props) {
     },
   );
 
+  const fieldType = form.watch("fieldType");
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -97,6 +98,8 @@ export function CreateField({ entityType }: Props) {
         <Form {...form}>
           <form onSubmit={handleSubmitWithAction} className="flex flex-col gap-4">
             <FieldForm isUpdate={false} />
+
+            {fieldType && !isNaN(Number(fieldType)) && <AdvancedOptions />}
 
             <FieldFormActions isPending={isPending} />
           </form>

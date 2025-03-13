@@ -1,25 +1,26 @@
-import { CreateFieldInput, EntityTypesEnum, FieldType } from "@chow/shared";
-import { Input } from "@/components/ui/input";
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useFormContext, UseFormReturn } from "react-hook-form";
+import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { useEffect, useState } from "react";
-import { Combobox } from "@chow/ui";
 import { getEntities } from "@/lib/services/entities.service";
+import { EntityTypesEnum, FieldType } from "@chow/shared";
+import { Combobox } from "@chow/ui";
+import { useEffect, useState } from "react";
+import { useFormContext } from "react-hook-form";
 
 type Props = {
-  fieldType: FieldType;
-  form: UseFormReturn<CreateFieldInput, any, undefined>;
   isUpdate?: boolean;
 };
 
 export function FieldDetailWrapper({ children }: { children: React.ReactNode }) {
-  return <div className="ui-flex ui-flex-col ui-px-6 ui-gap-4 ui-border-t ui-pt-4">{children}</div>;
+  return <div className="ui-flex ui-flex-col ui-gap-4">{children}</div>;
 }
 
-export function FieldDetailInputs({ fieldType, form, isUpdate = false }: Props) {
-  switch (fieldType) {
+export function AdvancedOptions({ isUpdate = false }: Props) {
+  const form = useFormContext();
+  const fieldType = form.watch("fieldType");
+
+  switch (Number(fieldType)) {
     case FieldType.TEXT:
     case FieldType.RICH_TEXT:
     case FieldType.EMAIL:
@@ -46,7 +47,7 @@ export function FieldDetailInputs({ fieldType, form, isUpdate = false }: Props) 
         <FieldDetailWrapper>
           <PlaceholderField />
 
-          <IsDecimalField form={form} isUpdate={isUpdate} />
+          <IsDecimalField isUpdate={isUpdate} />
         </FieldDetailWrapper>
       );
     }
@@ -54,7 +55,7 @@ export function FieldDetailInputs({ fieldType, form, isUpdate = false }: Props) 
     case FieldType.MEDIA: {
       return (
         <FieldDetailWrapper>
-          <HasMultipleValuesField form={form} isUpdate={isUpdate} />
+          <HasMultipleValuesField isUpdate={isUpdate} />
         </FieldDetailWrapper>
       );
     }
@@ -77,7 +78,6 @@ export function FieldDetailInputs({ fieldType, form, isUpdate = false }: Props) 
 }
 
 type FieldProps = {
-  form: UseFormReturn<CreateFieldInput, any, undefined>;
   isUpdate?: boolean;
 };
 
@@ -128,7 +128,9 @@ function PlaceholderField() {
   );
 }
 
-function IsDecimalField({ form, isUpdate = false }: FieldProps) {
+function IsDecimalField({ isUpdate = false }: FieldProps) {
+  const form = useFormContext();
+
   return (
     <FormField
       control={form.control}
@@ -151,7 +153,8 @@ function IsDecimalField({ form, isUpdate = false }: FieldProps) {
   );
 }
 
-function HasMultipleValuesField({ form, isUpdate = false }: FieldProps) {
+function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
+  const form = useFormContext();
   return (
     <FormField
       control={form.control}
