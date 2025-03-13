@@ -1,3 +1,4 @@
+export * from "./dialog";
 export * from "./button-with-loader";
 export * from "./sonner";
 export * from "./scroll-area";

@@ -4,7 +4,23 @@ import { createFieldAction } from "@/actions/fields.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createFieldSchema, EntityTypes, FieldType } from "@chow/shared";
-import { Button, ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@chow/ui";
+import {
+  Dialog,
+  Button,
+  ErrorSonner,
+  FieldDialog,
+  FieldDialogContent,
+  SuccessSonner,
+  toast,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  Form,
+  FieldForm,
+  FieldFormActions,
+} from "@chow/ui";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
@@ -65,12 +81,37 @@ export function CreateField({ entityType }: Props) {
   );
 
   return (
-    <FieldDialog open={open} onOpenChange={handleDialogClose}>
-      <FieldDialogContent form={form as any} onSubmit={handleSubmitWithAction} isPending={isPending}>
+    <Dialog>
+      <DialogTrigger asChild>
         <Button size="icon" variant="ghost">
           <Plus />
         </Button>
-      </FieldDialogContent>
-    </FieldDialog>
+      </DialogTrigger>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Create field</DialogTitle>
+          <DialogDescription>Create a new field and start adding new data.</DialogDescription>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form onSubmit={handleSubmitWithAction} className="flex flex-col gap-4">
+            <FieldForm isUpdate={false} />
+
+            <FieldFormActions isPending={isPending} />
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
+
+  // return (
+  //   <FieldDialog open={open} onOpenChange={handleDialogClose}>
+  //     <FieldDialogContent form={form} onSubmit={handleSubmitWithAction} isPending={isPending}>
+  //       <Button size="icon" variant="ghost">
+  //         <Plus />
+  //       </Button>
+  //     </FieldDialogContent>
+  //   </FieldDialog>
+  // );
 }
