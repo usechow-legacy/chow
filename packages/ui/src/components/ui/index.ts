@@ -6,3 +6,4 @@ export * from "./form";
 export * from "./avatar";
 export * from "./dropdown-menu";
 export * from "./card";
+export * from "./switch";

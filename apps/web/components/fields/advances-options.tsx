@@ -1,10 +1,17 @@
-import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
 import { getEntities } from "@/lib/services/entities.service";
 import { EntityTypesEnum, FieldType } from "@chow/shared";
-import { Combobox } from "@chow/ui";
+import {
+  Combobox,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  Input,
+  Switch,
+  Textarea,
+} from "@chow/ui";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 
@@ -13,7 +20,7 @@ type Props = {
 };
 
 export function FieldDetailWrapper({ children }: { children: React.ReactNode }) {
-  return <div className="ui-flex ui-flex-col ui-gap-4">{children}</div>;
+  return <div className="flex flex-col gap-4">{children}</div>;
 }
 
 export function AdvancedOptions({ isUpdate = false }: Props) {
@@ -26,19 +33,11 @@ export function AdvancedOptions({ isUpdate = false }: Props) {
     case FieldType.EMAIL:
     case FieldType.HIDDEN_TEXT:
     case FieldType.DATE: {
-      return (
-        <FieldDetailWrapper>
-          <PlaceholderField />
-        </FieldDetailWrapper>
-      );
+      return <PlaceholderField />;
     }
 
     case FieldType.BOOLEAN: {
-      return (
-        <FieldDetailWrapper>
-          <DescriptionField />
-        </FieldDetailWrapper>
-      );
+      return <DescriptionField />;
     }
 
     case FieldType.NUMBER:
@@ -53,19 +52,11 @@ export function AdvancedOptions({ isUpdate = false }: Props) {
     }
 
     case FieldType.MEDIA: {
-      return (
-        <FieldDetailWrapper>
-          <HasMultipleValuesField isUpdate={isUpdate} />
-        </FieldDetailWrapper>
-      );
+      return <HasMultipleValuesField isUpdate={isUpdate} />;
     }
 
     case FieldType.RELATION: {
-      return (
-        <FieldDetailWrapper>
-          <EntityCombobox />
-        </FieldDetailWrapper>
-      );
+      return <EntityCombobox />;
     }
     case FieldType.UUID: {
       throw new Error(`Implement case: ${fieldType}`);
@@ -90,15 +81,15 @@ function DescriptionField() {
       name="description"
       render={({ field }) => (
         <FormItem>
-          <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-            <FormLabel htmlFor={field.name} className="ui-leading-6">
+          <div className="mb-2 flex items-center justify-between gap-1">
+            <FormLabel htmlFor={field.name} className="leading-6">
               Description
             </FormLabel>
 
-            <span className="ui-text-xs ui-text-muted-foreground">Optional</span>
+            <span className="text-xs text-muted-foreground">Optional</span>
           </div>
           <FormControl>
-            <Textarea placeholder="Description" className="ui-resize-none" {...field} />
+            <Textarea placeholder="Description" className="resize-none" {...field} />
           </FormControl>
           <FormMessage />
         </FormItem>
@@ -136,14 +127,14 @@ function IsDecimalField({ isUpdate = false }: FieldProps) {
       control={form.control}
       name="isDecimal"
       render={({ field }) => (
-        <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
+        <div className="relative flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-sm shadow-black/5 has-[[data-state=checked]]:border-ring">
           <Switch
             disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
-            className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+            className="order-1 h-4 w-6 after:absolute after:inset-0 [&_span]:size-3 [&_span]:data-[state=checked]:translate-x-4 rtl:[&_span]:data-[state=checked]:-translate-x-2"
           />
-          <div className="ui-grid ui-grow ui-gap-2">
+          <div className="grid grow gap-2">
             <FormLabel>Allow Decimals?</FormLabel>
             <FormDescription>Toggle to allow decimal numbers in the input field.</FormDescription>
           </div>
@@ -160,14 +151,14 @@ function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
       control={form.control}
       name="hasMultipleValues"
       render={({ field }) => (
-        <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
+        <div className="relative flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-sm shadow-black/5 has-[[data-state=checked]]:border-ring">
           <Switch
             disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
-            className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+            className="order-1 h-4 w-6 after:absolute after:inset-0 [&_span]:size-3 [&_span]:data-[state=checked]:translate-x-4 rtl:[&_span]:data-[state=checked]:-translate-x-2"
           />
-          <div className="ui-grid ui-grow ui-gap-2">
+          <div className="grid grow gap-2">
             <FormLabel>Allow multiple uploads?</FormLabel>
             <FormDescription>Toggle to allow uploading multiple files.</FormDescription>
           </div>
