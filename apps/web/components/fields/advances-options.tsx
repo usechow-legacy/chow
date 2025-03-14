@@ -175,18 +175,11 @@ function EntityCombobox() {
     const fetchEntities = async () => {
       const data = await getEntities({ type: EntityTypesEnum.MODELS, project: "acme_project" });
       console.log({ data });
+      setEntities(data.map((entity) => ({ value: entity.physicalName, label: entity.logicalName })));
     };
 
     fetchEntities();
   }, []);
 
-  return (
-    <Combobox
-      items={[
-        { value: "option-1", label: "Option 1" },
-        { value: "option-2", label: "Option 2" },
-        { value: "option-3", label: "Option 3" },
-      ]}
-    />
-  );
+  return <Combobox items={entities} />;
 }

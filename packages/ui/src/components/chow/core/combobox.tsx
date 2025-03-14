@@ -63,6 +63,7 @@ export function Combobox({ items }: Props) {
           )}
         </div>
       </PopoverTrigger>
+
       <PopoverContent
         className="ui-w-[--radix-popover-trigger-width] ui-px-0 ui-py-0"
         onMouseLeave={() => setOpen(false)}
