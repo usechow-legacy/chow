@@ -20,17 +20,19 @@ import { Input } from "@/components/ui/input";
 
 type Props = {
   items: Array<{ value: string; label: string }>;
+  disabled?: boolean;
+  value: string;
+  onChange: (item: string) => void;
 };
 
-export function Combobox({ items }: Props) {
+export function Combobox({ items, disabled = false, value, onChange }: Props) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
-  const [selected, setSelected] = React.useState(items[0]?.value || "");
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
-    setQuery(selected);
-  }, [selected]);
+    setQuery(value);
+  }, [value]);
 
   return (
     <Popover open={open}>
@@ -39,9 +41,11 @@ export function Combobox({ items }: Props) {
           setOpen((prevOpen) => !prevOpen);
           inputRef.current?.focus();
         }}
-        className="ui-relative"
+        className="ui-w-full ui-relative"
       >
         <Input
+          disabled={disabled}
+          className="ui-w-full"
           placeholder="Select an option"
           ref={inputRef}
           value={query}
@@ -55,7 +59,7 @@ export function Combobox({ items }: Props) {
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
-                setSelected("");
+                onChange("");
               }}
             />
           ) : (
@@ -79,9 +83,7 @@ export function Combobox({ items }: Props) {
                     key={item.value}
                     value={item.value}
                     onSelect={(currentValue) => {
-                      setSelected(
-                        currentValue === selected ? "" : currentValue,
-                      );
+                      onChange(currentValue === value ? "" : currentValue);
                       setOpen(false);
                     }}
                     className="ui-inline-flex ui-justify-between ui-w-full"
@@ -91,7 +93,7 @@ export function Combobox({ items }: Props) {
                     <Check
                       className={cn(
                         "ui-h-4 ui-w-4",
-                        selected === item.value
+                        value === item.value
                           ? "ui-opacity-100"
                           : "ui-opacity-0",
                       )}

@@ -1,8 +1,34 @@
-import { getApiUrl } from "../utils";
+"use server";
+
+import { CreateFieldInput, Field, FieldEntity, FieldRaw, UpdateFieldInput } from "@chow/shared";
+import { $fetch } from "../fetch";
+import { logger } from "../logger";
 import { ActionError } from "../safe-action";
-import { Field, FieldEntity } from "../entities/field.entity";
+import { getSession } from "../session";
 import EntityTypes from "../types/entity-types";
-import { CreateFieldInput, UpdateFieldInput } from "@chow/shared";
+import { getApiUrl } from "../utils";
+
+export const getFields = async ({ project, entity }: { project: string; entity: string }): Promise<Array<Field>> => {
+  const { accessToken: token } = await getSession();
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await $fetch<Array<any>>(`/${project}/entities/models/${entity}/fields`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-cache",
+    next: {
+      tags: ["fields"],
+    },
+  });
+
+  if (error) {
+    logger.error({ message: "Error during fields fetch.", body: { data, error } });
+    throw new Error("Error during fields fetch.");
+  }
+
+  return data.map((field: FieldRaw) => FieldEntity.fromRaw(field));
+};
 
 export const createField = async ({
   token,

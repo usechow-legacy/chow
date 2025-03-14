@@ -1,5 +1,6 @@
 import { getEntities } from "@/lib/services/entities.service";
-import { EntityTypesEnum, FieldType } from "@chow/shared";
+import { getFields } from "@/lib/services/fields.service";
+import { Entity, EntityTypesEnum, FieldType } from "@chow/shared";
 import {
   Combobox,
   FormControl,
@@ -12,6 +13,7 @@ import {
   Switch,
   Textarea,
 } from "@chow/ui";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 
@@ -56,7 +58,7 @@ export function AdvancedOptions({ isUpdate = false }: Props) {
     }
 
     case FieldType.RELATION: {
-      return <EntityCombobox />;
+      return <RelationField />;
     }
     case FieldType.UUID: {
       throw new Error(`Implement case: ${fieldType}`);
@@ -146,6 +148,7 @@ function IsDecimalField({ isUpdate = false }: FieldProps) {
 
 function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
   const form = useFormContext();
+
   return (
     <FormField
       control={form.control}
@@ -168,18 +171,89 @@ function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
   );
 }
 
-function EntityCombobox() {
-  const [entities, setEntities] = useState<Array<{ value: string; label: string }>>([]);
+function EntityCombobox({ entities }: { entities: Array<{ value: string; label: string }> }) {
+  const form = useFormContext();
+
+  return (
+    <FormField
+      control={form.control}
+      name="entity"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel htmlFor={field.name}>Entity</FormLabel>
+
+          <FormControl>
+            <Combobox items={entities} {...field} />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+}
+
+function FieldCombobox({ entity }: { entity?: string }) {
+  const params = useParams<{ project: string }>();
+  const form = useFormContext();
+  const [fields, setFields] = useState<Array<{ value: string; label: string }>>([]);
 
   useEffect(() => {
-    const fetchEntities = async () => {
-      const data = await getEntities({ type: EntityTypesEnum.MODELS, project: "acme_project" });
-      console.log({ data });
-      setEntities(data.map((entity) => ({ value: entity.physicalName, label: entity.logicalName })));
-    };
+    if (params.project && entity && entity.length > 0) {
+      const fetchFields = async () => {
+        const data = await getFields({ project: params.project, entity });
+        setFields(data.map((field) => ({ value: field.physicalName, label: field.logicalName })));
+      };
 
-    fetchEntities();
-  }, []);
+      fetchFields();
+    }
+  }, [params.project, entity]);
 
-  return <Combobox items={entities} />;
+  return (
+    <FormField
+      disabled={!entity}
+      control={form.control}
+      name="field"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel htmlFor={field.name}>Field</FormLabel>
+
+          <FormControl>
+            <Combobox disabled={!entity} items={fields} {...field} />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+}
+
+function RelationField() {
+  const form = useFormContext();
+  const params = useParams<{ project: string }>();
+  const [entities, setEntities] = useState<Array<Entity>>([]);
+
+  const entityPhysicalName = form.watch("entity") as string | undefined;
+
+  useEffect(() => {
+    if (params.project) {
+      const fetchEntities = async () => {
+        const data = await getEntities({ type: EntityTypesEnum.MODELS, project: params.project });
+        setEntities(data);
+      };
+
+      fetchEntities();
+    }
+  }, [params.project]);
+
+  return (
+    <div>
+      <div className="inline-flex gap-4">
+        <EntityCombobox
+          entities={entities.map((entity) => ({ value: entity.physicalName, label: entity.logicalName }))}
+        />
+
+        <FieldCombobox entity={entityPhysicalName} />
+      </div>
+    </div>
+  );
 }

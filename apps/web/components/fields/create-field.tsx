@@ -107,14 +107,4 @@ export function CreateField({ entityType }: Props) {
       </DialogContent>
     </Dialog>
   );
-
-  // return (
-  //   <FieldDialog open={open} onOpenChange={handleDialogClose}>
-  //     <FieldDialogContent form={form} onSubmit={handleSubmitWithAction} isPending={isPending}>
-  //       <Button size="icon" variant="ghost">
-  //         <Plus />
-  //       </Button>
-  //     </FieldDialogContent>
-  //   </FieldDialog>
-  // );
 }
