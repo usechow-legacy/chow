@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { FieldType, RelationType } from "../enums";
 
 const LogicalNameSchema = v.pipe(
   v.string("Name must be a valid string."),
@@ -27,12 +28,6 @@ const DescriptionSchema = v.union([
   ),
 ]);
 
-const FieldTypeSchema = v.pipe(
-  v.string("Select a valid field type."),
-  v.trim(),
-  v.check((input) => !isNaN(Number(input))),
-);
-
 const PlaceholderSchema = v.union([
   v.literal(""),
   v.pipe(
@@ -47,18 +42,54 @@ const PlaceholderSchema = v.union([
 const RequiredSchema = v.boolean();
 const IsDecimalSchema = v.boolean();
 const HasMultipleValuesSchema = v.boolean();
+const TargetEntitySchema = v.pipe(v.string(), v.trim(), v.nonEmpty());
+const DisplayFieldSchema = v.pipe(v.string(), v.trim(), v.nonEmpty());
+const RelationTypeSchema = v.union([
+  v.literal(RelationType.ONE_TO_ONE),
+  v.literal(RelationType.ONE_TO_MANY),
+  v.literal(RelationType.MANY_TO_MANY),
+]);
 
-export const createFieldSchema = v.object({
+const CommonSchema = v.object({
   logicalName: LogicalNameSchema,
   physicalName: PhysicalNameSchema,
-  fieldType: FieldTypeSchema,
   description: DescriptionSchema,
-  placeholder: PlaceholderSchema,
   required: RequiredSchema,
-  isDecimal: IsDecimalSchema,
-  hasMultipleValues: HasMultipleValuesSchema,
 });
-export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;
 
-export const updateFieldSchema = createFieldSchema;
-export type UpdateFieldInput = v.InferInput<typeof updateFieldSchema>;
+export const CreateFieldSchema = v.variant("fieldType", [
+  v.object({
+    ...CommonSchema.entries,
+    fieldType: v.union([
+      v.literal(FieldType.TEXT),
+      v.literal(FieldType.RICH_TEXT),
+      v.literal(FieldType.EMAIL),
+      v.literal(FieldType.HIDDEN_TEXT),
+      v.literal(FieldType.DATE),
+    ]),
+    placeholder: PlaceholderSchema,
+  }),
+  v.object({
+    ...CommonSchema.entries,
+    fieldType: v.literal(FieldType.NUMBER),
+    isDecimal: IsDecimalSchema,
+    placeholder: PlaceholderSchema,
+  }),
+  v.object({
+    ...CommonSchema.entries,
+    fieldType: v.literal(FieldType.MEDIA),
+    hasMultipleValues: HasMultipleValuesSchema,
+  }),
+  v.object({
+    ...CommonSchema.entries,
+    fieldType: v.literal(FieldType.RELATION),
+    targetEntity: TargetEntitySchema,
+    displayField: DisplayFieldSchema,
+    relationType: RelationTypeSchema,
+  }),
+]);
+
+export type CreateFieldInput = v.InferInput<typeof CreateFieldSchema>;
+
+export const UpdateFieldSchema = CreateFieldSchema;
+export type UpdateFieldInput = v.InferInput<typeof UpdateFieldSchema>;
