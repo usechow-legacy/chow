@@ -1,7 +1,7 @@
 "use client";
 
 import { createFieldAction } from "@/actions/fields.actions";
-import { createFieldSchema, EntityTypes, FieldType } from "@chow/shared";
+import { CreateFieldSchema, EntityTypes, FieldType } from "@chow/shared";
 import {
   Button,
   Dialog,
@@ -46,7 +46,7 @@ export function CreateField({ entityType }: Props) {
     action: { isPending },
   } = useHookFormAction(
     createFieldAction.bind(null, params.project, entityType, params.entity),
-    valibotResolver(createFieldSchema),
+    valibotResolver(CreateFieldSchema),
     {
       formProps: {
         mode: "onSubmit",
@@ -82,7 +82,7 @@ export function CreateField({ entityType }: Props) {
   const fieldType = form.watch("fieldType");
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={handleDialogClose}>
       <DialogTrigger asChild>
         <Button size="icon" variant="ghost">
           <Plus />
