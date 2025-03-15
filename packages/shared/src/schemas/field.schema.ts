@@ -93,3 +93,8 @@ export type CreateFieldInput = v.InferInput<typeof CreateFieldSchema>;
 
 export const UpdateFieldSchema = CreateFieldSchema;
 export type UpdateFieldInput = v.InferInput<typeof UpdateFieldSchema>;
+
+export const DeleteFieldSchema = v.object({
+  field: v.string("Must provide a field physical name."),
+});
+export type DeleteFieldInput = v.InferInput<typeof DeleteFieldSchema>;
