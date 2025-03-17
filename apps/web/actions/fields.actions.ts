@@ -1,17 +1,16 @@
 "use server";
 
 import { authActionClient } from "@/lib/safe-action";
-import { deleteFieldSchema } from "@/schemas/field.schemas";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 import { createField, deleteField, updateField } from "@/lib/services/fields.service";
 import EntityTypes from "@/lib/types/entity-types";
 import { FieldType } from "@/lib/enums/field-type.enum";
-import { createFieldSchema, updateFieldSchema } from "@chow/shared";
+import { CreateFieldSchema, DeleteFieldSchema, UpdateFieldSchema } from "@chow/shared";
 
 export const createFieldAction = authActionClient
   .metadata({ actionName: "createField", message: "Create new field" })
-  .schema(createFieldSchema)
+  .schema(CreateFieldSchema)
   .bindArgsSchemas<
     [project: v.StringSchema<string>, entityType: v.StringSchema<string>, entity: v.StringSchema<string>]
   >([
@@ -21,7 +20,7 @@ export const createFieldAction = authActionClient
   ])
   .action(async ({ parsedInput, bindArgsParsedInputs: [project, entityType, entity], ctx }) => {
     let fieldType = Number(parsedInput.fieldType);
-    if (fieldType === FieldType.NUMBER && parsedInput.isDecimal) {
+    if (fieldType === FieldType.NUMBER && "isDecimal" in parsedInput && parsedInput.isDecimal) {
       fieldType = FieldType.DECIMAL_NUMBER;
     }
 
@@ -39,7 +38,7 @@ export const createFieldAction = authActionClient
 
 export const updateFieldAction = authActionClient
   .metadata({ actionName: "updateField", message: "Update field" })
-  .schema(updateFieldSchema)
+  .schema(UpdateFieldSchema)
   .bindArgsSchemas<
     [
       project: v.StringSchema<string>,
@@ -63,7 +62,7 @@ export const updateFieldAction = authActionClient
       input: {
         logicalName: parsedInput.logicalName,
         description: parsedInput.description,
-        placeholder: parsedInput.placeholder,
+        placeholder: "placeholder" in parsedInput ? parsedInput.placeholder : null,
       },
     });
     revalidateTag("entities");
@@ -73,7 +72,7 @@ export const updateFieldAction = authActionClient
 
 export const deleteFieldAction = authActionClient
   .metadata({ actionName: "deleteField", message: "Delete field" })
-  .schema(deleteFieldSchema)
+  .schema(DeleteFieldSchema)
   .bindArgsSchemas<
     [project: v.StringSchema<string>, entityType: v.StringSchema<string>, entity: v.StringSchema<string>]
   >([

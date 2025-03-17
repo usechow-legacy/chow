@@ -54,11 +54,9 @@ export function CreateField({ entityType }: Props) {
           logicalName: "",
           physicalName: "",
           description: "",
-          fieldType: String(FieldType.TEXT),
+          fieldType: FieldType.TEXT,
           placeholder: "",
           required: false,
-          isDecimal: false,
-          hasMultipleValues: false,
         },
       },
       actionProps: {
@@ -99,7 +97,7 @@ export function CreateField({ entityType }: Props) {
           <form onSubmit={handleSubmitWithAction} className="flex flex-col gap-4">
             <FieldForm isUpdate={false} />
 
-            {fieldType && !isNaN(Number(fieldType)) && <AdvancedOptions />}
+            {String(fieldType) && !isNaN(fieldType) && <AdvancedOptions />}
 
             <FieldFormActions isPending={isPending} />
           </form>

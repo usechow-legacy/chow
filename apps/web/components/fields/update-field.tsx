@@ -3,7 +3,7 @@
 import { updateFieldAction } from "@/actions/fields.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { EntityTypes, Field, FieldType, updateFieldSchema } from "@chow/shared";
+import { EntityTypes, Field, UpdateFieldSchema } from "@chow/shared";
 import { ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@chow/ui";
 import { useParams } from "next/navigation";
 import { useState } from "react";
@@ -32,20 +32,10 @@ export function UpdateField({ children, entityType, field }: Props) {
     action: { isPending },
   } = useHookFormAction(
     updateFieldAction.bind(null, params.project, entityType, params.entity, field.physicalName),
-    valibotResolver(updateFieldSchema),
+    valibotResolver(UpdateFieldSchema),
     {
       formProps: {
         mode: "onSubmit",
-        defaultValues: {
-          logicalName: field.logicalName,
-          physicalName: field.physicalName,
-          description: field.description || "",
-          fieldType: String(field.type),
-          placeholder: field.placeholder || "",
-          required: field.required,
-          isDecimal: field.type === FieldType.DECIMAL_NUMBER,
-          hasMultipleValues: field.multipleValues,
-        },
       },
       actionProps: {
         onSuccess: () => {
@@ -68,7 +58,7 @@ export function UpdateField({ children, entityType, field }: Props) {
 
   return (
     <FieldDialog open={open} onOpenChange={handleDialogClose}>
-      <FieldDialogContent form={form as any} onSubmit={handleSubmitWithAction} isPending={isPending} isUpdate>
+      <FieldDialogContent form={form} onSubmit={handleSubmitWithAction} isPending={isPending} isUpdate>
         <div>{children}</div>
       </FieldDialogContent>
     </FieldDialog>
