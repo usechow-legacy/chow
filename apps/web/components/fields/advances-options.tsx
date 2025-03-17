@@ -174,10 +174,6 @@ function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
 function EntityCombobox({ entities }: { entities: Array<{ value: string; label: string }> }) {
   const form = useFormContext();
 
-  useEffect(() => {
-    console.log(form.getValues());
-  }, [form]);
-
   return (
     <FormField
       control={form.control}

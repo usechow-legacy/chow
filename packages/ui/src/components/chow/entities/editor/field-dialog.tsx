@@ -289,7 +289,7 @@ export function FieldForm({ isUpdate }: { isUpdate: boolean }) {
             <Select
               disabled={isUpdate}
               onValueChange={field.onChange}
-              defaultValue={field.value}
+              defaultValue={String(field.value as number)}
             >
               <FormControl>
                 <SelectTrigger>
