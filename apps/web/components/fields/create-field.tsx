@@ -57,6 +57,8 @@ export function CreateField({ entityType }: Props) {
           fieldType: FieldType.TEXT,
           placeholder: "",
           required: false,
+          targetEntity: "",
+          displayField: "",
         },
       },
       actionProps: {

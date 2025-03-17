@@ -1,6 +1,6 @@
 import { getEntities } from "@/lib/services/entities.service";
 import { getFields } from "@/lib/services/fields.service";
-import { Entity, EntityTypesEnum, FieldType } from "@chow/shared";
+import { Entity, EntityTypesEnum, Field, FieldType } from "@chow/shared";
 import {
   Combobox,
   FormControl,
@@ -174,10 +174,14 @@ function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
 function EntityCombobox({ entities }: { entities: Array<{ value: string; label: string }> }) {
   const form = useFormContext();
 
+  useEffect(() => {
+    console.log(form.getValues());
+  }, [form]);
+
   return (
     <FormField
       control={form.control}
-      name="entity"
+      name="targetEntity"
       render={({ field }) => (
         <FormItem>
           <FormLabel htmlFor={field.name}>Entity</FormLabel>
@@ -192,33 +196,20 @@ function EntityCombobox({ entities }: { entities: Array<{ value: string; label: 
   );
 }
 
-function FieldCombobox({ entity }: { entity?: string }) {
-  const params = useParams<{ project: string }>();
+function FieldCombobox({ fields }: { fields: Array<{ value: string; label: string }> }) {
   const form = useFormContext();
-  const [fields, setFields] = useState<Array<{ value: string; label: string }>>([]);
-
-  useEffect(() => {
-    if (params.project && entity && entity.length > 0) {
-      const fetchFields = async () => {
-        const data = await getFields({ project: params.project, entity });
-        setFields(data.map((field) => ({ value: field.physicalName, label: field.logicalName })));
-      };
-
-      fetchFields();
-    }
-  }, [params.project, entity]);
 
   return (
     <FormField
-      disabled={!entity}
+      disabled={fields.length < 1 ? true : undefined} // if I pass false to the condition eract gives a warning (temporary fix?)
       control={form.control}
-      name="field"
+      name="displayField"
       render={({ field }) => (
         <FormItem>
           <FormLabel htmlFor={field.name}>Field</FormLabel>
 
           <FormControl>
-            <Combobox disabled={!entity} items={fields} {...field} />
+            <Combobox items={fields} {...field} />
           </FormControl>
           <FormMessage />
         </FormItem>
@@ -231,8 +222,9 @@ function RelationField() {
   const form = useFormContext();
   const params = useParams<{ project: string }>();
   const [entities, setEntities] = useState<Array<Entity>>([]);
+  const [fields, setFields] = useState<Array<Field>>([]);
 
-  const entityPhysicalName = form.watch("entity") as string | undefined;
+  const entityPhysicalName = form.watch("targetEntity") as string | undefined;
 
   useEffect(() => {
     if (params.project) {
@@ -245,6 +237,18 @@ function RelationField() {
     }
   }, [params.project]);
 
+  useEffect(() => {
+    if (params.project && entityPhysicalName && entityPhysicalName.length > 0) {
+      const fetchFields = async () => {
+        const data = await getFields({ project: params.project, entity: entityPhysicalName });
+
+        setFields(data);
+      };
+
+      fetchFields();
+    }
+  }, [params.project, entityPhysicalName]);
+
   return (
     <div>
       <div className="inline-flex gap-4">
@@ -252,7 +256,7 @@ function RelationField() {
           entities={entities.map((entity) => ({ value: entity.physicalName, label: entity.logicalName }))}
         />
 
-        <FieldCombobox entity={entityPhysicalName} />
+        <FieldCombobox fields={fields.map((field) => ({ value: field.physicalName, label: field.logicalName }))} />
       </div>
     </div>
   );

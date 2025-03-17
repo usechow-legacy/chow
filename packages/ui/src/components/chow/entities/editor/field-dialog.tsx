@@ -137,7 +137,7 @@ export function FieldDialogContent({
                     <Select
                       disabled={isUpdate}
                       onValueChange={field.onChange}
-                      defaultValue={field.value}
+                      defaultValue={String(field.value as number)}
                     >
                       <FormControl>
                         <SelectTrigger>
