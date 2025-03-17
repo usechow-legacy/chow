@@ -261,7 +261,7 @@ export class FieldsRepository {
       }
 
       case FieldTypeEnum.DATE: {
-        return table.date(meta.physical_name);
+        return table.timestamp(meta.physical_name);
       }
 
       case FieldTypeEnum.MEDIA: {
