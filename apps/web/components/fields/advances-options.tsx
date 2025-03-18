@@ -10,6 +10,8 @@ import {
   FormLabel,
   FormMessage,
   Input,
+  RadioGroup,
+  RadioGroupItem,
   Switch,
   Textarea,
 } from "@chow/ui";
@@ -18,6 +20,7 @@ import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 
 type Props = {
+  fieldType: FieldType;
   isUpdate?: boolean;
 };
 
@@ -25,10 +28,7 @@ export function FieldDetailWrapper({ children }: { children: React.ReactNode }) 
   return <div className="flex flex-col gap-4">{children}</div>;
 }
 
-export function AdvancedOptions({ isUpdate = false }: Props) {
-  const form = useFormContext();
-  const fieldType = form.watch("fieldType");
-
+export function AdvancedOptions({ fieldType, isUpdate = false }: Props) {
   switch (Number(fieldType)) {
     case FieldType.TEXT:
     case FieldType.RICH_TEXT:
@@ -246,7 +246,7 @@ function RelationField() {
   }, [params.project, entityPhysicalName]);
 
   return (
-    <div>
+    <div className="flex flex-col gap-4">
       <div className="inline-flex gap-4">
         <EntityCombobox
           entities={entities.map((entity) => ({ value: entity.physicalName, label: entity.logicalName }))}

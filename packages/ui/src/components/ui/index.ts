@@ -7,3 +7,4 @@ export * from "./avatar";
 export * from "./dropdown-menu";
 export * from "./card";
 export * from "./switch";
+export * from "./radio-group";
