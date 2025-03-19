@@ -48,6 +48,14 @@ const RequiredSchema = v.boolean();
 const IsDecimalSchema = v.boolean();
 const HasMultipleValuesSchema = v.boolean();
 
+const TargetEntitySchema = v.optional(
+  v.pipe(v.string("Select a valid entity."), v.trim()),
+);
+
+const DisplayFieldSchema = v.optional(
+  v.pipe(v.string("Select a valid field."), v.trim()),
+);
+
 export const createFieldSchema = v.object({
   logicalName: LogicalNameSchema,
   physicalName: PhysicalNameSchema,
@@ -57,6 +65,8 @@ export const createFieldSchema = v.object({
   required: RequiredSchema,
   isDecimal: IsDecimalSchema,
   hasMultipleValues: HasMultipleValuesSchema,
+  targetEntity: TargetEntitySchema,
+  displayField: DisplayFieldSchema,
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;
 
