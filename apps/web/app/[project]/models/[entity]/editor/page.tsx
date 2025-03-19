@@ -11,6 +11,7 @@ type Props = {
 export default async function Page({ params }: Props) {
   const { project, entity: page } = await params;
   const entity = await getEntityByName({ type: EntityTypesEnum.MODELS, project, entityName: page });
+  console.log(entity);
 
   return (
     <main className="p-4 grid grid-cols-6">

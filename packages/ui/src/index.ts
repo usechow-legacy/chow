@@ -3,6 +3,7 @@ import "./main.css";
 export * from "./components/chow";
 export * from "./components/ui";
 export { toast } from "sonner";
+export { useFormContext } from "react-hook-form";
 
 export * from "@/components/ui/button";
 export * from "@/components/ui/input";

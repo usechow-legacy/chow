@@ -1,13 +1,29 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { createFieldAction } from "@/actions/fields.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createFieldSchema, EntityTypes, FieldType } from "@chow/shared";
-import { Button, ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@chow/ui";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  ErrorSonner,
+  FieldForm,
+  FieldFormActions,
+  Form,
+  SuccessSonner,
+  toast,
+} from "@chow/ui";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { AdvancedOptions } from "./advanced-options";
 
 type Props = {
   entityType: EntityTypes;
@@ -44,9 +60,14 @@ export default function CreateFieldDialog({ entityType }: Props) {
           required: false,
           isDecimal: false,
           hasMultipleValues: false,
+          targetEntity: "",
+          displayField: "",
         },
       },
       actionProps: {
+        onExecute: (data) => {
+          console.log(data);
+        },
         onSuccess: () => {
           toast.custom((t) => <SuccessSonner t={t} message="Field succcessfully created!" />, {});
 
@@ -64,13 +85,32 @@ export default function CreateFieldDialog({ entityType }: Props) {
     },
   );
 
+  const fieldType = form.watch("fieldType");
+
   return (
-    <FieldDialog open={open} onOpenChange={handleDialogClose}>
-      <FieldDialogContent form={form as any} onSubmit={handleSubmitWithAction} isPending={isPending}>
+    <Dialog open={open} onOpenChange={handleDialogClose}>
+      <DialogTrigger asChild>
         <Button size="icon" variant="ghost">
           <Plus />
         </Button>
-      </FieldDialogContent>
-    </FieldDialog>
+      </DialogTrigger>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Create field</DialogTitle>
+          <DialogDescription>Create a new field and start adding new data.</DialogDescription>
+        </DialogHeader>
+
+        <Form {...(form as any)}>
+          <form onSubmit={handleSubmitWithAction} className="flex flex-col gap-4">
+            <FieldForm isUpdate={false} />
+
+            {String(fieldType) && <AdvancedOptions fieldType={Number(fieldType)} />}
+
+            <FieldFormActions isPending={isPending} />
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
 }

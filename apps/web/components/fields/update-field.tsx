@@ -1,12 +1,27 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { updateFieldAction } from "@/actions/fields.actions";
+import { EntityTypes, Field, FieldType, updateFieldSchema } from "@chow/shared";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  ErrorSonner,
+  FieldForm,
+  FieldFormActions,
+  Form,
+  SuccessSonner,
+  toast,
+} from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { EntityTypes, Field, FieldType, updateFieldSchema } from "@chow/shared";
-import { ErrorSonner, FieldDialog, FieldDialogContent, SuccessSonner, toast } from "@chow/ui";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { AdvancedOptions } from "./advanced-options";
 
 type Props = {
   children: React.ReactNode;
@@ -67,10 +82,23 @@ export default function UpdateFieldDialogForm({ children, entityType, field }: P
   );
 
   return (
-    <FieldDialog open={open} onOpenChange={handleDialogClose}>
-      <FieldDialogContent form={form as any} onSubmit={handleSubmitWithAction} isPending={isPending} isUpdate>
-        <div>{children}</div>
-      </FieldDialogContent>
-    </FieldDialog>
+    <Dialog open={open} onOpenChange={handleDialogClose}>
+      <DialogTrigger>{children}</DialogTrigger>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Create field</DialogTitle>
+          <DialogDescription>Create a new field and start adding new data.</DialogDescription>
+        </DialogHeader>
+
+        <Form {...(form as any)}>
+          <form onSubmit={handleSubmitWithAction} className="flex flex-col gap-4">
+            <FieldForm isUpdate={true} />
+            <AdvancedOptions fieldType={field.type} />
+            <FieldFormActions isPending={isPending} />
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
 }
