@@ -218,7 +218,7 @@ function RelationField() {
   const [entities, setEntities] = useState<Array<Entity>>([]);
   const [fields, setFields] = useState<Array<Field>>([]);
 
-  const entityPhysicalName = form.watch("targetEntity") as string | undefined;
+  const targetEntity = form.watch("targetEntity") as string | undefined;
 
   useEffect(() => {
     if (params.project) {
@@ -232,25 +232,26 @@ function RelationField() {
   }, [params.project]);
 
   useEffect(() => {
-    if (params.project && entityPhysicalName && entityPhysicalName.length > 0) {
+    const entity = entities.find((entity) => entity.id === Number(targetEntity));
+    if (params.project && entity) {
       const fetchFields = async () => {
-        const data = await getFields({ project: params.project, entity: entityPhysicalName });
+        const data = await getFields({ project: params.project, entity: entity.physicalName });
 
         setFields(data);
       };
 
       fetchFields();
     }
-  }, [params.project, entityPhysicalName]);
+  }, [params.project, targetEntity]);
 
   return (
     <div className="flex flex-col gap-4">
       <div className="inline-flex gap-4">
         <EntityCombobox
-          entities={entities.map((entity) => ({ value: entity.physicalName, label: entity.logicalName }))}
+          entities={entities.map((entity) => ({ value: String(entity.id), label: entity.logicalName }))}
         />
 
-        <FieldCombobox fields={fields.map((field) => ({ value: field.physicalName, label: field.logicalName }))} />
+        <FieldCombobox fields={fields.map((field) => ({ value: String(field.id), label: field.logicalName }))} />
       </div>
     </div>
   );
