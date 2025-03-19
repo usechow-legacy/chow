@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   FormControl,
@@ -10,13 +10,17 @@ import {
 } from "@/components/ui";
 import { Field } from "@chow/shared";
 import { useFormContext } from "react-hook-form";
-import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { format } from "date-fns";
+import { Calendar as CalendarIcon } from "lucide-react";
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 type Props = {
   currentField: Field;
@@ -30,7 +34,7 @@ export function DateInput({ currentField }: Props) {
       control={form.control}
       name={currentField.physicalName}
       render={({ field }) => (
-        <FormItem className="flex flex-col">
+        <FormItem className="ui-flex ui-flex-col">
           <div className="ui-flex ui-items-center ui-justify-between ui-gap-1">
             <FormLabel>{currentField.logicalName}</FormLabel>
 
@@ -40,14 +44,15 @@ export function DateInput({ currentField }: Props) {
               </span>
             )}
           </div>
+
           <Popover>
             <PopoverTrigger asChild>
               <FormControl>
                 <Button
                   variant={"outline"}
                   className={cn(
-                    "w-[240px] pl-3 text-left font-normal",
-                    !field.value && "text-muted-foreground"
+                    "ui-w-[240px] ui-pl-3 ui-text-left ui-font-normal",
+                    !field.value && "ui-text-muted-foreground",
                   )}
                 >
                   {field.value ? (
@@ -55,11 +60,12 @@ export function DateInput({ currentField }: Props) {
                   ) : (
                     <span>Pick a date</span>
                   )}
-                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                  <CalendarIcon className="ui-ml-auto ui-h-4 ui-w-4 ui-opacity-50" />
                 </Button>
               </FormControl>
             </PopoverTrigger>
-            <PopoverContent align="start" >
+
+            <PopoverContent className="ui-w-auto !ui-p-0" align="start">
               <Calendar
                 mode="single"
                 selected={field.value}
