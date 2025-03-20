@@ -11,6 +11,8 @@ export type Field = {
   required: boolean;
   multipleValues: boolean;
   sourceField: number | null;
+  target: number | null;
+  displayField: number | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -26,6 +28,8 @@ export type FieldRaw = {
   required: boolean;
   multiple_values: boolean;
   source_field: number | null;
+  target: number | null;
+  display_field: number | null;
   created_at: string;
   updated_at: string;
 };
@@ -43,6 +47,8 @@ export class FieldEntity {
       required: field.required,
       multipleValues: field.multiple_values,
       sourceField: field.source_field,
+      target: field.target,
+      displayField: field.display_field,
       createdAt: field.created_at,
       updatedAt: field.updated_at,
     };
@@ -60,6 +66,8 @@ export class FieldEntity {
       required: field.required,
       multiple_values: field.multipleValues,
       source_field: field.sourceField,
+      target: field.target,
+      display_field: field.displayField,
       created_at: field.createdAt,
       updated_at: field.updatedAt,
     };
