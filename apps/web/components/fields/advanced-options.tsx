@@ -233,6 +233,12 @@ function RelationField() {
 
   useEffect(() => {
     const entity = entities.find((entity) => entity.id === Number(targetEntity));
+
+    if (!entity) {
+      setFields([]);
+      form.setValue("displayField", "");
+    }
+
     if (params.project && entity) {
       const fetchFields = async () => {
         const data = await getFields({ project: params.project, entity: entity.physicalName });
