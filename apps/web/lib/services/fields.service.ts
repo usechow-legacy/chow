@@ -41,7 +41,11 @@ export const createField = async ({
   project: string;
   entityType: string;
   entity: string;
-  field: Omit<CreateFieldInput, "fieldType"> & { fieldType: number };
+  field: Omit<CreateFieldInput, "fieldType" | "targetEntity" | "displayField"> & {
+    fieldType: number;
+    targetEntity: number | undefined;
+    displayField: number | undefined;
+  };
 }) => {
   const response = await fetch(getApiUrl(`/${project}/entities/${entityType}/${entity}/fields`), {
     method: "POST",
@@ -57,6 +61,9 @@ export const createField = async ({
       placeholder: field.placeholder || undefined,
       required: field.required,
       multiple_values: field.hasMultipleValues,
+      target: field.targetEntity,
+      display_field: field.displayField,
+      relation_type: "NxN",
     }),
   });
   const body = await response.json();
