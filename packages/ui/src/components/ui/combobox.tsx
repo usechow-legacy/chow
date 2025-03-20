@@ -31,8 +31,9 @@ export function Combobox({ items, disabled = false, value, onChange }: Props) {
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
-    setQuery(value);
-  }, [value]);
+    const selectedItem = items.find((item) => item.value === value);
+    setQuery(selectedItem?.label || value);
+  }, [items, value]);
 
   return (
     <Popover open={open}>
@@ -77,7 +78,9 @@ export function Combobox({ items, disabled = false, value, onChange }: Props) {
             <CommandEmpty>No items found.</CommandEmpty>
             <CommandGroup>
               {items
-                .filter((item) => item.label.toLowerCase().includes(query))
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase()),
+                )
                 .map((item) => (
                   <CommandItem
                     key={item.value}
