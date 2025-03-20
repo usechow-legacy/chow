@@ -248,7 +248,7 @@ function RelationField({ isUpdate }: FieldProps) {
 
       fetchFields();
     }
-  }, [params.project, targetEntity, entities, isUpdate]);
+  }, [params.project, targetEntity, entities]);
 
   return (
     <div className="flex flex-col gap-4">
