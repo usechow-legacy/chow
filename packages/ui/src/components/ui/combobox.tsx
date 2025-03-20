@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronsUpDown, XIcon } from "lucide-react";
+import { Check, ChevronsUpDown, LoaderCircle, XIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -21,11 +21,18 @@ import { Input } from "@/components/ui/input";
 type Props = {
   items: Array<{ value: string; label: string }>;
   disabled?: boolean;
+  isPending?: boolean;
   value: string;
   onChange: (item: string) => void;
 };
 
-export function Combobox({ items, disabled = false, value, onChange }: Props) {
+export function Combobox({
+  items,
+  disabled = false,
+  isPending = false,
+  value,
+  onChange,
+}: Props) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -53,24 +60,13 @@ export function Combobox({ items, disabled = false, value, onChange }: Props) {
           onChange={(event) => setQuery(event.target.value)}
         />
 
-        <div
-          className={cn(
-            "ui-absolute ui-top-0 ui-bottom-0 ui-right-0 ui-h-full ui-flex ui-items-center ui-justify-center ui-w-8",
-            disabled && "ui-hidden",
-          )}
-        >
-          {query ? (
-            <XIcon
-              className="ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                onChange("");
-              }}
-            />
-          ) : (
-            <ChevronsUpDown className="ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50" />
-          )}
+        <div className="ui-absolute ui-top-0 ui-bottom-0 ui-right-0 ui-h-full ui-flex ui-items-center ui-justify-center ui-w-8">
+          <ComboboxIcon
+            disabled={disabled}
+            value={query}
+            onChange={onChange}
+            isPending={isPending}
+          />
         </div>
       </PopoverTrigger>
 
@@ -114,4 +110,51 @@ export function Combobox({ items, disabled = false, value, onChange }: Props) {
       </PopoverContent>
     </Popover>
   );
+}
+
+type ComboboxIconProps = {
+  disabled?: boolean;
+  isPending?: boolean;
+  value?: string;
+  onChange?: (item: string) => void;
+};
+
+function ComboboxIcon({
+  disabled = false,
+  isPending = false,
+  value = "",
+  onChange,
+}: ComboboxIconProps) {
+  console.log({ disabled, isPending, value });
+  if (isPending) {
+    return (
+      <LoaderCircle
+        className="ui-animate-spin ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50"
+        size={16}
+        strokeWidth={2}
+        aria-hidden="true"
+      />
+    );
+  }
+
+  if (disabled) {
+    return null;
+  }
+
+  if (value) {
+    return (
+      <XIcon
+        className="ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50"
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (onChange) {
+            onChange("");
+          }
+        }}
+      />
+    );
+  }
+
+  return <ChevronsUpDown className="ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50" />;
 }
