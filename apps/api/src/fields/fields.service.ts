@@ -1,3 +1,4 @@
+import { Field } from "@chow/shared";
 import {
   BadRequestException,
   ConflictException,
@@ -6,11 +7,10 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
+import { EntitiesService } from "src/entities/entities.service";
 import { CreateFieldDto } from "./dto/create-field.dto";
 import { UpdateFieldDto } from "./dto/update-field.dto";
 import { FieldsRepository } from "./fields.repository";
-import { EntitiesService } from "src/entities/entities.service";
-import { Field } from "./entities/field.entity";
 
 @Injectable()
 export class FieldsService {

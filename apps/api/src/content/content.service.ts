@@ -1,26 +1,25 @@
+import { Field, FieldType } from "@chow/shared";
 import {
   Injectable,
   InternalServerErrorException,
   NotFoundException,
   UnprocessableEntityException,
-} from '@nestjs/common';
-import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
-import { FieldTypeEnum } from 'src/constants/fieldTypes';
-import { validateAndFormatContent } from 'src/content/lib/validation';
+} from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { parseInt } from "lodash";
+import { InjectPinoLogger, PinoLogger } from "nestjs-pino";
+import { validateAndFormatContent } from "src/content/lib/validation";
 import {
   Filters,
   Pagination,
   Populates,
   Sorts,
-} from 'src/content/types/content.types';
-import { DatabaseService } from 'src/database/database.service';
-import { MediaService } from 'src/media/media.service';
-import { Project } from 'src/projects/entities';
-import { EntitiesService } from 'src/entities/entities.service';
-import { ContentRepository } from './content.repository';
-import { ConfigService } from '@nestjs/config';
-import { parseInt } from 'lodash';
-import { Field } from 'src/fields/entities/field.entity';
+} from "src/content/types/content.types";
+import { DatabaseService } from "src/database/database.service";
+import { EntitiesService } from "src/entities/entities.service";
+import { MediaService } from "src/media/media.service";
+import { Project } from "src/projects/entities";
+import { ContentRepository } from "./content.repository";
 
 @Injectable()
 export class ContentService {
@@ -44,16 +43,16 @@ export class ContentService {
   ) {
     const [model] = await this.databaseService.connection
       .withSchema(project.physical_name)
-      .from('relations')
-      .join('models', 'relations.destination_model', 'models.physical_name')
-      .select('models.*')
+      .from("relations")
+      .join("models", "relations.destination_model", "models.physical_name")
+      .select("models.*")
       .where({
         field: fieldPhysicalName,
       });
 
     if (!model)
       throw new NotFoundException([
-        'fieldPhysicalName provided not found in relations',
+        "fieldPhysicalName provided not found in relations",
       ]);
 
     return this.findAll(
@@ -90,14 +89,14 @@ export class ContentService {
       );
       if (!field) {
         throw new NotFoundException({
-          message: 'Field not found in entity fields',
+          message: "Field not found in entity fields",
           input: { fields: entity.fields, got: po },
           response: [`field '${po.field}' not found`],
         });
       }
-      if (field.type != FieldTypeEnum.RELATION) {
+      if (field.type !== FieldType.RELATION) {
         throw new UnprocessableEntityException({
-          message: 'Cannot apply populate on non-relation fields',
+          message: "Cannot apply populate on non-relation fields",
           response: [`'${po.field}' is not a relation field`],
           input: { filter: { ...po }, field },
         });
@@ -149,7 +148,7 @@ export class ContentService {
     const [totalItems] = await this.databaseService.connection
       .withSchema(project.physical_name)
       .from(`m_${entity.physicalName}`)
-      .count('id');
+      .count("id");
 
     try {
       return {
@@ -160,10 +159,10 @@ export class ContentService {
           total: parseInt(totalItems.count),
           prev:
             pagination.page > 0
-              ? `${this.configService.get('host')}/v1/content?page=${pagination.page - 1}&limit=${pagination.limit}`
+              ? `${this.configService.get("host")}/v1/content?page=${pagination.page - 1}&limit=${pagination.limit}`
               : null,
           next: hasMore
-            ? `${this.configService.get('host')}/v1/content?page=${pagination.page + 1}&limit=${pagination.limit}`
+            ? `${this.configService.get("host")}/v1/content?page=${pagination.page + 1}&limit=${pagination.limit}`
             : null,
         },
       };
@@ -228,7 +227,7 @@ export class ContentService {
         );
         if (!field) {
           throw new InternalServerErrorException({
-            message: 'An error occured while reading field metadata',
+            message: "An error occured while reading field metadata",
           });
         }
 
@@ -393,12 +392,12 @@ export class ContentService {
   } {
     return fields.reduce(
       (acc, current) => {
-        if (current.type === FieldTypeEnum.MEDIA) {
-          return { ...acc, media: [...acc['media'], current] };
+        if (current.type === FieldType.MEDIA) {
+          return { ...acc, media: [...acc["media"], current] };
         }
 
-        if (current.type === FieldTypeEnum.RELATION) {
-          return { ...acc, relation: [...acc['relation'], current] };
+        if (current.type === FieldType.RELATION) {
+          return { ...acc, relation: [...acc["relation"], current] };
         }
 
         return acc;

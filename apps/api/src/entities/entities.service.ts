@@ -1,3 +1,4 @@
+import { Entity, Entity as EntityShared } from "@chow/shared";
 import {
   BadRequestException,
   ConflictException,
@@ -6,18 +7,17 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
+import { FieldsService } from "src/fields/fields.service";
 import { CreateEntityDto } from "./dto/create-entity.dto";
 import { UpdateEntityDto } from "./dto/update-entity.dto";
 import { EntitiesRepository } from "./entities.repository";
-import { Entity } from "./entities/entity.entity";
-import { FieldsService } from "src/fields/fields.service";
-import { Entity as EntityShared } from "@chow/shared";
 
 @Injectable()
 export class EntitiesService {
   constructor(
     private readonly repository: EntitiesRepository,
-    @Inject(forwardRef(() => FieldsService)) private readonly fieldsService: FieldsService
+    @Inject(forwardRef(() => FieldsService))
+    private readonly fieldsService: FieldsService,
   ) {}
 
   async create(input: CreateEntityDto): Promise<Entity> {
@@ -30,7 +30,7 @@ export class EntitiesService {
     }
 
     const entity = await this.repository.readEntityByPhysicalName(
-      input.physical_name
+      input.physical_name,
     );
     if (entity) {
       throw new ConflictException({ message: "Entity already exists", input });
@@ -61,7 +61,7 @@ export class EntitiesService {
 
   async update(name: string, input: UpdateEntityDto): Promise<Entity> {
     const data = Object.fromEntries(
-      Object.entries(input).filter(([_, value]) => value !== null) // eslint-disable-line @typescript-eslint/no-unused-vars
+      Object.entries(input).filter(([_, value]) => value !== null), // eslint-disable-line @typescript-eslint/no-unused-vars
     );
     if (Object.keys(data).length === 0) {
       throw new BadRequestException({ message: "Empty update data", input });

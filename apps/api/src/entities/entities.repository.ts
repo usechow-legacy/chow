@@ -1,15 +1,12 @@
+import { Entity, EntityEntity } from "@chow/shared";
 import { Inject, Injectable, NotFoundException, Scope } from "@nestjs/common";
 import { REQUEST } from "@nestjs/core";
 import { type RequestWithProjectAndEntityType } from "src/common/types";
 import { DatabaseService } from "src/database/database.service";
+import { getEntityTypeFromRequest } from "src/lib/utils";
 import { CreateEntityDto } from "./dto/create-entity.dto";
 import { UpdateEntityDto } from "./dto/update-entity.dto";
-import { Entity, EntityEntity, getTableName } from "./entities/entity.entity";
-import {
-  Entity as EntityShared,
-  EntityEntity as EntityEntityShared,
-} from "@chow/shared";
-import { getEntityTypeFromRequest } from "src/lib/utils";
+import { getTableName } from "./entities/entity.entity";
 
 @Injectable({ scope: Scope.REQUEST })
 export class EntitiesRepository {
@@ -17,7 +14,7 @@ export class EntitiesRepository {
     @Inject(REQUEST)
     private request: RequestWithProjectAndEntityType,
     private readonly database: DatabaseService,
-  ) { }
+  ) {}
 
   async getSection(id: number) {
     const [section] = await this.database.connection
@@ -43,7 +40,14 @@ export class EntitiesRepository {
     const fields = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from("fields")
+      .select(
+        "fields.*",
+        "relations.target",
+        "relations.display_field",
+        "relations.type as relation_type",
+      )
       .where({ entity: entity.id })
+      .join("relations", "fields.id", "relations.field")
       .orderBy("id");
 
     return EntityEntity.fromRaw({ ...entity, fields });
@@ -72,13 +76,13 @@ export class EntitiesRepository {
     return entities.map((entity) => EntityEntity.fromRaw(entity));
   }
 
-  async readEntitiesBySection(id: number): Promise<Array<EntityShared>> {
+  async readEntitiesBySection(id: number): Promise<Array<Entity>> {
     const entities = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from("entities")
       .where({ section: id });
 
-    return entities.map((entity) => EntityEntityShared.fromRaw(entity));
+    return entities.map((entity) => EntityEntity.fromRaw(entity));
   }
 
   async createTable(input: CreateEntityDto): Promise<Entity> {
