@@ -47,7 +47,7 @@ export class EntitiesRepository {
         "relations.type as relation_type",
       )
       .where({ entity: entity.id })
-      .join("relations", "fields.id", "relations.field")
+      .leftJoin("relations", "fields.id", "relations.field")
       .orderBy("id");
 
     return EntityEntity.fromRaw({ ...entity, fields });
