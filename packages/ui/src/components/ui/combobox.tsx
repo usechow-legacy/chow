@@ -32,7 +32,7 @@ export function Combobox({ items, disabled = false, value, onChange }: Props) {
 
   React.useEffect(() => {
     const selectedItem = items.find((item) => item.value === value);
-    setQuery(selectedItem?.label || value || "");
+    setQuery(selectedItem?.label || "");
   }, [items, value]);
 
   return (
