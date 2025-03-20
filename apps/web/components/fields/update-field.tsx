@@ -29,7 +29,7 @@ type Props = {
   field: Field;
 };
 
-export default function UpdateFieldDialogForm({ children, entityType, field }: Props) {
+export default function UpdateField({ children, entityType, field }: Props) {
   const params = useParams<{ project: string; entity: string }>();
   const [open, setOpen] = useState(false);
 
@@ -60,6 +60,8 @@ export default function UpdateFieldDialogForm({ children, entityType, field }: P
           required: field.required,
           isDecimal: field.type === FieldType.DECIMAL_NUMBER,
           hasMultipleValues: field.multipleValues,
+          targetEntity: String(field.target),
+          displayField: String(field.displayField),
         },
       },
       actionProps: {
@@ -94,7 +96,7 @@ export default function UpdateFieldDialogForm({ children, entityType, field }: P
         <Form {...(form as any)}>
           <form onSubmit={handleSubmitWithAction} className="flex flex-col gap-4">
             <FieldForm isUpdate={true} />
-            <AdvancedOptions fieldType={field.type} />
+            <AdvancedOptions fieldType={field.type} isUpdate />
             <FieldFormActions isPending={isPending} />
           </form>
         </Form>

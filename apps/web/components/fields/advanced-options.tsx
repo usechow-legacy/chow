@@ -56,7 +56,7 @@ export function AdvancedOptions({ fieldType, isUpdate = false }: Props) {
     }
 
     case FieldType.RELATION: {
-      return <RelationField />;
+      return <RelationField isUpdate={isUpdate} />;
     }
     case FieldType.UUID: {
       throw new Error(`Implement case: ${fieldType}`);
@@ -212,7 +212,7 @@ function FieldCombobox({ fields }: { fields: Array<{ value: string; label: strin
   );
 }
 
-function RelationField() {
+function RelationField({ isUpdate }: FieldProps) {
   const form = useFormContext();
   const params = useParams<{ project: string }>();
   const [entities, setEntities] = useState<Array<Entity>>([]);
@@ -234,7 +234,7 @@ function RelationField() {
   useEffect(() => {
     const entity = entities.find((entity) => entity.id === Number(targetEntity));
 
-    if (!entity) {
+    if (!isUpdate && !entity) {
       setFields([]);
       form.setValue("displayField", "");
     }
@@ -248,7 +248,7 @@ function RelationField() {
 
       fetchFields();
     }
-  }, [params.project, targetEntity]);
+  }, [params.project, targetEntity, entities, isUpdate]);
 
   return (
     <div className="flex flex-col gap-4">
