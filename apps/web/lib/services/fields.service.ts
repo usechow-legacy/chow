@@ -63,7 +63,7 @@ export const createField = async ({
       multiple_values: field.hasMultipleValues,
       target: field.targetEntity,
       display_field: field.displayField,
-      relation_type: "NxN",
+      relation_type: field.relationType,
     }),
   });
   const body = await response.json();

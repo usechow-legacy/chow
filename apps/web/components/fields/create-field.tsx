@@ -4,7 +4,7 @@
 import { createFieldAction } from "@/actions/fields.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { createFieldSchema, EntityTypes, FieldType } from "@chow/shared";
+import { createFieldSchema, EntityTypes, FieldType, RelationType } from "@chow/shared";
 import {
   Button,
   Dialog,
@@ -62,6 +62,7 @@ export default function CreateFieldDialog({ entityType }: Props) {
           hasMultipleValues: false,
           targetEntity: "",
           displayField: "",
+          relationType: RelationType.ONE_TO_ONE,
         },
       },
       actionProps: {

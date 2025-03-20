@@ -125,7 +125,6 @@ function ComboboxIcon({
   value = "",
   onChange,
 }: ComboboxIconProps) {
-  console.log({ disabled, isPending, value });
   if (isPending) {
     return (
       <LoaderCircle

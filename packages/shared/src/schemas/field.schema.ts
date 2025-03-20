@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { RelationType } from "../enums";
 
 const LogicalNameSchema = v.pipe(
   v.string("Name must be a valid string."),
@@ -56,6 +57,8 @@ const DisplayFieldSchema = v.optional(
   v.pipe(v.string("Select a valid field."), v.trim()),
 );
 
+const RelationTypeSchema = v.optional(v.enum(RelationType));
+
 export const createFieldSchema = v.object({
   logicalName: LogicalNameSchema,
   physicalName: PhysicalNameSchema,
@@ -67,6 +70,7 @@ export const createFieldSchema = v.object({
   hasMultipleValues: HasMultipleValuesSchema,
   targetEntity: TargetEntitySchema,
   displayField: DisplayFieldSchema,
+  relationType: RelationTypeSchema,
 });
 export type CreateFieldInput = v.InferInput<typeof createFieldSchema>;
 

@@ -1,7 +1,8 @@
 import { getEntities } from "@/lib/services/entities.service";
 import { getFields } from "@/lib/services/fields.service";
-import { Entity, EntityTypesEnum, Field, FieldType } from "@chow/shared";
+import { Entity, EntityTypesEnum, Field, FieldType, RelationType } from "@chow/shared";
 import {
+  cn,
   Combobox,
   FormControl,
   FormDescription,
@@ -10,6 +11,8 @@ import {
   FormLabel,
   FormMessage,
   Input,
+  RadioGroup,
+  RadioGroupItem,
   Switch,
   Textarea,
   useFormContext,
@@ -218,6 +221,60 @@ function FieldCombobox({ fields, disabled }: { fields: Array<{ value: string; la
   );
 }
 
+const relationTypes = [
+  { value: RelationType.ONE_TO_ONE, label: "One to One" },
+  { value: RelationType.ONE_TO_MANY, label: "One to Many" },
+  { value: RelationType.MANY_TO_MANY, label: "Many to Many" },
+];
+
+function RelationTypeRadio() {
+  const form = useFormContext();
+
+  return (
+    <FormField
+      control={form.control}
+      name="relationType"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>Type</FormLabel>
+
+          <FormControl>
+            <RadioGroup
+              onValueChange={field.onChange}
+              value={field.value}
+              defaultValue={field.value}
+              className="grid grid-cols-3 gap-2"
+            >
+              {relationTypes.map((relation) => (
+                <FormItem key={`${field.name}-${relation.value}`}>
+                  <label
+                    id={`${field.name}-${relation.value}`}
+                    className={cn(
+                      "w-full border-input focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring relative flex cursor-pointer flex-col items-center gap-3 rounded-md border px-2 py-3 text-center shadow-xs transition-[color,box-shadow] outline-none has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
+                      relation.value === field.value && "outline-none ring-1 ring-ring",
+                    )}
+                  >
+                    <FormControl>
+                      <RadioGroupItem
+                        id={`${field.name}-${relation.value}`}
+                        value={relation.value}
+                        className="sr-only after:absolute after:inset-0"
+                      />
+                    </FormControl>
+
+                    <p className="text-foreground text-sm leading-none font-medium">{relation.label}</p>
+                  </label>
+                </FormItem>
+              ))}
+            </RadioGroup>
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+}
+
 function RelationField({ isUpdate = false }: FieldProps) {
   const form = useFormContext();
   const params = useParams<{ project: string }>();
@@ -270,6 +327,8 @@ function RelationField({ isUpdate = false }: FieldProps) {
           disabled={isUpdate}
         />
       </div>
+
+      <RelationTypeRadio />
     </div>
   );
 }
