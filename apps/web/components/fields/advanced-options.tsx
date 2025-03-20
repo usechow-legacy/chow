@@ -169,7 +169,13 @@ function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
   );
 }
 
-function EntityCombobox({ entities }: { entities: Array<{ value: string; label: string }> }) {
+function EntityCombobox({
+  entities,
+  disabled,
+}: {
+  entities: Array<{ value: string; label: string }>;
+  disabled: boolean;
+}) {
   const form = useFormContext();
 
   return (
@@ -181,7 +187,7 @@ function EntityCombobox({ entities }: { entities: Array<{ value: string; label: 
           <FormLabel htmlFor={field.name}>Entity</FormLabel>
 
           <FormControl>
-            <Combobox items={entities} {...field} />
+            <Combobox items={entities} {...field} disabled={disabled} />
           </FormControl>
           <FormMessage />
         </FormItem>
@@ -190,7 +196,7 @@ function EntityCombobox({ entities }: { entities: Array<{ value: string; label: 
   );
 }
 
-function FieldCombobox({ fields }: { fields: Array<{ value: string; label: string }> }) {
+function FieldCombobox({ fields, disabled }: { fields: Array<{ value: string; label: string }>; disabled: boolean }) {
   const form = useFormContext();
 
   return (
@@ -203,7 +209,7 @@ function FieldCombobox({ fields }: { fields: Array<{ value: string; label: strin
           <FormLabel htmlFor={field.name}>Field</FormLabel>
 
           <FormControl>
-            <Combobox items={fields} {...field} />
+            <Combobox items={fields} {...field} disabled={disabled} />
           </FormControl>
           <FormMessage />
         </FormItem>
@@ -212,7 +218,7 @@ function FieldCombobox({ fields }: { fields: Array<{ value: string; label: strin
   );
 }
 
-function RelationField({ isUpdate }: FieldProps) {
+function RelationField({ isUpdate = false }: FieldProps) {
   const form = useFormContext();
   const params = useParams<{ project: string }>();
   const [entities, setEntities] = useState<Array<Entity>>([]);
@@ -248,6 +254,7 @@ function RelationField({ isUpdate }: FieldProps) {
 
       fetchFields();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.project, targetEntity, entities]);
 
   return (
@@ -255,9 +262,13 @@ function RelationField({ isUpdate }: FieldProps) {
       <div className="inline-flex gap-4">
         <EntityCombobox
           entities={entities.map((entity) => ({ value: String(entity.id), label: entity.logicalName }))}
+          disabled={isUpdate}
         />
 
-        <FieldCombobox fields={fields.map((field) => ({ value: String(field.id), label: field.logicalName }))} />
+        <FieldCombobox
+          fields={fields.map((field) => ({ value: String(field.id), label: field.logicalName }))}
+          disabled={isUpdate}
+        />
       </div>
     </div>
   );

@@ -53,7 +53,12 @@ export function Combobox({ items, disabled = false, value, onChange }: Props) {
           onChange={(event) => setQuery(event.target.value)}
         />
 
-        <div className="ui-absolute ui-top-0 ui-bottom-0 ui-right-0 ui-h-full ui-flex ui-items-center ui-justify-center ui-w-8">
+        <div
+          className={cn(
+            "ui-absolute ui-top-0 ui-bottom-0 ui-right-0 ui-h-full ui-flex ui-items-center ui-justify-center ui-w-8",
+            disabled && "ui-hidden",
+          )}
+        >
           {query ? (
             <XIcon
               className="ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50"
