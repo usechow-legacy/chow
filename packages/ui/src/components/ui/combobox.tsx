@@ -77,7 +77,7 @@ export function Combobox({ items, disabled = false, value, onChange }: Props) {
             <CommandEmpty>No items found.</CommandEmpty>
             <CommandGroup>
               {items
-                .filter((item) => item.value.includes(query))
+                .filter((item) => item.label.toLowerCase().includes(query))
                 .map((item) => (
                   <CommandItem
                     key={item.value}
