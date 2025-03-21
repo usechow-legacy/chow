@@ -1,3 +1,4 @@
+import { RelationType } from "../enums";
 import { FieldType } from "../enums/field-types.enum";
 
 export type Field = {
@@ -13,6 +14,7 @@ export type Field = {
   sourceField: number | null;
   target: number | null;
   displayField: number | null;
+  relationType: RelationType | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -30,6 +32,7 @@ export type FieldRaw = {
   source_field: number | null;
   target: number | null;
   display_field: number | null;
+  relation_type: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -49,6 +52,7 @@ export class FieldEntity {
       sourceField: field.source_field,
       target: field.target,
       displayField: field.display_field,
+      relationType: field.relation_type as RelationType | null,
       createdAt: field.created_at,
       updatedAt: field.updated_at,
     };
@@ -68,6 +72,7 @@ export class FieldEntity {
       source_field: field.sourceField,
       target: field.target,
       display_field: field.displayField,
+      relation_type: field.relationType,
       created_at: field.createdAt,
       updated_at: field.updatedAt,
     };

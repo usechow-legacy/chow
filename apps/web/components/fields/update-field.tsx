@@ -2,7 +2,7 @@
 "use client";
 
 import { updateFieldAction } from "@/actions/fields.actions";
-import { EntityTypes, Field, FieldType, updateFieldSchema } from "@chow/shared";
+import { EntityTypes, Field, FieldType, RelationType, updateFieldSchema } from "@chow/shared";
 import {
   Dialog,
   DialogContent,
@@ -62,6 +62,7 @@ export default function UpdateField({ children, entityType, field }: Props) {
           hasMultipleValues: field.multipleValues,
           targetEntity: String(field.target),
           displayField: String(field.displayField),
+          relationType: field.relationType || undefined,
         },
       },
       actionProps: {
