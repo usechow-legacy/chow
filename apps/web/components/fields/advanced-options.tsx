@@ -262,7 +262,7 @@ function RelationTypeRadio() {
                       />
                     </FormControl>
 
-                    <p className="text-foreground text-sm leading-none font-medium">{relation.label}</p>
+                    <p className="text-foreground text-sm leading-none">{relation.label}</p>
                   </label>
                 </FormItem>
               ))}
