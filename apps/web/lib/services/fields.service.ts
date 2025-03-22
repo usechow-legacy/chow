@@ -105,8 +105,8 @@ export const updateField = async ({
     },
     body: JSON.stringify({
       logical_name: input.logicalName,
-      description: input.description,
-      placeholder: input.placeholder,
+      description: input.description || undefined,
+      placeholder: input.placeholder || undefined,
     }),
   });
   const body = await response.json();

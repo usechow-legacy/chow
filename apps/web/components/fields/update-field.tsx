@@ -67,7 +67,7 @@ export default function UpdateField({ children, entityType, field }: Props) {
       },
       actionProps: {
         onSuccess: () => {
-          toast.custom((t) => <SuccessSonner t={t} message="Field succcessfully created!" />, {});
+          toast.custom((t) => <SuccessSonner t={t} message="Field succcessfully updated!" />, {});
 
           handleDialogClose(false);
         },
