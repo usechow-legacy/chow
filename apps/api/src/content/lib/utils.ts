@@ -1,13 +1,13 @@
-import { NotFoundException } from '@nestjs/common';
-import { Knex } from 'knex';
-import { FilterInput } from '../types/content.types';
-import RelationEnum from 'src/lib/types/relation.enum';
-import { FieldTypeEnum } from 'src/constants/fieldTypes';
+import { FieldType } from "@chow/shared";
+import { NotFoundException } from "@nestjs/common";
+import { Knex } from "knex";
+import RelationEnum from "src/lib/types/relation.enum";
+import { FilterInput } from "../types/content.types";
 
 export const filtersMapping: {
   [key: string]: {
     action: (input: FilterInput | any) => Knex.QueryBuilder;
-    allowed: FieldTypeEnum[];
+    allowed: FieldType[];
   };
 } = {
   eq: {
@@ -22,81 +22,49 @@ export const filtersMapping: {
   co: {
     action: (input: FilterInput) =>
       input.query.whereILike(input.field, `%${input.value}%`),
-    allowed: [
-      FieldTypeEnum.TEXT,
-      FieldTypeEnum.FORMATTED_TEXT,
-      FieldTypeEnum.EMAIL,
-    ],
+    allowed: [FieldType.TEXT, FieldType.RICH_TEXT, FieldType.EMAIL],
   },
   nco: {
     action: (input: FilterInput) =>
-      input.query.whereNot(input.field, 'like', `%${input.value}%`),
-    allowed: [
-      FieldTypeEnum.TEXT,
-      FieldTypeEnum.FORMATTED_TEXT,
-      FieldTypeEnum.EMAIL,
-    ],
+      input.query.whereNot(input.field, "like", `%${input.value}%`),
+    allowed: [FieldType.TEXT, FieldType.RICH_TEXT, FieldType.EMAIL],
   },
   sw: {
     action: (input: FilterInput) =>
-      input.query.where(input.field, 'like', `${input.value}%`),
-    allowed: [
-      FieldTypeEnum.TEXT,
-      FieldTypeEnum.FORMATTED_TEXT,
-      FieldTypeEnum.EMAIL,
-    ],
+      input.query.where(input.field, "like", `${input.value}%`),
+    allowed: [FieldType.TEXT, FieldType.RICH_TEXT, FieldType.EMAIL],
   },
   ew: {
     action: (input: FilterInput) =>
-      input.query.where(input.field, 'like', `%${input.value}`),
-    allowed: [
-      FieldTypeEnum.TEXT,
-      FieldTypeEnum.FORMATTED_TEXT,
-      FieldTypeEnum.EMAIL,
-    ],
+      input.query.where(input.field, "like", `%${input.value}`),
+    allowed: [FieldType.TEXT, FieldType.RICH_TEXT, FieldType.EMAIL],
   },
   ex: {
     action: (input: FilterInput) =>
-      input.value === 'true'
+      input.value === "true"
         ? input.query.whereNotNull(input.field)
         : input.query.whereNull(input.field),
     allowed: [],
   },
   gt: {
     action: (input: FilterInput) =>
-      input.query.where(input.field, '>', input.value),
-    allowed: [
-      FieldTypeEnum.NUMBER,
-      FieldTypeEnum.DECIMAL_NUMBER,
-      FieldTypeEnum.DATE,
-    ],
+      input.query.where(input.field, ">", input.value),
+    allowed: [FieldType.NUMBER, FieldType.DECIMAL_NUMBER, FieldType.DATE],
   },
   gte: {
     action: (input: FilterInput) =>
-      input.query.where(input.field, '>=', input.value),
-    allowed: [
-      FieldTypeEnum.NUMBER,
-      FieldTypeEnum.DECIMAL_NUMBER,
-      FieldTypeEnum.DATE,
-    ],
+      input.query.where(input.field, ">=", input.value),
+    allowed: [FieldType.NUMBER, FieldType.DECIMAL_NUMBER, FieldType.DATE],
   },
   lt: {
     action: (input: FilterInput) =>
-      input.query.where(input.field, '<', input.value),
-    allowed: [
-      FieldTypeEnum.NUMBER,
-      FieldTypeEnum.DECIMAL_NUMBER,
-      FieldTypeEnum.DATE,
-    ],
+      input.query.where(input.field, "<", input.value),
+    allowed: [FieldType.NUMBER, FieldType.DECIMAL_NUMBER, FieldType.DATE],
   },
   lte: {
     action: (input: FilterInput) =>
-      input.query.where(input.field, '<=', input.value),
-    allowed: [
-      FieldTypeEnum.NUMBER,
-      FieldTypeEnum.DECIMAL_NUMBER,
-      FieldTypeEnum.DATE,
-    ],
+      input.query.where(input.field, "<=", input.value),
+    allowed: [FieldType.NUMBER, FieldType.DECIMAL_NUMBER, FieldType.DATE],
   },
 };
 
@@ -108,22 +76,22 @@ export const getRelatedContentQuery = async (
 ) => {
   const query = knex.withSchema(project);
 
-  query.from('relation_definitions');
+  query.from("relation_definitions");
   // Join to get the target model
-  query.join('models', 'relation_definitions.model', 'models.id');
+  query.join("models", "relation_definitions.model", "models.id");
   // Join to get relations table
   query.join(
-    'relations',
-    'relation_definitions.id',
-    'relations.relation_definition_id',
+    "relations",
+    "relation_definitions.id",
+    "relations.relation_definition_id",
   );
   query
     .select(
-      'models.physical_name as target_model',
-      'relations.id_2 as content_id',
+      "models.physical_name as target_model",
+      "relations.id_2 as content_id",
     )
-    .where('relation_definitions.field_id', field)
-    .where('relations.id_1', contentId);
+    .where("relation_definitions.field_id", field)
+    .where("relations.id_1", contentId);
 
   return query;
 };
@@ -150,13 +118,13 @@ export const getRelationMetadata = async ({
   const relation = await connection
     .withSchema(schema)
     .transacting(transaction)
-    .from('relations')
+    .from("relations")
     .where({ field })
     .first();
 
   if (!relation) {
     throw new NotFoundException({
-      message: 'Relation metadata not found',
+      message: "Relation metadata not found",
       field,
     });
   }
@@ -204,7 +172,7 @@ export const addRelationItems = async ({
         [relation.target]: value,
       })),
     )
-    .returning('*');
+    .returning("*");
 
   return addedRelation;
 };

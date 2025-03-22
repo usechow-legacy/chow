@@ -1,3 +1,4 @@
+import { Entity, Field, FieldEntity, FieldType } from "@chow/shared";
 import {
   BadRequestException,
   Inject,
@@ -6,16 +7,15 @@ import {
   Scope,
 } from "@nestjs/common";
 import { REQUEST } from "@nestjs/core";
-import { type RequestWithProjectAndEntityType } from "src/common/types";
-import { DatabaseService } from "src/database/database.service";
-import { Entity, getTableName } from "src/entities/entities/entity.entity";
-import { CreateFieldDto } from "./dto/create-field.dto";
 import { Knex } from "knex";
+import { type RequestWithProjectAndEntityType } from "src/common/types";
 import { FieldTypeEnum } from "src/constants/fieldTypes";
-import { Field, FieldEntity } from "./entities/field.entity";
-import { UpdateFieldDto } from "./dto/update-field.dto";
-import RelationEnum from "src/lib/types/relation.enum";
+import { DatabaseService } from "src/database/database.service";
 import { EntitiesRepository } from "src/entities/entities.repository";
+import { getTableName } from "src/entities/entities/entity.entity";
+import RelationEnum from "src/lib/types/relation.enum";
+import { CreateFieldDto } from "./dto/create-field.dto";
+import { UpdateFieldDto } from "./dto/update-field.dto";
 
 @Injectable({ scope: Scope.REQUEST })
 export class FieldsRepository {
@@ -108,20 +108,20 @@ export class FieldsRepository {
   async removeField(entity: Entity, name: string): Promise<Field> {
     const transaction = await this.database.connection.transaction();
     const field = await this.readFieldByName(entity, name);
-    
+
     // Relation fields don't have a column in the
     // table but we need to remove the relation table
-    if (field.type === FieldTypeEnum.RELATION) {
+    if (field.type === FieldType.RELATION) {
       const relationTableName = `r_${entity.physicalName}_${field.physicalName.toLowerCase()}`;
       await transaction.schema
         .withSchema(this.request.project.physical_name)
         .dropTable(relationTableName);
       await this.removeFieldMetadata(transaction, entity.id, name);
-  } else {
+    } else {
       // Check if the field is used as relation display field
       const relations = await transaction
         .withSchema(this.request.project.physical_name)
-        .table('relations')
+        .table("relations")
         .where({ target: entity.id, display_field: field.id });
 
       for (const relation of relations) {
@@ -136,7 +136,7 @@ export class FieldsRepository {
       await this.removeColumnFromTable(transaction, entity, name);
       await this.removeFieldMetadata(transaction, entity.id, name);
     }
-    
+
     await transaction.commit();
 
     return field;

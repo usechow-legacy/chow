@@ -1,3 +1,4 @@
+import { Entity, FieldType } from "@chow/shared";
 import {
   BadRequestException,
   Inject,
@@ -6,15 +7,15 @@ import {
   NotFoundException,
   Scope,
   UnprocessableEntityException,
-} from '@nestjs/common';
-import { REQUEST } from '@nestjs/core';
-import { type RequestWithProjectAndEntityType } from 'src/common/types';
-import { FieldTypeEnum, getFieldTypeById } from 'src/constants/fieldTypes';
-import { DatabaseService } from 'src/database/database.service';
-import { Entity, getTableName } from 'src/entities/entities/entity.entity';
-import { filtersMapping } from './lib/utils';
-import { Filters, Pagination, Populates, Sorts } from './types/content.types';
-import { Knex } from 'knex';
+} from "@nestjs/common";
+import { REQUEST } from "@nestjs/core";
+import { Knex } from "knex";
+import { type RequestWithProjectAndEntityType } from "src/common/types";
+import { getFieldTypeById } from "src/constants/fieldTypes";
+import { DatabaseService } from "src/database/database.service";
+import { getTableName } from "src/entities/entities/entity.entity";
+import { filtersMapping } from "./lib/utils";
+import { Filters, Pagination, Sorts } from "./types/content.types";
 
 @Injectable({ scope: Scope.REQUEST })
 export class ContentRepository {
@@ -28,12 +29,12 @@ export class ContentRepository {
     const [item] = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from(getTableName(entity.physicalName, this.request.params.entity_type))
-      .select('*')
+      .select("*")
       .where({ id });
 
     if (!item) {
       throw new NotFoundException({
-        message: 'Item not found.',
+        message: "Item not found.",
         input: {
           project: this.request.project,
           entityType: this.request.params.entity_type,
@@ -55,7 +56,7 @@ export class ContentRepository {
     let query = this.database.connection
       .withSchema(this.request.project.physical_name)
       .from(getTableName(entity.physicalName, this.request.params.entity_type))
-      .select('*');
+      .select("*");
 
     if (sorts.length > 0) {
       sorts.forEach((sort) => {
@@ -64,14 +65,14 @@ export class ContentRepository {
         );
         if (!field) {
           throw new NotFoundException({
-            message: 'Sorting field not found in entity fields',
+            message: "Sorting field not found in entity fields",
             input: { fields: entity.fields, got: sort },
             response: [`field '${sort.field}' not found`],
           });
         }
-        if (field.type == FieldTypeEnum.MEDIA) {
+        if (field.type == FieldType.MEDIA) {
           throw new UnprocessableEntityException({
-            message: 'Sorting fields cannot be media',
+            message: "Sorting fields cannot be media",
             response: [`'${sort.field}' is a media field`],
             input: { sort, field },
           });
@@ -79,7 +80,7 @@ export class ContentRepository {
         query = query.orderBy(sort.field, sort.order.toLowerCase());
       });
     } else {
-      query = query.orderBy('id', 'asc');
+      query = query.orderBy("id", "asc");
     }
 
     filters.forEach((filter) => {
@@ -88,14 +89,14 @@ export class ContentRepository {
       );
       if (!field) {
         throw new NotFoundException({
-          message: 'Filtering field not found in entity fields',
+          message: "Filtering field not found in entity fields",
           input: { fields: entity.fields, got: filter },
           response: [`field '${filter.field}' not found`],
         });
       }
-      if (field.type == FieldTypeEnum.MEDIA) {
+      if (field.type == FieldType.MEDIA) {
         throw new UnprocessableEntityException({
-          message: 'Cannot apply filters on media fields',
+          message: "Cannot apply filters on media fields",
           response: [`'${filter.field}' is a media field`],
           input: { filter, field },
         });
@@ -105,7 +106,7 @@ export class ContentRepository {
 
       if (!filterAction) {
         throw new UnprocessableEntityException({
-          message: 'Unknown filter',
+          message: "Unknown filter",
           input: { filter },
           response: [`filter '${filter.filter}' not supported`],
         });
@@ -116,10 +117,10 @@ export class ContentRepository {
         !filterAction.allowed.includes(field.type)
       ) {
         throw new UnprocessableEntityException({
-          message: 'Incorrect usage of filter',
+          message: "Incorrect usage of filter",
           response: [
             [
-              `the filter '${filter.filter}' can only be used on the following field types: ${filterAction.allowed.map((t) => `'${getFieldTypeById(t).logicalName}'`).join(', ')}`,
+              `the filter '${filter.filter}' can only be used on the following field types: ${filterAction.allowed.map((t) => `'${getFieldTypeById(t).logicalName}'`).join(", ")}`,
             ],
           ],
           input: { filter, field, allowed: filterAction.allowed },
@@ -128,18 +129,18 @@ export class ContentRepository {
 
       let valid = true;
       switch (getFieldTypeById(field.type).jsVarType) {
-        case 'number':
+        case "number":
           filter.value = +filter.value;
           if (isNaN(filter.value)) valid = false;
           break;
-        case 'boolean':
+        case "boolean":
           filter.value =
-            filter.value === 'true'
+            filter.value === "true"
               ? true
-              : filter.value === 'false'
+              : filter.value === "false"
                 ? false
                 : filter.value;
-          if (typeof filter.value !== 'boolean') valid = false;
+          if (typeof filter.value !== "boolean") valid = false;
           break;
         default:
           break;
@@ -147,7 +148,7 @@ export class ContentRepository {
 
       if (!valid) {
         throw new UnprocessableEntityException({
-          message: 'Incorrect usage of filter',
+          message: "Incorrect usage of filter",
           response: [
             `the filter '${filter.filter}' only accept '${getFieldTypeById(field.type).jsVarType}' value`,
           ],
@@ -178,11 +179,11 @@ export class ContentRepository {
       .withSchema(this.request.project.physical_name)
       .into(getTableName(entity, this.request.params.entity_type))
       .insert(data)
-      .returning('*');
+      .returning("*");
 
     if (!item) {
       throw new InternalServerErrorException({
-        message: 'Failed to save content primitive data',
+        message: "Failed to save content primitive data",
         input: {
           entity,
           data,
@@ -200,19 +201,19 @@ export class ContentRepository {
   ): Promise<{ id: number; table: string; target: string }> {
     const metadata = await this.database.connection
       .withSchema(this.request.project.physical_name)
-      .from('relations')
+      .from("relations")
       .select(
-        'relations.id as id',
-        'relations.relation_table as table',
-        'entities.physical_name as target',
+        "relations.id as id",
+        "relations.relation_table as table",
+        "entities.physical_name as target",
       )
       .where({ field })
-      .join('entities', 'relations.target ', 'entities.id')
+      .join("entities", "relations.target ", "entities.id")
       .first();
 
     if (!metadata) {
       throw new InternalServerErrorException({
-        message: 'Error reading relation metadata',
+        message: "Error reading relation metadata",
         input: {
           field,
           project: this.request.project,
@@ -249,8 +250,8 @@ export class ContentRepository {
     const items = await this.database.connection
       .withSchema(this.request.project.physical_name)
       .from(getTableName(targetEntityName, this.request.params.entity_type))
-      .select('id')
-      .whereIn('id', value);
+      .select("id")
+      .whereIn("id", value);
 
     if (items.length !== value.length) {
       throw new UnprocessableEntityException({
@@ -277,7 +278,7 @@ export class ContentRepository {
       .withSchema(this.request.project.physical_name)
       .into(relation.table)
       .insert(value.map((item) => ({ [entity]: id, [relation.target]: item })))
-      .returning('*');
+      .returning("*");
   }
 
   async updateContent(
@@ -293,10 +294,10 @@ export class ContentRepository {
 
     if (!hasFields && !hasRelations) {
       throw new BadRequestException({
-        message: 'No fields or relations to update',
-        response: ['At least one field or relation is required to update'],
+        message: "No fields or relations to update",
+        response: ["At least one field or relation is required to update"],
         input: { fields, relations },
-      })
+      });
     }
 
     const [item] = hasFields
@@ -307,7 +308,7 @@ export class ContentRepository {
           )
           .update(fields)
           .where({ id })
-          .returning('*')
+          .returning("*")
       : await transaction
           .withSchema(this.request.project.physical_name)
           .table(
@@ -317,7 +318,7 @@ export class ContentRepository {
 
     if (!item) {
       throw new NotFoundException({
-        message: 'Item not found.',
+        message: "Item not found.",
         input: {
           project: this.request.project,
           entityType: this.request.params.entity_type,
@@ -326,14 +327,16 @@ export class ContentRepository {
         },
       });
     }
-    
+
     for (const [relationName, value] of Object.entries(relations)) {
-      const relation = await this.getRelationMetadata(entity.fields.find((field) => field.physicalName === relationName).id);
+      const relation = await this.getRelationMetadata(
+        entity.fields.find((field) => field.physicalName === relationName).id,
+      );
 
       if (!Array.isArray(value)) {
         throw new UnprocessableEntityException({
-          message: 'Invalid relation value',
-          response: ['Relation value must be an array'],
+          message: "Invalid relation value",
+          response: ["Relation value must be an array"],
           input: { relationName, value },
         });
       }
@@ -359,11 +362,11 @@ export class ContentRepository {
       .from(getTableName(entity.physicalName, this.request.params.entity_type))
       .del()
       .where({ id })
-      .returning('*');
+      .returning("*");
 
     if (!item) {
       throw new NotFoundException({
-        message: 'Item not found.',
+        message: "Item not found.",
         input: {
           project: this.request.project,
           entityType: this.request.params.entity_type,

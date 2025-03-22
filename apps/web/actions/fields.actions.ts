@@ -20,6 +20,9 @@ export const createFieldAction = authActionClient
     v.string("Must provide a entity physical name."),
   ])
   .action(async ({ parsedInput, bindArgsParsedInputs: [project, entityType, entity], ctx }) => {
+    const targetEntity = parsedInput.targetEntity ? Number(parsedInput.targetEntity) : undefined;
+    const displayField = parsedInput.displayField ? Number(parsedInput.displayField) : undefined;
+
     let fieldType = Number(parsedInput.fieldType);
     if (fieldType === FieldType.NUMBER && parsedInput.isDecimal) {
       fieldType = FieldType.DECIMAL_NUMBER;
@@ -30,7 +33,7 @@ export const createFieldAction = authActionClient
       project,
       entityType,
       entity,
-      field: { ...parsedInput, fieldType },
+      field: { ...parsedInput, fieldType, targetEntity, displayField },
     });
     revalidateTag("entities");
 

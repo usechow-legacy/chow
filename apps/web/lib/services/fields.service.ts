@@ -1,8 +1,34 @@
+"use server";
+
 import { getApiUrl } from "../utils";
 import { ActionError } from "../safe-action";
-import { Field, FieldEntity } from "../entities/field.entity";
 import EntityTypes from "../types/entity-types";
-import { CreateFieldInput, UpdateFieldInput } from "@chow/shared";
+import { CreateFieldInput, Field, FieldEntity, FieldRaw, UpdateFieldInput } from "@chow/shared";
+import { $fetch } from "../fetch";
+import { getSession } from "../session";
+import { logger } from "../logger";
+
+export const getFields = async ({ project, entity }: { project: string; entity: string }): Promise<Array<Field>> => {
+  const { accessToken: token } = await getSession();
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await $fetch<Array<any>>(`/${project}/entities/models/${entity}/fields`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-cache",
+    next: {
+      tags: ["fields"],
+    },
+  });
+
+  if (error) {
+    logger.error({ message: "Error during fields fetch.", body: { data, error } });
+    throw new Error("Error during fields fetch.");
+  }
+
+  return data.map((field: FieldRaw) => FieldEntity.fromRaw(field));
+};
 
 export const createField = async ({
   token,
@@ -15,7 +41,11 @@ export const createField = async ({
   project: string;
   entityType: string;
   entity: string;
-  field: Omit<CreateFieldInput, "fieldType"> & { fieldType: number };
+  field: Omit<CreateFieldInput, "fieldType" | "targetEntity" | "displayField"> & {
+    fieldType: number;
+    targetEntity: number | undefined;
+    displayField: number | undefined;
+  };
 }) => {
   const response = await fetch(getApiUrl(`/${project}/entities/${entityType}/${entity}/fields`), {
     method: "POST",
@@ -31,6 +61,9 @@ export const createField = async ({
       placeholder: field.placeholder || undefined,
       required: field.required,
       multiple_values: field.hasMultipleValues,
+      target: field.targetEntity,
+      display_field: field.displayField,
+      relation_type: field.relationType,
     }),
   });
   const body = await response.json();
@@ -72,8 +105,8 @@ export const updateField = async ({
     },
     body: JSON.stringify({
       logical_name: input.logicalName,
-      description: input.description,
-      placeholder: input.placeholder,
+      description: input.description || undefined,
+      placeholder: input.placeholder || undefined,
     }),
   });
   const body = await response.json();
