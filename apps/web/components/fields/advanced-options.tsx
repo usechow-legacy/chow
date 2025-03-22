@@ -227,11 +227,12 @@ const relationTypes = [
   { value: RelationType.MANY_TO_MANY, label: "Many to Many" },
 ];
 
-function RelationTypeRadio() {
+function RelationTypeRadio({ isUpdate }: FieldProps) {
   const form = useFormContext();
 
   return (
     <FormField
+      disabled={isUpdate || undefined}
       control={form.control}
       name="relationType"
       render={({ field }) => (
@@ -250,12 +251,14 @@ function RelationTypeRadio() {
                   <label
                     id={`${field.name}-${relation.value}`}
                     className={cn(
-                      "w-full border-input focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring relative flex cursor-pointer flex-col items-center gap-3 rounded-md border px-2 py-3 text-center shadow-xs transition-[color,box-shadow] outline-none has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
+                      "w-full border-input focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring relative flex cursor-pointer flex-col items-center gap-3 rounded-md border px-2 py-3 text-center shadow-xs transition-[color,box-shadow] outline-none",
                       relation.value === field.value && "outline-none ring-1 ring-ring",
+                      isUpdate && "cursor-not-allowed opacity-50",
                     )}
                   >
                     <FormControl>
                       <RadioGroupItem
+                        disabled={isUpdate || undefined}
                         id={`${field.name}-${relation.value}`}
                         value={relation.value}
                         className="sr-only after:absolute after:inset-0"
@@ -328,7 +331,7 @@ function RelationField({ isUpdate = false }: FieldProps) {
         />
       </div>
 
-      <RelationTypeRadio />
+      <RelationTypeRadio isUpdate={isUpdate} />
     </div>
   );
 }

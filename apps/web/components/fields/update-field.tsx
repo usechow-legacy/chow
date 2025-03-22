@@ -2,7 +2,7 @@
 "use client";
 
 import { updateFieldAction } from "@/actions/fields.actions";
-import { EntityTypes, Field, FieldType, RelationType, updateFieldSchema } from "@chow/shared";
+import { EntityTypes, Field, FieldType, updateFieldSchema } from "@chow/shared";
 import {
   Dialog,
   DialogContent,
