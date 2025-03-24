@@ -22,6 +22,7 @@ import {
   HiddenInput,
   MediaCard,
   RichTextInput,
+  ScrollArea,
   TextInput,
   useFormContext,
 } from "@chow/ui";
@@ -107,13 +108,15 @@ export default function ContentFormInput({ field }: Props) {
                         <LoaderCircle className="ui-animate-spin" size={16} strokeWidth={2} aria-hidden="true" />
                       </div>
                     ) : (
-                      <div className="grid grid-cols-2 gap-4 h-80 overflow-scroll">
-                        {files.map((file) => (
-                          <div key={file.id}>
-                            <MediaCard media={file} />
-                          </div>
-                        ))}
-                      </div>
+                      <ScrollArea className="h-80">
+                        <div className="grid grid-cols-2 h-80 gap-4">
+                          {files.map((file) => (
+                            <div key={file.id}>
+                              <MediaCard media={file} />
+                            </div>
+                          ))}
+                        </div>
+                      </ScrollArea>
                     )}
                   </div>
 
