@@ -1,15 +1,22 @@
 import dayjs from "dayjs";
 import byteSize from "byte-size";
 import { Media } from "@chow/shared";
+import { cn } from "@/lib/utils";
 
 type Props = {
   media: Media;
+  active?: boolean;
 };
 
-export function MediaCard({ media }: Props) {
+export function MediaCard({ media, active = false }: Props) {
   return (
     <div className="ui-flex ui-flex-col ui-space-y-2">
-      <div className="ui-relative ui-w-full ui-rounded-md ui-aspect-video ui-h-full ui-bg-muted ui-transition-colors">
+      <div
+        className={cn(
+          "ui-relative ui-w-full ui-rounded-md ui-aspect-video ui-h-full ui-bg-muted ui-transition-colors ui-ring-1 ui-ring-input ui-ring-inset",
+          active && "ui-ring-1 ui-ring-ring",
+        )}
+      >
         <img
           src={media.url}
           alt={media.description}

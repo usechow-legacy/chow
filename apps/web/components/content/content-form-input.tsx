@@ -69,6 +69,7 @@ export default function ContentFormInput({ field }: Props) {
       const currentField = field;
       const [isLoading, setLoading] = useState(false);
       const [files, setFiles] = useState<Array<Media>>([]);
+      const [selected, setSelected] = useState<Array<number>>([]);
 
       useEffect(() => {
         const fetchFiles = async () => {
@@ -81,6 +82,10 @@ export default function ContentFormInput({ field }: Props) {
 
         fetchFiles();
       }, []);
+
+      useEffect(() => {
+        console.log(selected);
+      }, [selected]);
 
       return (
         <FormField
@@ -112,7 +117,17 @@ export default function ContentFormInput({ field }: Props) {
                         <div className="grid grid-cols-2 h-80 gap-4">
                           {files.map((file) => (
                             <div key={file.id}>
-                              <MediaCard media={file} />
+                              <div
+                                onClick={() => {
+                                  if (selected.includes(file.id)) {
+                                    return setSelected((prevState) => prevState.filter((id) => id !== file.id));
+                                  }
+
+                                  setSelected((prevState) => [...prevState, file.id]);
+                                }}
+                              >
+                                <MediaCard media={file} active={selected.includes(file.id)} />
+                              </div>
                             </div>
                           ))}
                         </div>
