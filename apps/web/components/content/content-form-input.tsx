@@ -25,6 +25,7 @@ import {
   TextInput,
   useFormContext,
 } from "@chow/ui";
+import { LoaderCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Props = {
@@ -65,13 +66,16 @@ export default function ContentFormInput({ field }: Props) {
 
     case FieldType.MEDIA: {
       const currentField = field;
+      const [isLoading, setLoading] = useState(false);
       const [files, setFiles] = useState<Array<Media>>([]);
 
       useEffect(() => {
         const fetchFiles = async () => {
+          setLoading(true);
           const data = await getMedia({ project: "acme_project" });
 
           setFiles(data);
+          setLoading(false);
         };
 
         fetchFiles();
@@ -97,10 +101,20 @@ export default function ContentFormInput({ field }: Props) {
                     <DialogDescription>Select files for {currentField.logicalName.toLowerCase()}.</DialogDescription>
                   </DialogHeader>
 
-                  <div className="grid grid-cols-3 gap-2">
-                    {files.map((file) => (
-                      <MediaCard key={file.id} media={file} />
-                    ))}
+                  <div className="h-80">
+                    {isLoading ? (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <LoaderCircle className="ui-animate-spin" size={16} strokeWidth={2} aria-hidden="true" />
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 gap-4 h-80 overflow-scroll">
+                        {files.map((file) => (
+                          <div key={file.id}>
+                            <MediaCard media={file} />
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="w-full inline-flex items-center justify-end gap-2">
