@@ -16,11 +16,11 @@ export const fieldSchemas = {
   [FieldType.TEXT]: (config: FieldSchemaInput) => {
     const schema = v.pipeAsync(
       v.string(`${config.name} must be a valid string.`),
-      v.nonEmpty(`${config.name} cannot be empty.`),
+      v.nonEmpty(`${config.name} cannot be empty`),
       v.trim(),
     );
     if (!config.required) {
-      return v.nullishAsync(schema);
+      return v.unionAsync([v.literal(""), v.nullishAsync(schema)]);
     }
 
     return schema;
@@ -33,7 +33,7 @@ export const fieldSchemas = {
       v.regex(/^(?!-)((?:[a-z0-9]+-?)+)(?<!-)$/),
     );
     if (!config.required) {
-      return v.unionAsync([v.literal(""), schema]);
+      return v.unionAsync([v.literal(""), v.nullishAsync(schema)]);
     }
 
     return schema;

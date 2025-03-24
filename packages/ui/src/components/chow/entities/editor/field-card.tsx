@@ -33,7 +33,7 @@ export function FieldCard({
       <div className="ui-grid ui-grow ui-gap-1 ui-justify-start">
         <p className="ui-text-sm">{field.logicalName}</p>
 
-        <p className="ui-text-xs ui-text-muted-foreground">
+        <p className="ui-text-xs ui-text-muted-foreground ui-text-left">
           #{field.physicalName}
         </p>
       </div>

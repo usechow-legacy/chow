@@ -61,15 +61,15 @@ export const fieldSchemas = {
   [FieldType.NUMBER]: (config: FieldSchemaInput) => {
     const schema = v.pipe(
       v.string(`${config.name} must be a valid number.`),
+      v.nonEmpty(`${config.name} cannot be empty.`),
       v.check(
         (value) => !isNaN(parseInt(value)),
         `${config.name} must be a valid number.`,
       ),
-      v.nonEmpty(`${config.name} cannot be empty.`),
       v.transform((value) => parseInt(value)),
     );
     if (!config.required) {
-      return v.union([v.literal(0), schema]);
+      return v.union([v.pipe(v.literal(""), v.transform((value) => 0)), schema]);
     }
 
     return schema;
@@ -77,15 +77,15 @@ export const fieldSchemas = {
   [FieldType.DECIMAL_NUMBER]: (config: FieldSchemaInput) => {
     const schema = v.pipe(
       v.string(`${config.name} must be a valid number.`),
+      v.nonEmpty(`${config.name} cannot be empty.`),
       v.check(
-        (value) => !isNaN(parseInt(value)),
+        (value) => !isNaN(parseFloat(value)),
         `${config.name} must be a valid number.`,
       ),
-      v.nonEmpty(`${config.name} cannot be empty.`),
-      v.transform((value) => parseInt(value)),
+      v.transform((value) => parseFloat(value)),
     );
     if (!config.required) {
-      return v.union([v.literal(0), schema]);
+      return v.union([v.pipe(v.literal(""), v.transform((value) => 0.0)), schema]);
     }
 
     return schema;
