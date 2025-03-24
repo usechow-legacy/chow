@@ -19,7 +19,7 @@ export default function UpdateContentForm({ fields, item }: Props) {
   const { project, entity } = useParams<{ project: string; entity: string }>();
 
   const originalValue = fields.reduce(
-    (acc, field) => ({ ...acc, [field.physicalName]: field.type != FieldType.HIDDEN_TEXT ? (item[field.physicalName] || "") : ""}),
+    (acc, field) => ({ ...acc, [field.physicalName]: field.type != FieldType.HIDDEN_TEXT ? (item[field.physicalName]?.toString() || "") : ""}),
     {},
   );
 
