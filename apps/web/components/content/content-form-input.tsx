@@ -66,7 +66,9 @@ export default function ContentFormInput({ field }: Props) {
       return <TextInput currentField={field} />;
 
     case FieldType.MEDIA: {
+      const form = useFormContext();
       const currentField = field;
+      const [open, setOpen] = useState(false);
       const [isLoading, setLoading] = useState(false);
       const [files, setFiles] = useState<Array<Media>>([]);
       const [selected, setSelected] = useState<Array<number>>([]);
@@ -83,10 +85,6 @@ export default function ContentFormInput({ field }: Props) {
         fetchFiles();
       }, []);
 
-      useEffect(() => {
-        console.log(selected);
-      }, [selected]);
-
       return (
         <FormField
           control={form.control}
@@ -95,9 +93,13 @@ export default function ContentFormInput({ field }: Props) {
             <FormItem className="flex flex-col">
               <FormLabel>{currentField.logicalName}</FormLabel>
 
-              <Dialog>
+              <Dialog open={open} onOpenChange={setOpen}>
                 <DialogTrigger asChild>
-                  <Button variant="outline">Select</Button>
+                  <Button variant="outline">
+                    {field.value && field.value.split(",").length > 0
+                      ? `${field.value.split(",").length} selected`
+                      : "Select"}
+                  </Button>
                 </DialogTrigger>
 
                 <DialogContent>
@@ -143,7 +145,15 @@ export default function ContentFormInput({ field }: Props) {
                     </DialogClose>
 
                     <FormControl>
-                      <Button size="sm">Save</Button>
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          field.onChange(selected.join(","));
+                          setOpen(false);
+                        }}
+                      >
+                        Save
+                      </Button>
                     </FormControl>
                   </div>
                 </DialogContent>
