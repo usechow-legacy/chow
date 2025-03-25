@@ -1,7 +1,7 @@
 import {getEntityByName} from "@/lib/services/entities.service";
 import {getSectionById} from "@/lib/services/sections.service";
 import {EntityTypes, EntityTypesEnum} from "@chow/shared";
-import {Button, EntitiesHeader, EntitiesHeaderActions} from "@chow/ui";
+import {Button, EntitiesHeader, EntitiesHeaderActions, EntitiesHeaderPath} from "@chow/ui";
 import Link from "next/link";
 
 type Props = {
@@ -16,11 +16,12 @@ export default async function Layout({children, params}: Props) {
 
   return (
     <div>
-      <EntitiesHeader
+      <EntitiesHeader>
+        <EntitiesHeaderPath
         entityType={getEntityTypeLabel(entity.entityType)}
-        section={section ? section.logicalName : "No section"}
-        entity={entity.logicalName}
-      >
+        section={section ? section.logicalName : "No section"}>
+          <Link href={`/${project}/pages/${page}`}>{entity.logicalName}</Link>
+        </EntitiesHeaderPath>
         <EntitiesHeaderActions>
           <Button size="sm" variant="ghost" asChild>
             <Link href={`/${project}/pages/${page}/editor`}>Fields</Link>
