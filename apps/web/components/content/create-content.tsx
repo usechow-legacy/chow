@@ -2,48 +2,27 @@
 
 import React from "react";
 import { Button, ErrorSonner, Form, SuccessSonner, toast } from "@chow/ui";
-import { Field, FieldType, getContentValidator } from "@chow/shared";
+import { Field, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
-import { updateContentAction } from "@/actions/content.actions";
+import { createContentAction } from "@/actions/content.actions";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useParams, useRouter } from "next/navigation";
 import ContentFormInput from "./content-form-input";
 
-type Props = {
-  fields: Array<Field>;
-  item: { id: number } & Record<string, unknown>;
-};
-
-export default function UpdateContentForm({ fields, item }: Props) {
+export default function CreateContent({ fields }: { fields: Array<Field> }) {
   const router = useRouter();
   const { project, entity } = useParams<{ project: string; entity: string }>();
-
-  const displayValue = (field: Field) => {
-    switch (field.type) {
-      case FieldType.HIDDEN_TEXT:
-        return "";
-      case FieldType.DECIMAL_NUMBER:
-        return Number.parseFloat(item[field.physicalName] as string).toFixed(2);
-      default:
-        return item[field.physicalName]?.toString() || "";
-    }
-  };
-  const originalValue = fields.reduce(
-    (acc, field) => ({ ...acc, [field.physicalName]: displayValue(field)}),
-    {},
-  );
-
   const { form, handleSubmitWithAction } = useHookFormAction(
-    updateContentAction.bind(null, project, entity, item.id, originalValue),
+    createContentAction.bind(null, project, entity),
     valibotResolver(getContentValidator(fields)),
     {
       formProps: {
         mode: "onSubmit",
-        defaultValues: originalValue,
+        defaultValues: fields.reduce((acc, field) => ({ ...acc, [field.physicalName]: "" }), {}),
       },
       actionProps: {
         onSuccess: () => {
-          toast.custom((t) => <SuccessSonner t={t} message={"Entity updated successfully!"} />);
+          toast.custom((t) => <SuccessSonner t={t} message={"Entity created successfully!"} />);
           router.push(`/${project}/models/${entity}`);
         },
         onError: (data) => {

@@ -34,8 +34,6 @@ type Props = {
 };
 
 export default function ContentFormInput({ field }: Props) {
-  const form = useFormContext();
-
   switch (field.type) {
     case FieldType.TEXT:
       return <TextInput currentField={field} />;

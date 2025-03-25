@@ -1,4 +1,4 @@
-import UpdateContentForm from "@/components/content/update-content-form";
+import UpdateContent from "@/components/content/update-content";
 import { readContentById } from "@/lib/services/content.service";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
@@ -25,7 +25,7 @@ export default async function Page({ params }: Props) {
           <h1 className="ui-font-medium">Fields</h1>
         </div>
 
-        <UpdateContentForm fields={entity.fields} item={item} />
+        <UpdateContent fields={entity.fields} item={item} />
       </div>
     </main>
   );
