@@ -90,34 +90,32 @@ export const createContent = async ({
   project,
   entityType,
   entity,
-  data,
+  input,
 }: {
   token: string;
   project: string;
   entityType: EntityTypes;
   entity: string;
-  data: Record<string, unknown>;
-}): Promise<Record<string, unknown>> => {
-  const response = await fetch(getApiUrl(`/content/${entityType}/${entity}`), {
+  input: Record<string, unknown>;
+}): Promise<{ id: number } & Record<string, unknown>> => {
+  const { data, error } = await $fetch<{ id: number } & Record<string, unknown>>(`/content/${entityType}/${entity}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
       project,
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(input),
   });
-  const body = await response.json();
 
-  if (!response.ok) {
+  if (error) {
     throw new ActionError("An error occured, please try again later.", {
       input: { project, entityType, entity, data },
-      output: body,
-      status: response.status,
+      error,
     });
   }
 
-  return body;
+  return data;
 };
 
 export const updateContent = async ({

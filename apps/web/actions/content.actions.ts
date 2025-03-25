@@ -64,7 +64,7 @@ export const createContentAction = authActionClient
       project,
       entityType: EntityTypesEnum.MODELS,
       entity,
-      data: parsedInput,
+      input: parsedInput,
     });
     revalidateTag("content");
 
