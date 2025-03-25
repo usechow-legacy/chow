@@ -24,6 +24,11 @@ export default function UpdateContent({ fields, item }: Props) {
         return "";
       case FieldType.DECIMAL_NUMBER:
         return Number.parseFloat(item[field.physicalName] as string).toFixed(2);
+      case FieldType.MEDIA: {
+        const selectedMedia = item[field.physicalName] as Array<{ id: number }>;
+
+        return selectedMedia.map((media) => media.id).join(",");
+      }
       default:
         return item[field.physicalName]?.toString() || "";
     }

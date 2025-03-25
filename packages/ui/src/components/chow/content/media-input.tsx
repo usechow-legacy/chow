@@ -32,10 +32,14 @@ export function MediaInput({
   getMedia,
 }: MediaInputProps) {
   const form = useFormContext();
+  const value = form.watch(currentField.physicalName);
+
   const [open, setOpen] = useState(false);
   const [isLoading, setLoading] = useState(false);
   const [files, setFiles] = useState<Array<Media>>([]);
-  const [selected, setSelected] = useState<Array<number>>([]);
+  const [selected, setSelected] = useState<Array<number>>(
+    value ? value.split(",").map((media: string) => parseInt(media)) : [],
+  );
 
   useEffect(() => {
     const fetchFiles = async () => {
