@@ -18,8 +18,18 @@ export default function UpdateContentForm({ fields, item }: Props) {
   const router = useRouter();
   const { project, entity } = useParams<{ project: string; entity: string }>();
 
+  const displayValue = (field: Field) => {
+    switch (field.type) {
+      case FieldType.HIDDEN_TEXT:
+        return "";
+      case FieldType.DECIMAL_NUMBER:
+        return Number.parseFloat(item[field.physicalName] as string).toFixed(2);
+      default:
+        return item[field.physicalName]?.toString() || "";
+    }
+  };
   const originalValue = fields.reduce(
-    (acc, field) => ({ ...acc, [field.physicalName]: field.type != FieldType.HIDDEN_TEXT ? (item[field.physicalName] || "") : ""}),
+    (acc, field) => ({ ...acc, [field.physicalName]: displayValue(field)}),
     {},
   );
 

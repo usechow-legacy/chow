@@ -20,7 +20,7 @@ export class CreateEntityDto {
     message:
       'Physical name must be at least 3 characters and at most 63 characters.',
   })
-  @Matches(/[a-z0-9_]/g, {
+  @Matches(/^[a-z0-9_]*$/, {
     message: 'Physical name can only contain alphanumeric and _ characters.',
   })
   physical_name: string;
