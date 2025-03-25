@@ -1,7 +1,8 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldType } from "@chow/shared";
+import { Field, FieldType, Media } from "@chow/shared";
 import { ColumnDef, Row } from "@tanstack/react-table";
 import dayjs from "dayjs";
 
@@ -110,12 +111,16 @@ const getCellValue = (row: Row<unknown>, field: Field) => {
       return <p>{dayjs(value as string).format("DD/MM/YYYY")}</p>;
     }
 
-    // case FieldType.MEDIA: {
-    //   const media = value as Array<Media>;
-    //
-    //   return getMediaValue(media);
-    // }
-    //
+    case FieldType.MEDIA: {
+      const media = value as Array<Media>;
+
+      return (
+        <Badge variant="outline" className="!ui-font-normal">
+          {media && media.length > 0 ? `${media.length} selected` : "Empty"}
+        </Badge>
+      );
+    }
+
     // case FieldType.RELATION: {
     //   const relation = value as {
     //     display_field: string;
@@ -138,22 +143,6 @@ const getCellValue = (row: Row<unknown>, field: Field) => {
   }
 };
 
-// const getMediaValue = (media: Array<Media>) => {
-//   if (!media || media.length === 0) {
-//     return (
-//       <div className="flex flex-row items-center bg-error-50 text-error-600 w-min text-nowrap py-0.5 px-2 rounded">
-//         <p className="text-xs font-medium">Empty</p>
-//       </div>
-//     );
-//   }
-//
-//   return (
-//     <div className="flex flex-row items-center bg-primary-50 text-primary-600 w-min text-nowrap py-0.5 px-2 rounded">
-//       <p className="text-xs font-medium">{media.length} selected</p>
-//     </div>
-//   );
-// };
-//
 // const getRelationValue = (
 //   values: Array<{ [key: string]: unknown }>,
 //   displayField: string,
