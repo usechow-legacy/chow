@@ -1,5 +1,11 @@
 # web
 
+## 0.2.10
+
+### Patch Changes
+
+- [#89](https://github.com/usechow/chow/pull/89) [`f0ad1f8`](https://github.com/usechow/chow/commit/f0ad1f859db914e52c2b40ef3ae0935c9296e0eb) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix Docker pnpm installation
+
 ## 0.2.9
 
 ### Patch Changes
