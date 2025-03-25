@@ -1,5 +1,26 @@
 # api
 
+## 0.2.6
+
+### Patch Changes
+
+- [#80](https://github.com/usechow/chow/pull/80) [`96c4396`](https://github.com/usechow/chow/commit/96c43968f6ce4133d8733f74aacf88b31ae1a865) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Create relation field feature
+
+- [#83](https://github.com/usechow/chow/pull/83) [`facf40b`](https://github.com/usechow/chow/commit/facf40bfc1bc19f82b8f285eed5ee989eef48b96) Thanks [@Pippopad](https://github.com/Pippopad)! - Fix physical name DTO regex
+
+- [#86](https://github.com/usechow/chow/pull/86) [`67dccb2`](https://github.com/usechow/chow/commit/67dccb28a73859a9d47ab520de9a99a246f9363a) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update pnpm, fix build errors, update packages
+
+- [#81](https://github.com/usechow/chow/pull/81) [`d277df4`](https://github.com/usechow/chow/commit/d277df45005fb512ef947c61699d429e005e717e) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add media-input field
+
+- [#79](https://github.com/usechow/chow/pull/79) [`86dd400`](https://github.com/usechow/chow/commit/86dd400d32d14e6e00f2f9bb6961727bc5eb12e7) Thanks [@Pippopad](https://github.com/Pippopad)! - Improve date fields
+
+- [#82](https://github.com/usechow/chow/pull/82) [`b956efb`](https://github.com/usechow/chow/commit/b956efbc740b11ba63ced64e9beb68313e989599) Thanks [@Pippopad](https://github.com/Pippopad)! - Fix number field validation
+
+- [#85](https://github.com/usechow/chow/pull/85) [`414139c`](https://github.com/usechow/chow/commit/414139cac14b4742b1b467db33a8fe9101118efe) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update nest to v11
+
+- Updated dependencies [[`96c4396`](https://github.com/usechow/chow/commit/96c43968f6ce4133d8733f74aacf88b31ae1a865), [`b956efb`](https://github.com/usechow/chow/commit/b956efbc740b11ba63ced64e9beb68313e989599)]:
+  - @chow/shared@0.1.4
+
 ## 0.2.5
 
 ### Patch Changes

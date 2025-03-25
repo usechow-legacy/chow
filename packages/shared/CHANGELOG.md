@@ -1,5 +1,13 @@
 # @chow/shared
 
+## 0.1.4
+
+### Patch Changes
+
+- [#80](https://github.com/usechow/chow/pull/80) [`96c4396`](https://github.com/usechow/chow/commit/96c43968f6ce4133d8733f74aacf88b31ae1a865) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Create relation field feature
+
+- [#82](https://github.com/usechow/chow/pull/82) [`b956efb`](https://github.com/usechow/chow/commit/b956efbc740b11ba63ced64e9beb68313e989599) Thanks [@Pippopad](https://github.com/Pippopad)! - Fix number field validation
+
 ## 0.1.3
 
 ### Patch Changes

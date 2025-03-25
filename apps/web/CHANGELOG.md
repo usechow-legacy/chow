@@ -1,5 +1,27 @@
 # web
 
+## 0.2.8
+
+### Patch Changes
+
+- [#80](https://github.com/usechow/chow/pull/80) [`96c4396`](https://github.com/usechow/chow/commit/96c43968f6ce4133d8733f74aacf88b31ae1a865) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Create relation field feature
+
+- [#86](https://github.com/usechow/chow/pull/86) [`67dccb2`](https://github.com/usechow/chow/commit/67dccb28a73859a9d47ab520de9a99a246f9363a) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update pnpm, fix build errors, update packages
+
+- [#81](https://github.com/usechow/chow/pull/81) [`d277df4`](https://github.com/usechow/chow/commit/d277df45005fb512ef947c61699d429e005e717e) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add media-input field
+
+- [#79](https://github.com/usechow/chow/pull/79) [`86dd400`](https://github.com/usechow/chow/commit/86dd400d32d14e6e00f2f9bb6961727bc5eb12e7) Thanks [@Pippopad](https://github.com/Pippopad)! - Improve date fields
+
+- [#82](https://github.com/usechow/chow/pull/82) [`b956efb`](https://github.com/usechow/chow/commit/b956efbc740b11ba63ced64e9beb68313e989599) Thanks [@Pippopad](https://github.com/Pippopad)! - Fix number field validation
+
+- [#84](https://github.com/usechow/chow/pull/84) [`445612a`](https://github.com/usechow/chow/commit/445612addc698a8d18e0553d6b68d54ea91a8fde) Thanks [@Pippopad](https://github.com/Pippopad)! - Make entities header breadcrumb clickable
+
+- [#76](https://github.com/usechow/chow/pull/76) [`5a59cb0`](https://github.com/usechow/chow/commit/5a59cb05669b10d941bf971eeb4d32d8d73a4384) Thanks [@Pippopad](https://github.com/Pippopad)! - Remove media metadata if the upload fails
+
+- Updated dependencies [[`96c4396`](https://github.com/usechow/chow/commit/96c43968f6ce4133d8733f74aacf88b31ae1a865), [`67dccb2`](https://github.com/usechow/chow/commit/67dccb28a73859a9d47ab520de9a99a246f9363a), [`d277df4`](https://github.com/usechow/chow/commit/d277df45005fb512ef947c61699d429e005e717e), [`b956efb`](https://github.com/usechow/chow/commit/b956efbc740b11ba63ced64e9beb68313e989599), [`445612a`](https://github.com/usechow/chow/commit/445612addc698a8d18e0553d6b68d54ea91a8fde)]:
+  - @chow/shared@0.1.4
+  - @chow/ui@0.1.6
+
 ## 0.2.7
 
 ### Patch Changes
