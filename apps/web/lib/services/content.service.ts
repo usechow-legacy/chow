@@ -126,38 +126,36 @@ export const updateContent = async ({
   type,
   entity,
   id,
-  data,
+  input,
 }: {
   token: string;
   project: string;
   type: EntityTypes;
   entity: string;
   id: number;
-  data: Record<string, unknown>;
+  input: Record<string, unknown>;
 }): Promise<Record<string, unknown>> => {
-  const response = await fetch(getApiUrl(`/content/${type}/${entity}/${id}`), {
+  const { data, error } = await $fetch<Record<string, unknown>>(`/content/${type}/${entity}/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
       project,
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(input),
   });
-  const body = await response.json();
 
-  if (!response.ok) {
+  if (error) {
     throw (
       (new ActionError("An error occured, please try again later."),
       {
         input: { project, type, entity, id, data },
-        output: body,
-        status: response.status,
+        error,
       })
     );
   }
 
-  return body;
+  return data;
 };
 
 export const deleteContent = async ({

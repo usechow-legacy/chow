@@ -1,11 +1,10 @@
 "use server";
 
 import { Media, MediaEntity, MediaRaw, UpdateMediaInput } from "@chow/shared";
-import { getApiUrl } from "../utils";
-import { ActionError } from "../safe-action";
 import { $fetch } from "../fetch";
-import { getSession } from "../session";
 import { logger } from "../logger";
+import { ActionError } from "../safe-action";
+import { getSession } from "../session";
 
 export const getMedia = async ({ project }: { project: string }): Promise<Array<Media>> => {
   const { accessToken: token } = await getSession();
@@ -36,7 +35,7 @@ export const updateMedia = async ({
   id: number;
   input: UpdateMediaInput;
 }): Promise<Media> => {
-  const response = await fetch(getApiUrl(`/media/${id}`), {
+  const { data, error } = await $fetch<MediaRaw>(`/media/${id}`, {
     method: "PATCH",
     body: JSON.stringify({
       name: input.name,
@@ -48,18 +47,17 @@ export const updateMedia = async ({
       project,
     },
   });
-  const body = await response.json();
 
-  if (!response.ok) {
+  if (error) {
     throw new ActionError("An error occured, please try again later.", {
       input: {
         project,
         id,
         input,
       },
-      body,
+      error,
     });
   }
 
-  return MediaEntity.fromRaw(body);
+  return MediaEntity.fromRaw(data);
 };
