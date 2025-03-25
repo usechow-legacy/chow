@@ -1,4 +1,5 @@
 import { EntityEntity } from "../entities/entity.entity";
+import { $fetch } from "../fetch";
 import { ActionError } from "../safe-action";
 import { getSession } from "../session";
 import EntityTypes from "../types/entity-types";
@@ -17,24 +18,25 @@ export const readContentById = async ({
 }): Promise<{ id: number } & Record<string, unknown>> => {
   const session = await getSession();
 
-  const response = await fetch(getApiUrl(`/content/${entityType}/${entity}/${id}`), {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${session.accessToken}`,
-      project,
+  const { data, error } = await $fetch<{ id: number } & Record<string, unknown>>(
+    `/content/${entityType}/${entity}/${id}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${session.accessToken}`,
+        project,
+      },
     },
-  });
-  const body = await response.json();
+  );
 
-  if (!response.ok) {
+  if (error) {
     throw new ActionError("An error occured, please try again later.", {
       input: { project, entityType, entity, id },
-      output: body,
-      status: response.status,
+      error,
     });
   }
 
-  return body;
+  return data;
 };
 
 export const readContent = async ({
