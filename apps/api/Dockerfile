@@ -1,6 +1,6 @@
 FROM node:22.13.1-alpine3.21 AS base
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@8.15.6 --activate && npm install -g turbo@2.3.4
+RUN corepack enable && corepack prepare pnpm@10.6.5 --activate && npm install -g turbo@2.4.4
 
 FROM base AS builder
 WORKDIR /app
