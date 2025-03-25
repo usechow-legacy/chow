@@ -1,7 +1,7 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { DatabaseService } from 'src/database/database.service';
-import Stripe from 'stripe';
+import { Injectable, Logger } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { DatabaseService } from "src/database/database.service";
+import Stripe from "stripe";
 
 @Injectable()
 export class PaymentsService {
@@ -12,12 +12,12 @@ export class PaymentsService {
     private readonly configService: ConfigService,
     private readonly databaseService: DatabaseService,
   ) {
-    this.stripe = new Stripe(configService.get('payments.stripe.private'));
+    // this.stripe = new Stripe(configService.get('payments.stripe.private'));
   }
 
   async getPlans() {
     try {
-      return this.databaseService.connection('plans').select('*');
+      return this.databaseService.connection("plans").select("*");
     } catch (error) {
       this.logger.error(error.message);
       throw error;
@@ -27,7 +27,7 @@ export class PaymentsService {
   async getPlan(id: string) {
     try {
       const plan = await this.stripe.products.retrieve(id, {
-        expand: ['default_price'],
+        expand: ["default_price"],
       });
 
       return {
@@ -46,12 +46,12 @@ export class PaymentsService {
     product: string,
     email: string,
   ) {
-    if (product === 'free') {
+    if (product === "free") {
       return {
         success: true,
         data: {
-          customer: '',
-          url: `${this.configService.get('app_url')}/${projectPhysicalName}/models/content`,
+          customer: "",
+          url: `${this.configService.get("app_url")}/${projectPhysicalName}/models/content`,
         },
       };
     }
@@ -61,10 +61,10 @@ export class PaymentsService {
       const customer = await this.createCustomer(projectPhysicalName, email);
 
       const session = await this.stripe.checkout.sessions.create({
-        mode: 'subscription',
+        mode: "subscription",
         line_items: prices.data.map((price) => {
           console.log(price);
-          if (price.lookup_key === 'standard_monthly') {
+          if (price.lookup_key === "standard_monthly") {
             return {
               price: price.id,
               quantity: 1,
@@ -77,10 +77,10 @@ export class PaymentsService {
           project: projectPhysicalName,
         },
         customer: customer.id,
-        payment_method_types: ['card'],
+        payment_method_types: ["card"],
         allow_promotion_codes: true,
-        success_url: `${this.configService.get('app_url')}/activate?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${this.configService.get('app_url')}/cancel?project=${projectPhysicalName}`,
+        success_url: `${this.configService.get("app_url")}/activate?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${this.configService.get("app_url")}/cancel?project=${projectPhysicalName}`,
       });
 
       return {
@@ -89,10 +89,10 @@ export class PaymentsService {
       };
     } catch (error) {
       this.logger.error({
-        message: 'Error creating subscription',
+        message: "Error creating subscription",
         error: error.message,
       });
-      return { success: false, error: 'Error creating subscription' };
+      return { success: false, error: "Error creating subscription" };
     }
   }
 
@@ -118,21 +118,21 @@ export class PaymentsService {
   async getCustomerPortal(project: string) {
     try {
       const customer = await this.databaseService.connection
-        .table('projects')
-        .where('physical_name', project)
+        .table("projects")
+        .where("physical_name", project)
         .first();
       const session = await this.stripe.billingPortal.sessions.create({
         customer: customer.stripe_customer_id,
-        return_url: `${this.configService.get('app_url')}/${project}/settings`,
+        return_url: `${this.configService.get("app_url")}/${project}/settings`,
       });
 
       return { success: true, data: { url: session.url } };
     } catch (error) {
       this.logger.error({
-        message: 'Error creating customer portal',
+        message: "Error creating customer portal",
         error: error.message,
       });
-      return { success: false, error: 'Error creating customer portal' };
+      return { success: false, error: "Error creating customer portal" };
     }
   }
 

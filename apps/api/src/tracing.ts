@@ -1,33 +1,23 @@
-import { FastifyInstrumentation } from '@opentelemetry/instrumentation-fastify';
-import { HttpInstrumentation } from '@opentelemetry/instrumentation-http';
-import { NestInstrumentation } from '@opentelemetry/instrumentation-nestjs-core';
-import { Resource } from '@opentelemetry/resources';
-import { tracing, NodeSDK } from '@opentelemetry/sdk-node';
-import { ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
-import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-grpc';
+import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-grpc";
+import { HttpInstrumentation } from "@opentelemetry/instrumentation-http";
+import { NestInstrumentation } from "@opentelemetry/instrumentation-nestjs-core";
+import { NodeSDK, tracing } from "@opentelemetry/sdk-node";
 
 export const otelSDK = new NodeSDK({
-  resource: new Resource({
-    [ATTR_SERVICE_NAME]: 'backend',
-  }),
   spanProcessor: new tracing.BatchSpanProcessor(
     new OTLPTraceExporter({
       url: process.env.TEMPO_BACKEND_URL,
     }),
   ),
-  instrumentations: [
-    new HttpInstrumentation(),
-    new FastifyInstrumentation(),
-    new NestInstrumentation(),
-  ],
+  instrumentations: [new HttpInstrumentation(), new NestInstrumentation()],
 });
 
-process.on('SIGTERM', () => {
+process.on("SIGTERM", () => {
   otelSDK
     .shutdown()
     .then(
-      () => console.log('SDK shut down successfully'),
-      (err) => console.log('Error shutting down SDK', err),
+      () => console.log("SDK shut down successfully"),
+      (err) => console.log("Error shutting down SDK", err),
     )
     .finally(() => process.exit(0));
 });
