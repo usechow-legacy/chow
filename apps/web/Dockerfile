@@ -1,12 +1,12 @@
 # Fase base con node alpine
 FROM node:22.13.1-alpine3.20 AS base
 RUN apk add --no-cache libc6-compat
-RUN corepack enable && corepack prepare pnpm@8.15.6 --activate
+RUN corepack enable && corepack prepare pnpm@10.6.5 --activate
 
 # Fase builder per il prune
 FROM base AS builder
 WORKDIR /app
-RUN npm install -g turbo
+RUN npm install -g turbo@2.4.4
 COPY . .
 RUN turbo prune web --docker
 
