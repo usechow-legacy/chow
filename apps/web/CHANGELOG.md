@@ -1,5 +1,11 @@
 # web
 
+## 0.2.9
+
+### Patch Changes
+
+- [#87](https://github.com/usechow/chow/pull/87) [`ffb8575`](https://github.com/usechow/chow/commit/ffb857538dfac9773a592f2c094dfeca09259a9a) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update Dockerfiles
+
 ## 0.2.8
 
 ### Patch Changes
