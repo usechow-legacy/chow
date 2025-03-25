@@ -65,7 +65,7 @@ export class MediaService {
         "created_at",
         "updated_at",
       )
-      .whereIn("id", ids);
+      .whereIn("id", ids || []);
 
     for (const media of items) {
       media["url"] = await this.getPresignedUrl(
