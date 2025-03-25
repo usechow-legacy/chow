@@ -96,16 +96,24 @@ export function MediaInput({
                         <div key={file.id}>
                           <div
                             onClick={() => {
-                              if (selected.includes(file.id)) {
-                                return setSelected((prevState) =>
-                                  prevState.filter((id) => id !== file.id),
-                                );
+                              if (currentField.multipleValues) {
+                                if (selected.includes(file.id)) {
+                                  return setSelected((prevState) =>
+                                    prevState.filter((id) => id !== file.id),
+                                  );
+                                }
+
+                                return setSelected((prevState) => [
+                                  ...prevState,
+                                  file.id,
+                                ]);
                               }
 
-                              setSelected((prevState) => [
-                                ...prevState,
-                                file.id,
-                              ]);
+                              if (selected.includes(file.id)) {
+                                return setSelected([]);
+                              }
+
+                              setSelected([file.id]);
                             }}
                           >
                             <MediaCard
