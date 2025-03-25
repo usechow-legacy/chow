@@ -25,6 +25,7 @@ export default async function Layout({ children, params }: Props) {
         >
           <Link href={`/${project}/models/${model}`}>{entity.logicalName}</Link>
         </EntitiesHeaderPath>
+
         <EntitiesHeaderActions>
           <Button size="sm" variant="ghost" asChild>
             <Link href={`/${project}/models/${model}/editor`}>Edit Model</Link>
