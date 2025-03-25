@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Button, ErrorSonner, Form, SuccessSonner, toast } from "@chow/ui";
+import { Button, ButtonWithLoader, ErrorSonner, Form, SuccessSonner, toast } from "@chow/ui";
 import { Field, getContentValidator } from "@chow/shared";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createContentAction } from "@/actions/content.actions";
@@ -12,27 +12,28 @@ import ContentFormInput from "./content-form-input";
 export default function CreateContent({ fields }: { fields: Array<Field> }) {
   const router = useRouter();
   const { project, entity } = useParams<{ project: string; entity: string }>();
-  const { form, handleSubmitWithAction } = useHookFormAction(
-    createContentAction.bind(null, project, entity),
-    valibotResolver(getContentValidator(fields)),
-    {
-      formProps: {
-        mode: "onSubmit",
-        defaultValues: fields.reduce((acc, field) => ({ ...acc, [field.physicalName]: "" }), {}),
+  const {
+    form,
+    handleSubmitWithAction,
+    action: { isExecuting },
+  } = useHookFormAction(createContentAction.bind(null, project, entity), valibotResolver(getContentValidator(fields)), {
+    formProps: {
+      mode: "onSubmit",
+      defaultValues: fields.reduce((acc, field) => ({ ...acc, [field.physicalName]: "" }), {}),
+    },
+    actionProps: {
+      onSuccess: ({ data }) => {
+        console.log(data);
+        toast.custom((t) => <SuccessSonner t={t} message={"Entity created successfully!"} />);
+        router.push(`/${project}/models/${entity}`);
       },
-      actionProps: {
-        onSuccess: () => {
-          toast.custom((t) => <SuccessSonner t={t} message={"Entity created successfully!"} />);
-          router.push(`/${project}/models/${entity}`);
-        },
-        onError: (data) => {
-          toast.custom((t) => (
-            <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />
-          ));
-        },
+      onError: (data) => {
+        toast.custom((t) => (
+          <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />
+        ));
       },
     },
-  );
+  });
 
   return (
     <Form {...(form as any)}>
@@ -49,9 +50,9 @@ export default function CreateContent({ fields }: { fields: Array<Field> }) {
               Cancel
             </Button>
 
-            <Button size="sm" type="submit">
+            <ButtonWithLoader size="sm" type="submit" isPending={isExecuting}>
               Save
-            </Button>
+            </ButtonWithLoader>
           </div>
         </div>
       </form>
