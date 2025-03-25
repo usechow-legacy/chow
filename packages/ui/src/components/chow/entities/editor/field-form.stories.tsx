@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { FieldDialog, FieldDialogContent } from "./field-form";
+import { FieldDialog, FieldForm } from "./field-form";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { CreateFieldInput, createFieldSchema } from "@chow/shared";
@@ -30,14 +30,7 @@ const meta: Meta = {
       return (
         <Story
           args={{
-            children: (
-              <FieldDialogContent
-                form={form}
-                onSubmit={form.handleSubmit(handleSubmit)}
-              >
-                <Button>Create Field</Button>
-              </FieldDialogContent>
-            ),
+            children: <FieldForm isUpdate />,
           }}
         />
       );
