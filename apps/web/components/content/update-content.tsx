@@ -1,11 +1,10 @@
 "use client";
 
-import React from "react";
-import { Button, ErrorSonner, Form, SuccessSonner, toast } from "@chow/ui";
-import { Field, FieldType, getContentValidator } from "@chow/shared";
-import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { updateContentAction } from "@/actions/content.actions";
+import { Field, FieldType, getContentValidator } from "@chow/shared";
+import { Button, ButtonWithLoader, ErrorSonner, Form, SuccessSonner, toast } from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { useParams, useRouter } from "next/navigation";
 import ContentFormInput from "./content-form-input";
 
@@ -14,7 +13,7 @@ type Props = {
   item: { id: number } & Record<string, unknown>;
 };
 
-export default function UpdateContentForm({ fields, item }: Props) {
+export default function UpdateContent({ fields, item }: Props) {
   const router = useRouter();
   const { project, entity } = useParams<{ project: string; entity: string }>();
 
@@ -24,16 +23,22 @@ export default function UpdateContentForm({ fields, item }: Props) {
         return "";
       case FieldType.DECIMAL_NUMBER:
         return Number.parseFloat(item[field.physicalName] as string).toFixed(2);
+      case FieldType.MEDIA: {
+        const selectedMedia = item[field.physicalName] as Array<{ id: number }>;
+
+        return selectedMedia.map((media) => media.id).join(",");
+      }
       default:
         return item[field.physicalName]?.toString() || "";
     }
   };
-  const originalValue = fields.reduce(
-    (acc, field) => ({ ...acc, [field.physicalName]: displayValue(field)}),
-    {},
-  );
+  const originalValue = fields.reduce((acc, field) => ({ ...acc, [field.physicalName]: displayValue(field) }), {});
 
-  const { form, handleSubmitWithAction } = useHookFormAction(
+  const {
+    form,
+    handleSubmitWithAction,
+    action: { isExecuting },
+  } = useHookFormAction(
     updateContentAction.bind(null, project, entity, item.id, originalValue),
     valibotResolver(getContentValidator(fields)),
     {
@@ -44,7 +49,6 @@ export default function UpdateContentForm({ fields, item }: Props) {
       actionProps: {
         onSuccess: () => {
           toast.custom((t) => <SuccessSonner t={t} message={"Entity updated successfully!"} />);
-          router.push(`/${project}/models/${entity}`);
         },
         onError: (data) => {
           toast.custom((t) => (
@@ -70,9 +74,9 @@ export default function UpdateContentForm({ fields, item }: Props) {
               Cancel
             </Button>
 
-            <Button size="sm" type="submit">
+            <ButtonWithLoader size="sm" type="submit" isPending={isExecuting}>
               Save
-            </Button>
+            </ButtonWithLoader>
           </div>
         </div>
       </form>

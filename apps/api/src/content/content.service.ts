@@ -116,7 +116,10 @@ export class ContentService {
       complexFields.media.map(async (field) => {
         complexFieldsPromises.push(
           this.mediaService
-            .readMediaByIds(project.physical_name, item[field.physicalName])
+            .readMediaByIds(
+              project.physical_name,
+              item[field.physicalName] || [],
+            )
             .then((media) => {
               item[field.physicalName] = media;
             }),

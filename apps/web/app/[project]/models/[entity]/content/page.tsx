@@ -1,4 +1,4 @@
-import CreateContentForm from "@/components/content/create-content-form";
+import CreateContent from "@/components/content/create-content";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
 import React from "react";
@@ -18,7 +18,7 @@ export default async function Page({ params }: Props) {
           <h1 className="ui-font-medium">Fields</h1>
         </div>
 
-        <CreateContentForm fields={entity.fields} />
+        <CreateContent fields={entity.fields} />
       </div>
     </main>
   );

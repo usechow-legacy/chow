@@ -45,7 +45,7 @@ export default function UploadMediaForm() {
 
       try {
         await fetch(uploadUrl, {
-          method: "GET",
+          method: "PUT",
           body: values.file,
           headers: {
             "Content-Type": values.file.type,
