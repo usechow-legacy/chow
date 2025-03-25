@@ -2,7 +2,7 @@ import { getEntityByName } from "@/lib/services/entities.service";
 import { getSectionById } from "@/lib/services/sections.service";
 import { getEntityTypeLabel } from "@/lib/utils";
 import { EntityTypesEnum } from "@chow/shared";
-import { Button, EntitiesHeader, EntitiesHeaderActions } from "@chow/ui";
+import { Button, EntitiesHeader, EntitiesHeaderActions, EntitiesHeaderPath } from "@chow/ui";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
@@ -18,11 +18,13 @@ export default async function Layout({ children, params }: Props) {
 
   return (
     <div className="flex flex-col h-full max-h-screen">
-      <EntitiesHeader
-        entityType={getEntityTypeLabel(entity.entityType)}
-        section={section ? section.logicalName : "No section"}
-        entity={entity.logicalName}
-      >
+      <EntitiesHeader>
+        <EntitiesHeaderPath
+          entityType={getEntityTypeLabel(entity.entityType)}
+          section={section ? section.logicalName : "No section"}
+        >
+          <Link href={`/${project}/models/${model}`}>{entity.logicalName}</Link>
+        </EntitiesHeaderPath>
         <EntitiesHeaderActions>
           <Button size="sm" variant="ghost" asChild>
             <Link href={`/${project}/models/${model}/editor`}>Edit Model</Link>
