@@ -1,3 +1,13 @@
 packages:
-  - "apps/*"
-  - "packages/*"
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@scarf/scarf'
+  - bcrypt
+  - cpu-features
+  - esbuild
+  - nestjs-pino
+  - protobufjs
+  - sharp
+  - ssh2
