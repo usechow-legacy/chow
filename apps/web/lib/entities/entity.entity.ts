@@ -1,4 +1,4 @@
-import EntityTypes from "../types/entity-types";
+import { EntityTypes } from "@chow/shared";
 import { Field, FieldEntity, FieldRaw } from "./field.entity";
 
 export type Entity = {

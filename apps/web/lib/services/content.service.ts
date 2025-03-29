@@ -1,8 +1,8 @@
+import { EntityTypes } from "@chow/shared";
 import { EntityEntity } from "../entities/entity.entity";
 import { $fetch } from "../fetch";
 import { ActionError } from "../safe-action";
 import { getSession } from "../session";
-import EntityTypes from "../types/entity-types";
 import { getApiUrl } from "../utils";
 
 export const readContentById = async ({

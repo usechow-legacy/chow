@@ -4,10 +4,10 @@ import { logger } from "@/lib/logger";
 import { authActionClient } from "@/lib/safe-action";
 import { createContent, deleteContent, updateContent } from "@/lib/services/content.service";
 import { getSession } from "@/lib/session";
-import { EntityTypesEnum } from "@/lib/types/entity-types";
 import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
 import { deleteContentSchema } from "@/schemas/content.schemas";
+import { EntityTypesEnum } from "@chow/shared";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 
