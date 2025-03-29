@@ -2,10 +2,14 @@
 
 import * as v from "valibot";
 import { authActionClient } from "@/lib/safe-action";
-import { updateEntityDescriptionSchema, updateEntityLogicalNameSchema } from "@/schemas/entity.schema";
 import { createEntity, updateEntity } from "@/lib/services/entities.service";
 import { revalidateTag } from "next/cache";
-import { createEntitySchema, EntityTypes } from "@chow/shared";
+import {
+  createEntitySchema,
+  EntityTypes,
+  updateEntityDescriptionSchema,
+  updateEntityLogicalNameSchema,
+} from "@chow/shared";
 
 export const createEntityAction = authActionClient
   .metadata({ actionName: "createEntity", message: "Create entity" })

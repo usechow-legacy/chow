@@ -6,8 +6,7 @@ import { createContent, deleteContent, updateContent } from "@/lib/services/cont
 import { getSession } from "@/lib/session";
 import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
-import { deleteContentSchema } from "@/schemas/content.schemas";
-import { EntityTypesEnum } from "@chow/shared";
+import { deleteContentSchema, EntityTypesEnum } from "@chow/shared";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 
