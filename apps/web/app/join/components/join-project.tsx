@@ -1,9 +1,9 @@
 "use client";
 
 import { acceptInvite } from "@/actions/invites.actions";
-import Spinner from "@/components/ui/spinner";
 import { uri } from "@/lib/constants";
 import { Cross2Icon } from "@radix-ui/react-icons";
+import { LoaderCircle } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -48,7 +48,7 @@ export default function JoinProject() {
 
   return (
     <div className="flex items-center justify-center w-full h-full">
-      <Spinner />
+      <LoaderCircle className="animate-spin" size={16} strokeWidth={2} aria-hidden="true" />
     </div>
   );
 }
