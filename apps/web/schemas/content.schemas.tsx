@@ -1,5 +1,5 @@
+import { BooleanType, FieldType } from "@chow/shared";
 import * as v from "valibot";
-import { BooleanType, FieldType } from "@/lib/enums/field-type.enum";
 
 type FieldSchemaInput = {
   name: string;

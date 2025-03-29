@@ -5,8 +5,7 @@ import { deleteFieldSchema } from "@/schemas/field.schemas";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 import { createField, deleteField, updateField } from "@/lib/services/fields.service";
-import { FieldType } from "@/lib/enums/field-type.enum";
-import { createFieldSchema, EntityTypes, updateFieldSchema } from "@chow/shared";
+import { createFieldSchema, EntityTypes, FieldType, updateFieldSchema } from "@chow/shared";
 
 export const createFieldAction = authActionClient
   .metadata({ actionName: "createField", message: "Create new field" })
