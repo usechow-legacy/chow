@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -20,15 +20,14 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { UseFormReturn } from "react-hook-form";
 import { Textarea } from "@/components/ui/textarea";
-import { CreateEntityInput, getValueSlug } from "@chow/shared";
+import { getValueSlug } from "@chow/shared";
 import { LoaderCircle } from "lucide-react";
+import { useEffect } from "react";
+import { useFormContext } from "react-hook-form";
 
 type Props = {
   children: React.ReactNode;
-  form: UseFormReturn<CreateEntityInput, any, undefined>;
   isPending: boolean;
   onSubmit: (
     e?: React.BaseSyntheticEvent<object, any, any> | undefined,
@@ -44,10 +43,10 @@ export function CreateEntityDialog({
 
 export function CreateEntityDialogContent({
   children,
-  form,
   isPending,
   onSubmit,
 }: Props) {
+  const form = useFormContext();
   const logicalName = form.watch("logicalName");
 
   useEffect(() => {
