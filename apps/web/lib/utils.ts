@@ -3,8 +3,7 @@ import { type ClassValue, clsx } from "clsx";
 import slugify from "slugify";
 import { twMerge } from "tailwind-merge";
 import * as v from "valibot";
-import { Field } from "./entities/field.entity";
-import { Entity, EntityTypes, EntityTypesEnum, Section } from "@chow/shared";
+import { Entity, EntityTypes, EntityTypesEnum, Field, Section } from "@chow/shared";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

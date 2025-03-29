@@ -1,5 +1,4 @@
-import { EntityTypes } from "@chow/shared";
-import { EntityEntity } from "../entities/entity.entity";
+import { EntityEntity, EntityTypes } from "@chow/shared";
 import { $fetch } from "../fetch";
 import { ActionError } from "../safe-action";
 import { getSession } from "../session";
