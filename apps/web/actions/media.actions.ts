@@ -1,6 +1,6 @@
 "use server";
 
-import MediaEntity, { Media, MediaRaw } from "@/lib/entities/media.entity";
+import { Media, MediaRaw, MediaEntity } from "@chow/shared";
 import { Errors } from "@/lib/enums/errors.enum";
 import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
@@ -40,7 +40,7 @@ export const getMedia: (projectPhysicalName: string) => Promise<ServiceResponse<
 
     return {
       success: true,
-      data: body.map(MediaEntity.fromJson),
+      data: body.map(MediaEntity.fromRaw),
     };
   } catch (error) {
     logger.error(
