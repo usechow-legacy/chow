@@ -2,8 +2,7 @@
 
 import { getApiUrl } from "../utils";
 import { ActionError } from "../safe-action";
-import EntityTypes from "../types/entity-types";
-import { CreateFieldInput, Field, FieldEntity, FieldRaw, UpdateFieldInput } from "@chow/shared";
+import { CreateFieldInput, EntityTypes, Field, FieldEntity, FieldRaw, UpdateFieldInput } from "@chow/shared";
 import { $fetch } from "../fetch";
 import { getSession } from "../session";
 import { logger } from "../logger";

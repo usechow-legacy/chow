@@ -1,6 +1,5 @@
 "use server";
 
-import MediaEntity, { Media, MediaRaw } from "@/lib/entities/media.entity";
 import { Errors } from "@/lib/enums/errors.enum";
 import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
@@ -9,7 +8,7 @@ import { updateMedia } from "@/lib/services/media.service";
 import { getSession } from "@/lib/session";
 import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
-import { updateMediaSchema } from "@chow/shared";
+import { Media, MediaEntity, MediaRaw, updateMediaSchema } from "@chow/shared";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 
@@ -40,7 +39,7 @@ export const getMedia: (projectPhysicalName: string) => Promise<ServiceResponse<
 
     return {
       success: true,
-      data: body.map(MediaEntity.fromJson),
+      data: body.map(MediaEntity.fromRaw),
     };
   } catch (error) {
     logger.error(

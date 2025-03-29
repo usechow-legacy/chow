@@ -1,10 +1,9 @@
 "use server";
 
-import { Entity, EntityEntity, EntityRaw } from "@chow/shared";
+import { Entity, EntityEntity, EntityRaw, EntityTypes } from "@chow/shared";
 import { logger } from "../logger";
 import { ActionError } from "../safe-action";
 import { getSession } from "../session";
-import EntityTypes from "../types/entity-types";
 import { getApiUrl } from "../utils";
 
 export const getEntities = async ({

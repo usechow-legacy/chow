@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { valibotResolver } from "@hookform/resolvers/valibot";
-import { CreateEntityInput, createEntitySchema, EntityTypes } from "@chow/shared";
-import { CreateEntityDialog, CreateEntityDialogContent, toast, ErrorSonner, SuccessSonner } from "@chow/ui";
-import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createEntityAction } from "@/actions/entities.actions";
-import { UseFormReturn } from "react-hook-form";
+import { createEntitySchema, EntityTypes } from "@chow/shared";
+import { CreateEntityDialog, CreateEntityDialogContent, ErrorSonner, SuccessSonner, toast } from "@chow/ui";
+import { valibotResolver } from "@hookform/resolvers/valibot";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 type Props = {
   children: React.ReactNode;
@@ -27,7 +26,6 @@ export default function CreateEntityDialogForm({ children, project, entityType }
   };
 
   const {
-    form,
     handleSubmitWithAction,
     resetFormAndAction,
     action: { isPending },
@@ -64,7 +62,7 @@ export default function CreateEntityDialogForm({ children, project, entityType }
 
   return (
     <CreateEntityDialog open={open} onOpenChange={handleDialogClose}>
-      <CreateEntityDialogContent form={form as any} onSubmit={handleSubmitWithAction} isPending={isPending}>
+      <CreateEntityDialogContent onSubmit={handleSubmitWithAction} isPending={isPending}>
         {children}
       </CreateEntityDialogContent>
     </CreateEntityDialog>

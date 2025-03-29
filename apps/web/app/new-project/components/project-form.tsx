@@ -1,13 +1,11 @@
 "use client";
 
 import { addProject } from "@/actions/projects.actions";
-import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import Spinner from "@/components/ui/spinner";
 import { regex } from "@/lib/constants";
 import { getValueSlug } from "@/lib/utils";
+import { Button, Form, FormControl, FormField, FormItem, FormLabel, FormMessage, Input } from "@chow/ui";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { LoaderCircle } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import Dropzone from "react-dropzone";
@@ -156,7 +154,11 @@ export default function ProjectForm() {
         </div>
 
         <Button type="submit" disabled={pending} className="w-full">
-          {pending ? <Spinner /> : <span>Create Project</span>}
+          {pending ? (
+            <LoaderCircle className="animate-spin" size={16} strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <span>Create Project</span>
+          )}
         </Button>
       </form>
     </Form>

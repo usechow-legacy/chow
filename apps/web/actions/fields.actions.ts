@@ -1,13 +1,10 @@
 "use server";
 
 import { authActionClient } from "@/lib/safe-action";
-import { deleteFieldSchema } from "@/schemas/field.schemas";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 import { createField, deleteField, updateField } from "@/lib/services/fields.service";
-import EntityTypes from "@/lib/types/entity-types";
-import { FieldType } from "@/lib/enums/field-type.enum";
-import { createFieldSchema, updateFieldSchema } from "@chow/shared";
+import { createFieldSchema, deleteFieldSchema, EntityTypes, FieldType, updateFieldSchema } from "@chow/shared";
 
 export const createFieldAction = authActionClient
   .metadata({ actionName: "createField", message: "Create new field" })

@@ -7,5 +7,6 @@ export * from "./dropdown-menu";
 export * from "./form";
 export * from "./radio-group";
 export * from "./scroll-area";
+export * from "./skeleton";
 export * from "./sonner";
 export * from "./switch";
