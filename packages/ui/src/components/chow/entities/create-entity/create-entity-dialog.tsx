@@ -24,10 +24,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { getValueSlug } from "@chow/shared";
 import { LoaderCircle } from "lucide-react";
 import { useEffect } from "react";
-import { useFormContext } from "react-hook-form";
 
 type Props = {
   children: React.ReactNode;
+  form: any;
   isPending: boolean;
   onSubmit: (
     e?: React.BaseSyntheticEvent<object, any, any> | undefined,
@@ -43,10 +43,10 @@ export function CreateEntityDialog({
 
 export function CreateEntityDialogContent({
   children,
+  form,
   isPending,
   onSubmit,
 }: Props) {
-  const form = useFormContext();
   const logicalName = form.watch("logicalName");
 
   useEffect(() => {
