@@ -23,6 +23,7 @@ import {
   NavigationSidebarFooter,
   NavigationSidebarHeader,
   NavigationSidebarItem,
+  NavigationSidebarLogo,
   Sidebar,
   SidebarInset,
   SidebarProvider,
@@ -155,9 +156,9 @@ function NavigationSidebarComponent({
     <NavigationSidebar hasEntitiesSidebar={hasEntitiesSidebar}>
       <NavigationSidebarHeader>
         <Link href="/" className="p-0 border-none">
-          <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+          <NavigationSidebarLogo>
             <Logo />
-          </div>
+          </NavigationSidebarLogo>
         </Link>
       </NavigationSidebarHeader>
 

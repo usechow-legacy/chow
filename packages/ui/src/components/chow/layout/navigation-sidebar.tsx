@@ -53,6 +53,20 @@ export function NavigationSidebarHeader({
   );
 }
 
+type NavigationSidebarLogoProps = {
+  children: React.ReactNode;
+};
+
+export function NavigationSidebarLogo({
+  children,
+}: NavigationSidebarLogoProps) {
+  return (
+    <div className="ui-flex ui-aspect-square ui-size-8 ui-items-center ui-justify-center ui-rounded-lg ui-bg-sidebar-primary ui-text-sidebar-primary-foreground">
+      {children}
+    </div>
+  );
+}
+
 export type NavigationSidebarContentProps = {
   children: React.ReactNode;
 };
