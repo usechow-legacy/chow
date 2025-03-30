@@ -26,6 +26,7 @@ export default function CreateEntityDialogForm({ children, project, entityType }
   };
 
   const {
+    form,
     handleSubmitWithAction,
     resetFormAndAction,
     action: { isPending },
@@ -62,7 +63,7 @@ export default function CreateEntityDialogForm({ children, project, entityType }
 
   return (
     <CreateEntityDialog open={open} onOpenChange={handleDialogClose}>
-      <CreateEntityDialogContent onSubmit={handleSubmitWithAction} isPending={isPending}>
+      <CreateEntityDialogContent form={form} onSubmit={handleSubmitWithAction} isPending={isPending}>
         {children}
       </CreateEntityDialogContent>
     </CreateEntityDialog>
