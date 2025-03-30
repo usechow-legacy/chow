@@ -94,7 +94,7 @@ export default function AppSidebar({ children, admin, sections = undefined, enti
         } as React.CSSProperties
       }
     >
-      <Sidebar collapsible="icon" className="overflow-hidden [&>[data-sidebar=sidebar]]:flex-row">
+      <Sidebar collapsible="icon" className="overflow-hidden [&>[data-sidebar=sidebar]]:flex-row !border-none">
         <NavigationSidebarComponent
           admin={admin}
           project={params.project}

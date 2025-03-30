@@ -24,7 +24,11 @@ type Props = {
 
 export function EntitiesSidebar({ children, ...props }: Props) {
   return (
-    <Sidebar collapsible="none" className="ui-flex-1 md:ui-flex" {...props}>
+    <Sidebar
+      collapsible="none"
+      className="ui-flex-1 md:ui-flex ui-border-sidebar-border ui-border-r"
+      {...props}
+    >
       {children}
     </Sidebar>
   );

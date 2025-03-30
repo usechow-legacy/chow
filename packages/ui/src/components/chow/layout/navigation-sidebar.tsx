@@ -24,8 +24,8 @@ export function NavigationSidebar({
     <Sidebar
       collapsible={hasEntitiesSidebar ? "none" : "icon"}
       className={cn(
-        hasEntitiesSidebar &&
-          "!ui-w-[calc(var(--sidebar-width-icon)_+_1px)] ui-border-r",
+        "ui-border-sidebar-border ui-border-r",
+        hasEntitiesSidebar && "!ui-w-[calc(var(--sidebar-width-icon)_+_1px)]",
       )}
     >
       {children}
