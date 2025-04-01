@@ -9,6 +9,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Field, FieldType } from "@chow/shared";
 import React from "react";
 import { useFormContext } from "react-hook-form";
@@ -43,13 +44,13 @@ export function TextInput({ currentField }: Props) {
       name={currentField.physicalName}
       render={({ field }) => (
         <FormItem>
-          <div className="ui:mb-2 ui:flex ui:items-center ui:justify-between ui:gap-1">
+          <div className="ui:flex ui:items-center ui:justify-between">
             <FormLabel>{currentField.logicalName}</FormLabel>
 
             {!currentField.required && (
-              <span className="ui:text-xs ui:text-muted-foreground">
+              <Label className="ui:text-xs ui:text-muted-foreground">
                 Optional
-              </span>
+              </Label>
             )}
           </div>
 

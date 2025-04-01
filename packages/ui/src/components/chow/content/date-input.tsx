@@ -21,6 +21,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { Label } from "@/components/ui/label";
 
 type Props = {
   currentField: Field;
@@ -35,13 +36,13 @@ export function DateInput({ currentField }: Props) {
       name={currentField.physicalName}
       render={({ field }) => (
         <FormItem className="ui:flex ui:flex-col">
-          <div className="ui:flex ui:items-center ui:justify-between ui:gap-1">
+          <div className="ui:items-center ui:justify-between">
             <FormLabel>{currentField.logicalName}</FormLabel>
 
             {!currentField.required && (
-              <span className="ui:text-xs ui:text-muted-foreground">
+              <Label className="ui:text-xs ui:text-muted-foreground">
                 Optional
-              </span>
+              </Label>
             )}
           </div>
 
