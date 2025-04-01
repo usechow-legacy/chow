@@ -63,7 +63,7 @@ export function MediaInput({
 
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline">
+              <Button variant="outline" className="ui:font-normal">
                 {field.value && field.value.split(",").length > 0
                   ? `${field.value.split(",").length} selected`
                   : "Select"}

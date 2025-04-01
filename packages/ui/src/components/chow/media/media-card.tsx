@@ -14,7 +14,7 @@ export function MediaCard({ media, active = false }: Props) {
       <div
         className={cn(
           "ui:relative ui:w-full ui:rounded-md ui:aspect-video ui:h-full ui:bg-muted ui:transition-colors ui:ring-1 ui:ring-input ui:ring-inset",
-          active && "ui:ring-1 ui:ring-ring",
+          active && "ui:border-ring ui:ring-ring/50 ui:ring-[3px]",
         )}
       >
         <img
