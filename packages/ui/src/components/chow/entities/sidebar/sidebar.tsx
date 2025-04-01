@@ -93,7 +93,7 @@ export function EntitiesSidebarSection({
         <SidebarMenuItem>
           <SidebarMenuButton asChild>
             <CollapsibleTrigger>
-              <ChevronRight className="ui:transition-transform" />
+              <ChevronRight className="ui:transition-transform ui:size-4 ui:text-muted-foreground" />
               {title}
             </CollapsibleTrigger>
           </SidebarMenuButton>

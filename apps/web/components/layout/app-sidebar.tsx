@@ -121,7 +121,7 @@ export default function AppSidebar({ children, admin, sections = undefined, enti
                       isActive={!!params.entity && params.entity === entity.physicalName}
                     >
                       <Link href={`/${params.project}/${entityType}/${entity.physicalName}`}>
-                        <Layers />
+                        <Layers className="size-4" />
                         <p>{entity.logicalName}</p>
                       </Link>
                     </EntitiesSidebarEntity>
