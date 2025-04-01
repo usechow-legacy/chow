@@ -47,15 +47,17 @@ export default function CreateContent({ fields }: { fields: Array<Field> }) {
           ))}
         </div>
 
-        <div className="py-2 border-t border-border">
-          <div className="mx-auto w-2/3 inline-flex items-center justify-end gap-2">
-            <Button size="sm" variant="ghost" type="button" onClick={() => router.back()}>
-              Cancel
-            </Button>
+        <div className="border-border border-t">
+          <div className="py-2 w-2/3 mx-auto">
+            <div className="w-full inline-flex items-center justify-end gap-2">
+              <Button size="sm" variant="ghost" type="button" onClick={() => router.back()}>
+                Cancel
+              </Button>
 
-            <ButtonWithLoader size="sm" type="submit" isPending={isExecuting}>
-              Save
-            </ButtonWithLoader>
+              <ButtonWithLoader size="sm" type="submit" isPending={isExecuting}>
+                Save
+              </ButtonWithLoader>
+            </div>
           </div>
         </div>
       </form>

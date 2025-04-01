@@ -25,4 +25,8 @@ const media = {
   },
 };
 
-export default { core, auth, media };
+const content = {
+  delete: "Item deleted successfully!",
+};
+
+export default { core, auth, content, media };

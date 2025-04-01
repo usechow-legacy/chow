@@ -8,6 +8,7 @@ import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hoo
 import { useParams, useRouter } from "next/navigation";
 import ContentFormInput from "./content-form-input";
 import { Trash2Icon } from "lucide-react";
+import messages from "@/lib/constants/messages";
 
 type Props = {
   fields: Array<Field>;
@@ -70,7 +71,7 @@ export default function UpdateContent({ fields, item }: Props) {
     {
       actionProps: {
         onSuccess: () => {
-          toast.custom((t) => <SuccessSonner t={t} message={"Entity removed successfully!"} />);
+          toast.custom((t) => <SuccessSonner t={t} message={messages.content.delete} />);
           router.push(`/${project}/models/${entity}`);
         },
         onError: (data) => {
@@ -91,11 +92,19 @@ export default function UpdateContent({ fields, item }: Props) {
           ))}
         </div>
 
-        <div className="py-2 border-t border-border">
-          <div className="mx-auto px-4 w-full inline-flex items-center justify-between">
-            <ButtonWithLoader size="sm" className="p-auto" variant="outline" type="button" onClick={() => execute({ id: item.id })} isPending={isExecutingDelete}>
-              <Trash2Icon className="h-4 w-4 text-error" />
+        <div className="py-2 border-t border-border flex">
+          <div className="mx-auto px-4 w-2/3 inline-flex items-center justify-between">
+            <ButtonWithLoader
+              size="sm"
+              className="p-auto"
+              variant="ghost"
+              type="button"
+              onClick={() => execute({ id: item.id })}
+              isPending={isExecutingDelete}
+            >
+              <Trash2Icon className="h-4 w-4 text-destructive" />
             </ButtonWithLoader>
+
             <div className="inline-flex gap-2">
               <Button size="sm" variant="ghost" type="button" onClick={() => router.back()}>
                 Cancel
