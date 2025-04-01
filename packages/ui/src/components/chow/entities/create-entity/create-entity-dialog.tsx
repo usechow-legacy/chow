@@ -14,12 +14,14 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { getValueSlug } from "@chow/shared";
 import { LoaderCircle } from "lucide-react";
@@ -67,7 +69,7 @@ export function CreateEntityDialogContent({
         <Form {...form}>
           <form onSubmit={onSubmit} className="ui:flex ui:flex-col ui:gap-4">
             <div className="ui:flex ui:flex-col ui:gap-4 ui:px-6 ui:pb-2">
-              <div className="ui:inline-flex ui:gap-4">
+              <div className="ui:inline-flex ui:gap-4 ui:items-start">
                 <FormField
                   control={form.control}
                   name="logicalName"
@@ -78,13 +80,10 @@ export function CreateEntityDialogContent({
                       <FormControl>
                         <Input placeholder="Article" {...field} />
                       </FormControl>
-                      <p
-                        className="ui:mt-2 ui:text-xs ui:text-muted-foreground"
-                        role="region"
-                        aria-live="polite"
-                      >
+
+                      <FormDescription>
                         Display name of this entity.
-                      </p>
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -105,13 +104,10 @@ export function CreateEntityDialogContent({
                           }
                         />
                       </FormControl>
-                      <p
-                        className="ui:mt-2 ui:text-xs ui:text-muted-foreground"
-                        role="region"
-                        aria-live="polite"
-                      >
+
+                      <FormDescription>
                         Must be unique and cannot be changed.
-                      </p>
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -123,15 +119,14 @@ export function CreateEntityDialogContent({
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <div className="ui:mb-2 ui:flex ui:items-center ui:justify-between ui:gap-1">
-                      <FormLabel htmlFor={field.name} className="ui:leading-6">
-                        Description
-                      </FormLabel>
+                    <div className="ui:flex ui:items-center ui:justify-between ui:leading-none">
+                      <FormLabel htmlFor={field.name}>Description</FormLabel>
 
-                      <span className="ui:text-xs ui:text-muted-foreground">
+                      <Label className="ui:text-xs ui:text-muted-foreground">
                         Optional
-                      </span>
+                      </Label>
                     </div>
+
                     <FormControl>
                       <Textarea
                         placeholder="Description"
@@ -149,14 +144,12 @@ export function CreateEntityDialogContent({
                 name="section"
                 render={({ field }) => (
                   <FormItem>
-                    <div className="ui:mb-2 ui:flex ui:items-center ui:justify-between ui:gap-1">
-                      <FormLabel htmlFor={field.name} className="ui:leading-6">
-                        Section
-                      </FormLabel>
+                    <div className="ui:flex ui:items-center ui:justify-between">
+                      <FormLabel htmlFor={field.name}>Section</FormLabel>
 
-                      <span className="ui:text-xs ui:text-muted-foreground">
+                      <Label className="ui:text-xs ui:text-muted-foreground">
                         Optional
-                      </span>
+                      </Label>
                     </div>
                     <FormControl>
                       <Input placeholder="Section" {...field} />
