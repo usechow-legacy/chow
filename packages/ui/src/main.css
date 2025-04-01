@@ -112,13 +112,11 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-@layer base {
-  * {
-    @apply ui:border-border ui:outline-ring/50;
-  }
-  body {
-    @apply ui:bg-background ui:text-foreground;
-  }
+* {
+  @apply ui:border-border ui:outline-ring/50;
+}
+body {
+  @apply ui:bg-background ui:text-foreground;
 }
 
 @utility rich-text {
