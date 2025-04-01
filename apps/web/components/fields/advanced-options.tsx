@@ -11,6 +11,7 @@ import {
   FormLabel,
   FormMessage,
   Input,
+  Label,
   RadioGroup,
   RadioGroupItem,
   Switch,
@@ -84,12 +85,12 @@ function DescriptionField() {
       name="description"
       render={({ field }) => (
         <FormItem>
-          <div className="mb-2 flex items-center justify-between gap-1">
+          <div className="flex items-center justify-between">
             <FormLabel htmlFor={field.name} className="leading-6">
               Description
             </FormLabel>
 
-            <span className="text-xs text-muted-foreground">Optional</span>
+            <Label className="text-xs text-muted-foreground">Optional</Label>
           </div>
           <FormControl>
             <Textarea placeholder="Description" className="resize-none" {...field} />
@@ -251,8 +252,8 @@ function RelationTypeRadio({ isUpdate }: FieldProps) {
                   <label
                     id={`${field.name}-${relation.value}`}
                     className={cn(
-                      "w-full border-input focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring relative flex cursor-pointer flex-col items-center gap-3 rounded-md border px-2 py-3 text-center shadow-2xs transition-[color,box-shadow] outline-hidden",
-                      relation.value === field.value && "outline-hidden ring-1 ring-ring",
+                      "border-input has-data-[state=checked]:border-ring focus-within:border-ring focus-within:ring-ring/50 relative flex cursor-pointer flex-col items-center gap-3 rounded-md border px-2 py-3 text-center shadow-xs transition-[color,box-shadow] outline-none focus-within:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
+                      relation.value === field.value && "border-ring ring-ring/50 ring-[3px]",
                       isUpdate && "cursor-not-allowed opacity-50",
                     )}
                   >

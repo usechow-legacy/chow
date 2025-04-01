@@ -19,6 +19,7 @@ export function EditorHeader({ children }: EditorHeaderProps) {
   return (
     <div className="ui:w-full ui:inline-flex ui:items-center ui:justify-between">
       <h1 className="ui:font-medium">Fields</h1>
+
       {children}
     </div>
   );

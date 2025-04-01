@@ -99,7 +99,7 @@ export function FieldForm({ isUpdate }: { isUpdate: boolean }) {
               defaultValue={String(field.value as number)}
             >
               <FormControl>
-                <SelectTrigger>
+                <SelectTrigger className="ui:w-full">
                   <SelectValue placeholder="Select the field type" />
                 </SelectTrigger>
               </FormControl>
