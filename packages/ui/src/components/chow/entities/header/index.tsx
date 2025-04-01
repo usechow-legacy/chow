@@ -37,8 +37,10 @@ export function EntitiesHeaderPath({
 }: EntitiesHeaderPathProps) {
   return (
     <div className="ui:flex ui:items-center ui:gap-2">
-      <SidebarTrigger className="ui:ml-1" />
+      <SidebarTrigger className="ui:size-4 ui:text-muted-foreground ui:cursor-pointer ui:ml-1" />
+
       <Separator orientation="vertical" className="ui:mr-2 ui:h-4" />
+
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem className="ui:hidden ui:md:block">
