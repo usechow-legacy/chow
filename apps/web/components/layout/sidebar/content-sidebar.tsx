@@ -14,10 +14,12 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from "@chow/ui";
 import { ChevronRight, Layers, Plus } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useEffect } from "react";
 
 type Props = {
   sections: Array<Section>;
@@ -26,9 +28,13 @@ type Props = {
 
 export function ContentSidebar({ sections, entityType }: Props) {
   const params = useParams<{ project: string; entity?: string }>();
+  const { open } = useSidebar();
 
   return (
-    <Sidebar collapsible="none" className="border-r">
+    <Sidebar
+      collapsible="none"
+      className={`border-r transition-all duration-300 ease-in-out ${!open ? "w-0 opacity-0 overflow-hidden" : "w-64 opacity-100"}`}
+    >
       <SidebarHeader className="p-0">
         <SidebarHeader>
           <SidebarMenu>

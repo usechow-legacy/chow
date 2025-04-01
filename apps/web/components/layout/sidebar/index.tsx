@@ -28,6 +28,7 @@ export default function AppSidebar({ children, admin, sections = undefined, enti
         <IconSidebar admin={admin} />
         {hasEntitiesSidebar && <ContentSidebar sections={sections} entityType={entityType} />}
       </div>
+
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
   );
