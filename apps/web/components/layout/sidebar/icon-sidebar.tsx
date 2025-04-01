@@ -65,7 +65,7 @@ export function IconSidebar({ admin }: Props) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild className="h-8 p-0">
               <Link href="/" className="p-0 border-none">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg ui:bg-sidebar-primary ui:text-sidebar-primary-foreground">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <Logo />
                 </div>
               </Link>
