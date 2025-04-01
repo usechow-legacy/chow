@@ -14,6 +14,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui";
+import { cn } from "@/lib/utils";
 
 type Props = {
   currentField: Field;
@@ -55,7 +56,12 @@ export function RichTextInput({ currentField }: Props) {
           </div>
 
           <FormControl>
-            <div className="ui:border ui:border-input ui:bg-transparent ui:text-base ui:shadow-sm ui:transition-colors ui:rounded-md ui:w-full ui:has-focus:ring-1 ui:has-focus:ring-ring ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:md:text-sm">
+            <div
+              className={cn(
+                "ui:border ui:border-input ui:bg-transparent ui:text-base ui:shadow-sm ui:transition-colors ui:rounded-md ui:w-full ui:has-focus:ring-1 ui:has-focus:ring-ring ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:md:text-sm",
+                "ui:has-focus:border-ring ui:has-focus:ring-ring/50 ui:has-focus:ring-[3px]",
+              )}
+            >
               <EditorProvider
                 extensions={extensions}
                 content={field.value || {}}
@@ -81,19 +87,4 @@ export function RichTextInput({ currentField }: Props) {
       )}
     />
   );
-}
-
-function EditorContent() {
-  const { editor } = useCurrentEditor();
-  const form = useFormContext();
-
-  if (editor === null) {
-    throw new Error("EditorContent must be under a editor provider component.");
-  }
-
-  editor.on("update", () => {
-    form.setValue("content", editor.getJSON());
-  });
-
-  return null;
 }

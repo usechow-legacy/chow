@@ -62,19 +62,19 @@ export default function Toolbar() {
         }}
       >
         <ToggleGroupItem size="sm" value={marks.BOLD}>
-          <Bold />
+          <Bold className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value={marks.ITALIC}>
-          <ItalicIcon />
+          <ItalicIcon className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value={marks.UNDERLINE}>
-          <Underline />
+          <Underline className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value={marks.STRIKE}>
-          <StrikethroughIcon />
+          <StrikethroughIcon className="ui:size-4" />
         </ToggleGroupItem>
       </ToggleGroup>
 
@@ -91,19 +91,19 @@ export default function Toolbar() {
         }
       >
         <ToggleGroupItem size="sm" value="left">
-          <AlignLeft />
+          <AlignLeft className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value="center">
-          <AlignCenter />
+          <AlignCenter className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value="right">
-          <AlignRight />
+          <AlignRight className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value="justify">
-          <AlignJustify />
+          <AlignJustify className="ui:size-4" />
         </ToggleGroupItem>
       </ToggleGroup>
 
@@ -121,7 +121,7 @@ export default function Toolbar() {
           }}
           disabled={!editor?.can().chain().focus().undo().run()}
         >
-          <CornerUpLeftIcon />
+          <CornerUpLeftIcon className="ui:size-4" />
         </Button>
 
         <Button
@@ -133,7 +133,7 @@ export default function Toolbar() {
           }}
           disabled={!editor?.can().chain().focus().redo().run()}
         >
-          <CornerUpRightIcon />
+          <CornerUpRightIcon className="ui:size-4" />
         </Button>
       </div>
     </div>
