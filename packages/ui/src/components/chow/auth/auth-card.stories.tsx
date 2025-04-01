@@ -26,7 +26,7 @@ export const Default: Story = {
     children: (
       <div>
         <AuthCardContent>
-          <div className="ui-w-96">form</div>
+          <div className="ui:w-96">form</div>
         </AuthCardContent>
 
         <AuthCardFooter label="Action">

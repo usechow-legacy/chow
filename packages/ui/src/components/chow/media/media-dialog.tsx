@@ -83,8 +83,8 @@ type MediaDialogContentProps = {
 
 export function MediaDialogContent({ children }: MediaDialogContentProps) {
   return (
-    <DialogContent className="!ui-p-0">
-      <DialogHeader className="ui-px-6 ui-pt-4">
+    <DialogContent className="ui:p-0!">
+      <DialogHeader className="ui:px-6 ui:pt-4">
         <DialogTitle>Upload file</DialogTitle>
         <DialogDescription>
           Select a file from your device and add details below.
@@ -101,15 +101,15 @@ export function MediaDialogForm() {
   const { isUpdate, media } = useMediaDialogContext();
 
   return (
-    <div className="ui-flex ui-flex-col ui-gap-4">
-      <div className="ui-flex ui-flex-col ui-gap-4 ui-px-6 ui-pb-2">
+    <div className="ui:flex ui:flex-col ui:gap-4">
+      <div className="ui:flex ui:flex-col ui:gap-4 ui:px-6 ui:pb-2">
         <MediaUpload isUpdate={isUpdate} media={media} />
 
         <FormField
           control={form.control}
           name="name"
           render={({ field }) => (
-            <FormItem className="ui-w-full">
+            <FormItem className="ui:w-full">
               <FormLabel htmlFor={field.name}>Name</FormLabel>
 
               <FormControl>
@@ -126,19 +126,19 @@ export function MediaDialogForm() {
           name="description"
           render={({ field }) => (
             <FormItem>
-              <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                <FormLabel htmlFor={field.name} className="ui-leading-6">
+              <div className="ui:mb-2 ui:flex ui:items-center ui:justify-between ui:gap-1">
+                <FormLabel htmlFor={field.name} className="ui:leading-6">
                   Description
                 </FormLabel>
 
-                <span className="ui-text-xs ui-text-muted-foreground">
+                <span className="ui:text-xs ui:text-muted-foreground">
                   Optional
                 </span>
               </div>
               <FormControl>
                 <Textarea
                   placeholder="Description"
-                  className="ui-resize-none"
+                  className="ui:resize-none"
                   {...field}
                 />
               </FormControl>
@@ -148,7 +148,7 @@ export function MediaDialogForm() {
         />
       </div>
 
-      <DialogFooter className="ui-border-t ui-border-border ui-py-4 ui-px-6 ui-inline-flex ui-items-center ui-gap-2">
+      <DialogFooter className="ui:border-t ui:border-border ui:py-4 ui:px-6 ui:inline-flex ui:items-center ui:gap-2">
         <DialogClose asChild>
           <Button size="sm" variant="ghost" type="reset">
             Cancel
@@ -157,16 +157,16 @@ export function MediaDialogForm() {
 
         <Button size="sm" type="submit" disabled={form.formState.isSubmitting}>
           {form.formState.isSubmitting ? (
-            <div className="ui-relative">
-              <div className="ui-absolute ui-top-1/2 ui-left-1/2 ui-transform -ui-translate-x-1/2 -ui-translate-y-1/2">
+            <div className="ui:relative">
+              <div className="ui:absolute ui:top-1/2 ui:left-1/2 ui:transform ui:-translate-x-1/2 ui:-translate-y-1/2">
                 <LoaderCircle
-                  className="ui-animate-spin"
+                  className="ui:animate-spin"
                   size={16}
                   strokeWidth={2}
                   aria-hidden="true"
                 />
               </div>
-              <span className="ui-opacity-0">
+              <span className="ui:opacity-0">
                 {isUpdate ? "Update" : "Upload"}
               </span>
             </div>

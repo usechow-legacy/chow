@@ -92,7 +92,7 @@ export default function CreateFieldDialog({ entityType }: Props) {
     <Dialog open={open} onOpenChange={handleDialogClose}>
       <DialogTrigger asChild>
         <Button size="icon" variant="ghost">
-          <Plus />
+          <Plus className="size-4" />
         </Button>
       </DialogTrigger>
 

@@ -23,16 +23,16 @@ export function BooleanInput({ currentField }: Props) {
       name={currentField.physicalName}
       render={({ field }) => (
         <FormItem>
-          <div className="ui-border-input has-data-[state=checked]:ui-border-ring ui-relative ui-flex ui-w-full ui-items-center ui-justify-between ui-gap-2 ui-rounded-md ui-border ui-p-4 ui-h-[60px] ui-shadow-xs ui-outline-none">
+          <div className="ui:border-input ui:has-data-[state=checked]:border-ring ui:relative ui:flex ui:w-full ui:items-center ui:justify-between ui:gap-2 ui:rounded-md ui:border ui:p-4 ui:h-[60px] ui:shadow-xs ui:outline-hidden">
             <FormControl>
               <Switch
-                className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 data-[state=checked]:[&_span]:ui-translate-x-2 data-[state=checked]:[&_span]:rtl:-ui-translate-x-2"
+                className="ui:order-1 ui:h-4 ui:w-6 ui:after:absolute ui:after:inset-0 ui:[&_span]:size-3 ui:[&_span]:data-[state=checked]:translate-x-2 ui:rtl:[&_span]:data-[state=checked]:-translate-x-2"
                 checked={field.value}
                 onCheckedChange={field.onChange}
               />
             </FormControl>
 
-            <div className="ui-grid ui-grow ui-gap-2">
+            <div className="ui:grid ui:grow ui:gap-2">
               <FormLabel>{currentField.logicalName}</FormLabel>
 
               {currentField.description && (

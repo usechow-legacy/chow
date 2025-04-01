@@ -49,18 +49,18 @@ export function Combobox({
           setOpen((prevOpen) => !prevOpen);
           inputRef.current?.focus();
         }}
-        className="ui-w-full ui-relative"
+        className="ui:w-full ui:relative"
       >
         <Input
           disabled={disabled}
-          className="ui-w-full"
+          className="ui:w-full"
           placeholder="Select an option"
           ref={inputRef}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
 
-        <div className="ui-absolute ui-top-0 ui-bottom-0 ui-right-0 ui-h-full ui-flex ui-items-center ui-justify-center ui-w-8">
+        <div className="ui:absolute ui:top-0 ui:bottom-0 ui:right-0 ui:h-full ui:flex ui:items-center ui:justify-center ui:w-8">
           <ComboboxIcon
             disabled={disabled}
             value={query}
@@ -71,7 +71,7 @@ export function Combobox({
       </PopoverTrigger>
 
       <PopoverContent
-        className="ui-w-[--radix-popover-trigger-width] ui-px-0 ui-py-0"
+        className="ui:w-(--radix-popover-trigger-width) ui:px-0 ui:py-0"
         onMouseLeave={() => setOpen(false)}
       >
         <Command>
@@ -90,16 +90,16 @@ export function Combobox({
                       onChange(currentValue === value ? "" : currentValue);
                       setOpen(false);
                     }}
-                    className="ui-inline-flex ui-justify-between ui-w-full"
+                    className="ui:inline-flex ui:justify-between ui:w-full"
                   >
                     {item.label}
 
                     <Check
                       className={cn(
-                        "ui-h-4 ui-w-4",
+                        "ui:h-4 ui:w-4",
                         value === item.value
-                          ? "ui-opacity-100"
-                          : "ui-opacity-0",
+                          ? "ui:opacity-100"
+                          : "ui:opacity-0",
                       )}
                     />
                   </CommandItem>
@@ -128,7 +128,7 @@ function ComboboxIcon({
   if (isPending) {
     return (
       <LoaderCircle
-        className="ui-animate-spin ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50"
+        className="ui:animate-spin ui:h-4 ui:w-4 ui:shrink-0 ui:opacity-50"
         size={16}
         strokeWidth={2}
         aria-hidden="true"
@@ -143,7 +143,7 @@ function ComboboxIcon({
   if (value) {
     return (
       <XIcon
-        className="ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50"
+        className="ui:h-4 ui:w-4 ui:shrink-0 ui:opacity-50"
         onClick={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -155,5 +155,5 @@ function ComboboxIcon({
     );
   }
 
-  return <ChevronsUpDown className="ui-h-4 ui-w-4 ui-shrink-0 ui-opacity-50" />;
+  return <ChevronsUpDown className="ui:h-4 ui:w-4 ui:shrink-0 ui:opacity-50" />;
 }

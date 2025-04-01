@@ -66,7 +66,7 @@ export default function AddApiKey() {
 //       <DialogTrigger asChild>{children}</DialogTrigger>
 //       <DialogContent>
 //         <DialogHeader className="flex flex-row items-center p-4 space-x-4 border-b border-b-tertiary">
-//           <div className="flex items-center justify-center border border-tertiary rounded-md shadow-sm size-12">
+//           <div className="flex items-center justify-center border border-tertiary rounded-md shadow-xs size-12">
 //             <Component1Icon className="size-5" />
 //           </div>
 //

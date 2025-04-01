@@ -6,7 +6,6 @@ export { toast } from "sonner";
 
 export * from "@/components/chow";
 export * from "@/components/chow/entities/header";
-export * from "@/components/chow/entities/sidebar/sidebar";
 export * from "@/components/ui";
 export * from "@/components/ui/breadcrumb";
 export * from "@/components/ui/button";

@@ -57,7 +57,7 @@ export const getColumns: (fields: Array<Field>) => Array<ColumnDef<unknown>> = (
       accessorKey: "created_at",
       header: "Created at",
       cell: ({ row }: { row: Row<unknown> }) => (
-        <span className="ui-text-nowrap">
+        <span className="ui:text-nowrap">
           {dayjs(row.getValue("created_at")).format("DD MMM YYYY")}
         </span>
       ),
@@ -66,7 +66,7 @@ export const getColumns: (fields: Array<Field>) => Array<ColumnDef<unknown>> = (
       accessorKey: "updated_at",
       header: "Updated at",
       cell: ({ row }: { row: Row<unknown> }) => (
-        <span className="ui-text-nowrap">
+        <span className="ui:text-nowrap">
           {dayjs(row.getValue("updated_at")).format("DD MMM YYYY")}
         </span>
       ),
@@ -83,7 +83,7 @@ const getCellValue = (row: Row<unknown>, field: Field) => {
     case FieldType.TEXT:
     case FieldType.UUID: {
       return (
-        <div className="ui-truncate ui-max-w-full ui-text-xs">
+        <div className="ui:truncate ui:max-w-full ui:text-xs">
           {value as string}
         </div>
       );
@@ -115,7 +115,7 @@ const getCellValue = (row: Row<unknown>, field: Field) => {
       const media = value as Array<Media>;
 
       return (
-        <Badge variant="outline" className="!ui-font-normal">
+        <Badge variant="outline" className="ui:font-normal!">
           {media && media.length > 0 ? `${media.length} selected` : "Empty"}
         </Badge>
       );

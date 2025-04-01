@@ -66,7 +66,7 @@ export default function SignupForm({ email = undefined, code = undefined }: Prop
         className="max-w-md"
       >
         <Form {...(form as any)}>
-          <form onSubmit={handleSubmitWithAction}>
+          <form onSubmit={handleSubmitWithAction} className="flex flex-col gap-4">
             <AuthCardContent>
               <FormField
                 control={form.control as any}

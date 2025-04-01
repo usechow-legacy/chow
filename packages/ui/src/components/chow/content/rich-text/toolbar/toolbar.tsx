@@ -38,10 +38,10 @@ export default function Toolbar() {
   const { editor } = useCurrentEditor();
 
   return (
-    <div className="ui-inline-flex ui-border-b ui-border-border ui-w-full ui-rounded-md ui-p-1 ui-gap-2">
+    <div className="ui:inline-flex ui:border-b ui:border-border ui:w-full ui:rounded-md ui:p-1 ui:gap-2">
       <TextMenu />
 
-      <div className="ui-py-2">
+      <div className="ui:py-2">
         <Separator orientation="vertical" />
       </div>
 
@@ -62,23 +62,23 @@ export default function Toolbar() {
         }}
       >
         <ToggleGroupItem size="sm" value={marks.BOLD}>
-          <Bold />
+          <Bold className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value={marks.ITALIC}>
-          <ItalicIcon />
+          <ItalicIcon className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value={marks.UNDERLINE}>
-          <Underline />
+          <Underline className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value={marks.STRIKE}>
-          <StrikethroughIcon />
+          <StrikethroughIcon className="ui:size-4" />
         </ToggleGroupItem>
       </ToggleGroup>
 
-      <div className="ui-py-2">
+      <div className="ui:py-2">
         <Separator orientation="vertical" />
       </div>
 
@@ -91,23 +91,23 @@ export default function Toolbar() {
         }
       >
         <ToggleGroupItem size="sm" value="left">
-          <AlignLeft />
+          <AlignLeft className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value="center">
-          <AlignCenter />
+          <AlignCenter className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value="right">
-          <AlignRight />
+          <AlignRight className="ui:size-4" />
         </ToggleGroupItem>
 
         <ToggleGroupItem size="sm" value="justify">
-          <AlignJustify />
+          <AlignJustify className="ui:size-4" />
         </ToggleGroupItem>
       </ToggleGroup>
 
-      <div className="ui-py-2">
+      <div className="ui:py-2">
         <Separator orientation="vertical" />
       </div>
 
@@ -115,25 +115,25 @@ export default function Toolbar() {
         <Button
           variant="ghost"
           size="icon"
-          className="ui-h-8 ui-w-8"
+          className="ui:h-8 ui:w-8"
           onClick={() => {
             editor?.chain().focus().undo().run();
           }}
           disabled={!editor?.can().chain().focus().undo().run()}
         >
-          <CornerUpLeftIcon />
+          <CornerUpLeftIcon className="ui:size-4" />
         </Button>
 
         <Button
           variant="ghost"
           size="icon"
-          className="ui-h-8 ui-w-8"
+          className="ui:h-8 ui:w-8"
           onClick={() => {
             editor?.chain().focus().redo().run();
           }}
           disabled={!editor?.can().chain().focus().redo().run()}
         >
-          <CornerUpRightIcon />
+          <CornerUpRightIcon className="ui:size-4" />
         </Button>
       </div>
     </div>
@@ -196,11 +196,11 @@ function TextMenu() {
         <Button
           variant="ghost"
           size="sm"
-          className="ui-h-8 ui-w-36 ui-font-normal focus-visible:ui-bg-muted focus-visible:ui-ring-transparent"
+          className="ui:h-8 ui:w-36 ui:font-normal ui:focus-visible:bg-muted ui:focus-visible:ring-transparent"
         >
-          <span className="ui-mr-2">{selected.icon}</span>
+          <span className="ui:mr-2">{selected.icon}</span>
           {selected.name}
-          <ChevronDown className="ui-ml-2 ui-h-4 ui-w-4" />
+          <ChevronDown className="ui:ml-2 ui:h-4 ui:w-4" />
         </Button>
       </DropdownMenuTrigger>
 
@@ -213,7 +213,7 @@ function TextMenu() {
         {textMenuOptions.map((option) => (
           <DropdownMenuItem
             key={option.value}
-            className="ui-w-full ui-flex ui-items-center"
+            className="ui:w-full ui:flex ui:items-center"
             onSelect={() => {
               setSelected(option);
 
@@ -222,7 +222,7 @@ function TextMenu() {
               }
             }}
           >
-            <span className="ui-mr-2">{option.icon}</span>
+            <span className="ui:mr-2">{option.icon}</span>
             {option.name}
           </DropdownMenuItem>
         ))}
