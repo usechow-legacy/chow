@@ -13,20 +13,20 @@ const Checkbox = React.forwardRef<
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
-      "ui-peer ui-h-4 ui-w-4 ui-shrink-0 ui-rounded-sm ui-border ui-border-primary ui-shadow focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-cursor-not-allowed disabled:ui-opacity-50 data-[state=checked]:ui-bg-primary data-[state=indeterminate]:ui-bg-primary data-[state=checked]:ui-text-primary-foreground data-[state=indeterminate]:ui-text-primary-foreground",
+      "ui:peer ui:h-4 ui:w-4 ui:shrink-0 ui:rounded-sm ui:border ui:border-primary ui:shadow ui:focus-visible:outline-hidden ui:focus-visible:ring-1 ui:focus-visible:ring-ring ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:data-[state=checked]:bg-primary ui:data-[state=indeterminate]:bg-primary ui:data-[state=checked]:text-primary-foreground ui:data-[state=indeterminate]:text-primary-foreground",
       className,
     )}
     {...props}
   >
     <CheckboxPrimitive.Indicator
       className={cn(
-        "ui-flex ui-items-center ui-justify-center ui-text-current",
+        "ui:flex ui:items-center ui:justify-center ui:text-current",
       )}
     >
       {props.checked === "indeterminate" ? (
-        <Minus className="ui-size-full" />
+        <Minus className="ui:size-full" />
       ) : (
-        <Check className="ui-size-full" />
+        <Check className="ui:size-full" />
       )}
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>

@@ -6,7 +6,7 @@ const meta: Meta = {
   component: Pagination,
   decorators: [
     (Story) => (
-      <div className="ui-w-full ui-flex ui-justify-end">
+      <div className="ui:w-full ui:flex ui:justify-end">
         <Story />
       </div>
     ),

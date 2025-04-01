@@ -51,10 +51,10 @@ export const Default: Story = {
   args: {
     hasEntitiesSidebar: false,
     children: (
-      <div className="ui-flex ui-flex-col ui-items-center">
+      <div className="ui:flex ui:flex-col ui:items-center">
         <NavigationSidebarHeader>
-          <a href="/" className="ui-p-0 ui-border-none">
-            <div className="ui-flex ui-aspect-square ui-size-8 ui-items-center ui-justify-center ui-rounded-lg ui-bg-sidebar-primary ui-text-sidebar-primary-foreground">
+          <a href="/" className="ui:p-0 ui:border-none">
+            <div className="ui:flex ui:aspect-square ui:size-8 ui:items-center ui:justify-center ui:rounded-lg ui:bg-sidebar-primary ui:text-sidebar-primary-foreground">
               <Logo />
             </div>
           </a>

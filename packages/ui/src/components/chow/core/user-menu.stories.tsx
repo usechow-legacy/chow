@@ -29,7 +29,7 @@ export const Default: Story = {
             <LogOut
               size={16}
               strokeWidth={2}
-              className="ui-opacity-60"
+              className="ui:opacity-60"
               aria-hidden="true"
             />
             <span>Logout</span>

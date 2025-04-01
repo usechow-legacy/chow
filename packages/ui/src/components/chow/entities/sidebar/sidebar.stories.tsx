@@ -142,7 +142,7 @@ export const Default: Story = {
       <div>
         <EntitiesSidebarHeader title="Entities">
           <div>
-            <Plus /> <span className="ui-sr-only">Add Project</span>
+            <Plus /> <span className="ui:sr-only">Add Project</span>
           </div>
         </EntitiesSidebarHeader>
 

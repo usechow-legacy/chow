@@ -26,7 +26,7 @@ export function EntitiesSidebar({ children, ...props }: Props) {
   return (
     <Sidebar
       collapsible="none"
-      className="ui-flex-1 md:ui-flex ui-border-sidebar-border ui-border-r"
+      className="ui:flex-1 ui:md:flex ui:border-sidebar-border ui:border-r"
       {...props}
     >
       {children}
@@ -49,11 +49,11 @@ export function EntitiesSidebarHeader({
         <SidebarMenuItem>
           <SidebarMenuButton
             asChild
-            className="hover:ui-bg-transparent active:ui-bg-transparent"
+            className="ui:hover:bg-transparent ui:active:bg-transparent"
           >
             <div>
-              <div className="ui-leading-tight">
-                <span className="ui-truncate ui-font-semibold">{title}</span>
+              <div className="ui:leading-tight">
+                <span className="ui:truncate ui:font-semibold">{title}</span>
               </div>
 
               <SidebarMenuAction asChild>{children}</SidebarMenuAction>
@@ -87,13 +87,13 @@ export function EntitiesSidebarSection({
   return (
     <SidebarMenu>
       <Collapsible
-        className="group/collapsible [&[data-state=open]>li>button>svg:first-child]:ui-rotate-90"
+        className="group/collapsible ui:[&[data-state=open]>li>button>svg:first-child]:rotate-90"
         defaultOpen={true}
       >
         <SidebarMenuItem>
           <SidebarMenuButton asChild>
             <CollapsibleTrigger>
-              <ChevronRight className="ui-transition-transform" />
+              <ChevronRight className="ui:transition-transform" />
               {title}
             </CollapsibleTrigger>
           </SidebarMenuButton>

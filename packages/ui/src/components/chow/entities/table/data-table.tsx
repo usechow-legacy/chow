@@ -82,7 +82,7 @@ export function ContentTable<TData>({
 
   return (
     <ContentTableContext.Provider value={{ table }}>
-      <Table className="ui-select-none ui-border-separate ui-border-spacing-0 [&_td]:ui-border-border [&_tfoot_td]:ui-border-t [&_th]:ui-border-b [&_th]:ui-border-border [&_tr:not(:last-child)_td]:ui-border-b [&_tr]:ui-border-none">
+      <Table className="ui:select-none ui:border-separate ui:border-spacing-0 ui:[&_td]:border-border ui:[&_tfoot_td]:border-t ui:[&_th]:border-b ui:[&_th]:border-border ui:[&_tr:not(:last-child)_td]:border-b ui:[&_tr]:border-none">
         {children}
       </Table>
     </ContentTableContext.Provider>
@@ -93,26 +93,26 @@ export function ContentTableHeader() {
   const { table } = useContentTableContext();
 
   return (
-    <TableHeader className="ui-sticky ui-top-0 ui-bg-background ui-z-10">
+    <TableHeader className="ui:sticky ui:top-0 ui:bg-background ui:z-10">
       {table.getHeaderGroups().map((headerGroup) => (
         <TableRow
           key={headerGroup.id}
-          className="hover:ui-bg-transparent *:ui-border-border [&>:not(:last-child)]:ui-border-r ui-h-10"
+          className="ui:hover:bg-transparent ui:*:border-border ui:[&>:not(:last-child)]:border-r ui:h-10"
         >
           {headerGroup.headers.map((header) => {
             return (
               <TableHead
                 key={header.id}
                 className={cn(
-                  "ui-h-10 ui-text-xs",
-                  header.id === "select" && "ui-size-10 ui-px-3",
+                  "ui:h-10 ui:text-xs",
+                  header.id === "select" && "ui:size-10 ui:px-3",
                 )}
               >
                 {header.isPlaceholder ? null : header.column.getCanSort() ? (
                   <div
                     className={cn(
                       header.column.getCanSort() &&
-                        "ui-flex ui-h-full ui-cursor-pointer ui-select-none ui-items-center ui-justify-between ui-gap-2",
+                        "ui:flex ui:h-full ui:cursor-pointer ui:select-none ui:items-center ui:justify-between ui:gap-2",
                     )}
                     onClick={header.column.getToggleSortingHandler()}
                     onKeyDown={(e) => {
@@ -133,7 +133,7 @@ export function ContentTableHeader() {
                     {{
                       asc: (
                         <ChevronUp
-                          className="ui-shrink-0 ui-opacity-60"
+                          className="ui:shrink-0 ui:opacity-60"
                           size={16}
                           strokeWidth={2}
                           aria-hidden="true"
@@ -141,7 +141,7 @@ export function ContentTableHeader() {
                       ),
                       desc: (
                         <ChevronDown
-                          className="ui-shrink-0 ui-opacity-60"
+                          className="ui:shrink-0 ui:opacity-60"
                           size={16}
                           strokeWidth={2}
                           aria-hidden="true"
@@ -179,7 +179,7 @@ export function ContentTableBody({ children }: ContentTableBodyProps) {
         <TableRow>
           <TableCell
             // colSpan={columns.length}
-            className="ui-h-24 ui-text-center"
+            className="ui:h-24 ui:text-center"
           >
             No results.
           </TableCell>
@@ -199,15 +199,15 @@ export function ContentTableRow({ row, onClick }: ContentTableRowProps) {
     <TableRow
       key={row.id}
       data-state={row.getIsSelected() && "selected"}
-      className="ui-h-10 *:ui-border-border [&>:not(:last-child)]:ui-border-r ui-cursor-pointer"
+      className="ui:h-10 ui:*:border-border ui:[&>:not(:last-child)]:border-r ui:cursor-pointer"
       onClick={onClick}
     >
       {row.getVisibleCells().map((cell) => (
         <TableCell
           key={cell.id}
           className={cn(
-            "ui-text-xs ui-select-none",
-            cell.column.id === "select" && "ui-w-10 ui-px-3",
+            "ui:text-xs ui:select-none",
+            cell.column.id === "select" && "ui:w-10 ui:px-3",
           )}
         >
           {flexRender(cell.column.columnDef.cell, cell.getContext())}

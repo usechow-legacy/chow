@@ -43,11 +43,11 @@ export function TextInput({ currentField }: Props) {
       name={currentField.physicalName}
       render={({ field }) => (
         <FormItem>
-          <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+          <div className="ui:mb-2 ui:flex ui:items-center ui:justify-between ui:gap-1">
             <FormLabel>{currentField.logicalName}</FormLabel>
 
             {!currentField.required && (
-              <span className="ui-text-xs ui-text-muted-foreground">
+              <span className="ui:text-xs ui:text-muted-foreground">
                 Optional
               </span>
             )}

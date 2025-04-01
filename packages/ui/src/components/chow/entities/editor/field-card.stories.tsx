@@ -28,6 +28,6 @@ export const Default: Story = {
       createdAt: "",
       updatedAt: "",
     },
-    className: "ui-w-96",
+    className: "ui:w-96",
   },
 };

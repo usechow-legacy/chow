@@ -44,18 +44,18 @@ export function RichTextInput({ currentField }: Props) {
       name={currentField.physicalName}
       render={({ field }) => (
         <FormItem>
-          <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
+          <div className="ui:mb-2 ui:flex ui:items-center ui:justify-between ui:gap-1">
             <FormLabel>{currentField.logicalName}</FormLabel>
 
             {!currentField.required && (
-              <span className="ui-text-xs ui-text-muted-foreground">
+              <span className="ui:text-xs ui:text-muted-foreground">
                 Optional
               </span>
             )}
           </div>
 
           <FormControl>
-            <div className="ui-border ui-border-input ui-bg-transparent ui-text-base ui-shadow-sm ui-transition-colors ui-rounded-md ui-w-full has-[:focus]:ui-ring-1 has-[:focus]:ui-ring-ring disabled:ui-cursor-not-allowed disabled:ui-opacity-50 md:ui-text-sm">
+            <div className="ui:border ui:border-input ui:bg-transparent ui:text-base ui:shadow-sm ui:transition-colors ui:rounded-md ui:w-full ui:has-focus:ring-1 ui:has-focus:ring-ring ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:md:text-sm">
               <EditorProvider
                 extensions={extensions}
                 content={field.value || {}}
@@ -64,7 +64,7 @@ export function RichTextInput({ currentField }: Props) {
                 immediatelyRender={false}
                 editorProps={{
                   attributes: {
-                    class: "rich-text ui-p-4 ui-h-40 focus:ui-outline-none",
+                    class: "rich-text ui:p-4 ui:h-40 ui:focus:outline-hidden",
                   },
                 }}
               >

@@ -24,8 +24,8 @@ export function NavigationSidebar({
     <Sidebar
       collapsible={hasEntitiesSidebar ? "none" : "icon"}
       className={cn(
-        "ui-border-sidebar-border ui-border-r",
-        hasEntitiesSidebar && "!ui-w-[calc(var(--sidebar-width-icon)_+_1px)]",
+        "ui:border-sidebar-border ui:border-r",
+        hasEntitiesSidebar && "ui:w-[calc(var(--sidebar-width-icon)+1px)]!",
       )}
     >
       {children}
@@ -44,7 +44,7 @@ export function NavigationSidebarHeader({
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton size="lg" asChild className="md:ui-h-8 md:ui-p-0">
+          <SidebarMenuButton size="lg" asChild className="ui:md:h-8 ui:md:p-0">
             {children}
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -61,7 +61,7 @@ export function NavigationSidebarLogo({
   children,
 }: NavigationSidebarLogoProps) {
   return (
-    <div className="ui-flex ui-aspect-square ui-size-8 ui-items-center ui-justify-center ui-rounded-lg ui-bg-sidebar-primary ui-text-sidebar-primary-foreground">
+    <div className="ui:flex ui:aspect-square ui:size-8 ui:items-center ui:justify-center ui:rounded-lg ui:bg-sidebar-primary ui:text-sidebar-primary-foreground">
       {children}
     </div>
   );

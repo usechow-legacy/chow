@@ -34,12 +34,12 @@ export function DateInput({ currentField }: Props) {
       control={form.control}
       name={currentField.physicalName}
       render={({ field }) => (
-        <FormItem className="ui-flex ui-flex-col">
-          <div className="ui-flex ui-items-center ui-justify-between ui-gap-1">
+        <FormItem className="ui:flex ui:flex-col">
+          <div className="ui:flex ui:items-center ui:justify-between ui:gap-1">
             <FormLabel>{currentField.logicalName}</FormLabel>
 
             {!currentField.required && (
-              <span className="ui-text-xs ui-text-muted-foreground">
+              <span className="ui:text-xs ui:text-muted-foreground">
                 Optional
               </span>
             )}
@@ -51,8 +51,8 @@ export function DateInput({ currentField }: Props) {
                 <Button
                   variant={"outline"}
                   className={cn(
-                    "ui-w-[240px] ui-pl-3 ui-text-left ui-font-normal",
-                    !field.value && "ui-text-muted-foreground",
+                    "ui:w-[240px] ui:pl-3 ui:text-left ui:font-normal",
+                    !field.value && "ui:text-muted-foreground",
                   )}
                 >
                   {field.value ? (
@@ -60,12 +60,12 @@ export function DateInput({ currentField }: Props) {
                   ) : (
                     <span>Pick a date</span>
                   )}
-                  <CalendarIcon className="ui-ml-auto ui-h-4 ui-w-4 ui-opacity-50" />
+                  <CalendarIcon className="ui:ml-auto ui:h-4 ui:w-4 ui:opacity-50" />
                 </Button>
               </FormControl>
             </PopoverTrigger>
 
-            <PopoverContent className="ui-w-auto !ui-p-0" align="start">
+            <PopoverContent className="ui:w-auto ui:p-0!" align="start">
               <Calendar
                 mode="single"
                 selected={field.value}

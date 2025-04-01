@@ -12,7 +12,7 @@ const RadioGroup = React.forwardRef<
 >(({ className, ...props }, ref) => {
   return (
     <RadioGroupPrimitive.Root
-      className={cn("ui-grid ui-gap-2", className)}
+      className={cn("ui:grid ui:gap-2", className)}
       {...props}
       ref={ref}
     />
@@ -28,13 +28,13 @@ const RadioGroupItem = React.forwardRef<
     <RadioGroupPrimitive.Item
       ref={ref}
       className={cn(
-        "ui-aspect-square ui-h-4 ui-w-4 ui-rounded-full ui-border ui-border-primary ui-text-primary ui-shadow focus:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-cursor-not-allowed disabled:ui-opacity-50",
+        "ui:aspect-square ui:h-4 ui:w-4 ui:rounded-full ui:border ui:border-primary ui:text-primary ui:shadow ui:focus:outline-hidden ui:focus-visible:ring-1 ui:focus-visible:ring-ring ui:disabled:cursor-not-allowed ui:disabled:opacity-50",
         className
       )}
       {...props}
     >
-      <RadioGroupPrimitive.Indicator className="ui-flex ui-items-center ui-justify-center">
-        <Circle className="ui-h-3.5 ui-w-3.5 ui-fill-primary" />
+      <RadioGroupPrimitive.Indicator className="ui:flex ui:items-center ui:justify-center">
+        <Circle className="ui:h-3.5 ui:w-3.5 ui:fill-primary" />
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
   )

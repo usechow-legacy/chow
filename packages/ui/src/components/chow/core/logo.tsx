@@ -1,7 +1,7 @@
 export function Logo() {
   return (
     <svg
-      className="ui-size-5 ui-fill-white"
+      className="ui:size-5 ui:fill-white"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 500 500"
     >
