@@ -41,19 +41,19 @@ const items = [
     id: 0,
     name: "Models",
     url: "/models",
-    icon: <Layers />,
+    icon: <Layers className="size-4" />,
   },
   {
     id: 1,
     name: "Pages",
     url: "/pages",
-    icon: <PanelsTopLeft />,
+    icon: <PanelsTopLeft className="size-4" />,
   },
   {
     id: 2,
     name: "Media",
     url: "/media",
-    icon: <Image />,
+    icon: <Image className="size-4" />,
   },
 ];
 
