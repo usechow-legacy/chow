@@ -22,7 +22,7 @@ const meta: Meta = {
   component: ContentDataTable,
   decorators: [
     (Story) => (
-      <div className="ui-border-border ui-border">
+      <div className="ui:border-border ui:border">
         <Story />
       </div>
     ),

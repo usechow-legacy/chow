@@ -46,13 +46,13 @@ export function FieldForm({ isUpdate }: { isUpdate: boolean }) {
   }, [form, isUpdate, logicalName]);
 
   return (
-    <div className="ui-flex ui-flex-col ui-gap-4">
-      <div className="ui-inline-flex ui-gap-4">
+    <div className="ui:flex ui:flex-col ui:gap-4">
+      <div className="ui:inline-flex ui:gap-4">
         <FormField
           control={form.control}
           name="logicalName"
           render={({ field }) => (
-            <FormItem className="ui-w-full">
+            <FormItem className="ui:w-full">
               <FormLabel htmlFor={field.name}>Name</FormLabel>
 
               <FormControl>
@@ -68,7 +68,7 @@ export function FieldForm({ isUpdate }: { isUpdate: boolean }) {
           control={form.control}
           name="physicalName"
           render={({ field }) => (
-            <FormItem className="ui-w-full">
+            <FormItem className="ui:w-full">
               <FormLabel>Identifier</FormLabel>
               <FormControl>
                 <Input
@@ -99,7 +99,7 @@ export function FieldForm({ isUpdate }: { isUpdate: boolean }) {
               defaultValue={String(field.value as number)}
             >
               <FormControl>
-                <SelectTrigger>
+                <SelectTrigger className="ui:w-full">
                   <SelectValue placeholder="Select the field type" />
                 </SelectTrigger>
               </FormControl>
@@ -124,14 +124,14 @@ export function FieldForm({ isUpdate }: { isUpdate: boolean }) {
           control={form.control}
           name="required"
           render={({ field }) => (
-            <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
+            <div className="ui:relative ui:flex ui:w-full ui:items-start ui:gap-2 ui:rounded-lg ui:border ui:border-input ui:p-4 ui:shadow-sm ui:shadow-black/5 ui:has-data-[state=checked]:border-ring">
               <Switch
                 disabled={isUpdate}
                 checked={field.value}
                 onCheckedChange={field.onChange}
-                className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+                className="ui:order-1 ui:h-4 ui:w-6 ui:after:absolute ui:after:inset-0 ui:[&_span]:size-3 ui:data-[state=checked]:[&_span]:translate-x-4 ui:data-[state=checked]:[&_span]:rtl:-translate-x-2"
               />
-              <div className="ui-grid ui-grow ui-gap-2">
+              <div className="ui:grid ui:grow ui:gap-2">
                 <FormLabel>Required</FormLabel>
                 <FormDescription>
                   An entity cannot be created without a required field.
@@ -151,7 +151,7 @@ export function FieldFormActions({
   isPending?: boolean;
 }) {
   return (
-    <DialogFooter className="ui-inline-flex ui-items-center ui-gap-2">
+    <DialogFooter className="ui:inline-flex ui:items-center ui:gap-2">
       <DialogClose asChild>
         <Button size="sm" variant="ghost" type="reset">
           Cancel
@@ -181,12 +181,12 @@ function FieldTypesSelectItem({ item }: FieldTypesSelectItemProps) {
 
   return (
     <SelectItem value={String(item.id)}>
-      <div className="ui-inline-flex ui-items-center ui-gap-2">
+      <div className="ui:inline-flex ui:items-center ui:gap-2">
         <Icon
           aria-hidden="true"
-          className="ui-shrink-0 ui-text-muted-foreground/80 ui-size-4"
+          className="ui:shrink-0 ui:text-muted-foreground/80 ui:size-4"
         />
-        <span className="ui-truncate">{item.label}</span>
+        <span className="ui:truncate">{item.label}</span>
       </div>
     </SelectItem>
   );

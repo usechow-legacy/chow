@@ -5,26 +5,27 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "ui-inline-flex ui-items-center ui-justify-center ui-gap-2 ui-whitespace-nowrap ui-rounded-md ui-text-sm ui-font-medium ui-transition-colors focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-pointer-events-none disabled:ui-opacity-50 [&_svg]:ui-pointer-events-none [&_svg]:ui-size-4 [&_svg]:ui-shrink-0",
+  "ui:inline-flex ui:items-center ui:justify-center ui:gap-2 ui:whitespace-nowrap ui:rounded-md ui:text-sm ui:font-medium ui:transition-all ui:disabled:pointer-events-none ui:disabled:opacity-50 [&_svg]:ui:pointer-events-none [&_svg:not([class*=size-])]:ui:size-4 ui:shrink-0 [&_svg]:ui:shrink-0 ui:outline-none ui:focus-visible:border-ring ui:focus-visible:ring-ring/50 ui:focus-visible:ring-[3px] ui:aria-invalid:ring-destructive/20 dark:ui:aria-invalid:ring-destructive/40 ui:aria-invalid:border-destructive",
   {
     variants: {
       variant: {
         default:
-          "ui-bg-primary ui-text-primary-foreground ui-shadow hover:ui-bg-primary/90",
+          "ui:bg-primary ui:text-primary-foreground ui:shadow-xs ui:hover:bg-primary/90",
         destructive:
-          "ui-bg-destructive ui-text-destructive-foreground ui-shadow-sm hover:ui-bg-destructive/90",
+          "ui:bg-destructive ui:text-white ui:shadow-xs ui:hover:bg-destructive/90 ui:focus-visible:ring-destructive/20 dark:ui:focus-visible:ring-destructive/40 ui:dark:bg-destructive/60",
         outline:
-          "ui-border ui-border-input ui-bg-background ui-shadow-sm hover:ui-bg-accent hover:ui-text-accent-foreground",
+          "ui:border ui:bg-background ui:shadow-xs ui:hover:bg-accent ui:hover:text-accent-foreground ui:dark:bg-input/30 ui:dark:border-input dark:ui:hover:bg-input/50",
         secondary:
-          "ui-bg-secondary ui-text-secondary-foreground ui-shadow-sm hover:ui-bg-secondary/80",
-        ghost: "hover:ui-bg-accent hover:ui-text-accent-foreground",
-        link: "ui-text-primary ui-underline-offset-4 hover:ui-underline",
+          "ui:bg-secondary ui:text-secondary-foreground ui:shadow-xs ui:hover:bg-secondary/80",
+        ghost:
+          "ui:hover:bg-accent ui:hover:text-accent-foreground dark:ui:hover:bg-accent/50",
+        link: "ui:text-primary ui:underline-offset-4 ui:hover:underline",
       },
       size: {
-        default: "ui-h-9 ui-px-4 ui-py-2",
-        sm: "ui-h-8 ui-rounded-md ui-px-3 ui-text-xs",
-        lg: "ui-h-10 ui-rounded-md ui-px-8",
-        icon: "ui-h-9 ui-w-9",
+        default: "ui:h-9 ui:px-4 ui:py-2 has-[>svg]:ui:px-3",
+        sm: "ui:h-8 ui:rounded-md ui:gap-1.5 ui:px-3 has-[>svg]:ui:px-2.5",
+        lg: "ui:h-10 ui:rounded-md ui:px-6 has-[>svg]:ui:px-4",
+        icon: "ui:size-9",
       },
     },
     defaultVariants: {
@@ -34,24 +35,25 @@ const buttonVariants = cva(
   }
 )
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean
-}
+function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean
+  }) {
+  const Comp = asChild ? Slot : "button"
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button"
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    )
-  }
-)
-Button.displayName = "Button"
+  return (
+    <Comp
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
 
 export { Button, buttonVariants }

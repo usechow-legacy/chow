@@ -11,6 +11,7 @@ import {
   FormLabel,
   FormMessage,
   Input,
+  Label,
   RadioGroup,
   RadioGroupItem,
   Switch,
@@ -84,12 +85,12 @@ function DescriptionField() {
       name="description"
       render={({ field }) => (
         <FormItem>
-          <div className="mb-2 flex items-center justify-between gap-1">
+          <div className="flex items-center justify-between">
             <FormLabel htmlFor={field.name} className="leading-6">
               Description
             </FormLabel>
 
-            <span className="text-xs text-muted-foreground">Optional</span>
+            <Label className="text-xs text-muted-foreground">Optional</Label>
           </div>
           <FormControl>
             <Textarea placeholder="Description" className="resize-none" {...field} />
@@ -130,12 +131,12 @@ function IsDecimalField({ isUpdate = false }: FieldProps) {
       control={form.control}
       name="isDecimal"
       render={({ field }) => (
-        <div className="relative flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-sm shadow-black/5 has-[[data-state=checked]]:border-ring">
+        <div className="relative flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-xs shadow-black/5 has-data-[state=checked]:border-ring">
           <Switch
             disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
-            className="order-1 h-4 w-6 after:absolute after:inset-0 [&_span]:size-3 [&_span]:data-[state=checked]:translate-x-4 rtl:[&_span]:data-[state=checked]:-translate-x-2"
+            className="order-1 h-4 w-6 after:absolute after:inset-0 [&_span]:size-3 data-[state=checked]:[&_span]:translate-x-4 data-[state=checked]:[&_span]:rtl:-translate-x-2"
           />
           <div className="grid grow gap-2">
             <FormLabel>Allow Decimals?</FormLabel>
@@ -155,12 +156,12 @@ function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
       control={form.control}
       name="hasMultipleValues"
       render={({ field }) => (
-        <div className="relative flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-sm shadow-black/5 has-[[data-state=checked]]:border-ring">
+        <div className="relative flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-xs shadow-black/5 has-data-[state=checked]:border-ring">
           <Switch
             disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
-            className="order-1 h-4 w-6 after:absolute after:inset-0 [&_span]:size-3 [&_span]:data-[state=checked]:translate-x-4 rtl:[&_span]:data-[state=checked]:-translate-x-2"
+            className="order-1 h-4 w-6 after:absolute after:inset-0 [&_span]:size-3 data-[state=checked]:[&_span]:translate-x-4 data-[state=checked]:[&_span]:rtl:-translate-x-2"
           />
           <div className="grid grow gap-2">
             <FormLabel>Allow multiple uploads?</FormLabel>
@@ -251,8 +252,8 @@ function RelationTypeRadio({ isUpdate }: FieldProps) {
                   <label
                     id={`${field.name}-${relation.value}`}
                     className={cn(
-                      "w-full border-input focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring relative flex cursor-pointer flex-col items-center gap-3 rounded-md border px-2 py-3 text-center shadow-xs transition-[color,box-shadow] outline-none",
-                      relation.value === field.value && "outline-none ring-1 ring-ring",
+                      "border-input has-data-[state=checked]:border-ring focus-within:border-ring focus-within:ring-ring/50 relative flex cursor-pointer flex-col items-center gap-3 rounded-md border px-2 py-3 text-center shadow-xs transition-[color,box-shadow] outline-none focus-within:ring-[3px] has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
+                      relation.value === field.value && "border-ring ring-ring/50 ring-[3px]",
                       isUpdate && "cursor-not-allowed opacity-50",
                     )}
                   >

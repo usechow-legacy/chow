@@ -16,12 +16,16 @@ export default function MediaUpload({
 
   if (isUpdate && media) {
     return (
-      <section className="ui-w-full ui-aspect-video">
-        <div className="ui-relative ui-flex ui-items-center ui-justify-center ui-w-full ui-h-full ui-border ui-border-input ui-rounded-md ui-shadow-sm ui-bg-muted">
+      <section className="ui:w-full ui:aspect-video">
+        <div
+          className={cn(
+            "ui:relative ui:flex ui:items-center ui:justify-center ui:w-full ui:h-full ui:border ui:border-input ui:rounded-md ui:shadow-sm ui:bg-muted",
+          )}
+        >
           <img
             src={media.url}
             alt={media.name || "Media upload"}
-            className="ui-object-contain ui-w-full ui-h-full ui-p-4"
+            className="ui:object-contain ui:w-full ui:h-full ui:p-4"
           />
         </div>
       </section>
@@ -29,7 +33,7 @@ export default function MediaUpload({
   }
 
   return (
-    <div className="ui-flex ui-flex-col ui-space-y-1">
+    <div className="ui:flex ui:flex-col ui:space-y-1">
       <Controller
         control={form.control}
         name="file"
@@ -39,12 +43,13 @@ export default function MediaUpload({
             multiple={false}
           >
             {({ getRootProps, getInputProps }) => (
-              <section className="ui-w-full ui-aspect-video">
+              <section className="ui:w-full ui:aspect-video">
                 <div
                   {...getRootProps()}
                   className={cn(
-                    "ui-relative ui-flex ui-items-center ui-justify-center ui-w-full ui-h-full ui-border ui-border-input ui-rounded-md ui-cursor-pointer ui-bg-transparent ui-text-base ui-shadow-sm ui-transition-colors file:ui-border-0 file:ui-bg-transparent file:ui-text-sm file:ui-font-medium file:ui-text-foreground placeholder:ui-text-muted-foreground focus-visible:ui-outline-none focus-visible:ui-ring-1 focus-visible:ui-ring-ring disabled:ui-cursor-not-allowed disabled:ui-opacity-50 md:ui-text-sm",
-                    field.value && "ui-bg-muted",
+                    "ui:relative ui:flex ui:items-center ui:justify-center ui:w-full ui:h-full ui:border ui:border-input ui:rounded-md ui:cursor-pointer ui:bg-transparent ui:text-base ui:shadow-sm ui:transition-colors ui:file:border-0 ui:file:bg-transparent ui:file:text-sm ui:file:font-medium ui:file:text-foreground ui:placeholder:text-muted-foreground ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:md:text-sm",
+                    "ui:focus-visible:border-ring ui:focus-visible:ring-ring/50 ui:focus-visible:ring-[3px]",
+                    field.value && "ui:bg-muted",
                   )}
                 >
                   <input {...getInputProps()} />
@@ -53,19 +58,19 @@ export default function MediaUpload({
                     <img
                       src={URL.createObjectURL(field.value)}
                       alt="Project Logo"
-                      className="ui-object-contain ui-w-full ui-h-full ui-p-4"
+                      className="ui:object-contain ui:w-full ui:h-full ui:p-4"
                     />
                   ) : (
-                    <div className="ui-flex ui-flex-col ui-items-center ui-justify-center ui-space-y-3 ui-text-center">
-                      <div className="ui-p-3 ui-border ui-border-tertiary ui-rounded-md ui-w-min">
-                        <Copy className="ui-text-dark-gray ui-size-6" />
+                    <div className="ui:flex ui:flex-col ui:items-center ui:justify-center ui:space-y-3 ui:text-center">
+                      <div className="ui:p-3 ui:border ui:border-tertiary ui:rounded-md ui:w-min">
+                        <Copy className="ui:text-dark-gray ui:size-6" />
                       </div>
 
-                      <div className="ui-flex ui-flex-col ui-space-y-1">
-                        <h2 className="ui-text-xs ui-font-medium">
+                      <div className="ui:flex ui:flex-col ui:space-y-1">
+                        <h2 className="ui:text-xs ui:font-medium">
                           Choose a file or drag & drop it here
                         </h2>
-                        <p className="ui-text-xs ui-text-dark-gray">
+                        <p className="ui:text-xs ui:text-dark-gray">
                           50 MB max file size
                         </p>
                       </div>

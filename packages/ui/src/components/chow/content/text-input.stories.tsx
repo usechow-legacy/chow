@@ -28,7 +28,7 @@ const meta: Meta = {
 
       return (
         <Form {...form}>
-          <form className="ui-w-64">
+          <form className="ui:w-64">
             <Story args={{ form, currentField: field }} />
           </form>
         </Form>

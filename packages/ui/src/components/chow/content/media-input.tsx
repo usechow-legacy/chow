@@ -58,12 +58,12 @@ export function MediaInput({
       control={form.control}
       name={currentField.physicalName}
       render={({ field }) => (
-        <FormItem className="ui-flex ui-flex-col">
+        <FormItem className="ui:flex ui:flex-col">
           <FormLabel>{currentField.logicalName}</FormLabel>
 
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline">
+              <Button variant="outline" className="ui:font-normal">
                 {field.value && field.value.split(",").length > 0
                   ? `${field.value.split(",").length} selected`
                   : "Select"}
@@ -79,19 +79,19 @@ export function MediaInput({
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="ui-h-80">
+              <div className="ui:h-80">
                 {isLoading ? (
-                  <div className="ui-w-full ui-h-full ui-flex ui-items-center ui-justify-center">
+                  <div className="ui:w-full ui:h-full ui:flex ui:items-center ui:justify-center">
                     <LoaderCircle
-                      className="ui-animate-spin"
+                      className="ui:animate-spin"
                       size={16}
                       strokeWidth={2}
                       aria-hidden="true"
                     />
                   </div>
                 ) : (
-                  <ScrollArea className="ui-h-80">
-                    <div className="ui-grid ui-grid-cols-2 ui-h-80 ui-gap-4">
+                  <ScrollArea className="ui:h-80">
+                    <div className="ui:grid ui:grid-cols-2 ui:h-80 ui:gap-4">
                       {files.map((file) => (
                         <div key={file.id}>
                           <div
@@ -128,7 +128,7 @@ export function MediaInput({
                 )}
               </div>
 
-              <div className="ui-w-full ui-inline-flex ui-items-center ui-justify-end ui-gap-2">
+              <div className="ui:w-full ui:inline-flex ui:items-center ui:justify-end ui:gap-2">
                 <DialogClose asChild>
                   <Button size="sm" variant="ghost">
                     Cancel

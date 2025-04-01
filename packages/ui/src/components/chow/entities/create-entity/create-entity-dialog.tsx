@@ -14,12 +14,14 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { getValueSlug } from "@chow/shared";
 import { LoaderCircle } from "lucide-react";
@@ -55,9 +57,9 @@ export function CreateEntityDialogContent({
 
   return (
     <div>
-      <DialogTrigger>{children}</DialogTrigger>
-      <DialogContent className="!ui-p-0">
-        <DialogHeader className="ui-px-6 ui-pt-4">
+      <DialogTrigger className="ui:cursor-pointer">{children}</DialogTrigger>
+      <DialogContent className="ui:p-0!">
+        <DialogHeader className="ui:px-6 ui:pt-4">
           <DialogTitle>Create entity</DialogTitle>
           <DialogDescription>
             Create a new entity and start adding new data.
@@ -65,26 +67,23 @@ export function CreateEntityDialogContent({
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={onSubmit} className="ui-flex ui-flex-col ui-gap-4">
-            <div className="ui-flex ui-flex-col ui-gap-4 ui-px-6 ui-pb-2">
-              <div className="ui-inline-flex ui-gap-4">
+          <form onSubmit={onSubmit} className="ui:flex ui:flex-col ui:gap-4">
+            <div className="ui:flex ui:flex-col ui:gap-4 ui:px-6 ui:pb-2">
+              <div className="ui:inline-flex ui:gap-4 ui:items-start">
                 <FormField
                   control={form.control}
                   name="logicalName"
                   render={({ field }) => (
-                    <FormItem className="ui-w-full">
+                    <FormItem className="ui:w-full">
                       <FormLabel htmlFor={field.name}>Name</FormLabel>
 
                       <FormControl>
                         <Input placeholder="Article" {...field} />
                       </FormControl>
-                      <p
-                        className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
-                        role="region"
-                        aria-live="polite"
-                      >
+
+                      <FormDescription>
                         Display name of this entity.
-                      </p>
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -94,7 +93,7 @@ export function CreateEntityDialogContent({
                   control={form.control}
                   name="physicalName"
                   render={({ field }) => (
-                    <FormItem className="ui-w-full">
+                    <FormItem className="ui:w-full">
                       <FormLabel>Identifier</FormLabel>
                       <FormControl>
                         <Input
@@ -105,13 +104,10 @@ export function CreateEntityDialogContent({
                           }
                         />
                       </FormControl>
-                      <p
-                        className="ui-mt-2 ui-text-xs ui-text-muted-foreground"
-                        role="region"
-                        aria-live="polite"
-                      >
+
+                      <FormDescription>
                         Must be unique and cannot be changed.
-                      </p>
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -123,19 +119,18 @@ export function CreateEntityDialogContent({
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                      <FormLabel htmlFor={field.name} className="ui-leading-6">
-                        Description
-                      </FormLabel>
+                    <div className="ui:flex ui:items-center ui:justify-between ui:leading-none">
+                      <FormLabel htmlFor={field.name}>Description</FormLabel>
 
-                      <span className="ui-text-xs ui-text-muted-foreground">
+                      <Label className="ui:text-xs ui:text-muted-foreground">
                         Optional
-                      </span>
+                      </Label>
                     </div>
+
                     <FormControl>
                       <Textarea
                         placeholder="Description"
-                        className="ui-resize-none"
+                        className="ui:resize-none"
                         {...field}
                       />
                     </FormControl>
@@ -149,14 +144,12 @@ export function CreateEntityDialogContent({
                 name="section"
                 render={({ field }) => (
                   <FormItem>
-                    <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-                      <FormLabel htmlFor={field.name} className="ui-leading-6">
-                        Section
-                      </FormLabel>
+                    <div className="ui:flex ui:items-center ui:justify-between">
+                      <FormLabel htmlFor={field.name}>Section</FormLabel>
 
-                      <span className="ui-text-xs ui-text-muted-foreground">
+                      <Label className="ui:text-xs ui:text-muted-foreground">
                         Optional
-                      </span>
+                      </Label>
                     </div>
                     <FormControl>
                       <Input placeholder="Section" {...field} />
@@ -167,7 +160,7 @@ export function CreateEntityDialogContent({
               />
             </div>
 
-            <DialogFooter className="ui-border-t ui-border-border ui-py-4 ui-px-6 ui-inline-flex ui-items-center ui-gap-2">
+            <DialogFooter className="ui:border-t ui:border-border ui:py-4 ui:px-6 ui:inline-flex ui:items-center ui:gap-2">
               <DialogClose asChild>
                 <Button variant="ghost" type="reset">
                   Cancel
@@ -176,16 +169,16 @@ export function CreateEntityDialogContent({
 
               <Button type="submit" disabled={isPending}>
                 {isPending ? (
-                  <div className="ui-relative">
-                    <div className="ui-absolute ui-top-1/2 ui-left-1/2 ui-transform -ui-translate-x-1/2 -ui-translate-y-1/2">
+                  <div className="ui:relative">
+                    <div className="ui:absolute ui:top-1/2 ui:left-1/2 ui:transform ui:-translate-x-1/2 ui:-translate-y-1/2">
                       <LoaderCircle
-                        className="ui-animate-spin"
+                        className="ui:animate-spin"
                         size={16}
                         strokeWidth={2}
                         aria-hidden="true"
                       />
                     </div>
-                    <span className="ui-opacity-0">Save</span>
+                    <span className="ui:opacity-0">Save</span>
                   </div>
                 ) : (
                   "Save"

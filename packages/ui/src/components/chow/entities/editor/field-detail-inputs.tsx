@@ -24,7 +24,7 @@ export function FieldDetailWrapper({
   children: React.ReactNode;
 }) {
   return (
-    <div className="ui-flex ui-flex-col ui-px-6 ui-gap-4 ui-border-t ui-pt-4">
+    <div className="ui:flex ui:flex-col ui:px-6 ui:gap-4 ui:border-t ui:pt-4">
       {children}
     </div>
   );
@@ -101,19 +101,19 @@ function DescriptionField() {
       name="description"
       render={({ field }) => (
         <FormItem>
-          <div className="ui-mb-2 ui-flex ui-items-center ui-justify-between ui-gap-1">
-            <FormLabel htmlFor={field.name} className="ui-leading-6">
+          <div className="ui:mb-2 ui:flex ui:items-center ui:justify-between ui:gap-1">
+            <FormLabel htmlFor={field.name} className="ui:leading-6">
               Description
             </FormLabel>
 
-            <span className="ui-text-xs ui-text-muted-foreground">
+            <span className="ui:text-xs ui:text-muted-foreground">
               Optional
             </span>
           </div>
           <FormControl>
             <Textarea
               placeholder="Description"
-              className="ui-resize-none"
+              className="ui:resize-none"
               {...field}
             />
           </FormControl>
@@ -151,14 +151,14 @@ function IsDecimalField({ form, isUpdate = false }: FieldProps) {
       control={form.control}
       name="isDecimal"
       render={({ field }) => (
-        <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
+        <div className="ui:relative ui:flex ui:w-full ui:items-start ui:gap-2 ui:rounded-lg ui:border ui:border-input ui:p-4 ui:shadow-sm ui:shadow-black/5 ui:has-data-[state=checked]:border-ring">
           <Switch
             disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
-            className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+            className="ui:order-1 ui:h-4 ui:w-6 ui:after:absolute ui:after:inset-0 ui:[&_span]:size-3 ui:data-[state=checked]:[&_span]:translate-x-4 ui:data-[state=checked]:[&_span]:rtl:-translate-x-2"
           />
-          <div className="ui-grid ui-grow ui-gap-2">
+          <div className="ui:grid ui:grow ui:gap-2">
             <FormLabel>Allow Decimals?</FormLabel>
             <FormDescription>
               Toggle to allow decimal numbers in the input field.
@@ -176,14 +176,14 @@ function HasMultipleValuesField({ form, isUpdate = false }: FieldProps) {
       control={form.control}
       name="hasMultipleValues"
       render={({ field }) => (
-        <div className="ui-relative ui-flex ui-w-full ui-items-start ui-gap-2 ui-rounded-lg ui-border ui-border-input ui-p-4 ui-shadow-sm ui-shadow-black/5 has-[[data-state=checked]]:ui-border-ring">
+        <div className="ui:relative ui:flex ui:w-full ui:items-start ui:gap-2 ui:rounded-lg ui:border ui:border-input ui:p-4 ui:shadow-sm ui:shadow-black/5 ui:has-data-[state=checked]:border-ring">
           <Switch
             disabled={isUpdate}
             checked={field.value}
             onCheckedChange={field.onChange}
-            className="ui-order-1 ui-h-4 ui-w-6 after:ui-absolute after:ui-inset-0 [&_span]:ui-size-3 [&_span]:data-[state=checked]:ui-translate-x-4 rtl:[&_span]:data-[state=checked]:-ui-translate-x-2"
+            className="ui:order-1 ui:h-4 ui:w-6 ui:after:absolute ui:after:inset-0 ui:[&_span]:size-3 ui:data-[state=checked]:[&_span]:translate-x-4 ui:data-[state=checked]:[&_span]:rtl:-translate-x-2"
           />
-          <div className="ui-grid ui-grow ui-gap-2">
+          <div className="ui:grid ui:grow ui:gap-2">
             <FormLabel>Allow multiple uploads?</FormLabel>
             <FormDescription>
               Toggle to allow uploading multiple files.

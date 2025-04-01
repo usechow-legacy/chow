@@ -10,3 +10,4 @@ export * from "./scroll-area";
 export * from "./skeleton";
 export * from "./sonner";
 export * from "./switch";
+export * from "./collapsible";
