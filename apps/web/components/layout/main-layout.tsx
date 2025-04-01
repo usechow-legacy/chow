@@ -1,6 +1,6 @@
-import { EntityTypes, Section } from "@chow/shared";
-import AppSidebar from "@/components/layout/app-sidebar";
+import Sidebar from "@/components/layout/sidebar";
 import { getCurrentAdmin } from "@/lib/services/admin.service";
+import { EntityTypes, Section } from "@chow/shared";
 
 type Props = {
   children: React.ReactNode;
@@ -13,8 +13,8 @@ export default async function MainLayout({ children, sections = undefined, entit
   const admin = await getCurrentAdmin();
 
   return (
-    <AppSidebar sections={sections} entityType={entityType} admin={admin}>
+    <Sidebar sections={sections} entityType={entityType} admin={admin}>
       {children}
-    </AppSidebar>
+    </Sidebar>
   );
 }
