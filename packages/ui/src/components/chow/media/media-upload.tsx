@@ -17,7 +17,11 @@ export default function MediaUpload({
   if (isUpdate && media) {
     return (
       <section className="ui:w-full ui:aspect-video">
-        <div className="ui:relative ui:flex ui:items-center ui:justify-center ui:w-full ui:h-full ui:border ui:border-input ui:rounded-md ui:shadow-sm ui:bg-muted">
+        <div
+          className={cn(
+            "ui:relative ui:flex ui:items-center ui:justify-center ui:w-full ui:h-full ui:border ui:border-input ui:rounded-md ui:shadow-sm ui:bg-muted",
+          )}
+        >
           <img
             src={media.url}
             alt={media.name || "Media upload"}
@@ -43,7 +47,8 @@ export default function MediaUpload({
                 <div
                   {...getRootProps()}
                   className={cn(
-                    "ui:relative ui:flex ui:items-center ui:justify-center ui:w-full ui:h-full ui:border ui:border-input ui:rounded-md ui:cursor-pointer ui:bg-transparent ui:text-base ui:shadow-sm ui:transition-colors ui:file:border-0 ui:file:bg-transparent ui:file:text-sm ui:file:font-medium ui:file:text-foreground ui:placeholder:text-muted-foreground ui:focus-visible:outline-hidden ui:focus-visible:ring-1 ui:focus-visible:ring-ring ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:md:text-sm",
+                    "ui:relative ui:flex ui:items-center ui:justify-center ui:w-full ui:h-full ui:border ui:border-input ui:rounded-md ui:cursor-pointer ui:bg-transparent ui:text-base ui:shadow-sm ui:transition-colors ui:file:border-0 ui:file:bg-transparent ui:file:text-sm ui:file:font-medium ui:file:text-foreground ui:placeholder:text-muted-foreground ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:md:text-sm",
+                    "ui:focus-visible:border-ring ui:focus-visible:ring-ring/50 ui:focus-visible:ring-[3px]",
                     field.value && "ui:bg-muted",
                   )}
                 >

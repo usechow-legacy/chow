@@ -82,7 +82,7 @@ export default function UploadMediaForm() {
     >
       <MediaDialogTrigger asChild>
         <Button size="sm">
-          <Upload className="-ms-1 opacity-60" strokeWidth={2} aria-hidden="true" />
+          <Upload className="size-3 -ms-1 opacity-60" strokeWidth={2} aria-hidden="true" />
           Upload
         </Button>
       </MediaDialogTrigger>
