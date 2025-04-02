@@ -169,7 +169,7 @@ export function SettingsDialog({ children }: Props) {
           </Sidebar>
 
           <main className="ui:flex ui:h-[480px] ui:flex-1 ui:flex-col ui:overflow-hidden">
-            <header className="ui:flex ui:h-16 ui:shrink-0 ui:items-center ui:gap-2 ui:transition-[width,height] ui:ease-linear ui:group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
+            <header className="ui:flex ui:py-4 ui:shrink-0 ui:items-center ui:gap-2 ui:transition-[width,height] ui:ease-linear ui:group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
               <div className="ui:flex ui:items-center ui:gap-2 ui:px-4">
                 <Breadcrumb>
                   <BreadcrumbList>
@@ -180,12 +180,13 @@ export function SettingsDialog({ children }: Props) {
                     <BreadcrumbSeparator className="ui:hidden ui:md:block" />
 
                     <BreadcrumbItem>
-                      <BreadcrumbPage>Messages & media</BreadcrumbPage>
+                      <BreadcrumbPage>{activePanel.name}</BreadcrumbPage>
                     </BreadcrumbItem>
                   </BreadcrumbList>
                 </Breadcrumb>
               </div>
             </header>
+
             <div className="ui:flex ui:flex-1 ui:flex-col ui:gap-4 ui:overflow-y-auto ui:p-4 ui:pt-0">
               {renderActivePanel(activePanel)}
             </div>
