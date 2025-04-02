@@ -188,7 +188,7 @@ export function IconSidebar({ admin, projects }: Props) {
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <SettingsIcon className="size-4 opacity-60" aria-hidden="true" />
-                <span>Team Settings</span>
+                <span>Project Settings</span>
               </DropdownMenuItem>
 
               <DropdownMenuItem>
