@@ -39,24 +39,67 @@ import {
   Users,
 } from "lucide-react";
 import React from "react";
+
+enum NAV_ITEMS {
+  PERSONAL_INFORMATION = "personalInformation",
+  SECURITY = "security",
+  PREFERENCES = "preferences",
+  NOTIFICATIONS = "notifications",
+  GENERAL = "general",
+  TEAM = "team",
+  BILLING = "billing",
+  INTEGRATIONS = "integrations",
+  ANALYTICS = "analytics",
+}
+
 const data = {
   user: [
-    { name: "Personal Information", icon: User },
-    { name: "Security & Access", icon: Lock },
-    { name: "Notifications", icon: Bell },
-    { name: "Preferences", icon: Sliders },
+    {
+      id: NAV_ITEMS.PERSONAL_INFORMATION,
+      name: "Personal Information",
+      icon: User,
+    },
+    { id: NAV_ITEMS.SECURITY, name: "Security & Access", icon: Lock },
+    { id: NAV_ITEMS.PREFERENCES, name: "Preferences", icon: Sliders },
+    { id: NAV_ITEMS.NOTIFICATIONS, name: "Notifications", icon: Bell },
   ],
   project: [
-    { name: "General", icon: Settings },
-    { name: "Team", icon: Users },
-    { name: "Billing", icon: CreditCard },
-    { name: "Integrations", icon: Plug },
-    { name: "Analytics", icon: BarChart3 },
+    { id: NAV_ITEMS.GENERAL, name: "General", icon: Settings },
+    { id: NAV_ITEMS.TEAM, name: "Team", icon: Users },
+    { id: NAV_ITEMS.BILLING, name: "Billing", icon: CreditCard },
+    { id: NAV_ITEMS.INTEGRATIONS, name: "Integrations", icon: Plug },
+    { id: NAV_ITEMS.ANALYTICS, name: "Analytics", icon: BarChart3 },
   ],
+};
+
+const renderActivePanel = (item: { id: string; name: string }) => {
+  switch (item.id) {
+    case NAV_ITEMS.PERSONAL_INFORMATION:
+      return item.name;
+    case NAV_ITEMS.SECURITY:
+      return item.name;
+    case NAV_ITEMS.PREFERENCES:
+      return item.name;
+    case NAV_ITEMS.NOTIFICATIONS:
+      return item.name;
+    case NAV_ITEMS.GENERAL:
+      return item.name;
+    case NAV_ITEMS.TEAM:
+      return item.name;
+    case NAV_ITEMS.BILLING:
+      return item.name;
+    case NAV_ITEMS.INTEGRATIONS:
+      return item.name;
+    case NAV_ITEMS.ANALYTICS:
+      return item.name;
+    default:
+      throw new Error(`Item not found: ${item.id}`);
+  }
 };
 
 export function SettingsDialog() {
   const [open, setOpen] = React.useState(false);
+  const [activePanel, setActivePanel] = React.useState(data.user.at(0)!);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -78,12 +121,15 @@ export function SettingsDialog() {
                 <SidebarGroupContent>
                   <SidebarMenu>
                     {data.user.map((item) => (
-                      <SidebarMenuItem key={item.name}>
-                        <SidebarMenuButton asChild>
-                          <a href="#">
-                            <item.icon className="ui:size-4" />
-                            <span>{item.name}</span>
-                          </a>
+                      <SidebarMenuItem key={item.id}>
+                        <SidebarMenuButton
+                          isActive={item.id === activePanel.id}
+                          onClick={() => {
+                            setActivePanel(item);
+                          }}
+                        >
+                          <item.icon className="ui:size-4" />
+                          <span>{item.name}</span>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     ))}
@@ -97,11 +143,14 @@ export function SettingsDialog() {
                   <SidebarMenu>
                     {data.project.map((item) => (
                       <SidebarMenuItem key={item.name}>
-                        <SidebarMenuButton asChild>
-                          <a href="#">
-                            <item.icon className="ui:size-4" />
-                            <span>{item.name}</span>
-                          </a>
+                        <SidebarMenuButton
+                          isActive={item.id === activePanel.id}
+                          onClick={() => {
+                            setActivePanel(item);
+                          }}
+                        >
+                          <item.icon className="ui:size-4" />
+                          <span>{item.name}</span>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     ))}
@@ -130,12 +179,7 @@ export function SettingsDialog() {
               </div>
             </header>
             <div className="ui:flex ui:flex-1 ui:flex-col ui:gap-4 ui:overflow-y-auto ui:p-4 ui:pt-0">
-              {Array.from({ length: 10 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="ui:aspect-video ui:max-w-3xl ui:rounded-xl ui:bg-muted/50"
-                />
-              ))}
+              {renderActivePanel(activePanel)}
             </div>
           </main>
         </SidebarProvider>
