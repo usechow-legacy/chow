@@ -97,14 +97,22 @@ const renderActivePanel = (item: { id: string; name: string }) => {
   }
 };
 
-export function SettingsDialog() {
+type Props = {
+  children: React.ReactNode;
+};
+
+export function SettingsDialog({ children }: Props) {
   const [open, setOpen] = React.useState(false);
   const [activePanel, setActivePanel] = React.useState(data.user.at(0)!);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button size="sm">Open Dialog</Button>
+      <DialogTrigger
+        asChild
+        className="ui:w-full ui:cursor-pointer"
+        onClick={() => setOpen(true)}
+      >
+        {children}
       </DialogTrigger>
 
       <DialogContent className="ui:overflow-hidden ui:p-0 ui:md:max-h-[500px] ui:md:max-w-[700px] ui:lg:max-w-[800px]">

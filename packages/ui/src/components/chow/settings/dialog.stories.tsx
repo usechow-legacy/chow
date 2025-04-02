@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { SettingsDialog } from "./dialog";
+import { Button } from "@/components/ui/button";
 
 const meta: Meta = {
   title: "Components/Chow/Settings/Dialog",
@@ -20,5 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {},
+  args: {
+    children: <Button size="sm">Open Dialog</Button>,
+  },
 };

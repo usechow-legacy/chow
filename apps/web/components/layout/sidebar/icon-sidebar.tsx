@@ -4,6 +4,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
+  Button,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -13,6 +14,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   Logo,
+  SettingsDialog,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -183,19 +185,17 @@ export function IconSidebar({ admin, projects }: Props) {
               </DropdownMenuSub>
             </DropdownMenuGroup>
 
-            <DropdownMenuSeparator />
-
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
+            <SettingsDialog>
+              <DropdownMenuItem
+                onClick={(event) => {
+                  event.preventDefault();
+                }}
+                className="inline-flex"
+              >
                 <SettingsIcon className="size-4 opacity-60" aria-hidden="true" />
-                <span>Project Settings</span>
+                <span>Settings</span>
               </DropdownMenuItem>
-
-              <DropdownMenuItem>
-                <User className="size-4 opacity-60" aria-hidden="true" />
-                <span>Profile</span>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
+            </SettingsDialog>
 
             <DropdownMenuSeparator />
 
