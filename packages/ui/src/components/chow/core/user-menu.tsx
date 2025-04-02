@@ -34,7 +34,7 @@ type UserMenuContentProps = {
 
 export function UserMenuContent({ children }: UserMenuContentProps) {
   return (
-    <DropdownMenuContent side="right" align="end" className="ui:max-w-64">
+    <DropdownMenuContent side="right" align="end" className="ui:w-56">
       {children}
     </DropdownMenuContent>
   );

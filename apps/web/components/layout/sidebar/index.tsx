@@ -1,6 +1,6 @@
 "use client";
 
-import { Admin, EntityTypes, Section } from "@chow/shared";
+import { Admin, EntityTypes, Project, Section } from "@chow/shared";
 import { SidebarInset, SidebarProvider } from "@chow/ui";
 import { ContentSidebar } from "./content-sidebar";
 import { IconSidebar } from "./icon-sidebar";
@@ -8,11 +8,12 @@ import { IconSidebar } from "./icon-sidebar";
 type Props = {
   children: React.ReactNode;
   admin: Admin;
+  projects: Array<Project>;
   sections?: Array<Section>;
   entityType?: EntityTypes;
 };
 
-export default function AppSidebar({ children, admin, sections = undefined, entityType = undefined }: Props) {
+export default function AppSidebar({ children, admin, projects, sections = undefined, entityType = undefined }: Props) {
   const hasEntitiesSidebar = sections && entityType;
 
   return (
@@ -25,7 +26,7 @@ export default function AppSidebar({ children, admin, sections = undefined, enti
       }
     >
       <div className="flex h-screen">
-        <IconSidebar admin={admin} />
+        <IconSidebar admin={admin} projects={projects} />
         {hasEntitiesSidebar && <ContentSidebar sections={sections} entityType={entityType} />}
       </div>
 

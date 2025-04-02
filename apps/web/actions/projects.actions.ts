@@ -1,7 +1,6 @@
 "use server";
 
 import PlanEntity, { Plan, PlanRaw } from "@/lib/entities/plan.entity";
-import ProjectEntity, { Project, ProjectRaw } from "@/lib/entities/project.entity";
 import { Errors } from "@/lib/enums/errors.enum";
 import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
@@ -9,6 +8,7 @@ import { getSession } from "@/lib/session";
 import { MutationResponse } from "@/lib/types/mutation-response.type";
 import { ServiceResponse } from "@/lib/types/service-response.type";
 import { getApiUrl, getErrorData } from "@/lib/utils";
+import { Project, ProjectEntity, ProjectRaw } from "@chow/shared";
 import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -40,7 +40,7 @@ export const getProject: (project: string) => Promise<ServiceResponse<Project>> 
   }
 };
 
-export const getAdminProjects: () => Promise<ServiceResponse<Array<Project>>> = async () => {
+export const getAdminProjects: () => Promise<Array<Project>> = async () => {
   const session = await getSession();
 
   const { data, error } = await $fetch<Array<ProjectRaw>>("/projects", {
@@ -57,10 +57,7 @@ export const getAdminProjects: () => Promise<ServiceResponse<Array<Project>>> = 
     throw new Error("Error during getAdminProjects.");
   }
 
-  return {
-    success: true,
-    data: data.map(ProjectEntity.fromJson),
-  };
+  return data.map(ProjectEntity.fromJson);
 };
 
 export const getPlans: () => Promise<ServiceResponse<Array<Plan>>> = async () => {
