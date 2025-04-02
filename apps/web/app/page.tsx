@@ -1,8 +1,8 @@
-import { getProjects } from "@/actions/projects.actions";
+import { getAdminProjects } from "@/actions/projects.actions";
 import { redirect } from "next/navigation";
 
 export default async function Page() {
-  const projects = await getProjects();
+  const projects = await getAdminProjects();
 
   if (!projects.success || !projects.data) {
     return (

@@ -1,8 +1,12 @@
 import { logout } from "@/actions/auth.actions";
-import { Admin } from "@chow/shared";
+import { Admin, Project } from "@chow/shared";
 import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuPortal,
   DropdownMenuSeparator,
   DropdownMenuSub,
@@ -22,7 +26,19 @@ import {
   UserMenuContent,
   UserMenuTrigger,
 } from "@chow/ui";
-import { Layers, PanelsTopLeft, Image, SunIcon, MoonIcon, MonitorIcon, LogOut } from "lucide-react";
+import {
+  Image,
+  Layers,
+  LogOutIcon,
+  MonitorIcon,
+  MoonIcon,
+  PaletteIcon,
+  PanelsTopLeft,
+  PlusIcon,
+  SettingsIcon,
+  SunIcon,
+  User,
+} from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
@@ -50,9 +66,10 @@ const items = [
 
 type Props = {
   admin: Admin;
+  projects: Array<Project>;
 };
 
-export function IconSidebar({ admin }: Props) {
+export function IconSidebar({ admin, projects }: Props) {
   const params = useParams<{ project: string; entity?: string }>();
   const pathname = usePathname();
   const currentPath = pathname.split("/").at(2) || "models";
@@ -93,24 +110,72 @@ export function IconSidebar({ admin }: Props) {
       <SidebarFooter>
         <UserMenu>
           <UserMenuTrigger image="" label={`${admin.firstname.charAt(0)}${admin.lastname.charAt(0)}`} />
+
           <UserMenuContent>
+            <DropdownMenuLabel className="w-full inline-flex items-center justify-between text-xs uppercase text-muted-foreground font-medium tracking-wide">
+              Switch Project
+              <Link href="/new-project">
+                <PlusIcon className="size-4 opacity-60 hover:opacity-100 transition-colors" />
+              </Link>
+            </DropdownMenuLabel>
+
+            <div className="flex flex-col gap-1">
+              {projects.map((project) => (
+                <DropdownMenuItem key={project.id} className="cursor-pointer" asChild>
+                  <Link href={`/${project.physicalName}/models`}>
+                    <div className="flex items-center gap-3 w-full">
+                      <div className="relative">
+                        <Avatar className="rounded-md size-10">
+                          <AvatarImage
+                            className="object-contain w-full p-1 bg-muted"
+                            src={project.logo?.path}
+                            alt={project.logicalName}
+                          />
+                          <AvatarFallback>{project.logicalName.at(0)}</AvatarFallback>
+                        </Avatar>
+                      </div>
+
+                      <div className="flex flex-col">
+                        <span className="text-sm font-medium">{project.logicalName}</span>
+
+                        <span className="text-xs text-muted-foreground">{project.physicalName}</span>
+                      </div>
+
+                      {project.physicalName === params.project && (
+                        <div className="ml-auto pr-1">
+                          <div className="size-2 rounded-full bg-primary"></div>
+                        </div>
+                      )}
+                    </div>
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </div>
+
+            <DropdownMenuSeparator />
+
             <DropdownMenuGroup>
               <DropdownMenuSub>
-                <DropdownMenuSubTrigger>Theme</DropdownMenuSubTrigger>
+                <DropdownMenuSubTrigger>
+                  <div className="inline-flex gap-2">
+                    <PaletteIcon className="size-4 opacity-60" aria-hidden="true" />
+                    <span>Theme</span>
+                  </div>
+                </DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
                   <DropdownMenuSubContent>
                     <DropdownMenuItem onClick={() => setTheme("light")}>
-                      <SunIcon size={12} className="opacity-60" aria-hidden="true" />
+                      <SunIcon className="size-4 opacity-60" aria-hidden="true" />
                       <span>Light</span>
                     </DropdownMenuItem>
 
                     <DropdownMenuItem onClick={() => setTheme("dark")}>
-                      <MoonIcon size={12} className="opacity-60" aria-hidden="true" />
+                      <MoonIcon className="size-4 opacity-60" aria-hidden="true" />
                       <span>Dark</span>
                     </DropdownMenuItem>
 
                     <DropdownMenuItem onClick={() => setTheme("system")}>
-                      <MonitorIcon size={12} className="opacity-60" aria-hidden="true" />
+                      <MonitorIcon className="size-4 opacity-60" aria-hidden="true" />
                       <span>System</span>
                     </DropdownMenuItem>
                   </DropdownMenuSubContent>
@@ -121,11 +186,23 @@ export function IconSidebar({ admin }: Props) {
             <DropdownMenuSeparator />
 
             <DropdownMenuGroup>
-              <DropdownMenuItem onClick={() => logout()}>
-                <LogOut size={16} strokeWidth={2} className="ui-opacity-60" aria-hidden="true" />
-                <span>Logout</span>
+              <DropdownMenuItem>
+                <SettingsIcon className="size-4 opacity-60" aria-hidden="true" />
+                <span>Project Settings</span>
+              </DropdownMenuItem>
+
+              <DropdownMenuItem>
+                <User className="size-4 opacity-60" aria-hidden="true" />
+                <span>Profile</span>
               </DropdownMenuItem>
             </DropdownMenuGroup>
+
+            <DropdownMenuSeparator />
+
+            <DropdownMenuItem onClick={() => logout()}>
+              <LogOutIcon className="size-4 opacity-60" aria-hidden="true" />
+              <span>Sign Out</span>
+            </DropdownMenuItem>
           </UserMenuContent>
         </UserMenu>
       </SidebarFooter>

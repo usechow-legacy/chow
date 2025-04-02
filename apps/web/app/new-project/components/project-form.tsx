@@ -3,7 +3,17 @@
 import { addProject } from "@/actions/projects.actions";
 import { regex } from "@/lib/constants";
 import { getValueSlug } from "@/lib/utils";
-import { Button, Form, FormControl, FormField, FormItem, FormLabel, FormMessage, Input } from "@chow/ui";
+import {
+  Button,
+  ButtonWithLoader,
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  Input,
+} from "@chow/ui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle } from "lucide-react";
 import Image from "next/image";
@@ -94,14 +104,14 @@ export default function ProjectForm() {
               <section>
                 <div
                   {...getRootProps()}
-                  className="relative flex items-center justify-center transition-colors rounded-lg cursor-pointer bg-secondary size-20 hover:bg-tertiary"
+                  className="relative flex items-center justify-center rounded-lg cursor-pointer bg-muted size-20"
                 >
                   <input {...getInputProps()} />
 
                   {logo.preview ? (
                     <Image src={logo.preview} alt="Project Logo" className="object-contain w-full h-full p-2" fill />
                   ) : (
-                    <span className="font-semibold text-dark-gray capitalize">{name.charAt(0) || "A"}</span>
+                    <span className="font-semibold text-muted-foreground capitalize">{name.charAt(0) || "A"}</span>
                   )}
                 </div>
               </section>
@@ -109,13 +119,13 @@ export default function ProjectForm() {
           </Dropzone>
           {logo.preview ? (
             <p
-              className="text-xs text-dark-gray underline cursor-pointer hover:text-white"
+              className="text-xs text-muted-foreground underline cursor-pointer hover:text-primary transition-colors"
               onClick={() => setLogo({ file: undefined, preview: "" })}
             >
               Remove Logo
             </p>
           ) : (
-            <p className="text-xs text-dark-gray">Upload your logo</p>
+            <p className="text-xs text-muted-foreground">Upload your logo</p>
           )}
         </div>
 
@@ -153,13 +163,9 @@ export default function ProjectForm() {
           />
         </div>
 
-        <Button type="submit" disabled={pending} className="w-full">
-          {pending ? (
-            <LoaderCircle className="animate-spin" size={16} strokeWidth={2} aria-hidden="true" />
-          ) : (
-            <span>Create Project</span>
-          )}
-        </Button>
+        <ButtonWithLoader type="submit" disabled={pending} className="w-full">
+          Create Project
+        </ButtonWithLoader>
       </form>
     </Form>
   );
