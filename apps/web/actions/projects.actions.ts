@@ -3,6 +3,7 @@
 import PlanEntity, { Plan, PlanRaw } from "@/lib/entities/plan.entity";
 import ProjectEntity, { Project, ProjectRaw } from "@/lib/entities/project.entity";
 import { Errors } from "@/lib/enums/errors.enum";
+import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
 import { getSession } from "@/lib/session";
 import { MutationResponse } from "@/lib/types/mutation-response.type";
@@ -39,29 +40,27 @@ export const getProject: (project: string) => Promise<ServiceResponse<Project>> 
   }
 };
 
-export const getProjects: () => Promise<ServiceResponse<Array<Project>>> = async () => {
-  try {
-    const session = await getSession();
+export const getAdminProjects: () => Promise<ServiceResponse<Array<Project>>> = async () => {
+  const session = await getSession();
 
-    const response = await fetch(getApiUrl("/projects"), {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-      },
-      cache: "no-store",
-      next: { tags: ["projects"] },
-    });
+  const { data, error } = await $fetch<Array<ProjectRaw>>("/projects", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${session.accessToken}`,
+    },
+    cache: "no-store",
+    next: { tags: ["projects"] },
+  });
 
-    const body = await response.json();
-
-    return {
-      success: true,
-      data: (body as Array<ProjectRaw>).map(ProjectEntity.fromJson),
-    };
-  } catch (error) {
-    logger.error({ context: "projects.actions, getProjects", error: getErrorData(error) }, "Failed to fetch projects");
-    return { success: false, message: Errors.SERVER_ERROR };
+  if (error) {
+    logger.error({ message: "Error during getAdminProjects.", body: { data, error } });
+    throw new Error("Error during getAdminProjects.");
   }
+
+  return {
+    success: true,
+    data: data.map(ProjectEntity.fromJson),
+  };
 };
 
 export const getPlans: () => Promise<ServiceResponse<Array<Plan>>> = async () => {
