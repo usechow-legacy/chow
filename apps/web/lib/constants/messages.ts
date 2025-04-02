@@ -26,7 +26,10 @@ const media = {
 };
 
 const content = {
-  delete: "Item deleted successfully!",
+  delete: {
+    success: "Item deleted successfully!",
+    error: "Oops! Something went wrong while deleting this item.",
+  },
 };
 
 export default { core, auth, content, media };

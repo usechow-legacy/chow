@@ -9,6 +9,7 @@ import { useParams, useRouter } from "next/navigation";
 import ContentFormInput from "./content-form-input";
 import { Trash2Icon } from "lucide-react";
 import messages from "@/lib/constants/messages";
+import { useActionState, useEffect, useTransition } from "react";
 
 type Props = {
   fields: Array<Field>;
@@ -63,25 +64,16 @@ export default function UpdateContent({ fields, item }: Props) {
     },
   );
 
-  const {
-    action: { isExecuting: isExecutingDelete, execute },
-  } = useHookFormAction(
-    deleteContentAction.bind(null, project, entity, item.id),
-    valibotResolver(getContentValidator(fields)),
-    {
-      actionProps: {
-        onSuccess: () => {
-          toast.custom((t) => <SuccessSonner t={t} message={messages.content.delete} />);
-          router.push(`/${project}/models/${entity}`);
-        },
-        onError: (data) => {
-          toast.custom((t) => (
-            <ErrorSonner t={t} message={data.error.serverError?.message || "An error occured, try again later."} />
-          ));
-        },
-      },
-    },
-  );
+  const [state, action] = useActionState(deleteContentAction, null);
+  const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (state?.errors.root) {
+      toast.custom((t) => (
+        <ErrorSonner t={t} message={messages.content.delete.error || "An error occured, try again later."} />
+      ));
+    }
+  }, [state]);
 
   return (
     <Form {...(form as any)}>
@@ -99,8 +91,17 @@ export default function UpdateContent({ fields, item }: Props) {
               className="p-auto"
               variant="ghost"
               type="button"
-              onClick={() => execute({ id: item.id })}
-              isPending={isExecutingDelete}
+              onClick={() => {
+                const formData = new FormData();
+                formData.append("id", String(item.id));
+                formData.append("project", project);
+                formData.append("entity", entity);
+
+                startTransition(() => {
+                  action(formData);
+                });
+              }}
+              isPending={isPending}
             >
               <Trash2Icon className="h-4 w-4 text-destructive" />
             </ButtonWithLoader>

@@ -69,7 +69,13 @@ export const fieldSchemas = {
       v.transform((value) => parseInt(value)),
     );
     if (!config.required) {
-      return v.union([v.pipe(v.literal(""), v.transform((value) => 0)), schema]);
+      return v.union([
+        v.pipe(
+          v.literal(""),
+          v.transform((value) => 0),
+        ),
+        schema,
+      ]);
     }
 
     return schema;
@@ -85,7 +91,13 @@ export const fieldSchemas = {
       v.transform((value) => parseFloat(value)),
     );
     if (!config.required) {
-      return v.union([v.pipe(v.literal(""), v.transform((value) => 0.0)), schema]);
+      return v.union([
+        v.pipe(
+          v.literal(""),
+          v.transform((value) => 0.0),
+        ),
+        schema,
+      ]);
     }
 
     return schema;
@@ -168,5 +180,19 @@ export const getContentValidator = (fields: Array<Field>) => {
 };
 
 export const deleteContentSchema = v.object({
-  id: v.number("Must provide a content ID."),
+  project: v.pipe(
+    v.string("Must provide a valid project name."),
+    v.trim(),
+    v.nonEmpty(),
+  ),
+  entity: v.pipe(
+    v.string("Must provide a valid entity name."),
+    v.trim(),
+    v.nonEmpty(),
+  ),
+  id: v.pipe(
+    v.string("Must provide a content ID."),
+    v.trim(),
+    v.transform(parseInt),
+  ),
 });

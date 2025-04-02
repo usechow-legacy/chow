@@ -1,13 +1,14 @@
 "use server";
 
 import { logger } from "@/lib/logger";
-import { authActionClient } from "@/lib/safe-action";
+import { ActionError, authActionClient } from "@/lib/safe-action";
 import { createContent, deleteContent, updateContent } from "@/lib/services/content.service";
 import { getSession } from "@/lib/session";
 import { ServiceResponse } from "@/lib/types/service-response.type";
-import { getApiUrl, getErrorData } from "@/lib/utils";
+import { getApiUrl, getErrorData, validate } from "@/lib/utils";
 import { deleteContentSchema, EntityTypesEnum } from "@chow/shared";
 import { revalidateTag } from "next/cache";
+import { redirect } from "next/navigation";
 import * as v from "valibot";
 
 export async function getRelationContent(
@@ -108,17 +109,38 @@ export const updateContentAction = authActionClient
     return content;
   });
 
-export const deleteContentAction = authActionClient
-  .metadata({ actionName: "deleteContent", message: "Delete content" })
-  .schema(deleteContentSchema)
-  .bindArgsSchemas<[project: v.StringSchema<string>, entity: v.StringSchema<string>, id: v.NumberSchema<string>]>([
-    v.string("Must provide a project physical name."),
-    v.string("Must provide a entity physical name"),
-    v.number("Must provide a content ID."),
-  ])
-  .action(async ({ bindArgsParsedInputs: [project, entity, id], ctx: { token } }) => {
-    const content = await deleteContent({ token, project, type: EntityTypesEnum.MODELS, entity, id });
+export type DeleteContentActionState = {
+  errors?: { root: string };
+};
 
-    revalidateTag("content");
-    return content;
-  });
+export const deleteContentAction = async (prevState: DeleteContentActionState | null, formData: FormData) => {
+  let redirectUrl = "";
+
+  try {
+    const validation = validate<v.InferOutput<typeof deleteContentSchema>, { root: string }>(
+      formData,
+      deleteContentSchema,
+    );
+    if (validation.errors) {
+      return { success: false, errors: validation.errors };
+    }
+
+    const session = await getSession();
+    await deleteContent({
+      token: session.accessToken,
+      project: validation.data.project,
+      type: EntityTypesEnum.MODELS,
+      entity: validation.data.entity,
+      id: validation.data.id,
+    });
+
+    redirectUrl = `/${validation.data.project}/models/${validation.data.entity}`;
+  } catch (error) {
+    if (error instanceof Error || error instanceof ActionError) {
+      logger.error(error);
+      return { success: false, errors: { root: "An error occured while deleting content." } };
+    }
+  }
+
+  redirect(redirectUrl);
+};
