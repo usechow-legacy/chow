@@ -15,7 +15,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import {
   Sidebar,
   SidebarContent,
@@ -40,12 +39,6 @@ import {
   Users,
 } from "lucide-react";
 import React from "react";
-import {
-  SettingsCard,
-  SettingsCardContent,
-  SettingsCardFooter,
-  SettingsCardHeader,
-} from "./settings-card";
 
 export enum NAV_ITEMS {
   PERSONAL_INFORMATION = "personalInformation",
@@ -65,6 +58,7 @@ export type NavItem = {
   icon: React.ForwardRefExoticComponent<
     Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
   >;
+  disabled?: boolean;
 };
 
 export const navItems: {
@@ -78,15 +72,40 @@ export const navItems: {
       icon: User,
     },
     { id: NAV_ITEMS.SECURITY, name: "Security & Access", icon: Lock },
-    { id: NAV_ITEMS.PREFERENCES, name: "Preferences", icon: Sliders },
-    { id: NAV_ITEMS.NOTIFICATIONS, name: "Notifications", icon: Bell },
+    {
+      id: NAV_ITEMS.PREFERENCES,
+      name: "Preferences",
+      icon: Sliders,
+      disabled: true,
+    },
+    {
+      id: NAV_ITEMS.NOTIFICATIONS,
+      name: "Notifications",
+      icon: Bell,
+      disabled: true,
+    },
   ],
   project: [
     { id: NAV_ITEMS.GENERAL, name: "General", icon: Settings },
     { id: NAV_ITEMS.TEAM, name: "Team", icon: Users },
-    { id: NAV_ITEMS.BILLING, name: "Billing", icon: CreditCard },
-    { id: NAV_ITEMS.INTEGRATIONS, name: "Integrations", icon: Plug },
-    { id: NAV_ITEMS.ANALYTICS, name: "Analytics", icon: BarChart3 },
+    {
+      id: NAV_ITEMS.BILLING,
+      name: "Billing",
+      icon: CreditCard,
+      disabled: true,
+    },
+    {
+      id: NAV_ITEMS.INTEGRATIONS,
+      name: "Integrations",
+      icon: Plug,
+      disabled: true,
+    },
+    {
+      id: NAV_ITEMS.ANALYTICS,
+      name: "Analytics",
+      icon: BarChart3,
+      disabled: true,
+    },
   ],
 };
 
@@ -149,6 +168,7 @@ export function SettingsDialogContent({
                   {navItems.user.map((item) => (
                     <SidebarMenuItem key={item.id}>
                       <SidebarMenuButton
+                        disabled={item.disabled || false}
                         isActive={item.id === active.id}
                         onClick={() => {
                           setActive(item);
@@ -170,6 +190,7 @@ export function SettingsDialogContent({
                   {navItems.project.map((item) => (
                     <SidebarMenuItem key={item.name}>
                       <SidebarMenuButton
+                        disabled={item.disabled || false}
                         isActive={item.id === active.id}
                         onClick={() => {
                           setActive(item);

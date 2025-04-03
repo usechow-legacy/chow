@@ -183,7 +183,6 @@ export function IconSidebar({ admin, projects }: Props) {
             </DropdownMenuGroup>
 
             <Settings />
-
             <DropdownMenuSeparator />
 
             <DropdownMenuItem onClick={() => logout()}>
