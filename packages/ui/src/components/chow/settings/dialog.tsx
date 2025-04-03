@@ -8,7 +8,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +15,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   Sidebar,
   SidebarContent,
@@ -45,7 +45,6 @@ import {
   SettingsCardFooter,
   SettingsCardHeader,
 } from "./settings-card";
-import { Input } from "@/components/ui/input";
 
 enum NAV_ITEMS {
   PERSONAL_INFORMATION = "personalInformation",
@@ -157,7 +156,10 @@ export function SettingsDialog({ children }: Props) {
         </DialogDescription>
 
         <SidebarProvider className="ui:items-start">
-          <Sidebar collapsible="none" className="ui:hidden ui:md:flex">
+          <Sidebar
+            collapsible="none"
+            className="ui:hidden ui:md:flex ui:border-r ui:border-sidebar-border"
+          >
             <SidebarContent>
               <SidebarGroup>
                 <SidebarGroupLabel>User</SidebarGroupLabel>
