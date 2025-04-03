@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 type SettingsCardProps = {
   children: React.ReactNode;
@@ -23,14 +24,16 @@ export function SettingsCard({ children }: SettingsCardProps) {
 type SettingsCardHeaderProps = {
   title: string;
   description: string;
+  className?: string;
 };
 
 export function SettingsCardHeader({
   title,
   description,
+  className = "",
 }: SettingsCardHeaderProps) {
   return (
-    <CardHeader className="ui:pt-4">
+    <CardHeader className={cn("ui:pt-6", className)}>
       <CardTitle>{title}</CardTitle>
       <CardDescription>{description}</CardDescription>
     </CardHeader>
@@ -39,28 +42,38 @@ export function SettingsCardHeader({
 
 type SettingsCardContentProps = {
   children: React.ReactNode;
+  className?: string;
 };
 
-export function SettingsCardContent({ children }: SettingsCardContentProps) {
-  return <CardContent>{children}</CardContent>;
+export function SettingsCardContent({
+  children,
+  className = "",
+}: SettingsCardContentProps) {
+  return <CardContent className={cn(className)}>{children}</CardContent>;
 }
 
 type SettingsCardFooterProps = {
   description: string;
+  hasAction?: boolean;
   disabled?: boolean;
 };
 
 export function SettingsCardFooter({
   description,
+  hasAction = false,
   disabled = false,
 }: SettingsCardFooterProps) {
   return (
     <CardFooter className="ui:bg-muted ui:dark:bg-transparent ui:inline-flex ui:items-center ui:justify-between ui:py-2 ui:border-t ui:border-border">
-      <p className="ui:text-xs ui:text-muted-foreground">{description}</p>
+      <p className="ui:h-8 ui:inline-flex ui:items-center ui:text-xs ui:text-muted-foreground">
+        {description}
+      </p>
 
-      <ButtonWithLoader size="sm" disabled={disabled}>
-        Save
-      </ButtonWithLoader>
+      {hasAction && (
+        <ButtonWithLoader size="sm" disabled={disabled}>
+          Save
+        </ButtonWithLoader>
+      )}
     </CardFooter>
   );
 }

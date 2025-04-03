@@ -84,6 +84,22 @@ const renderActivePanel = (item: { id: string; name: string }) => {
       return (
         <div className="ui:flex ui:flex-col ui:gap-8">
           <SettingsCard>
+            <div className="ui:pt-6 ui:inline-flex ui:w-full ui:items-center ui:justify-between">
+              <SettingsCardHeader
+                title="Avatar"
+                description="Click on the avatar to upload from your files."
+                className="ui:pt-0 ui:w-full"
+              />
+
+              <SettingsCardContent>
+                <div className="ui:size-12 ui:bg-muted ui:rounded-full"></div>
+              </SettingsCardContent>
+            </div>
+
+            <SettingsCardFooter description="Please use a valid email address." />
+          </SettingsCard>
+
+          <SettingsCard>
             <SettingsCardHeader
               title="Name"
               description="Please enter your full name, or a display name."
@@ -93,7 +109,10 @@ const renderActivePanel = (item: { id: string; name: string }) => {
               <Input placeholder="Bojack Horseman" />
             </SettingsCardContent>
 
-            <SettingsCardFooter description="Please use 32 characters at maximum." />
+            <SettingsCardFooter
+              description="Please use 32 characters at maximum."
+              hasAction
+            />
           </SettingsCard>
 
           <SettingsCard>
@@ -106,7 +125,10 @@ const renderActivePanel = (item: { id: string; name: string }) => {
               <Input placeholder="bojack@horseman.com" />
             </SettingsCardContent>
 
-            <SettingsCardFooter description="Please use a valid email address." />
+            <SettingsCardFooter
+              description="Please use a valid email address."
+              hasAction
+            />
           </SettingsCard>
         </div>
       );
