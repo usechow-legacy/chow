@@ -47,7 +47,7 @@ import {
   SettingsCardHeader,
 } from "./settings-card";
 
-enum NAV_ITEMS {
+export enum NAV_ITEMS {
   PERSONAL_INFORMATION = "personalInformation",
   SECURITY = "security",
   PREFERENCES = "preferences",
@@ -90,87 +90,12 @@ export const navItems: {
   ],
 };
 
-const renderActivePanel = (item: { id: string; name: string }) => {
-  switch (item.id) {
-    case NAV_ITEMS.PERSONAL_INFORMATION:
-      return (
-        <div className="ui:flex ui:flex-col ui:gap-8">
-          <SettingsCard>
-            <div className="ui:pt-6 ui:inline-flex ui:w-full ui:items-center ui:justify-between">
-              <SettingsCardHeader
-                title="Avatar"
-                description="Click on the avatar to upload from your files."
-                className="ui:pt-0 ui:w-full"
-              />
-
-              <SettingsCardContent>
-                <div className="ui:size-12 ui:bg-muted ui:rounded-full"></div>
-              </SettingsCardContent>
-            </div>
-
-            <SettingsCardFooter description="Please use a valid email address." />
-          </SettingsCard>
-
-          <SettingsCard>
-            <SettingsCardHeader
-              title="Name"
-              description="Please enter your full name, or a display name."
-            />
-
-            <SettingsCardContent>
-              <Input placeholder="Bojack Horseman" />
-            </SettingsCardContent>
-
-            <SettingsCardFooter
-              description="Please use 32 characters at maximum."
-              hasAction
-            />
-          </SettingsCard>
-
-          <SettingsCard>
-            <SettingsCardHeader
-              title="Email"
-              description="Enter the email address you want to use to log in."
-            />
-
-            <SettingsCardContent>
-              <Input placeholder="bojack@horseman.com" />
-            </SettingsCardContent>
-
-            <SettingsCardFooter
-              description="Please use a valid email address."
-              hasAction
-            />
-          </SettingsCard>
-        </div>
-      );
-    case NAV_ITEMS.SECURITY:
-      return item.name;
-    case NAV_ITEMS.PREFERENCES:
-      return item.name;
-    case NAV_ITEMS.NOTIFICATIONS:
-      return item.name;
-    case NAV_ITEMS.GENERAL:
-      return item.name;
-    case NAV_ITEMS.TEAM:
-      return item.name;
-    case NAV_ITEMS.BILLING:
-      return item.name;
-    case NAV_ITEMS.INTEGRATIONS:
-      return item.name;
-    case NAV_ITEMS.ANALYTICS:
-      return item.name;
-    default:
-      throw new Error(`Item not found: ${item.id}`);
-  }
-};
-
 type SettingsDialogProps = {
   children: React.ReactNode;
 };
 
 export function SettingsDialog({ children }: SettingsDialogProps) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(true);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

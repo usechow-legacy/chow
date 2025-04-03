@@ -13,10 +13,6 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   Logo,
-  navItems,
-  SettingsDialog,
-  SettingsDialogContent,
-  SettingsDialogTrigger,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -39,13 +35,12 @@ import {
   PaletteIcon,
   PanelsTopLeft,
   PlusIcon,
-  SettingsIcon,
   SunIcon,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
-import { useState } from "react";
+import Settings from "./settings";
 
 const items = [
   {
@@ -78,7 +73,6 @@ export function IconSidebar({ admin, projects }: Props) {
   const pathname = usePathname();
   const currentPath = pathname.split("/").at(2) || "models";
   const { setTheme } = useTheme();
-  const [active, setActive] = useState(navItems.user.at(0)!);
 
   return (
     <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+1px)]! border-r">
@@ -188,23 +182,7 @@ export function IconSidebar({ admin, projects }: Props) {
               </DropdownMenuSub>
             </DropdownMenuGroup>
 
-            <SettingsDialog>
-              <SettingsDialogTrigger>
-                <DropdownMenuItem
-                  onClick={(event) => {
-                    event.preventDefault();
-                  }}
-                  className="inline-flex"
-                >
-                  <SettingsIcon className="size-4 opacity-60" aria-hidden="true" />
-                  <span>Settings</span>
-                </DropdownMenuItem>
-              </SettingsDialogTrigger>
-
-              <SettingsDialogContent active={active} setActive={setActive}>
-                {active.name}
-              </SettingsDialogContent>
-            </SettingsDialog>
+            <Settings />
 
             <DropdownMenuSeparator />
 
