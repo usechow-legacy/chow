@@ -32,6 +32,7 @@ import {
   Bell,
   CreditCard,
   Lock,
+  LucideProps,
   Plug,
   Settings,
   Sliders,
@@ -58,7 +59,18 @@ enum NAV_ITEMS {
   ANALYTICS = "analytics",
 }
 
-const data = {
+export type NavItem = {
+  id: NAV_ITEMS;
+  name: string;
+  icon: React.ForwardRefExoticComponent<
+    Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
+  >;
+};
+
+export const navItems: {
+  user: Array<NavItem>;
+  project: Array<NavItem>;
+} = {
   user: [
     {
       id: NAV_ITEMS.PERSONAL_INFORMATION,
@@ -153,105 +165,126 @@ const renderActivePanel = (item: { id: string; name: string }) => {
   }
 };
 
-type Props = {
+type SettingsDialogProps = {
   children: React.ReactNode;
 };
 
-export function SettingsDialog({ children }: Props) {
+export function SettingsDialog({ children }: SettingsDialogProps) {
   const [open, setOpen] = React.useState(false);
-  const [activePanel, setActivePanel] = React.useState(data.user.at(0)!);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger
-        asChild
-        className="ui:w-full ui:cursor-pointer"
-        onClick={() => setOpen(true)}
-      >
-        {children}
-      </DialogTrigger>
-
-      <DialogContent className="ui:overflow-hidden ui:p-0 ui:md:max-h-[500px] ui:md:max-w-[700px] ui:lg:max-w-[800px]">
-        <DialogTitle className="ui:sr-only">Settings</DialogTitle>
-        <DialogDescription className="ui:sr-only">
-          Customize your settings here.
-        </DialogDescription>
-
-        <SidebarProvider className="ui:items-start">
-          <Sidebar
-            collapsible="none"
-            className="ui:hidden ui:md:flex ui:border-r ui:border-sidebar-border"
-          >
-            <SidebarContent>
-              <SidebarGroup>
-                <SidebarGroupLabel>User</SidebarGroupLabel>
-                <SidebarGroupContent>
-                  <SidebarMenu>
-                    {data.user.map((item) => (
-                      <SidebarMenuItem key={item.id}>
-                        <SidebarMenuButton
-                          isActive={item.id === activePanel.id}
-                          onClick={() => {
-                            setActivePanel(item);
-                          }}
-                        >
-                          <item.icon className="ui:size-4" />
-                          <span>{item.name}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-
-              <SidebarGroup>
-                <SidebarGroupLabel>Project</SidebarGroupLabel>
-                <SidebarGroupContent>
-                  <SidebarMenu>
-                    {data.project.map((item) => (
-                      <SidebarMenuItem key={item.name}>
-                        <SidebarMenuButton
-                          isActive={item.id === activePanel.id}
-                          onClick={() => {
-                            setActivePanel(item);
-                          }}
-                        >
-                          <item.icon className="ui:size-4" />
-                          <span>{item.name}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            </SidebarContent>
-          </Sidebar>
-
-          <main className="ui:flex ui:h-[480px] ui:flex-1 ui:flex-col ui:overflow-hidden">
-            <header className="ui:flex ui:py-4 ui:shrink-0 ui:items-center ui:gap-2 ui:transition-[width,height] ui:ease-linear ui:group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
-              <div className="ui:flex ui:items-center ui:gap-2 ui:px-4">
-                <Breadcrumb>
-                  <BreadcrumbList>
-                    <BreadcrumbItem className="ui:hidden ui:md:block">
-                      <BreadcrumbLink href="#">Settings</BreadcrumbLink>
-                    </BreadcrumbItem>
-
-                    <BreadcrumbSeparator className="ui:hidden ui:md:block" />
-
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>{activePanel.name}</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </BreadcrumbList>
-                </Breadcrumb>
-              </div>
-            </header>
-
-            <div className="ui:flex ui:flex-1 ui:flex-col ui:gap-4 ui:overflow-y-auto ui:p-4 ui:pt-0">
-              {renderActivePanel(activePanel)}
-            </div>
-          </main>
-        </SidebarProvider>
-      </DialogContent>
+      {children}
     </Dialog>
+  );
+}
+
+type SettingsDialogTriggerProps = {
+  children: React.ReactNode;
+};
+
+export function SettingsDialogTrigger({
+  children,
+}: SettingsDialogTriggerProps) {
+  return (
+    <DialogTrigger asChild className="ui:w-full ui:cursor-pointer">
+      {children}
+    </DialogTrigger>
+  );
+}
+
+type SettingsDialogContentProps = {
+  children: React.ReactNode;
+  active: NavItem;
+  setActive: React.Dispatch<React.SetStateAction<NavItem>>;
+};
+
+export function SettingsDialogContent({
+  children,
+  active,
+  setActive,
+}: SettingsDialogContentProps) {
+  return (
+    <DialogContent className="ui:overflow-hidden ui:p-0 ui:md:max-h-[500px] ui:md:max-w-[700px] ui:lg:max-w-[800px]">
+      <DialogTitle className="ui:sr-only">Settings</DialogTitle>
+      <DialogDescription className="ui:sr-only">
+        Customize your settings here.
+      </DialogDescription>
+
+      <SidebarProvider className="ui:items-start">
+        <Sidebar
+          collapsible="none"
+          className="ui:hidden ui:md:flex ui:border-r ui:border-sidebar-border"
+        >
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>User</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {navItems.user.map((item) => (
+                    <SidebarMenuItem key={item.id}>
+                      <SidebarMenuButton
+                        isActive={item.id === active.id}
+                        onClick={() => {
+                          setActive(item);
+                        }}
+                      >
+                        <item.icon className="ui:size-4" />
+                        <span>{item.name}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+
+            <SidebarGroup>
+              <SidebarGroupLabel>Project</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {navItems.project.map((item) => (
+                    <SidebarMenuItem key={item.name}>
+                      <SidebarMenuButton
+                        isActive={item.id === active.id}
+                        onClick={() => {
+                          setActive(item);
+                        }}
+                      >
+                        <item.icon className="ui:size-4" />
+                        <span>{item.name}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+
+        <main className="ui:flex ui:h-[480px] ui:flex-1 ui:flex-col ui:overflow-hidden">
+          <header className="ui:flex ui:py-4 ui:shrink-0 ui:items-center ui:gap-2 ui:transition-[width,height] ui:ease-linear ui:group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
+            <div className="ui:flex ui:items-center ui:gap-2 ui:px-4">
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem className="ui:hidden ui:md:block">
+                    <BreadcrumbLink href="#">Settings</BreadcrumbLink>
+                  </BreadcrumbItem>
+
+                  <BreadcrumbSeparator className="ui:hidden ui:md:block" />
+
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>{active.name}</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
+            </div>
+          </header>
+
+          <div className="ui:flex ui:flex-1 ui:flex-col ui:gap-4 ui:overflow-y-auto ui:p-4 ui:pt-0">
+            {children}
+          </div>
+        </main>
+      </SidebarProvider>
+    </DialogContent>
   );
 }
