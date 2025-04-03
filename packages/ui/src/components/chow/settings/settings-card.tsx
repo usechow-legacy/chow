@@ -55,7 +55,7 @@ export function SettingsCardFooter({
   disabled = false,
 }: SettingsCardFooterProps) {
   return (
-    <CardFooter className="ui:bg-muted ui:inline-flex ui:items-center ui:justify-between ui:py-2 ui:border-t ui:border-border">
+    <CardFooter className="ui:bg-muted ui:dark:bg-transparent ui:inline-flex ui:items-center ui:justify-between ui:py-2 ui:border-t ui:border-border">
       <p className="ui:text-xs ui:text-muted-foreground">{description}</p>
 
       <ButtonWithLoader size="sm" disabled={disabled}>
