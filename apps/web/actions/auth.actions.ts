@@ -17,6 +17,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import * as v from "valibot";
 import messages from "../lib/constants/messages";
+import { validate } from "@/lib/utils";
 
 export const login = actionClient
   .metadata({ actionName: "login", message: "Log in" })
@@ -172,3 +173,29 @@ export const resetPassword = actionClient
       throw new ActionError(messages.core.errors.generic, error);
     }
   });
+
+export const updatePassword = async (prevState: any, formData: FormData) => {
+  await new Promise((resolve) => {
+    setTimeout(resolve, 1000);
+  });
+
+  for (const entry of formData.entries()) {
+    console.log(entry);
+  }
+
+  const { data, errors } = validate<
+    { currentPassword: string; newPassword: string },
+    { currentPassword: string; newPassword: string }
+  >(
+    formData,
+    v.object({ currentPassword: v.pipe(v.string(), v.minLength(8)), newPassword: v.pipe(v.string(), v.minLength(8)) }),
+  );
+
+  console.log({ data, errors });
+
+  if (errors) {
+    return { data, errors };
+  }
+
+  return { data, errors: null };
+};

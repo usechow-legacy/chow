@@ -56,12 +56,14 @@ type SettingsCardFooterProps = {
   description: string;
   hasAction?: boolean;
   disabled?: boolean;
+  isPending?: boolean;
 };
 
 export function SettingsCardFooter({
   description,
   hasAction = false,
   disabled = false,
+  isPending = false,
 }: SettingsCardFooterProps) {
   return (
     <CardFooter className="ui:bg-muted ui:dark:bg-transparent ui:inline-flex ui:items-center ui:justify-between ui:py-2 ui:border-t ui:border-border">
@@ -70,7 +72,12 @@ export function SettingsCardFooter({
       </p>
 
       {hasAction && (
-        <ButtonWithLoader size="sm" disabled={disabled}>
+        <ButtonWithLoader
+          type="submit"
+          size="sm"
+          disabled={disabled}
+          isPending={isPending}
+        >
           Save
         </ButtonWithLoader>
       )}
