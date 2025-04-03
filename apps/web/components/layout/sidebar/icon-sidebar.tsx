@@ -4,7 +4,6 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-  Button,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -39,7 +38,6 @@ import {
   PlusIcon,
   SettingsIcon,
   SunIcon,
-  User,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
