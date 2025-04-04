@@ -5,23 +5,30 @@ import {
   InternalServerErrorException,
   Logger,
   NotFoundException,
-} from '@nestjs/common';
-import { isEmpty } from 'lodash';
-import constants from '../constants';
-import { DatabaseService } from '../database/database.service';
-import { FindOneResponseDto, UpdateAdminDto } from './dto';
-import { InvitesDto } from './dto/invites.dto';
-import { generateOTP } from 'src/lib/utils';
-import { MailService } from 'src/mail/mail.service';
+} from "@nestjs/common";
+import { isEmpty } from "lodash";
+import constants from "../constants";
+import { DatabaseService } from "../database/database.service";
+import { FindOneResponseDto, UpdateAdminDto } from "./dto";
+import { InvitesDto } from "./dto/invites.dto";
+import { generateOTP } from "src/lib/utils";
+import { MailService } from "src/mail/mail.service";
+import { AdminsRepository } from "./admins.repository";
+import { UpdatePasswordDto } from "./dto/update-password.dto";
 
 @Injectable()
 export class AdminsService {
   private readonly logger = new Logger(AdminsService.name);
 
   constructor(
+    private readonly repository: AdminsRepository,
     private readonly databaseService: DatabaseService,
     private readonly mailService: MailService,
   ) {}
+
+  async updatePassword(input: UpdatePasswordDto) {
+    await this.repository.verifyCurrentPassword(input.current_password);
+  }
 
   /**
    * Sends an invite to a user.
@@ -33,26 +40,26 @@ export class AdminsService {
     try {
       const code = generateOTP(6);
       const [alreadyExists] = await this.databaseService
-        .connection('beta_invites')
+        .connection("beta_invites")
         .where({ email: data.email });
 
       if (alreadyExists) {
         if (!data.resend) {
           this.logger.error({
-            message: 'admins.service, invites',
-            error: 'An invite already exists for this email.',
+            message: "admins.service, invites",
+            error: "An invite already exists for this email.",
           });
           return new ConflictException(
-            'An invite already exists for this email.',
+            "An invite already exists for this email.",
           );
         }
 
         await this.databaseService
-          .connection('beta_invites')
+          .connection("beta_invites")
           .update({ code })
           .where({ email: data.email });
       } else {
-        await this.databaseService.connection('beta_invites').insert({
+        await this.databaseService.connection("beta_invites").insert({
           email: data.email,
           code,
         });
@@ -70,7 +77,7 @@ export class AdminsService {
       return { code, loops: await response.json() };
     } catch (error) {
       this.logger.error({
-        message: 'admins.service, invites',
+        message: "admins.service, invites",
         error: error.message,
         stack: error.stack,
       });
@@ -112,7 +119,7 @@ export class AdminsService {
       .connection(constants.database.tables.main.admins)
       .where({ id })
       .update(updateAdminDto)
-      .returning(['id', 'firstname', 'lastname', 'username', 'email']);
+      .returning(["id", "firstname", "lastname", "username", "email"]);
 
     return updatedAdmin[0];
   }
@@ -159,11 +166,11 @@ export class AdminsService {
       .connection(constants.database.tables.main.project_admins)
       .join(
         constants.database.tables.main.projects,
-        'project_admins.project_id',
-        'projects.id',
+        "project_admins.project_id",
+        "projects.id",
       )
       .where({ admin_id: id })
-      .select('projects.*');
+      .select("projects.*");
 
     return projects;
   }
