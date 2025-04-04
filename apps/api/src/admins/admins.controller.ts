@@ -13,17 +13,15 @@ import {
   Post,
 } from "@nestjs/common";
 import { isEmpty } from "lodash";
-import { CheckAbilities } from "../ability/abilities.decorator";
 import { AdminsService } from "./admins.service";
 import { FindOneResponseDto, UpdateAdminDto } from "./dto";
-import { Admin } from "./entities";
-import { Action } from "../ability/ability.factory";
 import { AtGuard } from "src/auth/guards";
 import { AdminsAuthorizationsGuard } from "./guards";
 import { InvitesDto } from "./dto/invites.dto";
 import { ChowGuard } from "./guards/chow.guard";
 import { UpdatePasswordDto } from "./dto/update-password.dto";
 import { AdminDecorator } from "src/utils/admin.decorator";
+import { type Admin } from "@chow/shared";
 
 @Controller("admins")
 export class AdminsController {
@@ -35,6 +33,7 @@ export class AdminsController {
     @AdminDecorator() admin: Admin,
     @Body() input: UpdatePasswordDto,
   ) {
+    console.log(admin);
     return this.adminsService.updatePassword(input);
   }
 
@@ -52,7 +51,6 @@ export class AdminsController {
    */
   @Get(":id")
   @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  @CheckAbilities({ action: Action.ReadOne, subject: Admin })
   async findOne(@Param("id") id: string): Promise<FindOneResponseDto> {
     const admin = await this.adminsService.findOne(+id);
     if (!admin) {
@@ -71,7 +69,6 @@ export class AdminsController {
    */
   @Patch(":id")
   @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  @CheckAbilities({ action: Action.Update, subject: Admin })
   update(@Param("id") id: number, @Body() updateAdminDto: UpdateAdminDto) {
     if (isEmpty(updateAdminDto)) {
       throw new BadRequestException();
@@ -89,7 +86,6 @@ export class AdminsController {
   @Delete(":id")
   @HttpCode(HttpStatus.NO_CONTENT)
   @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  @CheckAbilities({ action: Action.Update, subject: Admin })
   remove(@Param("id") id: string) {
     return this.adminsService.remove(+id);
   }
@@ -102,7 +98,6 @@ export class AdminsController {
    */
   @Get(":id/projects")
   @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  @CheckAbilities({ action: Action.ReadAll, subject: Admin })
   findAllprojects(@Param("id") id: number) {
     return this.adminsService.findAllProjects(id);
   }
