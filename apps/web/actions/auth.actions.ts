@@ -10,6 +10,7 @@ import {
   resetPasswordSchema,
   sendVerificationEmailSchema,
   signupSchema,
+  updatePasswordSchema,
   verifyEmailSchema,
 } from "@chow/shared";
 import { returnValidationErrors } from "next-safe-action";
@@ -17,6 +18,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import * as v from "valibot";
 import messages from "../lib/constants/messages";
+import { validate } from "@/lib/utils";
+import { updatePassword } from "@/lib/services/admin.service";
 
 export const login = actionClient
   .metadata({ actionName: "login", message: "Log in" })
@@ -172,3 +175,25 @@ export const resetPassword = actionClient
       throw new ActionError(messages.core.errors.generic, error);
     }
   });
+
+export const updatePasswordAction = async (prevState: any, formData: FormData) => {
+  const { data, errors } = validate<
+    { currentPassword: string; newPassword: string },
+    { currentPassword: string; newPassword: string }
+  >(formData, updatePasswordSchema);
+
+  if (errors) {
+    return { data, errors };
+  }
+
+  const response = await updatePassword(data.currentPassword, data.newPassword);
+  if (response.error?.status === 401) {
+    return { data, errors: { currentPassword: { message: "Wrong current password." } } };
+  }
+
+  if (response.error) {
+    return { data, errors: { root: { message: messages.core.errors.generic } } };
+  }
+
+  return { data: { currentPassword: "", newPassword: "" }, errors: null };
+};

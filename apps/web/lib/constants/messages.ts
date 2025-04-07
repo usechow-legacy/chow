@@ -18,6 +18,12 @@ const auth = {
   },
 };
 
+const admin = {
+  password: {
+    passwordUpdated: "Password updated successfully!",
+  },
+};
+
 const media = {
   uploaded: "Media uploaded successfully.",
   errors: {
@@ -25,4 +31,4 @@ const media = {
   },
 };
 
-export default { core, auth, media };
+export default { core, auth, admin, media };
