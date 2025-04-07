@@ -1,5 +1,27 @@
 # web
 
+## 0.2.11
+
+### Patch Changes
+
+- [#95](https://github.com/usechow/chow/pull/95) [`dbbb38c`](https://github.com/usechow/chow/commit/dbbb38c1ee2418b259bb7f6c0e41204805288732) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update to tailwindcss v4, update shadcn components
+
+- [#96](https://github.com/usechow/chow/pull/96) [`eeee513`](https://github.com/usechow/chow/commit/eeee513418b1942ff3f959f9059640105db5af39) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update user-menu dropdown, fix new-project page styling
+
+- [#98](https://github.com/usechow/chow/pull/98) [`17b6042`](https://github.com/usechow/chow/commit/17b6042a44e1a00bf2f4500c97cd169631092121) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add settings-dialog, add updatePassword endpoint
+
+- [#99](https://github.com/usechow/chow/pull/99) [`a5ca744`](https://github.com/usechow/chow/commit/a5ca74405108fded786d56d01b186f5f22577a41) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix rich text editor undo/redo buttons type, fix rich text editor not updating form state
+
+- [#97](https://github.com/usechow/chow/pull/97) [`af4a3e3`](https://github.com/usechow/chow/commit/af4a3e335e8a6099198bcaf2f026651dc3fab481) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix root page projects fetch
+
+- [#93](https://github.com/usechow/chow/pull/93) [`76d9c20`](https://github.com/usechow/chow/commit/76d9c20afe90434c3e1aee10d51663f9e7b17f13) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix form undefined in create-entity-dialog
+
+- [#91](https://github.com/usechow/chow/pull/91) [`9ee1e7b`](https://github.com/usechow/chow/commit/9ee1e7bdc713d317e6a5305b2e202f8170548ec3) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Clean code, remove unused code
+
+- Updated dependencies [[`dbbb38c`](https://github.com/usechow/chow/commit/dbbb38c1ee2418b259bb7f6c0e41204805288732), [`eeee513`](https://github.com/usechow/chow/commit/eeee513418b1942ff3f959f9059640105db5af39), [`17b6042`](https://github.com/usechow/chow/commit/17b6042a44e1a00bf2f4500c97cd169631092121), [`a5ca744`](https://github.com/usechow/chow/commit/a5ca74405108fded786d56d01b186f5f22577a41), [`76d9c20`](https://github.com/usechow/chow/commit/76d9c20afe90434c3e1aee10d51663f9e7b17f13), [`9ee1e7b`](https://github.com/usechow/chow/commit/9ee1e7bdc713d317e6a5305b2e202f8170548ec3)]:
+  - @chow/ui@0.1.7
+  - @chow/shared@0.1.5
+
 ## 0.2.10
 
 ### Patch Changes
