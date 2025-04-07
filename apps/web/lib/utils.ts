@@ -23,8 +23,6 @@ export function validate<TOutput, TErrors>(formData: FormData, schema: any) {
       {},
     );
 
-    console.log({ errors });
-
     return { data: input, errors: errors as TErrors };
   }
 
