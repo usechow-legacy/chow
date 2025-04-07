@@ -11,6 +11,7 @@ import {
   HttpCode,
   HttpStatus,
   Post,
+  ForbiddenException,
 } from "@nestjs/common";
 import { isEmpty } from "lodash";
 import { AdminsService } from "./admins.service";
@@ -33,8 +34,7 @@ export class AdminsController {
     @AdminDecorator() admin: Admin,
     @Body() input: UpdatePasswordDto,
   ) {
-    console.log(admin);
-    return this.adminsService.updatePassword(input);
+    return this.adminsService.updatePassword(admin, input);
   }
 
   @Post("invites")
@@ -50,14 +50,21 @@ export class AdminsController {
    * @returns Found user
    */
   @Get(":id")
-  @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  async findOne(@Param("id") id: string): Promise<FindOneResponseDto> {
-    const admin = await this.adminsService.findOne(+id);
-    if (!admin) {
+  @UseGuards(AtGuard)
+  async findOne(
+    @AdminDecorator() admin: Admin,
+    @Param("id") id: string,
+  ): Promise<FindOneResponseDto> {
+    if (admin.id !== parseInt(id)) {
+      throw new ForbiddenException();
+    }
+
+    const result = await this.adminsService.findOne(+id);
+    if (!result) {
       throw new NotFoundException();
     }
 
-    return admin;
+    return result;
   }
 
   /**
