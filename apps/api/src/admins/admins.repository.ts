@@ -11,22 +11,33 @@ export class AdminsRepository {
     adminId: number,
     password: string,
   ): Promise<boolean> {
-    const { hash: currentHash } = await this.database
+    const result = await this.database
       .connection(constants.database.tables.main.admins)
       .select("hash")
       .where({ id: adminId })
       .first();
 
+    if (!result) {
+      return false;
+    }
+    const { hash: currentHash } = result;
+
     return bcrypt.compare(password, currentHash);
   }
 
-  async saveNewPassword(adminId: number, password: string): Promise<void> {
+  async saveNewPassword(adminId: number, password: string): Promise<boolean> {
     const hash = await bcrypt.hash(password, 12);
 
-    await this.database
+    const admin = await this.database
       .connection(constants.database.tables.main.admins)
       .update("hash", hash)
       .where({ id: adminId })
       .returning("*");
+
+    if (!admin || admin.length < 1) {
+      return false;
+    }
+
+    return true;
   }
 }
