@@ -35,7 +35,7 @@ export class AdminsController {
     @AdminDecorator() admin: Admin,
     @Body() input: UpdatePasswordDto,
   ) {
-    return this.adminsService.updatePassword(admin, input);
+    return this.adminsService.updatePassword(admin.id, input);
   }
 
   @Post("invites")

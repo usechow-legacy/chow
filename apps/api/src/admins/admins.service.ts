@@ -8,15 +8,14 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { isEmpty } from "lodash";
-import constants from "../constants";
-import { DatabaseService } from "../database/database.service";
-import { FindOneResponseDto, UpdateAdminDto } from "./dto";
-import { InvitesDto } from "./dto/invites.dto";
 import { generateOTP } from "src/lib/utils";
 import { MailService } from "src/mail/mail.service";
+import constants from "../constants";
+import { DatabaseService } from "../database/database.service";
 import { AdminsRepository } from "./admins.repository";
+import { FindOneResponseDto, UpdateAdminDto } from "./dto";
+import { InvitesDto } from "./dto/invites.dto";
 import { UpdatePasswordDto } from "./dto/update-password.dto";
-import { Admin } from "@chow/shared";
 
 @Injectable()
 export class AdminsService {
@@ -28,9 +27,9 @@ export class AdminsService {
     private readonly mailService: MailService,
   ) {}
 
-  async updatePassword(admin: Admin, input: UpdatePasswordDto) {
+  async updatePassword(adminId: number, input: UpdatePasswordDto) {
     const isVerified = await this.repository.verifyCurrentPassword(
-      admin.id,
+      adminId,
       input.current_password,
     );
 
@@ -38,7 +37,7 @@ export class AdminsService {
       throw new UnauthorizedException();
     }
 
-    await this.repository.saveNewPassword(admin.id, input.new_password);
+    return this.repository.saveNewPassword(adminId, input.new_password);
   }
 
   /**
