@@ -18,7 +18,7 @@ export function validate<TOutput, TErrors>(formData: FormData, schema: any) {
     const errors = Object.entries((issues as Record<string, Array<string>>) || {}).reduce(
       (acc, issue) => ({
         ...acc,
-        [issue[0]]: issue[1].at(0),
+        [issue[0]]: { message: issue[1].at(0) },
       }),
       {},
     );
