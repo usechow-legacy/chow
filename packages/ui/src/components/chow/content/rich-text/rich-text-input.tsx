@@ -70,12 +70,10 @@ export function RichTextInput({ currentField }: Props) {
                 immediatelyRender={false}
                 editorProps={{
                   attributes: {
-                    class: "rich-text ui:p-4 ui:h-40 ui:focus:outline-hidden",
+                    class: "rich-text ui:p-4 ui:h-64 ui:focus:outline-hidden",
                   },
                 }}
-              >
-                {/* <BubbleMenu editor={null}>This is the bubble menu</BubbleMenu> */}
-              </EditorProvider>
+              ></EditorProvider>
             </div>
           </FormControl>
 
