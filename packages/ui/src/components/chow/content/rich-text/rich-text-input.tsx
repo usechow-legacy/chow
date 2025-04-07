@@ -59,7 +59,7 @@ export function RichTextInput({ currentField }: Props) {
             <div
               className={cn(
                 "ui:border ui:border-input ui:bg-transparent ui:text-base ui:shadow-sm ui:transition-colors ui:rounded-md ui:w-full ui:has-focus:ring-1 ui:has-focus:ring-ring ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:md:text-sm",
-                "ui:has-focus:border-ring ui:has-focus:ring-ring/50 ui:has-focus:ring-[3px]",
+                "ui:has-focus:border-ring ui:has-focus:ring-ring/50 ui:has-focus:ring-[3px] ui:min-h-64",
               )}
             >
               <EditorProvider
@@ -67,10 +67,17 @@ export function RichTextInput({ currentField }: Props) {
                 content={field.value || {}}
                 slotBefore={<Toolbar />}
                 injectCSS
+                onUpdate={(event) =>
+                  form.setValue(
+                    currentField.physicalName,
+                    event.editor.getJSON(),
+                  )
+                }
                 immediatelyRender={false}
                 editorProps={{
                   attributes: {
-                    class: "rich-text ui:p-4 ui:h-64 ui:focus:outline-hidden",
+                    class:
+                      "rich-text ui:p-4 ui:min-h-64 ui:focus:outline-hidden ui:max-h-96 ui:overflow-scroll",
                   },
                 }}
               ></EditorProvider>
