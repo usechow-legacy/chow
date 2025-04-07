@@ -116,6 +116,7 @@ export default function Toolbar() {
           variant="ghost"
           size="icon"
           className="ui:h-8 ui:w-8"
+          type="button"
           onClick={() => {
             editor?.chain().focus().undo().run();
           }}
@@ -128,6 +129,7 @@ export default function Toolbar() {
           variant="ghost"
           size="icon"
           className="ui:h-8 ui:w-8"
+          type="button"
           onClick={() => {
             editor?.chain().focus().redo().run();
           }}
