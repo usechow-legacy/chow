@@ -23,7 +23,7 @@ export default function CreateContent({ fields }: { fields: Array<Field> }) {
     },
     actionProps: {
       onSuccess: ({ data }) => {
-        toast.custom((t) => <SuccessSonner t={t} message={"Entity created successfully!"} />);
+        toast.custom((t) => <SuccessSonner t={t} message={"Item created successfully!"} />);
         if (data) {
           return router.push(`/${project}/models/${entity}/content/${data.id}`);
         }
