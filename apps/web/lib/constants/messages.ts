@@ -22,6 +22,7 @@ const media = {
   uploaded: "Media uploaded successfully.",
   errors: {
     upload: "Oops! Something went wrong while uploading the media.",
+    delete: "Oops! Something went wrong while deleting this media.",
   },
 };
 

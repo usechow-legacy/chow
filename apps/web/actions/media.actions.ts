@@ -4,11 +4,11 @@ import { Errors } from "@/lib/enums/errors.enum";
 import { $fetch } from "@/lib/fetch";
 import { logger } from "@/lib/logger";
 import { ActionError, authActionClient } from "@/lib/safe-action";
-import { updateMedia } from "@/lib/services/media.service";
+import { deleteMedia, updateMedia } from "@/lib/services/media.service";
 import { getSession } from "@/lib/session";
 import { ServiceResponse } from "@/lib/types/service-response.type";
-import { getApiUrl, getErrorData } from "@/lib/utils";
-import { Media, MediaEntity, MediaRaw, updateMediaSchema } from "@chow/shared";
+import { getApiUrl, getErrorData, validate } from "@/lib/utils";
+import { deleteMediaSchema, Media, MediaEntity, MediaRaw, updateMediaSchema } from "@chow/shared";
 import { revalidateTag } from "next/cache";
 import * as v from "valibot";
 
@@ -94,7 +94,6 @@ export const updateMediaAction = authActionClient
     v.number("Must provide a media ID."),
   ])
   .action(async ({ parsedInput, bindArgsParsedInputs: [project, id], ctx: { token } }) => {
-    console.log({ parsedInput, project, id });
     const media = await updateMedia({ token, project, id, input: parsedInput });
     revalidateTag("media");
 
@@ -102,32 +101,32 @@ export const updateMediaAction = authActionClient
     return media;
   });
 
-export const deleteMedia = authActionClient
-  .metadata({ actionName: "deleteMedia", message: "Delete media" })
-  .bindArgsSchemas<[project: v.StringSchema<string>, media: v.NumberSchema<string>]>([
-    v.string("Must provide a project physical name."),
-    v.number("Must provide a media ID."),
-  ])
-  .action(async ({ bindArgsParsedInputs: [project, media] }) => {
-    const session = await getSession();
+export type DeleteMediaActionState = {
+  errors?: { root: string };
+};
 
-    const response = await fetch(getApiUrl(`/media/${media}`), {
-      method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-        project,
-      },
-    });
-
-    if (!response.ok) {
-      const body = await response.json();
-      throw new ActionError("Failed to delete media", {
-        success: false,
-        request: { body: { project, media } },
-        response: { status: response.status, body },
-      });
+export const deleteMediaAction = async (prevState: DeleteMediaActionState | null, formData: FormData) => {
+  try {
+    const validation = validate<v.InferOutput<typeof deleteMediaSchema>, { root: string }>(
+      formData,
+      deleteMediaSchema,
+    );
+    if (validation.errors) {
+      return { success: false, errors: validation.errors };
     }
 
+    await deleteMedia({
+      project: validation.data.project,
+      id: validation.data.id,
+    });
+
     revalidateTag("media");
-    return { success: true, response: { status: response.status } };
-  });
+  } catch (error) {
+    if (error instanceof Error || error instanceof ActionError) {
+      logger.error(error);
+      return { success: false, errors: { root: "An error occured while deleting media." } };
+    }
+  }
+  
+  return { success: true, errors: { root: "" } };
+};

@@ -133,6 +133,7 @@ export const deleteContentAction = async (prevState: DeleteContentActionState | 
       entity: validation.data.entity,
       id: validation.data.id,
     });
+    revalidateTag("content");
 
     redirectUrl = `/${validation.data.project}/models/${validation.data.entity}`;
   } catch (error) {
