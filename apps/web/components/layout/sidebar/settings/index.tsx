@@ -6,11 +6,10 @@ import {
   SettingsDialogContent,
   SettingsDialogTrigger,
 } from "@chow/ui";
-import PersonalInformation from "./personal-information";
-
 import { SettingsIcon } from "lucide-react";
 import { useState } from "react";
-import Security from "./security";
+import PersonalInformation from "./personal-information";
+import UpdatePassword from "./update-password";
 
 export default function Settings() {
   const [active, setActive] = useState(navItems.user.at(0)!);
@@ -41,7 +40,7 @@ const renderActivePanel = (item: { id: string; name: string }) => {
     case NAV_ITEMS.PERSONAL_INFORMATION:
       return <PersonalInformation />;
     case NAV_ITEMS.SECURITY:
-      return <Security />;
+      return <UpdatePassword />;
     case NAV_ITEMS.PREFERENCES:
       return item.name;
     case NAV_ITEMS.NOTIFICATIONS:

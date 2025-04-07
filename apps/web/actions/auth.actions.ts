@@ -195,5 +195,5 @@ export const updatePasswordAction = async (prevState: any, formData: FormData) =
     return { data, errors: { root: { message: messages.core.errors.generic } } };
   }
 
-  return { data, errors: null };
+  return { data: { currentPassword: "", newPassword: "" }, errors: null };
 };
