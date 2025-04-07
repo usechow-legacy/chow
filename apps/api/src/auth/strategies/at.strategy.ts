@@ -21,7 +21,7 @@ export class AtStrategy extends PassportStrategy(Strategy, "jwt-at") {
 
   async validate(payload: Payload): Promise<Admin> {
     const [result] = await this.database
-      .connection()
+      .connection(constants.database.tables.main.admins)
       .select(
         "id",
         "firstname",
@@ -31,7 +31,6 @@ export class AtStrategy extends PassportStrategy(Strategy, "jwt-at") {
         "updated_at",
         "created_at",
       )
-      .from(constants.database.tables.main.admins)
       .where({ id: payload.sub });
     if (!result) return null;
     const admin = AdminEntity.fromRaw({

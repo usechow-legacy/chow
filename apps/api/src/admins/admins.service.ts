@@ -5,6 +5,7 @@ import {
   InternalServerErrorException,
   Logger,
   NotFoundException,
+  UnauthorizedException,
 } from "@nestjs/common";
 import { isEmpty } from "lodash";
 import constants from "../constants";
@@ -15,6 +16,7 @@ import { generateOTP } from "src/lib/utils";
 import { MailService } from "src/mail/mail.service";
 import { AdminsRepository } from "./admins.repository";
 import { UpdatePasswordDto } from "./dto/update-password.dto";
+import { Admin } from "@chow/shared";
 
 @Injectable()
 export class AdminsService {
@@ -26,8 +28,15 @@ export class AdminsService {
     private readonly mailService: MailService,
   ) {}
 
-  async updatePassword(input: UpdatePasswordDto) {
-    await this.repository.verifyCurrentPassword(input.current_password);
+  async updatePassword(admin: Admin, input: UpdatePasswordDto) {
+    const isVerified = await this.repository.verifyCurrentPassword(
+      admin.id,
+      input.current_password,
+    );
+
+    if (!isVerified) {
+      throw new UnauthorizedException();
+    }
   }
 
   /**
