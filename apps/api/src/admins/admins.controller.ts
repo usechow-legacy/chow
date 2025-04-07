@@ -29,6 +29,7 @@ export class AdminsController {
   constructor(private adminsService: AdminsService) {}
 
   @Patch("password")
+  @HttpCode(HttpStatus.NO_CONTENT)
   @UseGuards(AtGuard)
   async updatePassword(
     @AdminDecorator() admin: Admin,

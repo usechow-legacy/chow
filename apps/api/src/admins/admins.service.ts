@@ -37,6 +37,8 @@ export class AdminsService {
     if (!isVerified) {
       throw new UnauthorizedException();
     }
+
+    await this.repository.saveNewPassword(admin.id, input.new_password);
   }
 
   /**

@@ -19,4 +19,14 @@ export class AdminsRepository {
 
     return bcrypt.compare(password, currentHash);
   }
+
+  async saveNewPassword(adminId: number, password: string): Promise<void> {
+    const hash = await bcrypt.hash(password, 12);
+
+    await this.database
+      .connection(constants.database.tables.main.admins)
+      .update("hash", hash)
+      .where({ id: adminId })
+      .returning("*");
+  }
 }
