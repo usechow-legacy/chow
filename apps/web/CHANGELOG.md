@@ -1,5 +1,11 @@
 # web
 
+## 0.2.12
+
+### Patch Changes
+
+- [#100](https://github.com/usechow/chow/pull/100) [`b0aaa00`](https://github.com/usechow/chow/commit/b0aaa00d32e11caaefb9395cc671e109fa943873) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Fix web build error
+
 ## 0.2.11
 
 ### Patch Changes
