@@ -15,7 +15,7 @@ type SettingsCardProps = {
 
 export function SettingsCard({ children }: SettingsCardProps) {
   return (
-    <Card className="ui:py-0  ui:shadow-none ui:overflow-hidden">
+    <Card className="ui:py-0 ui:shadow-none ui:overflow-hidden">
       {children}
     </Card>
   );
@@ -34,7 +34,7 @@ export function SettingsCardHeader({
 }: SettingsCardHeaderProps) {
   return (
     <CardHeader className={cn("ui:pt-6", className)}>
-      <CardTitle>{title}</CardTitle>
+      <CardTitle className="ui:font-medium">{title}</CardTitle>
       <CardDescription>{description}</CardDescription>
     </CardHeader>
   );
