@@ -1,4 +1,5 @@
 import { getAdminProjects } from "@/actions/projects.actions";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { redirect } from "next/navigation";
 
 export default async function Page() {
@@ -11,6 +12,10 @@ export default async function Page() {
       redirect("/new-project");
     }
   } catch (error) {
+    if (isRedirectError(error)) {
+      throw error;
+    }
+
     console.log(error);
   }
 }
