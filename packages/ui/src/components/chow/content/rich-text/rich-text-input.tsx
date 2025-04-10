@@ -1,11 +1,3 @@
-import TextAlign from "@tiptap/extension-text-align";
-import Underline from "@tiptap/extension-underline";
-import Placeholder from "@tiptap/extension-placeholder";
-import { EditorProvider, useCurrentEditor } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
-import { useFormContext } from "react-hook-form";
-import Toolbar from "./toolbar/toolbar";
-import { Field } from "@chow/shared";
 import {
   FormControl,
   FormDescription,
@@ -15,6 +7,14 @@ import {
   FormMessage,
 } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { Field } from "@chow/shared";
+import Placeholder from "@tiptap/extension-placeholder";
+import TextAlign from "@tiptap/extension-text-align";
+import Underline from "@tiptap/extension-underline";
+import { EditorProvider } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import { useFormContext } from "react-hook-form";
+import Toolbar from "./toolbar/toolbar";
 
 type Props = {
   currentField: Field;
