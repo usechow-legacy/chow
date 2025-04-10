@@ -16,17 +16,18 @@ export default function Settings() {
 
   return (
     <SettingsDialog>
-      <SettingsDialogTrigger>
-        <DropdownMenuItem
-          onClick={(event) => {
-            event.preventDefault();
-          }}
-          className="inline-flex"
-        >
-          <SettingsIcon className="size-4 opacity-60" aria-hidden="true" />
-          <span>Settings</span>
-        </DropdownMenuItem>
-      </SettingsDialogTrigger>
+      <DropdownMenuItem
+        onClick={(event) => {
+          event.preventDefault();
+        }}
+      >
+        <SettingsDialogTrigger>
+          <div className="inline-flex w-full items-center gap-2">
+            <SettingsIcon className="size-4 opacity-60" aria-hidden="true" />
+            <span>Settings</span>
+          </div>
+        </SettingsDialogTrigger>
+      </DropdownMenuItem>
 
       <SettingsDialogContent active={active} setActive={setActive}>
         {renderActivePanel(active)}
