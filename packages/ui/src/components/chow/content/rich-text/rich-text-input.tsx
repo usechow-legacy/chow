@@ -77,7 +77,7 @@ export function RichTextInput({ currentField }: Props) {
                 editorProps={{
                   attributes: {
                     class:
-                      "rich-text ui:p-4 ui:min-h-64 ui:focus:outline-hidden ui:max-h-96 ui:overflow-scroll",
+                      "rich-text ui:p-4 ui:min-h-64 ui:focus:outline-hidden ui:max-h-96 ui:overflow-scroll no-scrollbar",
                   },
                 }}
               ></EditorProvider>
