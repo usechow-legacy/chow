@@ -124,19 +124,19 @@ export function FieldForm({ isUpdate }: { isUpdate: boolean }) {
           control={form.control}
           name="required"
           render={({ field }) => (
-            <div className="ui:relative ui:flex ui:w-full ui:items-start ui:gap-2 ui:rounded-lg ui:border ui:border-input ui:p-4 ui:shadow-sm ui:shadow-black/5 ui:has-data-[state=checked]:border-ring">
-              <Switch
-                disabled={isUpdate}
-                checked={field.value}
-                onCheckedChange={field.onChange}
-                className="ui:order-1 ui:h-4 ui:w-6 ui:after:absolute ui:after:inset-0 ui:[&_span]:size-3 ui:data-[state=checked]:[&_span]:translate-x-4 ui:data-[state=checked]:[&_span]:rtl:-translate-x-2"
-              />
+            <div className="ui:flex ui:w-full ui:items-start ui:gap-2 ui:rounded-lg ui:border ui:border-input ui:p-4 ui:shadow-sm">
               <div className="ui:grid ui:grow ui:gap-2">
                 <FormLabel>Required</FormLabel>
                 <FormDescription>
                   An entity cannot be created without a required field.
                 </FormDescription>
               </div>
+
+              <Switch
+                disabled={isUpdate}
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
             </div>
           )}
         />
