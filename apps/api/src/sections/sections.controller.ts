@@ -1,30 +1,20 @@
 import {
-  BadRequestException,
-  Body,
-  Controller,
-  Delete,
-  Get,
-  Param,
-  Patch,
-  Post,
-  Query,
-  UseGuards,
-} from "@nestjs/common";
-import { AtGuard } from "src/auth/guards";
-import { CreateSectionDto } from "./dto/index";
-import { SectionsService } from "./sections.service";
-import { UpdateSectionDto } from "./dto/update-section.dto";
-import {
-  ProjectDecorator,
-  type ProjectDecoratorType,
-} from "src/utils/project.decorator";
-import { ProjectGuard } from "src/projects/guards";
-import {
   EntityTypes,
   EntityTypesEnum,
   SectionEntity,
   SectionRaw,
 } from "@chow/shared";
+import {
+  BadRequestException,
+  Controller,
+  Get,
+  Param,
+  Query,
+  UseGuards,
+} from "@nestjs/common";
+import { AtGuard } from "src/auth/guards";
+import { ProjectGuard } from "src/projects/guards";
+import { SectionsService } from "./sections.service";
 
 @Controller(":project/sections")
 export class SectionsController {

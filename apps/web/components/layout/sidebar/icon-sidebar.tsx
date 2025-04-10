@@ -35,13 +35,12 @@ import {
   PaletteIcon,
   PanelsTopLeft,
   PlusIcon,
-  SettingsIcon,
   SunIcon,
-  User,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
+import Settings from "./settings";
 
 const items = [
   {
@@ -183,19 +182,7 @@ export function IconSidebar({ admin, projects }: Props) {
               </DropdownMenuSub>
             </DropdownMenuGroup>
 
-            <DropdownMenuSeparator />
-
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <SettingsIcon className="size-4 opacity-60" aria-hidden="true" />
-                <span>Project Settings</span>
-              </DropdownMenuItem>
-
-              <DropdownMenuItem>
-                <User className="size-4 opacity-60" aria-hidden="true" />
-                <span>Profile</span>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
+            <Settings />
 
             <DropdownMenuSeparator />
 

@@ -29,6 +29,27 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function validate<TOutput, TErrors>(formData: FormData, schema: any) {
+  const input = Object.fromEntries(formData.entries());
+  const result = v.safeParse(schema, input);
+
+  if (!result.success) {
+    const issues = v.flatten(result.issues).nested;
+
+    const errors = Object.entries((issues as Record<string, Array<string>>) || {}).reduce(
+      (acc, issue) => ({
+        ...acc,
+        [issue[0]]: { message: issue[1].at(0) },
+      }),
+      {},
+    );
+
+    return { data: input, errors: errors as TErrors };
+  }
+
+  return { data: result.output as TOutput, errors: null };
+}
+
 export function getApiUrl(path: string): string {
   return `${process.env.API_URL}/v1${path}`.replaceAll("'", "");
 }

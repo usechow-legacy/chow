@@ -2,11 +2,8 @@
 "use client";
 
 import { createFieldAction } from "@/actions/fields.actions";
-import { valibotResolver } from "@hookform/resolvers/valibot";
-import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { createFieldSchema, EntityTypes, FieldType, RelationType } from "@chow/shared";
 import {
-  Button,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -20,16 +17,18 @@ import {
   SuccessSonner,
   toast,
 } from "@chow/ui";
-import { Plus } from "lucide-react";
+import { valibotResolver } from "@hookform/resolvers/valibot";
+import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { AdvancedOptions } from "./advanced-options";
 
 type Props = {
   entityType: EntityTypes;
+  children: React.ReactNode;
 };
 
-export default function CreateFieldDialog({ entityType }: Props) {
+export default function CreateFieldDialog({ entityType, children }: Props) {
   const params = useParams<{ project: string; entity: string }>();
   const [open, setOpen] = useState(false);
 
@@ -90,11 +89,7 @@ export default function CreateFieldDialog({ entityType }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={handleDialogClose}>
-      <DialogTrigger asChild>
-        <Button size="icon" variant="ghost">
-          <Plus className="size-4" />
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger asChild>{children}</DialogTrigger>
 
       <DialogContent>
         <DialogHeader>

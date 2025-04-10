@@ -1,5 +1,14 @@
 # api
 
+## 0.2.9
+
+### Patch Changes
+
+- [#98](https://github.com/usechow/chow/pull/98) [`17b6042`](https://github.com/usechow/chow/commit/17b6042a44e1a00bf2f4500c97cd169631092121) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add settings-dialog, add updatePassword endpoint
+
+- Updated dependencies [[`eeee513`](https://github.com/usechow/chow/commit/eeee513418b1942ff3f959f9059640105db5af39), [`17b6042`](https://github.com/usechow/chow/commit/17b6042a44e1a00bf2f4500c97cd169631092121), [`9ee1e7b`](https://github.com/usechow/chow/commit/9ee1e7bdc713d317e6a5305b2e202f8170548ec3)]:
+  - @chow/shared@0.1.5
+
 ## 0.2.8
 
 ### Patch Changes

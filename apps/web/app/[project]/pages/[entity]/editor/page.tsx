@@ -2,7 +2,8 @@ import CreateFieldDialog from "@/components/fields/create-field";
 import UpdateField from "@/components/fields/update-field";
 import { getEntityByName } from "@/lib/services/entities.service";
 import { EntityTypesEnum } from "@chow/shared";
-import { Editor, EditorContent, EditorHeader, FieldCard } from "@chow/ui";
+import { Button, Editor, EditorContent, EditorHeader, FieldCard } from "@chow/ui";
+import { PlusIcon } from "lucide-react";
 
 type Props = {
   params: Promise<{ project: string; entity: string }>;
@@ -16,7 +17,11 @@ export default async function Page({ params }: Props) {
     <main className="p-4 grid grid-cols-6">
       <Editor className="col-start-2 col-span-4">
         <EditorHeader>
-          <CreateFieldDialog entityType={EntityTypesEnum.PAGES} />
+          <CreateFieldDialog entityType={EntityTypesEnum.PAGES}>
+            <Button size="icon" variant="ghost">
+              <PlusIcon className="size-4" />
+            </Button>
+          </CreateFieldDialog>
         </EditorHeader>
 
         <EditorContent fields={entity.fields}>

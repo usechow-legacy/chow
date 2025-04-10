@@ -1,45 +1,43 @@
-import { GenericRepository } from 'src/repositories/generic.repository';
-import { Admin } from './entities';
-import { Knex } from 'knex';
-import constants from 'src/constants';
-import { Injectable } from '@nestjs/common';
+import { Injectable } from "@nestjs/common";
+import * as bcrypt from "bcrypt";
+import constants from "src/constants";
+import { DatabaseService } from "src/database/database.service";
 
 @Injectable()
-export class AdminsRepository extends GenericRepository<Admin> {
-  getAll(connection: Knex, project: string): Promise<Admin[]> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.main.admins);
+export class AdminsRepository {
+  constructor(private readonly database: DatabaseService) {}
+
+  async verifyCurrentPassword(
+    adminId: number,
+    password: string,
+  ): Promise<boolean> {
+    const result = await this.database
+      .connection(constants.database.tables.main.admins)
+      .select("hash")
+      .where({ id: adminId })
+      .first();
+
+    if (!result) {
+      return false;
+    }
+    const { hash: currentHash } = result;
+
+    return bcrypt.compare(password, currentHash);
   }
-  get(connection: Knex, project: string, id: string): Promise<Admin> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.main.admins)
-      .where({ id })[0];
-  }
-  create(connection: Knex, project: string, item: Admin): Promise<Admin> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.main.admins)
-      .insert(item);
-  }
-  update(
-    connection: Knex,
-    project: string,
-    id: string,
-    item: Admin,
-  ): Promise<Admin> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.main.admins)
-      .where({ id })
-      .update(item);
-  }
-  delete(connection: Knex, project: string, id: string): Promise<Admin> {
-    return connection
-      .withSchema(project)
-      .from(constants.database.tables.main.admins)
-      .where({ id })
-      .del();
+
+  async saveNewPassword(adminId: number, password: string): Promise<boolean> {
+    const hash = await bcrypt.hash(password, 12);
+
+    const admin = await this.database
+      .connection(constants.database.tables.main.admins)
+      .update("hash", hash)
+      .where({ id: adminId })
+      .returning("*");
+
+    if (!admin || admin.length < 1) {
+      return false;
+    }
+
+    return true;
   }
 }

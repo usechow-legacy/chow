@@ -11,23 +11,34 @@ import {
   HttpCode,
   HttpStatus,
   Post,
-} from '@nestjs/common';
-import { isEmpty } from 'lodash';
-import { CheckAbilities } from '../ability/abilities.decorator';
-import { AdminsService } from './admins.service';
-import { FindOneResponseDto, UpdateAdminDto } from './dto';
-import { Admin } from './entities';
-import { Action } from '../ability/ability.factory';
-import { AtGuard } from 'src/auth/guards';
-import { AdminsAuthorizationsGuard } from './guards';
-import { InvitesDto } from './dto/invites.dto';
-import { ChowGuard } from './guards/chow.guard';
+  ForbiddenException,
+} from "@nestjs/common";
+import { isEmpty } from "lodash";
+import { AdminsService } from "./admins.service";
+import { FindOneResponseDto, UpdateAdminDto } from "./dto";
+import { AtGuard } from "src/auth/guards";
+import { AdminsAuthorizationsGuard } from "./guards";
+import { InvitesDto } from "./dto/invites.dto";
+import { ChowGuard } from "./guards/chow.guard";
+import { UpdatePasswordDto } from "./dto/update-password.dto";
+import { AdminDecorator } from "src/utils/admin.decorator";
+import { type Admin } from "@chow/shared";
 
-@Controller('admins')
+@Controller("admins")
 export class AdminsController {
   constructor(private adminsService: AdminsService) {}
 
-  @Post('invites')
+  @Patch("password")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @UseGuards(AtGuard)
+  async updatePassword(
+    @AdminDecorator() admin: Admin,
+    @Body() input: UpdatePasswordDto,
+  ) {
+    return this.adminsService.updatePassword(admin.id, input);
+  }
+
+  @Post("invites")
   @UseGuards(ChowGuard)
   async invites(@Body() dto: InvitesDto) {
     return this.adminsService.invites(dto);
@@ -39,16 +50,22 @@ export class AdminsController {
    * @param id User id
    * @returns Found user
    */
-  @Get(':id')
-  @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  @CheckAbilities({ action: Action.ReadOne, subject: Admin })
-  async findOne(@Param('id') id: string): Promise<FindOneResponseDto> {
-    const admin = await this.adminsService.findOne(+id);
-    if (!admin) {
+  @Get(":id")
+  @UseGuards(AtGuard)
+  async findOne(
+    @AdminDecorator() admin: Admin,
+    @Param("id") id: string,
+  ): Promise<FindOneResponseDto> {
+    if (admin.id !== parseInt(id)) {
+      throw new ForbiddenException();
+    }
+
+    const result = await this.adminsService.findOne(+id);
+    if (!result) {
       throw new NotFoundException();
     }
 
-    return admin;
+    return result;
   }
 
   /**
@@ -58,10 +75,9 @@ export class AdminsController {
    * @param updateAdminDto Update data
    * @returns Updated admin
    */
-  @Patch(':id')
+  @Patch(":id")
   @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  @CheckAbilities({ action: Action.Update, subject: Admin })
-  update(@Param('id') id: number, @Body() updateAdminDto: UpdateAdminDto) {
+  update(@Param("id") id: number, @Body() updateAdminDto: UpdateAdminDto) {
     if (isEmpty(updateAdminDto)) {
       throw new BadRequestException();
     }
@@ -75,11 +91,10 @@ export class AdminsController {
    * @param id Admin id
    * @returns No content
    */
-  @Delete(':id')
+  @Delete(":id")
   @HttpCode(HttpStatus.NO_CONTENT)
   @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  @CheckAbilities({ action: Action.Update, subject: Admin })
-  remove(@Param('id') id: string) {
+  remove(@Param("id") id: string) {
     return this.adminsService.remove(+id);
   }
 
@@ -89,10 +104,9 @@ export class AdminsController {
    * @param id Admin id
    * @returns Admins projects
    */
-  @Get(':id/projects')
+  @Get(":id/projects")
   @UseGuards(AtGuard, AdminsAuthorizationsGuard)
-  @CheckAbilities({ action: Action.ReadAll, subject: Admin })
-  findAllprojects(@Param('id') id: number) {
+  findAllprojects(@Param("id") id: number) {
     return this.adminsService.findAllProjects(id);
   }
 }

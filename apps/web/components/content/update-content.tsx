@@ -22,6 +22,8 @@ export default function UpdateContent({ fields, item }: Props) {
 
   const displayValue = (field: Field) => {
     switch (field.type) {
+      case FieldType.RICH_TEXT:
+        return item[field.physicalName];
       case FieldType.HIDDEN_TEXT:
         return "";
       case FieldType.DATE:
