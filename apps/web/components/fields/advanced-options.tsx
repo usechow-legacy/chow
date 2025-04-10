@@ -131,17 +131,13 @@ function IsDecimalField({ isUpdate = false }: FieldProps) {
       control={form.control}
       name="isDecimal"
       render={({ field }) => (
-        <div className="relative flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-xs shadow-black/5 has-data-[state=checked]:border-ring">
-          <Switch
-            disabled={isUpdate}
-            checked={field.value}
-            onCheckedChange={field.onChange}
-            className="order-1 h-4 w-6 after:absolute after:inset-0 [&_span]:size-3 data-[state=checked]:[&_span]:translate-x-4 data-[state=checked]:[&_span]:rtl:-translate-x-2"
-          />
+        <div className="flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-xs">
           <div className="grid grow gap-2">
             <FormLabel>Allow Decimals?</FormLabel>
             <FormDescription>Toggle to allow decimal numbers in the input field.</FormDescription>
           </div>
+
+          <Switch disabled={isUpdate} checked={field.value} onCheckedChange={field.onChange} />
         </div>
       )}
     />
@@ -156,17 +152,13 @@ function HasMultipleValuesField({ isUpdate = false }: FieldProps) {
       control={form.control}
       name="hasMultipleValues"
       render={({ field }) => (
-        <div className="relative flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-xs shadow-black/5 has-data-[state=checked]:border-ring">
-          <Switch
-            disabled={isUpdate}
-            checked={field.value}
-            onCheckedChange={field.onChange}
-            className="order-1 h-4 w-6 after:absolute after:inset-0 [&_span]:size-3 data-[state=checked]:[&_span]:translate-x-4 data-[state=checked]:[&_span]:rtl:-translate-x-2"
-          />
+        <div className="flex w-full items-start gap-2 rounded-lg border border-input p-4 shadow-xs">
           <div className="grid grow gap-2">
             <FormLabel>Allow multiple uploads?</FormLabel>
             <FormDescription>Toggle to allow uploading multiple files.</FormDescription>
           </div>
+
+          <Switch disabled={isUpdate} checked={field.value} onCheckedChange={field.onChange} />
         </div>
       )}
     />
