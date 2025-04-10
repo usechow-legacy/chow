@@ -172,13 +172,13 @@ export function ContentTableBody({ children }: ContentTableBodyProps) {
   const { table } = useContentTableContext();
 
   return (
-    <TableBody>
+    <TableBody className="ui:w-full">
       {table.getRowModel().rows?.length ? (
         table.getRowModel().rows.map((row) => children(row))
       ) : (
-        <TableRow>
+        <TableRow className="ui:w-full">
           <TableCell
-            // colSpan={columns.length}
+            colSpan={table.getAllColumns().length}
             className="ui:h-24 ui:text-center"
           >
             No results.

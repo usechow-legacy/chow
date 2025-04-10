@@ -31,6 +31,7 @@ export default function Pagination({ total }: Props) {
   return (
     <PaginationComponent>
       <PaginationPage onValueChange={(value) => handleQueryPush("limit", value)} defaultValue={String(size)} />
+
       <PaginationActions
         size={size}
         page={page}

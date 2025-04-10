@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React from "react";
 
@@ -58,8 +59,8 @@ export function PaginationActions({
   onClick,
 }: PaginationActionsProps) {
   return (
-    <div className="ui:inline-flex ui:items-center ui:space-x-3 ui:border ui:border-border ui:divide-x ui:rounded-md">
-      <div className="ui:py-1 ui:pl-3">
+    <div className="ui:inline-flex ui:items-center ui:border ui:border-border ui:rounded-md">
+      <div className="ui:py-1 ui:px-3">
         <p className="ui:text-xs ui:text-muted-foreground ui:text-nowrap">
           <span className="ui:font-medium ui:text-primary">
             {size * page + 1} -{" "}
@@ -69,6 +70,8 @@ export function PaginationActions({
         </p>
       </div>
 
+      <Separator orientation="vertical" className="ui:w-px ui:h-4" />
+
       <div className="ui:inline-flex">
         <Button
           variant="ghost"
@@ -76,7 +79,7 @@ export function PaginationActions({
           disabled={page === 0}
           onClick={() => onClick(page - 1)}
         >
-          <ChevronLeft />
+          <ChevronLeft className="ui:size-4" />
         </Button>
 
         <Button
@@ -85,7 +88,7 @@ export function PaginationActions({
           disabled={page * size + size >= total}
           onClick={() => onClick(page + 1)}
         >
-          <ChevronRight />
+          <ChevronRight className="ui:size-4" />
         </Button>
       </div>
     </div>

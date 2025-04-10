@@ -3,7 +3,7 @@ import { getSectionById } from "@/lib/services/sections.service";
 import { getEntityTypeLabel } from "@/lib/utils";
 import { EntityTypesEnum } from "@chow/shared";
 import { Button, EntitiesHeader, EntitiesHeaderActions, EntitiesHeaderPath } from "@chow/ui";
-import { Plus } from "lucide-react";
+import { Plus, SettingsIcon } from "lucide-react";
 import Link from "next/link";
 
 type Props = {
@@ -27,13 +27,16 @@ export default async function Layout({ children, params }: Props) {
         </EntitiesHeaderPath>
 
         <EntitiesHeaderActions>
-          <Button size="sm" variant="ghost" asChild>
-            <Link href={`/${project}/models/${model}/editor`}>Edit Model</Link>
+          <Button size="sm" variant="outline" asChild>
+            <Link href={`/${project}/models/${model}/editor`}>
+              <SettingsIcon className="-ms-1 opacity-60 size-3.5" aria-hidden="true" />
+              Edit Model
+            </Link>
           </Button>
 
           <Button size="sm" asChild>
             <Link href={`/${project}/models/${model}/content`}>
-              <Plus className="-ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
+              <Plus className="-ms-1 opacity-60 size-3.5" aria-hidden="true" />
               Add Item
             </Link>
           </Button>
