@@ -123,6 +123,15 @@ button {
   @apply ui:cursor-pointer;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
 .rich-text {
   & * {
     @apply ui:py-1;
