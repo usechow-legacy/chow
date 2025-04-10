@@ -55,16 +55,18 @@ export default async function Page({ params, searchParams }: Props) {
   }
 
   return (
-    <div className="flex flex-col h-full">
-      <ScrollArea className="flex-1">
-        <div className="border-b border-border">
-          <ContentTable fields={entity.fields} items={items}>
-            <ContentTableContent />
-          </ContentTable>
+    <div className="h-full flex flex-col">
+      <div className="flex-1 min-h-0 relative">
+        <div className="absolute inset-0 overflow-auto">
+          <div className="border-b border-border min-w-full w-max">
+            <ContentTable fields={entity.fields} items={items}>
+              <ContentTableContent />
+            </ContentTable>
+          </div>
         </div>
-      </ScrollArea>
+      </div>
 
-      <div className="w-full border-t border-border inline-flex justify-end">
+      <div className="border-t border-border inline-flex justify-end">
         <Pagination total={pagination.total} />
       </div>
     </div>
