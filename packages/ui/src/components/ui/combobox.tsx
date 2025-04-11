@@ -86,6 +86,8 @@ export function Combobox({
 
   // Handle input change
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    event?.preventDefault();
+
     const newValue = e.target.value;
     setInputValue(newValue);
     if (onInputChange) {
