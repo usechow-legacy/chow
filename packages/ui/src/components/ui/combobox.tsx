@@ -1,159 +1,205 @@
 "use client";
 
-import * as React from "react";
-import { Check, ChevronsUpDown, LoaderCircle, XIcon } from "lucide-react";
-
-import { cn } from "@/lib/utils";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { Check, ChevronsUpDown, X } from "lucide-react";
+import * as React from "react";
+
+export type ComboboxOption = {
+  value: string;
+  label: string;
+};
 
 type Props = {
-  items: Array<{ value: string; label: string }>;
-  disabled?: boolean;
-  isPending?: boolean;
+  options: Array<ComboboxOption>;
   value: string;
-  onChange: (item: string) => void;
+  onChange: (value: string) => void;
+  onInputChange?: (value: string) => void;
+  placeholder?: string;
+  emptyMessage?: string;
+  className?: string;
+  inputClassName?: string;
+  dropdownClassName?: string;
+  disabled?: boolean;
 };
 
 export function Combobox({
-  items,
-  disabled = false,
-  isPending = false,
+  options,
   value,
   onChange,
+  onInputChange,
+  placeholder = "Select an option",
+  emptyMessage = "No results found.",
+  className,
+  inputClassName,
+  dropdownClassName,
+  disabled = false,
 }: Props) {
   const [open, setOpen] = React.useState(false);
-  const [query, setQuery] = React.useState("");
+  const [inputValue, setInputValue] = React.useState("");
+  const [filteredOptions, setFilteredOptions] =
+    React.useState<Array<ComboboxOption>>(options);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
+  // Initialize input value from selected option
   React.useEffect(() => {
-    const selectedItem = items.find((item) => item.value === value);
-    setQuery(selectedItem?.label || "");
-  }, [items, value]);
+    if (value) {
+      const selectedOption = options.find((option) => option.value === value);
+      if (selectedOption) {
+        setInputValue(selectedOption.label);
+      }
+    } else if (value === "") {
+      setInputValue("");
+    }
+  }, [value, options]);
+
+  // Filter options based on input
+  React.useEffect(() => {
+    if (inputValue === "") {
+      setFilteredOptions(options);
+    } else {
+      const filtered = options.filter((option) =>
+        option.label.toLowerCase().includes(inputValue.toLowerCase()),
+      );
+      setFilteredOptions(filtered);
+    }
+  }, [inputValue, options]);
+
+  // Close dropdown when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Handle input change
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    setInputValue(newValue);
+    if (onInputChange) {
+      onInputChange(newValue);
+    }
+
+    // Always show dropdown when typing
+    if (!open) {
+      setOpen(true);
+    }
+  };
+
+  // Handle option selection
+  const handleSelect = (option: ComboboxOption) => {
+    onChange(option.value);
+    setInputValue(option.label);
+    setOpen(false);
+    // Ensure input keeps focus after selection
+    inputRef.current?.focus();
+  };
+
+  // Clear the input and selection
+  const handleClear = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setInputValue("");
+    onChange("");
+    // Keep focus on input after clearing
+    inputRef.current?.focus();
+  };
+
+  // Handle keyboard navigation
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Escape") {
+      setOpen(false);
+    } else if (e.key === "ArrowDown" && !open) {
+      setOpen(true);
+    }
+  };
 
   return (
-    <Popover open={open}>
-      <PopoverTrigger
-        onMouseDown={() => {
-          setOpen((prevOpen) => !prevOpen);
-          inputRef.current?.focus();
-        }}
-        className="ui:w-full ui:relative"
-      >
+    <div ref={containerRef} className={cn("ui:relative ui:w-full", className)}>
+      <div className="ui:relative">
         <Input
-          disabled={disabled}
-          className="ui:w-full"
-          placeholder="Select an option"
           ref={inputRef}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          value={inputValue}
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+          onFocus={() => setOpen(true)}
+          onClick={() => setOpen(true)}
+          placeholder={placeholder}
+          className={cn("ui:w-full ui:pr-10", inputClassName)}
+          disabled={disabled}
+          aria-expanded={open}
         />
-
-        <div className="ui:absolute ui:top-0 ui:bottom-0 ui:right-0 ui:h-full ui:flex ui:items-center ui:justify-center ui:w-8">
-          <ComboboxIcon
-            disabled={disabled}
-            value={query}
-            onChange={onChange}
-            isPending={isPending}
-          />
+        <div className="ui:absolute ui:right-0 ui:top-0 ui:flex ui:h-full ui:items-center ui:pr-3">
+          {inputValue ? (
+            <X
+              className="ui:size-3.5 ui:cursor-pointer ui:text-muted-foreground ui:hover:text-foreground"
+              onClick={handleClear}
+            />
+          ) : (
+            <ChevronsUpDown
+              className="ui:size-3.5 ui:text-muted-foreground"
+              onClick={() => {
+                if (!disabled) {
+                  setOpen(!open);
+                  inputRef.current?.focus();
+                }
+              }}
+            />
+          )}
         </div>
-      </PopoverTrigger>
+      </div>
 
-      <PopoverContent
-        className="ui:w-(--radix-popover-trigger-width) ui:px-0 ui:py-0"
-        onMouseLeave={() => setOpen(false)}
-      >
-        <Command>
-          <CommandList>
-            <CommandEmpty>No items found.</CommandEmpty>
-            <CommandGroup>
-              {items
-                .filter((item) =>
-                  item.label.toLowerCase().includes(query.toLowerCase()),
-                )
-                .map((item) => (
-                  <CommandItem
-                    key={item.value}
-                    value={item.value}
-                    onSelect={(currentValue) => {
-                      onChange(currentValue === value ? "" : currentValue);
-                      setOpen(false);
-                    }}
-                    className="ui:inline-flex ui:justify-between ui:w-full"
-                  >
-                    {item.label}
-
-                    <Check
-                      className={cn(
-                        "ui:h-4 ui:w-4",
-                        value === item.value
-                          ? "ui:opacity-100"
-                          : "ui:opacity-0",
-                      )}
-                    />
-                  </CommandItem>
-                ))}
-            </CommandGroup>
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </Popover>
+      {open && (
+        <div
+          ref={dropdownRef}
+          className={cn(
+            "ui:absolute ui:z-50 ui:mt-1 ui:max-h-60 ui:w-full ui:overflow-auto ui:rounded-md ui:border ui:bg-popover ui:p-1 ui:text-popover-foreground ui:shadow-md",
+            dropdownClassName,
+          )}
+        >
+          {filteredOptions.length === 0 ? (
+            <div className="ui:py-6 ui:text-center ui:text-sm ui:text-muted-foreground">
+              {emptyMessage}
+            </div>
+          ) : (
+            <div className="ui:py-1">
+              {filteredOptions.map((option) => (
+                <div
+                  key={option.value}
+                  className={cn(
+                    "ui:relative ui:flex ui:cursor-pointer ui:select-none ui:items-center ui:rounded-sm ui:px-2 ui:py-1.5 ui:text-sm ui:outline-none",
+                    value === option.value
+                      ? "ui:bg-accent ui:text-accent-foreground"
+                      : "ui:hover:bg-accent ui:hover:text-accent-foreground",
+                  )}
+                  onClick={() => handleSelect(option)}
+                >
+                  <Check
+                    className={cn(
+                      "ui:mr-2 ui:size-3.5",
+                      value === option.value
+                        ? "ui:opacity-100"
+                        : "ui:opacity-0",
+                    )}
+                  />
+                  {option.label}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
   );
-}
-
-type ComboboxIconProps = {
-  disabled?: boolean;
-  isPending?: boolean;
-  value?: string;
-  onChange?: (item: string) => void;
-};
-
-function ComboboxIcon({
-  disabled = false,
-  isPending = false,
-  value = "",
-  onChange,
-}: ComboboxIconProps) {
-  if (isPending) {
-    return (
-      <LoaderCircle
-        className="ui:animate-spin ui:h-4 ui:w-4 ui:shrink-0 ui:opacity-50"
-        size={16}
-        strokeWidth={2}
-        aria-hidden="true"
-      />
-    );
-  }
-
-  if (disabled) {
-    return null;
-  }
-
-  if (value) {
-    return (
-      <XIcon
-        className="ui:h-4 ui:w-4 ui:shrink-0 ui:opacity-50"
-        onClick={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          if (onChange) {
-            onChange("");
-          }
-        }}
-      />
-    );
-  }
-
-  return <ChevronsUpDown className="ui:h-4 ui:w-4 ui:shrink-0 ui:opacity-50" />;
 }
