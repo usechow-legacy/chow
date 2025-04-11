@@ -20,6 +20,7 @@ import { EntitiesService } from "src/entities/entities.service";
 import { MediaService } from "src/media/media.service";
 import { Project } from "src/projects/entities";
 import { ContentRepository } from "./content.repository";
+import { FieldsService } from "src/fields/fields.service";
 
 @Injectable()
 export class ContentService {
@@ -28,6 +29,7 @@ export class ContentService {
     private databaseService: DatabaseService,
     private readonly repository: ContentRepository,
     private readonly entities: EntitiesService,
+    private readonly fields: FieldsService,
     private mediaService: MediaService,
     @InjectPinoLogger(ContentService.name)
     private readonly logger: PinoLogger,
@@ -35,38 +37,40 @@ export class ContentService {
 
   async findByRelationFieldName(
     project: Project,
+    entity: string,
     fieldPhysicalName: string,
     pagination: Pagination,
     sorts: Sorts,
     populates: Populates,
     filters: Filters,
   ) {
-    const [field] = await this.databaseService.connection
-      .withSchema(project.physical_name)
-      .from("fields")
-      .where({ physical_name: fieldPhysicalName });
-
-    if (!field) {
-      throw new NotFoundException([
-        "fieldPhysicalName provided not found in relations",
-      ]);
-    }
-
-    const [model] = await this.databaseService.connection
+    const field = await this.fields.findOne(entity, fieldPhysicalName);
+    const relation = await this.databaseService.connection
       .withSchema(project.physical_name)
       .from("relations")
-      .join("entities", "relations.target", "entities.id")
+      .select("relations.*")
+      .where({ field: field.id })
+      .first();
+
+    if (!relation) {
+      throw new NotFoundException(["relation not found"]);
+    }
+
+    const displayField = await this.fields.findOneById(relation.display_field);
+
+    const model = await this.databaseService.connection
+      .withSchema(project.physical_name)
+      .from("entities")
       .select("entities.*")
-      .where({
-        field: field.id,
-      });
+      .where({ id: relation.target })
+      .first();
 
     if (!model)
       throw new NotFoundException([
         "fieldPhysicalName provided not found in relations",
       ]);
 
-    return this.findAll(
+    const content = await this.findAll(
       project,
       model.physical_name,
       pagination,
@@ -74,6 +78,11 @@ export class ContentService {
       populates,
       filters,
     );
+
+    return content.data.map((item) => ({
+      value: item.id,
+      label: item[displayField.physicalName],
+    }));
   }
 
   async findAll(

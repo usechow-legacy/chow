@@ -59,6 +59,15 @@ export class FieldsService {
     return field;
   }
 
+  async findOneById(id: number): Promise<Field> {
+    const field = await this.repository.readFieldById(id);
+    if (!field) {
+      throw new NotFoundException({ message: "Field not found" });
+    }
+
+    return field;
+  }
+
   async update(
     entityName: string,
     name: string,

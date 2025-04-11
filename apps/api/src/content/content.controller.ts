@@ -30,16 +30,18 @@ import { ExcludeEntityType } from "src/utils/entity.decorator";
 export class ContentController {
   constructor(private readonly contentService: ContentService) {}
 
-  @Get("relation/:field")
+  @Get(":entity/relation/:field")
   @UseGuards(ApiKeyGuard, ProjectGuard)
   @ExcludeEntityType("pages")
   findAllByRelationId(
     @ProjectDecorator() { project }: ProjectDecoratorType,
+    @Param("entity") entity: string,
     @Param("field") field: string,
     @ContentQueryDecorator() { pagination, sorts, populates, filters },
   ) {
     return this.contentService.findByRelationFieldName(
       project,
+      entity,
       field,
       pagination,
       sorts,
