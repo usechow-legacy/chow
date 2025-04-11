@@ -79,10 +79,13 @@ export class ContentService {
       filters,
     );
 
-    return content.data.map((item) => ({
-      value: item.id,
-      label: item[displayField.physicalName],
-    }));
+    return {
+      ...content,
+      data: content.data.map((item) => ({
+        value: item.id,
+        label: item[displayField.physicalName],
+      })),
+    };
   }
 
   async findAll(
