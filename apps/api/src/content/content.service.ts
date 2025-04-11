@@ -33,7 +33,7 @@ export class ContentService {
     private readonly logger: PinoLogger,
   ) {}
 
-  async findAllByRelationId(
+  async findByRelationFieldName(
     project: Project,
     fieldPhysicalName: string,
     pagination: Pagination,
@@ -41,13 +41,24 @@ export class ContentService {
     populates: Populates,
     filters: Filters,
   ) {
+    const [field] = await this.databaseService.connection
+      .withSchema(project.physical_name)
+      .from("fields")
+      .where({ physical_name: fieldPhysicalName });
+
+    if (!field) {
+      throw new NotFoundException([
+        "fieldPhysicalName provided not found in relations",
+      ]);
+    }
+
     const [model] = await this.databaseService.connection
       .withSchema(project.physical_name)
       .from("relations")
-      .join("models", "relations.destination_model", "models.physical_name")
-      .select("models.*")
+      .join("entities", "relations.target", "entities.id")
+      .select("entities.*")
       .where({
-        field: fieldPhysicalName,
+        field: field.id,
       });
 
     if (!model)
