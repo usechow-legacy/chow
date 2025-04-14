@@ -1,6 +1,7 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Check, ChevronsUpDown, X } from "lucide-react";
 import * as React from "react";
@@ -12,8 +13,8 @@ export type ComboboxOption = {
 
 type Props = {
   options: Array<ComboboxOption>;
-  value: string;
-  onChange: (value: string) => void;
+  value: string | string[];
+  onChange: (value: string | string[]) => void;
   onInputChange?: (value: string) => void;
   placeholder?: string;
   emptyMessage?: string;
@@ -21,6 +22,7 @@ type Props = {
   inputClassName?: string;
   dropdownClassName?: string;
   disabled?: boolean;
+  multiple?: boolean;
 };
 
 export function Combobox({
@@ -34,6 +36,7 @@ export function Combobox({
   inputClassName,
   dropdownClassName,
   disabled = false,
+  multiple = false,
 }: Props) {
   const [open, setOpen] = React.useState(false);
   const [inputValue, setInputValue] = React.useState("");
@@ -41,17 +44,35 @@ export function Combobox({
   const dropdownRef = React.useRef<HTMLDivElement>(null);
   const containerRef = React.useRef<HTMLDivElement>(null);
 
-  // Initialize input value from selected option
+  // Get selected values as array for consistent handling
+  const selectedValues = React.useMemo(() => {
+    return multiple
+      ? Array.isArray(value)
+        ? value
+        : []
+      : typeof value === "string"
+        ? [value]
+        : [];
+  }, [value, multiple]);
+
+  // Get selected options based on values
+  const selectedOptions = React.useMemo(() => {
+    return options.filter((option) => selectedValues.includes(option.value));
+  }, [options, selectedValues]);
+
+  // Initialize input value from selected option (only for single select mode)
   React.useEffect(() => {
-    if (value) {
-      const selectedOption = options.find((option) => option.value === value);
-      if (selectedOption) {
-        setInputValue(selectedOption.label);
+    if (!multiple && typeof value === "string") {
+      if (value) {
+        const selectedOption = options.find((option) => option.value === value);
+        if (selectedOption) {
+          setInputValue(selectedOption.label);
+        }
+      } else if (value === "") {
+        setInputValue("");
       }
-    } else if (value === "") {
-      setInputValue("");
     }
-  }, [value]);
+  }, [value, multiple, options]);
 
   // Close dropdown when clicking outside
   React.useEffect(() => {
@@ -61,6 +82,10 @@ export function Combobox({
         !containerRef.current.contains(event.target as Node)
       ) {
         setOpen(false);
+        // In multiple mode, clear input when closing dropdown
+        if (multiple) {
+          setInputValue("");
+        }
       }
     };
 
@@ -68,11 +93,11 @@ export function Combobox({
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [multiple]);
 
   // Handle input change
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    event?.preventDefault();
+    e.preventDefault();
 
     const newValue = e.target.value;
     setInputValue(newValue);
@@ -88,9 +113,19 @@ export function Combobox({
 
   // Handle option selection
   const handleSelect = (option: ComboboxOption) => {
-    onChange(option.value);
-    setInputValue(option.label);
-    setOpen(false);
+    if (multiple) {
+      const newValues = selectedValues.includes(option.value)
+        ? selectedValues.filter((v) => v !== option.value)
+        : [...selectedValues, option.value];
+
+      onChange(newValues);
+      setInputValue(""); // Clear input after selection in multiple mode
+    } else {
+      onChange(option.value);
+      setInputValue(option.label);
+      setOpen(false);
+    }
+
     // Ensure input keeps focus after selection
     inputRef.current?.focus();
   };
@@ -99,9 +134,18 @@ export function Combobox({
   const handleClear = (e: React.MouseEvent) => {
     e.stopPropagation();
     setInputValue("");
-    onChange("");
+    onChange(multiple ? [] : "");
     // Keep focus on input after clearing
     inputRef.current?.focus();
+  };
+
+  // Remove a single selected item (for multiple mode)
+  const handleRemoveItem = (valueToRemove: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (multiple && Array.isArray(value)) {
+      const newValues = value.filter((v) => v !== valueToRemove);
+      onChange(newValues);
+    }
   };
 
   // Handle keyboard navigation
@@ -129,7 +173,7 @@ export function Combobox({
           aria-expanded={open}
         />
         <div className="ui:absolute ui:right-0 ui:top-0 ui:flex ui:h-full ui:items-center ui:pr-3">
-          {inputValue ? (
+          {(!multiple && inputValue) || (multiple && inputValue) ? (
             <X
               className="ui:size-3.5 ui:cursor-pointer ui:text-muted-foreground ui:hover:text-foreground"
               onClick={handleClear}
@@ -167,8 +211,8 @@ export function Combobox({
                   key={option.value}
                   className={cn(
                     "ui:relative ui:flex ui:cursor-pointer ui:select-none ui:items-center ui:justify-between ui:rounded-sm ui:px-2 ui:py-1.5 ui:text-sm ui:outline-none",
-                    value === option.value
-                      ? "ui:bg-accent ui:text-accent-foreground"
+                    selectedValues.includes(option.value)
+                      ? "ui:text-accent-foreground"
                       : "ui:hover:bg-accent ui:hover:text-accent-foreground",
                   )}
                   onClick={() => handleSelect(option)}
@@ -178,7 +222,7 @@ export function Combobox({
                   <Check
                     className={cn(
                       "ui:mr-2 ui:size-3.5",
-                      value === option.value
+                      selectedValues.includes(option.value)
                         ? "ui:opacity-100"
                         : "ui:opacity-0",
                     )}
@@ -187,6 +231,24 @@ export function Combobox({
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {multiple && selectedOptions.length > 0 && (
+        <div className="ui:flex ui:flex-wrap ui:gap-1 ui:mt-2">
+          {selectedOptions.map((option) => (
+            <Badge
+              key={option.value}
+              variant="secondary"
+              className="ui:flex ui:items-center ui:gap-1"
+            >
+              {option.label}
+              <X
+                className="ui:size-3 ui:cursor-pointer"
+                onClick={(e) => handleRemoveItem(option.value, e)}
+              />
+            </Badge>
+          ))}
         </div>
       )}
     </div>

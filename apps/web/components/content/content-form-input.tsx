@@ -3,7 +3,7 @@
 import { useDebounce } from "@/lib/hooks/use-debounce";
 import { readRelationContent } from "@/lib/services/content.service";
 import { getMedia } from "@/lib/services/media.service";
-import { Field, FieldType } from "@chow/shared";
+import { Field, FieldType, RelationType } from "@chow/shared";
 import { BooleanInput, DateInput, HiddenInput, MediaInput, RichTextInput, TextInput, Combobox } from "@chow/ui";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -89,11 +89,12 @@ function RelationInput({ currentField }: { currentField: Field }) {
     <Combobox
       options={options}
       value={value}
-      onChange={setValue}
+      onChange={setValue as any}
       onInputChange={(query) => {
         setQuery(query);
       }}
       placeholder={currentField.placeholder || undefined}
+      multiple={currentField.relationType !== RelationType.ONE_TO_ONE}
     />
   );
 }
