@@ -3,7 +3,7 @@
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { Check, ChevronsUpDown, X } from "lucide-react";
+import { Check, ChevronsUpDown, LoaderCircleIcon, X } from "lucide-react";
 import * as React from "react";
 
 export type ComboboxOption = {
@@ -23,6 +23,7 @@ type Props = {
   dropdownClassName?: string;
   disabled?: boolean;
   multiple?: boolean;
+  isPending?: boolean;
 };
 
 export function Combobox({
@@ -37,6 +38,7 @@ export function Combobox({
   dropdownClassName,
   disabled = false,
   multiple = false,
+  isPending = false,
 }: Props) {
   const [open, setOpen] = React.useState(false);
   const [inputValue, setInputValue] = React.useState("");
@@ -173,7 +175,12 @@ export function Combobox({
           aria-expanded={open}
         />
         <div className="ui:absolute ui:right-0 ui:top-0 ui:flex ui:h-full ui:items-center ui:pr-3">
-          {(!multiple && inputValue) || (multiple && inputValue) ? (
+          {isPending ? (
+            <LoaderCircleIcon
+              className="ui:size-3.5 ui:animate-spin"
+              aria-hidden="true"
+            />
+          ) : (!multiple && inputValue) || (multiple && inputValue) ? (
             <X
               className="ui:size-3.5 ui:cursor-pointer ui:text-muted-foreground ui:hover:text-foreground"
               onClick={handleClear}

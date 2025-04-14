@@ -62,8 +62,10 @@ function RelationInput({ currentField }: { currentField: Field }) {
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query);
   const params = useParams<{ project: string; entity: string }>();
+  const [isPending, setPending] = useState(false);
 
   const fetchContent = async (query: string) => {
+    setPending(true);
     const fetchedOptions = await readRelationContent({
       project: params.project,
       entity: params.entity,
@@ -73,6 +75,7 @@ function RelationInput({ currentField }: { currentField: Field }) {
     });
 
     setOptions(fetchedOptions.map((item) => ({ ...item, value: String(item.value) })));
+    setPending(false);
   };
 
   useEffect(() => {
@@ -95,6 +98,7 @@ function RelationInput({ currentField }: { currentField: Field }) {
       }}
       placeholder={currentField.placeholder || undefined}
       multiple={currentField.relationType !== RelationType.ONE_TO_ONE}
+      isPending={isPending}
     />
   );
 }
