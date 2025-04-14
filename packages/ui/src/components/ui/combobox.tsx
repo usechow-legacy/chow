@@ -37,8 +37,6 @@ export function Combobox({
 }: Props) {
   const [open, setOpen] = React.useState(false);
   const [inputValue, setInputValue] = React.useState("");
-  const [filteredOptions, setFilteredOptions] =
-    React.useState<Array<ComboboxOption>>(options);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const dropdownRef = React.useRef<HTMLDivElement>(null);
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -53,19 +51,7 @@ export function Combobox({
     } else if (value === "") {
       setInputValue("");
     }
-  }, [value, options]);
-
-  // Filter options based on input
-  React.useEffect(() => {
-    if (inputValue === "") {
-      setFilteredOptions(options);
-    } else {
-      const filtered = options.filter((option) =>
-        option.label.toLowerCase().includes(inputValue.toLowerCase()),
-      );
-      setFilteredOptions(filtered);
-    }
-  }, [inputValue, options]);
+  }, [value]);
 
   // Close dropdown when clicking outside
   React.useEffect(() => {
@@ -170,23 +156,25 @@ export function Combobox({
             dropdownClassName,
           )}
         >
-          {filteredOptions.length === 0 ? (
+          {options.length === 0 ? (
             <div className="ui:py-6 ui:text-center ui:text-sm ui:text-muted-foreground">
               {emptyMessage}
             </div>
           ) : (
             <div className="ui:py-1">
-              {filteredOptions.map((option) => (
+              {options.map((option) => (
                 <div
                   key={option.value}
                   className={cn(
-                    "ui:relative ui:flex ui:cursor-pointer ui:select-none ui:items-center ui:rounded-sm ui:px-2 ui:py-1.5 ui:text-sm ui:outline-none",
+                    "ui:relative ui:flex ui:cursor-pointer ui:select-none ui:items-center ui:justify-between ui:rounded-sm ui:px-2 ui:py-1.5 ui:text-sm ui:outline-none",
                     value === option.value
                       ? "ui:bg-accent ui:text-accent-foreground"
                       : "ui:hover:bg-accent ui:hover:text-accent-foreground",
                   )}
                   onClick={() => handleSelect(option)}
                 >
+                  {option.label}
+
                   <Check
                     className={cn(
                       "ui:mr-2 ui:size-3.5",
@@ -195,7 +183,6 @@ export function Combobox({
                         : "ui:opacity-0",
                     )}
                   />
-                  {option.label}
                 </div>
               ))}
             </div>

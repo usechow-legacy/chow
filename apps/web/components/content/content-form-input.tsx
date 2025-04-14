@@ -72,8 +72,7 @@ function RelationInput({ currentField }: { currentField: Field }) {
       query: query,
     });
 
-    // FIX: ogni volta che viene chiamata questa funzione l'input si resetta
-    // setOptions(fetchedOptions.map((item) => ({ ...item, value: String(item.value) })));
+    setOptions(fetchedOptions.map((item) => ({ ...item, value: String(item.value) })));
   };
 
   useEffect(() => {
