@@ -12,6 +12,9 @@ export default () => ({
     user: process.env.PGUSER,
     certificate: process.env.DB_CERT,
   },
+  nats: {
+    url: process.env.NATS_URL,
+  },
   redis: {
     host: process.env.REDIS_HOST,
     port: process.env.REDIS_PORT,

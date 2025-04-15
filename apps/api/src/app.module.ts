@@ -22,6 +22,7 @@ import { ProjectsModule } from "./projects/projects.module";
 import { SectionsModule } from "./sections/sections.module";
 import { SettingsModule } from "./settings/settings.module";
 import { UsersModule } from "./users/users.module";
+import { NatsModule } from './nats/nats.module';
 
 @Module({
   imports: [
@@ -85,6 +86,7 @@ import { UsersModule } from "./users/users.module";
     MetricsModule,
     EntitiesModule,
     FieldsModule,
+    NatsModule,
   ],
 })
 export class AppModule {}

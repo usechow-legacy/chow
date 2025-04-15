@@ -46,6 +46,7 @@ export class EntitiesController {
   @UseGuards(AtGuard, ProjectGuard)
   async findOne(@Param("name") name: string) {
     const entity = await this.entitiesService.findOne(name);
+
     return EntityEntity.toRaw(entity);
   }
 
