@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from "@nestjs/common";
 import { ApiForbiddenResponse, ApiHeader, ApiTags } from "@nestjs/swagger";
@@ -37,7 +38,8 @@ export class ContentController {
     @ProjectDecorator() { project }: ProjectDecoratorType,
     @Param("entity") entity: string,
     @Param("field") field: string,
-    @ContentQueryDecorator() { pagination, sorts, populates, filters },
+    @Query("query") query: string,
+    @ContentQueryDecorator() { pagination, sorts, populates },
   ) {
     return this.contentService.findByRelationFieldName(
       project,
@@ -46,7 +48,7 @@ export class ContentController {
       pagination,
       sorts,
       populates,
-      filters,
+      query,
     );
   }
 

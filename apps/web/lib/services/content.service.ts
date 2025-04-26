@@ -91,19 +91,17 @@ export async function readRelationContent({
   project,
   entity,
   field,
-  displayField,
   query,
 }: {
   project: string;
   entity: string;
   field: string;
-  displayField: string;
   query: string;
 }) {
   try {
     const session = await getSession();
     const { data, error } = await $fetch<{ data: Array<{ value: number; label: string }> }>(
-      `/content/models/${entity}/relation/${field}?${displayField}[co]=${query}`,
+      `/content/models/${entity}/relation/${field}?query=${query}`,
       {
         method: "GET",
         headers: {

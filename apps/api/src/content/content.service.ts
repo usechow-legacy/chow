@@ -42,7 +42,7 @@ export class ContentService {
     pagination: Pagination,
     sorts: Sorts,
     populates: Populates,
-    filters: Filters,
+    query?: string,
   ) {
     const field = await this.fields.findOne(entity, fieldPhysicalName);
     const relation = await this.databaseService.connection
@@ -65,10 +65,11 @@ export class ContentService {
       .where({ id: relation.target })
       .first();
 
-    if (!model)
+    if (!model) {
       throw new NotFoundException([
         "fieldPhysicalName provided not found in relations",
       ]);
+    }
 
     const content = await this.findAll(
       project,
@@ -76,7 +77,7 @@ export class ContentService {
       pagination,
       sorts,
       populates,
-      filters,
+      [{ field: displayField.physicalName, filter: "co", value: query || "" }],
     );
 
     return {

@@ -70,7 +70,6 @@ function RelationInput({ currentField }: { currentField: Field }) {
       project: params.project,
       entity: params.entity,
       field: currentField.physicalName,
-      displayField: "sample_text",
       query: query,
     });
 
