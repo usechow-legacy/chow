@@ -1,8 +1,11 @@
+"use server";
+
 import { EntityEntity, EntityTypes } from "@chow/shared";
 import { $fetch } from "../fetch";
 import { ActionError } from "../safe-action";
 import { getSession } from "../session";
 import { getApiUrl } from "../utils";
+import { logger } from "../logger";
 
 export const readContentById = async ({
   project,
@@ -83,6 +86,43 @@ export const readContent = async ({
 
   return { items: body.data, pagination: body.pagination };
 };
+
+export async function readRelationContent({
+  project,
+  entity,
+  field,
+  query,
+}: {
+  project: string;
+  entity: string;
+  field: string;
+  query: string;
+}) {
+  try {
+    const session = await getSession();
+    const { data, error } = await $fetch<{ data: Array<{ value: number; label: string }> }>(
+      `/content/models/${entity}/relation/${field}?query=${query}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${session.accessToken}`,
+          project,
+        },
+        cache: "no-store",
+      },
+    );
+
+    if (error) {
+      logger.error({ context: "content.actions, getRelationContent", data, error }, "Failed to fetch relation content");
+      throw new Error("Failed to fetch relation content");
+    }
+
+    return data.data;
+  } catch (error) {
+    logger.error({ context: "content.actions, getRelationContent", error }, "Error fetching relation content");
+    return [];
+  }
+}
 
 export const createContent = async ({
   token,

@@ -183,7 +183,7 @@ function EntityCombobox({
           <FormLabel htmlFor={field.name}>Entity</FormLabel>
 
           <FormControl>
-            <Combobox items={entities} {...field} disabled={disabled} />
+            <Combobox options={entities} {...field} disabled={disabled} />
           </FormControl>
           <FormMessage />
         </FormItem>
@@ -205,7 +205,7 @@ function FieldCombobox({ fields, disabled }: { fields: Array<{ value: string; la
           <FormLabel htmlFor={field.name}>Field</FormLabel>
 
           <FormControl>
-            <Combobox items={fields} {...field} disabled={disabled} />
+            <Combobox options={fields} {...field} disabled={disabled} />
           </FormControl>
           <FormMessage />
         </FormItem>

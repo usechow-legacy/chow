@@ -20,6 +20,7 @@ import { EntitiesService } from "src/entities/entities.service";
 import { MediaService } from "src/media/media.service";
 import { Project } from "src/projects/entities";
 import { ContentRepository } from "./content.repository";
+import { FieldsService } from "src/fields/fields.service";
 
 @Injectable()
 export class ContentService {
@@ -28,41 +29,64 @@ export class ContentService {
     private databaseService: DatabaseService,
     private readonly repository: ContentRepository,
     private readonly entities: EntitiesService,
+    private readonly fields: FieldsService,
     private mediaService: MediaService,
     @InjectPinoLogger(ContentService.name)
     private readonly logger: PinoLogger,
   ) {}
 
-  async findAllByRelationId(
+  async findByRelationFieldName(
     project: Project,
+    entity: string,
     fieldPhysicalName: string,
     pagination: Pagination,
     sorts: Sorts,
     populates: Populates,
-    filters: Filters,
+    query?: string,
   ) {
-    const [model] = await this.databaseService.connection
+    const field = await this.fields.findOne(entity, fieldPhysicalName);
+    const relation = await this.databaseService.connection
       .withSchema(project.physical_name)
       .from("relations")
-      .join("models", "relations.destination_model", "models.physical_name")
-      .select("models.*")
-      .where({
-        field: fieldPhysicalName,
-      });
+      .select("relations.*")
+      .where({ field: field.id })
+      .first();
 
-    if (!model)
+    if (!relation) {
+      throw new NotFoundException(["relation not found"]);
+    }
+
+    const displayField = await this.fields.findOneById(relation.display_field);
+
+    const model = await this.databaseService.connection
+      .withSchema(project.physical_name)
+      .from("entities")
+      .select("entities.*")
+      .where({ id: relation.target })
+      .first();
+
+    if (!model) {
       throw new NotFoundException([
         "fieldPhysicalName provided not found in relations",
       ]);
+    }
 
-    return this.findAll(
+    const content = await this.findAll(
       project,
       model.physical_name,
       pagination,
       sorts,
       populates,
-      filters,
+      [{ field: displayField.physicalName, filter: "co", value: query || "" }],
     );
+
+    return {
+      ...content,
+      data: content.data.map((item) => ({
+        value: item.id,
+        label: item[displayField.physicalName],
+      })),
+    };
   }
 
   async findAll(

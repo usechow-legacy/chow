@@ -1,9 +1,12 @@
 "use client";
 
+import { useDebounce } from "@/lib/hooks/use-debounce";
+import { readRelationContent } from "@/lib/services/content.service";
 import { getMedia } from "@/lib/services/media.service";
-import { Field, FieldType } from "@chow/shared";
-import { BooleanInput, DateInput, HiddenInput, MediaInput, RichTextInput, TextInput } from "@chow/ui";
+import { Field, FieldType, RelationType } from "@chow/shared";
+import { BooleanInput, DateInput, HiddenInput, MediaInput, RichTextInput, TextInput, Combobox } from "@chow/ui";
 import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 type Props = {
   field: Field;
@@ -36,7 +39,6 @@ export default function ContentFormInput({ field }: Props) {
       return <DateInput currentField={field} />;
 
     case FieldType.NUMBER:
-    case FieldType.RELATION:
     case FieldType.DECIMAL_NUMBER:
     case FieldType.UUID:
       return <TextInput currentField={field} />;
@@ -45,7 +47,57 @@ export default function ContentFormInput({ field }: Props) {
       return <MediaInput project={params.project} currentField={field} getMedia={getMedia} />;
     }
 
+    case FieldType.RELATION: {
+      return <RelationInput currentField={field} />;
+    }
+
     default:
       throw new Error(`Field type ${field.type} is not supported.`);
   }
+}
+
+function RelationInput({ currentField }: { currentField: Field }) {
+  const [options, setOptions] = useState<Array<{ value: string; label: string }>>([]);
+  const [value, setValue] = useState("");
+  const [query, setQuery] = useState("");
+  const debouncedQuery = useDebounce(query);
+  const params = useParams<{ project: string; entity: string }>();
+  const [isPending, setPending] = useState(false);
+
+  const fetchContent = async (query: string) => {
+    setPending(true);
+    const fetchedOptions = await readRelationContent({
+      project: params.project,
+      entity: params.entity,
+      field: currentField.physicalName,
+      query: query,
+    });
+
+    setOptions(fetchedOptions.map((item) => ({ ...item, value: String(item.value) })));
+    setPending(false);
+  };
+
+  useEffect(() => {
+    if (params.project) {
+      fetchContent("");
+    }
+  }, [params.project]);
+
+  useEffect(() => {
+    fetchContent(debouncedQuery);
+  }, [debouncedQuery]);
+
+  return (
+    <Combobox
+      options={options}
+      value={value}
+      onChange={setValue as any}
+      onInputChange={(query) => {
+        setQuery(query);
+      }}
+      placeholder={currentField.placeholder || undefined}
+      multiple={currentField.relationType !== RelationType.ONE_TO_ONE}
+      isPending={isPending}
+    />
+  );
 }

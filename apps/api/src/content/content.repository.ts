@@ -208,7 +208,7 @@ export class ContentRepository {
         "entities.physical_name as target",
       )
       .where({ field })
-      .join("entities", "relations.target ", "entities.id")
+      .join("entities", "relations.target", "entities.id")
       .first();
 
     if (!metadata) {
