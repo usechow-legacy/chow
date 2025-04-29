@@ -1,5 +1,12 @@
 # storybook
 
+## 1.0.10
+
+### Patch Changes
+
+- Updated dependencies [[`15e6c6d`](https://github.com/usechow/chow/commit/15e6c6dd4c6b023493205d9b414dcf6d3510296e), [`84fb129`](https://github.com/usechow/chow/commit/84fb129f0cd297daf593ad8627a6bf9a497ed6fe), [`4b8c4ce`](https://github.com/usechow/chow/commit/4b8c4ce0e0be46a96ca7c41c719cebdcd80e6814), [`2111d16`](https://github.com/usechow/chow/commit/2111d161d4d14e1d03c4f9d4c302a887d38a7779), [`93e0517`](https://github.com/usechow/chow/commit/93e0517dff56a12b91a02f6592fd80a19dba5d07)]:
+  - @chow/ui@0.1.8
+
 ## 1.0.9
 
 ### Patch Changes

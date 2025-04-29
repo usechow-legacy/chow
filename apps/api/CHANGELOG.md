@@ -1,5 +1,11 @@
 # api
 
+## 0.2.10
+
+### Patch Changes
+
+- [#108](https://github.com/usechow/chow/pull/108) [`93e0517`](https://github.com/usechow/chow/commit/93e0517dff56a12b91a02f6592fd80a19dba5d07) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add relation content input
+
 ## 0.2.9
 
 ### Patch Changes
