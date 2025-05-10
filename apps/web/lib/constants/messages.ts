@@ -28,7 +28,16 @@ const media = {
   uploaded: "Media uploaded successfully.",
   errors: {
     upload: "Oops! Something went wrong while uploading the media.",
+    delete: "Oops! Something went wrong while deleting this media.",
   },
 };
 
-export default { core, auth, admin, media };
+
+const content = {
+  delete: {
+    success: "Item deleted successfully!",
+    error: "Oops! Something went wrong while deleting this item.",
+  },
+};
+
+export default { core, auth, content, admin, media };

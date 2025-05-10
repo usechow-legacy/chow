@@ -1,8 +1,9 @@
 "use client";
 
 import { revalidateCache } from "@/actions/actions";
-import { deleteMedia, uploadMedia } from "@/actions/media.actions";
+import { uploadMedia } from "@/actions/media.actions";
 import messages from "@/lib/constants/messages";
+import { deleteMedia } from "@/lib/services/media.service";
 import { UploadMediaInput, uploadMediaSchema } from "@chow/shared";
 import {
   Button,
@@ -59,7 +60,7 @@ export default function UploadMediaForm() {
         });
       } catch (error) {
         // If upload fails, remove the metadata from db
-        await deleteMedia(params.project, mediaId);
+        await deleteMedia({ project: params.project, id: mediaId });
         throw error;
       }
       await revalidateCache("media");
@@ -89,7 +90,7 @@ export default function UploadMediaForm() {
       <MediaDialogContent>
         <Form {...(form as any)}>
           <form onSubmit={form.handleSubmit(handleSubmit)}>
-            <MediaDialogForm />
+            <MediaDialogForm isExecuting={false} execute={() => {}} />
           </form>
         </Form>
       </MediaDialogContent>

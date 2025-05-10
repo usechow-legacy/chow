@@ -6,7 +6,7 @@ const NameSchema = v.pipe(
   v.string("Name must be a valid string."),
   v.trim(),
   v.nonEmpty("Name cannot be empty"),
-  v.minLength(2, "Name must be at least 2 characters long."),
+  v.minLength(3, "Name must be at least 3 characters long."),
   v.maxLength(255, "Name must be at most 255 characters long."),
 );
 
@@ -33,3 +33,16 @@ export const updateMediaSchema = v.object({
   description: DescriptionSchema,
 });
 export type UpdateMediaInput = v.InferInput<typeof updateMediaSchema>;
+
+export const deleteMediaSchema = v.object({
+  project: v.pipe(
+      v.string("Must provide a valid project name."),
+      v.trim(),
+      v.nonEmpty(),
+    ),
+    id: v.pipe(
+      v.string("Must provide a content ID."),
+      v.trim(),
+      v.transform(parseInt),
+    ),
+});

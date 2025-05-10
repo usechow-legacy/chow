@@ -1,12 +1,15 @@
 "use client";
 
-import { updateContentAction } from "@/actions/content.actions";
+import { deleteContentAction, updateContentAction } from "@/actions/content.actions";
 import { Field, FieldType, getContentValidator } from "@chow/shared";
 import { Button, ButtonWithLoader, ErrorSonner, Form, SuccessSonner, toast } from "@chow/ui";
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { useParams, useRouter } from "next/navigation";
 import ContentFormInput from "./content-form-input";
+import { Trash2Icon } from "lucide-react";
+import messages from "@/lib/constants/messages";
+import { useActionState, useEffect, useTransition } from "react";
 
 type Props = {
   fields: Array<Field>;
@@ -23,6 +26,8 @@ export default function UpdateContent({ fields, item }: Props) {
         return item[field.physicalName];
       case FieldType.HIDDEN_TEXT:
         return "";
+      case FieldType.DATE:
+        return new Date(item[field.physicalName] as string);
       case FieldType.DECIMAL_NUMBER:
         return Number.parseFloat(item[field.physicalName] as string).toFixed(2);
       case FieldType.MEDIA: {
@@ -61,6 +66,17 @@ export default function UpdateContent({ fields, item }: Props) {
     },
   );
 
+  const [state, action] = useActionState(deleteContentAction, null);
+  const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (state?.errors.root) {
+      toast.custom((t) => (
+        <ErrorSonner t={t} message={messages.content.delete.error || "An error occured, try again later."} />
+      ));
+    }
+  }, [state]);
+
   return (
     <Form {...(form as any)}>
       <form onSubmit={handleSubmitWithAction} className="flex flex-col h-full">
@@ -70,15 +86,37 @@ export default function UpdateContent({ fields, item }: Props) {
           ))}
         </div>
 
-        <div className="py-2 border-t border-border">
-          <div className="mx-auto w-2/3 inline-flex items-center justify-end gap-2">
-            <Button size="sm" variant="ghost" type="button" onClick={() => router.back()}>
-              Cancel
-            </Button>
+        <div className="py-2 border-t border-border flex">
+          <div className="mx-auto px-4 w-2/3 inline-flex items-center justify-between">
+            <ButtonWithLoader
+              size="sm"
+              className="p-auto"
+              variant="ghost"
+              type="button"
+              onClick={() => {
+                const formData = new FormData();
+                formData.append("id", String(item.id));
+                formData.append("project", project);
+                formData.append("entity", entity);
 
-            <ButtonWithLoader size="sm" type="submit" isPending={isExecuting}>
-              Save
+                startTransition(() => {
+                  action(formData);
+                });
+              }}
+              isPending={isPending}
+            >
+              <Trash2Icon className="h-4 w-4 text-destructive" />
             </ButtonWithLoader>
+
+            <div className="inline-flex gap-2">
+              <Button size="sm" variant="ghost" type="button" onClick={() => router.back()}>
+                Cancel
+              </Button>
+
+              <ButtonWithLoader size="sm" type="submit" isPending={isExecuting}>
+                Save
+              </ButtonWithLoader>
+            </div>
           </div>
         </div>
       </form>

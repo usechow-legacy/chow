@@ -4,6 +4,27 @@ import { twMerge } from "tailwind-merge";
 import * as v from "valibot";
 import { Entity, EntityTypes, EntityTypesEnum, Field, fieldSchemas, Section } from "@chow/shared";
 
+export function validate<TOutput, TErrors>(formData: FormData, schema: any) {
+  const input = Object.fromEntries(formData.entries());
+  const result = v.safeParse(schema, input);
+
+  if (!result.success) {
+    const issues = v.flatten(result.issues).nested;
+
+    const errors = Object.entries((issues as Record<string, Array<string>>) || {}).reduce(
+      (acc, issue) => ({
+        ...acc,
+        [issue[0]]: issue[1].at(0),
+      }),
+      {},
+    );
+
+    return { data: null, errors: errors as TErrors };
+  }
+
+  return { data: result.output as TOutput, errors: null };
+}
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

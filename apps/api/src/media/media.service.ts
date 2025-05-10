@@ -154,10 +154,11 @@ export class MediaService {
           ACL: "public-read",
         }),
       );
-      await this.metricsService.addUsedStorageSpace(
-        project.physical_name,
-        createMediaDto.size,
-      );
+      // TODO: Check why this is not working
+      // await this.metricsService.addUsedStorageSpace(
+      //   project.physical_name,
+      //   createMediaDto.size,
+      // );
       return {
         ...media,
         url,
@@ -198,10 +199,11 @@ export class MediaService {
         file,
         `projects/${project.physical_name}/media/${resourceName}`,
       );
-      await this.metricsService.addUsedStorageSpace(
-        project.physical_name,
-        file.size,
-      );
+      // TODO: Check why this is not working
+      // await this.metricsService.addUsedStorageSpace(
+      //   project.physical_name,
+      //   file.size,
+      // );
 
       // Generate the url for accessing to the resource and return it
       const presignedUrl = await this.getPresignedUrl(
@@ -282,10 +284,11 @@ export class MediaService {
     try {
       const resourcePath = `projects/${project.physical_name}/media/${media.resource_name}`;
       await this.CDNremoveFile(resourcePath);
-      await this.metricsService.removeUsedStorageSpace(
-        project.physical_name,
-        media.size,
-      );
+      // TODO: Check why this is not working
+      // await this.metricsService.removeUsedStorageSpace(
+      //   project.physical_name,
+      //   media.size,
+      // );
     } catch (error) {
       console.log(error);
       throw error;

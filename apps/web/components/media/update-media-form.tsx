@@ -1,6 +1,7 @@
 "use client";
 
-import { updateMediaAction } from "@/actions/media.actions";
+import { deleteMediaAction, updateMediaAction } from "@/actions/media.actions";
+import messages from "@/lib/constants/messages";
 import { Media, updateMediaSchema } from "@chow/shared";
 import {
   ErrorSonner,
@@ -15,7 +16,7 @@ import {
 import { valibotResolver } from "@hookform/resolvers/valibot";
 import { useHookFormAction } from "@next-safe-action/adapter-react-hook-form/hooks";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useActionState, useEffect, useState, useTransition } from "react";
 
 type Props = {
   media: Media;
@@ -51,6 +52,17 @@ export default function UpdateMediaForm({ media, children }: Props) {
     },
   );
 
+  const [state, action] = useActionState(deleteMediaAction, null);
+  const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (state?.errors.root) {
+      toast.custom((t) => (
+        <ErrorSonner t={t} message={messages.media.errors.delete || "An error occured, try again later."} />
+      ));
+    }
+  }, [state]);
+
   return (
     <MediaDialog
       media={media}
@@ -64,7 +76,15 @@ export default function UpdateMediaForm({ media, children }: Props) {
       <MediaDialogContent>
         <Form {...(form as any)}>
           <form onSubmit={handleSubmitWithAction}>
-            <MediaDialogForm />
+            <MediaDialogForm isExecuting={isPending} execute={() => {
+              const formData = new FormData();
+              formData.append("id", String(media.id));
+              formData.append("project", params.project);
+
+              startTransition(() => {
+                action(formData);
+              });
+            }} />
           </form>
         </Form>
       </MediaDialogContent>

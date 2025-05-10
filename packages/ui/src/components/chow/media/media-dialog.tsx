@@ -1,5 +1,6 @@
 import { type Media } from "@chow/shared";
 import {
+  ButtonWithLoader,
   FormControl,
   FormDescription,
   FormField,
@@ -21,7 +22,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useFormContext } from "react-hook-form";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle, Trash2Icon } from "lucide-react";
 import { createContext, useContext } from "react";
 import MediaUpload from "./media-upload";
 
@@ -96,7 +97,7 @@ export function MediaDialogContent({ children }: MediaDialogContentProps) {
   );
 }
 
-export function MediaDialogForm() {
+export function MediaDialogForm({ isExecuting, execute }: { isExecuting: boolean; execute: () => void }) {
   const form = useFormContext();
   const { isUpdate, media } = useMediaDialogContext();
 
@@ -149,31 +150,46 @@ export function MediaDialogForm() {
       </div>
 
       <DialogFooter className="ui:border-t ui:border-border ui:py-4 ui:px-6 ui:inline-flex ui:items-center ui:gap-2">
-        <DialogClose asChild>
-          <Button size="sm" variant="ghost" type="reset">
-            Cancel
-          </Button>
-        </DialogClose>
+        {isUpdate && (
+          <ButtonWithLoader
+          size="sm"
+          className="p-auto"
+          variant="ghost"
+          type="button"
+          onClick={() => execute()}
+          isPending={isExecuting}
+        >
+          <Trash2Icon className="h-4 w-4 text-destructive" />
+        </ButtonWithLoader>
+        )}
 
-        <Button size="sm" type="submit" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? (
-            <div className="ui:relative">
-              <div className="ui:absolute ui:top-1/2 ui:left-1/2 ui:transform ui:-translate-x-1/2 ui:-translate-y-1/2">
-                <LoaderCircle
-                  className="ui:animate-spin"
-                  size={16}
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
+        <div className="ui:flex ui:justify-end ui:gap-2 ui:flex-1">
+          <DialogClose asChild>
+            <Button size="sm" variant="ghost" type="reset">
+              Cancel
+            </Button>
+          </DialogClose>
+
+          <Button size="sm" type="submit" disabled={form.formState.isSubmitting}>
+            {form.formState.isSubmitting ? (
+              <div className="ui:relative">
+                <div className="ui:absolute ui:top-1/2 ui:left-1/2 ui:transform ui:-translate-x-1/2 ui:-translate-y-1/2">
+                  <LoaderCircle
+                    className="ui:animate-spin"
+                    size={16}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                </div>
+                <span className="ui:opacity-0">
+                  {isUpdate ? "Update" : "Upload"}
+                </span>
               </div>
-              <span className="ui:opacity-0">
-                {isUpdate ? "Update" : "Upload"}
-              </span>
-            </div>
-          ) : (
-            <>{isUpdate ? "Update" : "Upload"}</>
-          )}
-        </Button>
+            ) : (
+              <>{isUpdate ? "Update" : "Upload"}</>
+            )}
+          </Button>
+        </div>
       </DialogFooter>
     </div>
   );
