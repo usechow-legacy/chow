@@ -1,7 +1,8 @@
 import dayjs from "dayjs";
 import byteSize from "byte-size";
-import { Media } from "@chow/shared";
+import { IMAGES_TYPES, Media } from "@chow/shared";
 import { cn } from "@/lib/utils";
+import { FileIcon } from "lucide-react";
 
 type Props = {
   media: Media;
@@ -17,11 +18,17 @@ export function MediaCard({ media, active = false }: Props) {
           active && "ui:border-ring ui:ring-ring/50 ui:ring-[3px]",
         )}
       >
-        <img
-          src={media.url}
-          alt={media.description}
-          className="ui:object-contain ui:p-4 ui:h-full ui:w-full"
-        />
+        {IMAGES_TYPES.includes(media.mediaTypeId) ? (
+          <img
+            src={media.url}
+            alt={media.description}
+            className="ui:object-contain ui:p-4 ui:h-full ui:w-full"
+          />
+        ) : (
+          <div className="ui:absolute ui:w-full ui:h-full flex ui:items-center ui:justify-center">
+            <FileIcon className="ui:text-muted-foreground" />
+          </div>
+        )}
       </div>
 
       <div className="ui:flex ui:flex-col ui:space-y-0.5 ui:px-2">

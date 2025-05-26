@@ -1,7 +1,7 @@
 import { FormMessage } from "@/components/ui";
 import { cn } from "@/lib/utils";
-import { Media } from "@chow/shared";
-import { Copy } from "lucide-react";
+import { IMAGES_TYPES, Media } from "@chow/shared";
+import { Copy, FileIcon } from "lucide-react";
 import Dropzone from "react-dropzone";
 import { Controller, useFormContext } from "react-hook-form";
 
@@ -22,11 +22,15 @@ export default function MediaUpload({
             "ui:relative ui:flex ui:items-center ui:justify-center ui:w-full ui:h-full ui:border ui:border-input ui:rounded-md ui:shadow-sm ui:bg-muted",
           )}
         >
-          <img
-            src={media.url}
-            alt={media.name || "Media upload"}
-            className="ui:object-contain ui:w-full ui:h-full ui:p-4"
-          />
+          {IMAGES_TYPES.includes(media.mediaTypeId) ? (
+            <img
+              src={media.url}
+              alt={media.name || "Media upload"}
+              className="ui:object-contain ui:w-full ui:h-full ui:p-4"
+            />
+          ) : (
+            <FileIcon className="ui:text-muted-foreground" />
+          )}
         </div>
       </section>
     );

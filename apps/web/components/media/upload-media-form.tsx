@@ -86,6 +86,7 @@ export default function UploadMediaForm() {
           Upload
         </Button>
       </MediaDialogTrigger>
+
       <MediaDialogContent>
         <Form {...(form as any)}>
           <form onSubmit={form.handleSubmit(handleSubmit)}>
