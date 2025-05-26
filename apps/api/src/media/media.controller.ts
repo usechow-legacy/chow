@@ -1,4 +1,4 @@
-import { type File, FileInterceptor } from '@nest-lab/fastify-multer';
+import { type File, FileInterceptor } from "@nest-lab/fastify-multer";
 import {
   Body,
   Controller,
@@ -12,26 +12,26 @@ import {
   UploadedFile,
   UseGuards,
   UseInterceptors,
-} from '@nestjs/common';
-import { ApiSecurity, ApiTags } from '@nestjs/swagger';
-import { ConnectionGuard } from 'src/database/connection.guard';
-import { MetricsStorageInternalGuard } from 'src/metrics/guards';
-import { ApiKeyGuard } from 'src/settings/guards';
+} from "@nestjs/common";
+import { ApiSecurity, ApiTags } from "@nestjs/swagger";
+import { ConnectionGuard } from "src/database/connection.guard";
+import { MetricsStorageInternalGuard } from "src/metrics/guards";
+import { ApiKeyGuard } from "src/settings/guards";
 import {
   ConnectionDecorator,
   type ConnectionDecoratorType,
-} from 'src/utils/connection.decorator';
-import { CreateMediaDto, CreateMediaInternalDto, UpdateMediaDto } from './dto';
-import { MediaService } from './media.service';
+} from "src/utils/connection.decorator";
+import { CreateMediaDto, CreateMediaInternalDto, UpdateMediaDto } from "./dto";
+import { MediaService } from "./media.service";
 import {
   ProjectDecorator,
   type ProjectDecoratorType,
-} from 'src/utils/project.decorator';
-import { ProjectGuard } from 'src/projects/guards';
+} from "src/utils/project.decorator";
+import { ProjectGuard } from "src/projects/guards";
 
-@ApiTags('media')
-@ApiSecurity('x-api-key')
-@Controller('media')
+@ApiTags("media")
+@ApiSecurity("x-api-key")
+@Controller("media")
 export class MediaController {
   constructor(private readonly mediaService: MediaService) {}
 
@@ -44,22 +44,22 @@ export class MediaController {
     return this.mediaService.findAll(connection, project);
   }
 
-  @Get(':id')
+  @Get(":id")
   @UseGuards(ApiKeyGuard, ConnectionGuard, ProjectGuard)
   findOne(
     @ConnectionDecorator() { connection }: ConnectionDecoratorType,
     @ProjectDecorator() { project }: ProjectDecoratorType,
-    @Param('id') mediaId: number,
+    @Param("id") mediaId: number,
   ) {
     return this.mediaService.findOne(connection, project, +mediaId);
   }
 
-  @Post('/internal')
+  @Post("/internal")
   @UseGuards(
     ApiKeyGuard,
     ConnectionGuard,
     ProjectGuard,
-    MetricsStorageInternalGuard,
+    // MetricsStorageInternalGuard,
   )
   create_internal(
     @ConnectionDecorator() { connection }: ConnectionDecoratorType,
@@ -70,7 +70,7 @@ export class MediaController {
   }
 
   @Post()
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(FileInterceptor("file"))
   @UseGuards(ApiKeyGuard, ConnectionGuard, ProjectGuard)
   async create(
     @ConnectionDecorator() { connection }: ConnectionDecoratorType,
@@ -81,12 +81,12 @@ export class MediaController {
     return this.mediaService.create(connection, project, body, file);
   }
 
-  @Patch(':id')
+  @Patch(":id")
   @UseGuards(ApiKeyGuard, ConnectionGuard, ProjectGuard)
   update(
     @ConnectionDecorator() { connection }: ConnectionDecoratorType,
     @ProjectDecorator() { project }: ProjectDecoratorType,
-    @Param('id') mediaId: number,
+    @Param("id") mediaId: number,
     @Body() updateMediaDto: UpdateMediaDto,
   ) {
     return this.mediaService.update(
@@ -97,13 +97,13 @@ export class MediaController {
     );
   }
 
-  @Delete(':id')
+  @Delete(":id")
   @UseGuards(ApiKeyGuard, ConnectionGuard, ProjectGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(
     @ConnectionDecorator() { connection }: ConnectionDecoratorType,
     @ProjectDecorator() { project }: ProjectDecoratorType,
-    @Param('id') mediaId: number,
+    @Param("id") mediaId: number,
   ) {
     return this.mediaService.remove(connection, project, +mediaId);
   }

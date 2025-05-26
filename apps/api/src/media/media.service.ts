@@ -154,10 +154,12 @@ export class MediaService {
           ACL: "public-read",
         }),
       );
-      await this.metricsService.addUsedStorageSpace(
-        project.physical_name,
-        createMediaDto.size,
-      );
+
+      // await this.metricsService.addUsedStorageSpace(
+      //   project.physical_name,
+      //   createMediaDto.size,
+      // );
+
       return {
         ...media,
         url,
