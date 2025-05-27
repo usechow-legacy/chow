@@ -1,5 +1,11 @@
 # @chow/shared
 
+## 0.1.6
+
+### Patch Changes
+
+- [#109](https://github.com/usechow/chow/pull/109) [`3eaf7bc`](https://github.com/usechow/chow/commit/3eaf7bc7bd9baa9fa2eacf684177dc57195762ec) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add support for more media types
+
 ## 0.1.5
 
 ### Patch Changes

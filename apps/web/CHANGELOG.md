@@ -1,5 +1,17 @@
 # web
 
+## 0.2.14
+
+### Patch Changes
+
+- [#112](https://github.com/usechow/chow/pull/112) [`2c9445c`](https://github.com/usechow/chow/commit/2c9445ccf0a195aa163bc89cf40033c7f562c342) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Update content item pages
+
+- [#109](https://github.com/usechow/chow/pull/109) [`3eaf7bc`](https://github.com/usechow/chow/commit/3eaf7bc7bd9baa9fa2eacf684177dc57195762ec) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add support for more media types
+
+- Updated dependencies [[`3eaf7bc`](https://github.com/usechow/chow/commit/3eaf7bc7bd9baa9fa2eacf684177dc57195762ec)]:
+  - @chow/shared@0.1.6
+  - @chow/ui@0.1.9
+
 ## 0.2.13
 
 ### Patch Changes
