@@ -20,9 +20,11 @@ export default async function Page({ params }: Props) {
 
   return (
     <main className="h-full">
-      <div className="flex flex-col gap-2 h-full pt-4">
+      <div className="flex flex-col gap-8 h-full pt-4">
         <div className="w-2/3 mx-auto">
-          <h1 className="ui-font-medium">Fields</h1>
+          <h1 className="font-medium text-lg">{entity.logicalName}</h1>
+
+          <p className="text-muted-foreground">{entity.description || "Fill the form below to add new content."}</p>
         </div>
 
         <UpdateContent fields={entity.fields} item={item} />
