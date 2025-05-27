@@ -1,5 +1,16 @@
 # api
 
+## 0.2.11
+
+### Patch Changes
+
+- [#111](https://github.com/usechow/chow/pull/111) [`dc9857f`](https://github.com/usechow/chow/commit/dc9857f5f028fe7b30c791d27f3afa0f2b73e3f6) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Disable metrics guard in content module
+
+- [#109](https://github.com/usechow/chow/pull/109) [`3eaf7bc`](https://github.com/usechow/chow/commit/3eaf7bc7bd9baa9fa2eacf684177dc57195762ec) Thanks [@sonomandeep](https://github.com/sonomandeep)! - Add support for more media types
+
+- Updated dependencies [[`3eaf7bc`](https://github.com/usechow/chow/commit/3eaf7bc7bd9baa9fa2eacf684177dc57195762ec)]:
+  - @chow/shared@0.1.6
+
 ## 0.2.10
 
 ### Patch Changes
