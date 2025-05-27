@@ -53,7 +53,7 @@ export class ContentController {
   }
 
   @Get(":entity")
-  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @UseGuards(ApiKeyGuard, ProjectGuard)
   @ExcludeEntityType("pages")
   findAll(
     @Param("entity") entity: string,
@@ -77,7 +77,7 @@ export class ContentController {
   }
 
   @Get(":entity/:id")
-  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @UseGuards(ApiKeyGuard, ProjectGuard)
   findOne(
     @ProjectDecorator() { project }: ProjectDecoratorType,
     @Param("entity") entity: string,
@@ -93,7 +93,7 @@ export class ContentController {
   }
 
   @Post(":entity")
-  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @UseGuards(ApiKeyGuard, ProjectGuard)
   @ExcludeEntityType("pages")
   create(
     @ProjectDecorator() { project }: ProjectDecoratorType,
@@ -110,7 +110,7 @@ export class ContentController {
   }
 
   @Patch(":entity/:id")
-  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @UseGuards(ApiKeyGuard, ProjectGuard)
   update(
     @ProjectDecorator() { project }: ProjectDecoratorType,
     @Param("entity") entity: string,
@@ -132,7 +132,7 @@ export class ContentController {
   }
 
   @Delete(":entity/:id")
-  @UseGuards(ApiKeyGuard, ProjectGuard, MetricsRequestGuard)
+  @UseGuards(ApiKeyGuard, ProjectGuard)
   @ExcludeEntityType("pages")
   remove(@Param("entity") entity: string, @Param("id") id: number) {
     return this.contentService.remove(entity, id);
